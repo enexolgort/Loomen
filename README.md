@@ -6,7 +6,7 @@ The workflow is inspired by tools like TouchDesigner. PetDesigner is an independ
 
 ## Status
 
-Early (0.3), but usable: 240 operators in six families.
+Early (0.4), but usable: 422 operators in six families.
 
 | Family | What it carries |
 |---|---|
@@ -19,10 +19,12 @@ Early (0.3), but usable: 240 operators in six families.
 
 React to music: add **Sound in**, turn on **Listen**, and wire it to **Music levels**. It hears everything the computer plays, one app (type part of its name, such as `spotify`), or the microphone. This needs PipeWire (`pw-record` and `pw-dump`). Sound is only measured live; nothing is recorded or sent.
 
+Writing shaders with an AI assistant? Give it [docs/shader-prompt.md](docs/shader-prompt.md).
+
 Known gaps:
 
-- Not tried on real hardware yet: webcam, microphone, MIDI devices, sound output.
-- No NDI, Spout, Kinect, DMX, VST or multi-machine support, and no GPU particles.
+- Not tried on real hardware yet: webcam, microphone, MIDI devices, sound output, joystick, DMX lights, serial devices.
+- No NDI, Spout, Kinect, VST or multi-machine support, and no GPU particles.
 - The script language is not full Python and can't load Python packages.
 
 ## Run it

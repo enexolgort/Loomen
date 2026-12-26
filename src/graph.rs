@@ -206,7 +206,7 @@ impl Graph {
         let Some(n) = self.get(comp) else { return vec![] };
         let mut v: Vec<NodeId> = n.children.iter().copied().filter(|c| {
             let t = self.nodes[c].ty.ty;
-            t.strip_prefix(which).is_some_and(|r| matches!(r, "_image" | "_signal" | "_mesh" | "_data"))
+            t.strip_prefix(which).is_some_and(|r| matches!(r, "_image" | "_signal" | "_mesh" | "_data" | "_material"))
         }).collect();
         v.sort_by(|a, b| self.nodes[a].pos[1].total_cmp(&self.nodes[b].pos[1]).then(a.cmp(b)));
         v

@@ -87,15 +87,15 @@ impl AudioIn {
 }
 
 // ---------- ffmpeg ----------
-fn missing(e: std::io::Error, tool: &str) -> String { if e.kind() == std::io::ErrorKind::NotFound { format!("{tool} is not installed") } else { format!("{tool}: {e}") } }
+pub fn missing(e: std::io::Error, tool: &str) -> String { if e.kind() == std::io::ErrorKind::NotFound { format!("{tool} is not installed") } else { format!("{tool}: {e}") } }
 /// "file:" stops ffmpeg from reading names like `concat:` or `http:` as protocols.
-fn src(p: &Path) -> std::ffi::OsString { let mut s = std::ffi::OsString::from("file:"); s.push(p); s }
-fn drain(e: Option<std::process::ChildStderr>) -> Arc<Mutex<String>> {
+pub fn src(p: &Path) -> std::ffi::OsString { let mut s = std::ffi::OsString::from("file:"); s.push(p); s }
+pub fn drain(e: Option<std::process::ChildStderr>) -> Arc<Mutex<String>> {
     let o: Arc<Mutex<String>> = Default::default(); let k = o.clone();
     if let Some(mut e) = e { std::thread::spawn(move || { let mut b = [0u8; 1024]; while let Ok(n) = e.read(&mut b) { if n == 0 { break; } if let Ok(mut s) = k.lock() && s.len() < 4000 { s.push_str(&String::from_utf8_lossy(&b[..n])); } } }); }
     o
 }
-fn last_line(s: &Arc<Mutex<String>>) -> String { s.lock().ok().and_then(|s| s.trim().lines().last().map(String::from)).unwrap_or_default() }
+pub fn last_line(s: &Arc<Mutex<String>>) -> String { s.lock().ok().and_then(|s| s.trim().lines().last().map(String::from)).unwrap_or_default() }
 fn premultiply(b: &mut [u8]) { for p in b.chunks_exact_mut(4) { let a = p[3] as u32; if a < 255 { for c in &mut p[..3] { *c = ((*c as u32 * a + 127) / 255) as u8; } } } }
 
 struct Decoder { child: Child, rx: Option<Receiver<Vec<u8>>>, err: Arc<Mutex<String>> }
@@ -268,7 +268,7 @@ impl MidiIn {
     }
     pub fn values(&self) -> BTreeMap<String, f32> { self.vals.lock().map(|v| v.clone()).unwrap_or_default() }
 }
-fn pick(names: &[String], pat: &str) -> Result<usize, String> {
+pub fn pick(names: &[String], pat: &str) -> Result<usize, String> {
     let p = pat.trim().to_lowercase();
     // The "Midi Through" loopback is only used when asked for by name.
     names.iter().position(|n| { let n = n.to_lowercase(); if p.is_empty() { !n.contains("through") } else { n.contains(&p) } }).ok_or_else(|| if names.is_empty() { "no MIDI devices".into() } else { format!("no matching MIDI device; found: {}", names.join(", ")) })

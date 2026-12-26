@@ -8,20 +8,20 @@ use wgpu::TextureFormat;
 
 const I: Family = Family::Image;
 /// A shader operator: `body` defines `fn px_(uv: vec2f) -> vec4f`, and may add helpers.
-fn sh(ty: &'static str, group: &'static str, help: &'static str, ins: (usize, usize), body: &'static str) -> OpDef {
+pub(super) fn sh(ty: &'static str, group: &'static str, help: &'static str, ins: (usize, usize), body: &'static str) -> OpDef {
     let mut d = def(I, ty, group, help, shader_cook).ins(ins.0, ins.1);
     d.shader = body;
     // Anything reading the clock has to re-run every frame.
     d.always = body.contains("u.time") || body.contains("u.frame");
     d
 }
-impl OpDef { fn passes(mut self, n: u32) -> Self { self.passes = n; self } 
-    fn common(mut self) -> Self { let has = |s: &Self, n: &str| s.params.iter().any(|p| p.name == n); if self.family != I || has(&self, "res") { return self; }
+impl OpDef { pub(super) fn passes(mut self, n: u32) -> Self { self.passes = n; self } 
+    pub(super) fn common(mut self) -> Self { let has = |s: &Self, n: &str| s.params.iter().any(|p| p.name == n); if self.family != I || has(&self, "res") { return self; }
         self = self.page("Common").menu("res", "Resolution", "auto custom half quarter double").int("resw", "Width", 1280, 1, 4096).int("resh", "Height", 720, 1, 4096).menu("format", "Pixel format", "16-bit 8-bit 32-bit"); self } }
 
 pub fn format(s: &str) -> TextureFormat { match s { "8-bit" => TextureFormat::Rgba8Unorm, "32-bit" => TextureFormat::Rgba32Float, _ => TextureFormat::Rgba16Float } }
 /// Output size and format from the Common page. Without inputs, "auto" uses the custom size.
-fn target_size(cx: &Cx) -> (u32, u32, TextureFormat) {
+pub(super) fn target_size(cx: &Cx) -> (u32, u32, TextureFormat) {
     let own = (cx.i("resw").max(1) as u32, cx.i("resh").max(1) as u32);
     let b = cx.ins.iter().find_map(|i| if let Out::Image(t) = i { Some((t.w, t.h)) } else { None }).unwrap_or(own);
     let (w, h) = match cx.m("res") { "custom" => own, "half" => (b.0 / 2, b.1 / 2), "quarter" => (b.0 / 4, b.1 / 4), "double" => (b.0 * 2, b.1 * 2), _ => b };
@@ -51,8 +51,8 @@ pub fn param_block(cx: &Cx) -> (String, Vec<f32>) {
     for (g, m) in groups { if (2..=4).contains(&m.len()) { fns += &format!("fn {g}_() -> vec{}f {{ return vec{0}f({}); }}\n", m.len(), m.iter().map(|x| format!("p.{x}")).collect::<Vec<_>>().join(", ")); } }
     (format!("{st}}}\n@group(0) @binding(1) var<uniform> p: P;\n{fns}"), v)
 }
-const PRELUDE: &str = include_str!("../shaders/prelude.wgsl");
-const MAIN: &str = "\n@fragment fn fs(v: V) -> @location(0) vec4f { return px_(v.uv); }\n";
+pub(super) const PRELUDE: &str = include_str!("../shaders/prelude.wgsl");
+pub(super) const MAIN: &str = "\n@fragment fn fs(v: V) -> @location(0) vec4f { return px_(v.uv); }\n";
 
 pub fn run_shader(cx: &mut Cx, body: &str, passes: u32) -> Res {
     let (w, h, f) = target_size(cx);
@@ -228,6 +228,8 @@ fn text(cx: &mut Cx) -> Res {
 
 // ----- files, devices -----
 #[derive(Default)] struct Movie { path: String, still: Option<Arc<Tex>>, vid: Option<crate::io::Video>, tex: Option<Arc<Tex>>, cue: f32 }
+/// Position and length in seconds of the video a `movie_in` is playing, for operators that follow it.
+pub fn movie_clock(e: &crate::engine::Engine, id: crate::graph::NodeId) -> Option<(f64, f64)> { e.rt.get(&id)?.state.as_ref()?.downcast_ref::<Movie>()?.vid.as_ref().map(|v| (v.pos, v.duration)) }
 fn movie_in(cx: &mut Cx) -> Res {
     let p = cx.s("file"); if p.trim().is_empty() { return Err("choose an image or a video file".into()); }
     let mut st: Box<Movie> = cx.take();

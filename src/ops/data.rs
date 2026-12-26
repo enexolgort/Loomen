@@ -296,7 +296,7 @@ fn operators(cx: &mut Cx) -> Res {
     table(out)
 }
 /// Offset of local time from UTC. The standard library has no time zones, so ask the system once.
-fn local_offset() -> i64 {
+pub fn local_offset() -> i64 {
     static O: OnceLock<i64> = OnceLock::new();
     *O.get_or_init(|| { let s = std::process::Command::new("date").arg("+%z").output().map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).unwrap_or_default(); let n: i64 = s.get(1..5).and_then(|d| d.parse().ok()).unwrap_or(0); let k = (n / 100) * 3600 + (n % 100) * 60; if s.starts_with('-') { -k } else { k } })
 }

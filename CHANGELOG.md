@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+
+### Added
+- 48 image and material operators, including voronoi, halftone, optical flow, blob tracking, panoramas, SSAO and video streaming
+- 46 signal operators, including a step sequencer, tap tempo, musical scales, easing and inverse kinematics
+- 42 audio, device, network and data operators, including EQ, reverb, recording to WAV, joystick, DMX lights, web server, WebSocket and MQTT
+- 46 mesh operators, including boolean, fracture, isosurface, lattice, trace, gear and terrain
+- docs/shader-prompt.md, a prompt that teaches an AI assistant to write shaders for the Shader node
+
+### Fixed
+- Copy, cut and paste work with other apps and in the shader editor
+- Spheres and superquads no longer show a dot at each pole
+
 ## [0.3.0] - 2026-12-26
 
 ### Added

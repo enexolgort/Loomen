@@ -44,7 +44,7 @@ fn ev(e: &mut Engine, s: &str) -> String { match e.eval(ROOT, s) { Ok(v) => Host
     let mut e = eng(); let mut bad = vec![];
     let src = e.g.create(ROOT, "noise_image", Some("src"), [0.0; 2]).unwrap();
     for d in ops::all().iter().filter(|d| d.family == Family::Image && d.in_family.is_none()) {
-        if matches!(d.ty, "select_image" | "feedback" | "movie_in" | "camera_in" | "panel_image" | "render") { continue; }
+        if matches!(d.ty, "select_image" | "feedback" | "movie_in" | "camera_in" | "panel_image" | "render" | "render_pass" | "depth_image" | "ssao" | "render_panorama" | "stream_in") { continue; }
         let id = e.g.create(ROOT, d.ty, None, [0.0; 2]).unwrap();
         for i in 0..d.max_in.min(4) { e.g.connect(src, 0, id, i).unwrap(); }
         for n in ["resw", "resh"] { e.g.nodes.get_mut(&id).unwrap().set(n, Value::Num(64.0)); }
@@ -66,4 +66,12 @@ fn ev(e: &mut Engine, s: &str) -> String { match e.eval(ROOT, s) { Ok(v) => Host
     let c = e.g.resolve(ROOT, "c").unwrap();
     for _ in 0..5 { e.step(1.0 / 60.0); e.output(c, 0); e.finish(); }
     e.step(1.0 / 60.0); let Out::Image(t) = e.output(c, 0) else { panic!("{:?}", e.error(c)) }; let v = e.gpu.read(&t).unwrap()[0][0]; assert!(v > 0.45, "{v}");
+}
+
+/// Every shader in the prompt people hand to other assistants has to work as written.
+#[test] fn shader_prompt_examples_run() {
+    let doc = include_str!("../docs/shader-prompt.md"); let codes: Vec<&str> = doc.split("```wgsl\n").skip(1).map(|s| s.split("```").next().unwrap()).collect(); assert!(codes.len() >= 4);
+    let mut e = Engine::new(crate::gpu::Gpu::headless().unwrap()); e.offline = true; e.run(ROOT, "op('/').create('noise_image', 'n', resw=64, resh=64)\nop('/').create('shader', 's', resw=64, resh=64, passes=2)\nop('/s').connect(op('/n'))").unwrap();
+    let s = e.g.resolve(ROOT, "/s").unwrap();
+    for c in codes { let n = e.g.nodes.get_mut(&s).unwrap(); n.text = c.into(); n.touched += 1; e.step(0.5); let o = e.output(s, 0); assert!(e.error(s).is_none(), "{}\n{c}", e.error(s).unwrap()); let Out::Image(t) = o else { panic!("no image") }; let px = e.gpu.read(&t).unwrap(); assert!(px.iter().flatten().all(|x| x.is_finite()), "{c}"); let l: Vec<f32> = px.iter().map(|x| x[0] + x[1] + x[2]).collect(); assert!(l.iter().fold(f32::MIN, |a, b| a.max(*b)) - l.iter().fold(f32::MAX, |a, b| a.min(*b)) > 0.1, "a flat picture:\n{c}"); }
 }

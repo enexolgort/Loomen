@@ -1,4 +1,4 @@
-//! More mesh operators.
+//! More mesh operators. They live below `mesh` (see mesh_extra/) to share its private helpers.
 use super::*;
 
-pub fn register(_v: &mut Vec<OpDef>) {}
+pub fn register(v: &mut Vec<OpDef>) { super::mesh::extra::register(v); }

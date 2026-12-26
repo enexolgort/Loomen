@@ -6,6 +6,8 @@ use crate::py::{self, V, hash01};
 use glam::{Mat4, Quat, Vec2, Vec3, Vec4};
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::f32::consts::{PI, TAU};
+/// Second batch of mesh operators, registered through `mesh_more`.
+#[path = "mesh_extra/mod.rs"] pub(super) mod extra;
 
 const M: Family = Family::Mesh;
 type R<T> = Result<T, String>;
@@ -123,6 +125,7 @@ fn g_box(cx: &mut Cx) -> Res { let d = [n_(cx, "dx", 1), n_(cx, "dy", 1), n_(cx,
 fn offset(cx: &Cx, m: &mut Mesh) { let t = cx.v3("t"); for p in m.pts.iter_mut() { p.p += t; } }
 fn g_sphere(cx: &mut Cx) -> Res {
     let r = cx.v3("rad").abs(); let mut m = if cx.m("kind") == "ico" { let l = n_(cx, "level", 0); if l > 7 { return Err("detail is limited to 7".into()); } let mut m = ico(l); for p in m.pts.iter_mut() { p.n = (p.p / r.max(Vec3::splat(1e-6))).normalize_or(p.n); p.p *= r; } m } else { let (c, w) = (n_(cx, "cols", 3), n_(cx, "rows", 2)); cap(mul(&[c + 1, w + 1]))?; sphere_uv(r, c, w) };
+    m.compact(); // a loose point at each pole would be drawn as a dot
     offset(cx, &mut m); done(cx, m)
 }
 fn g_grid(cx: &mut Cx) -> Res {
@@ -151,7 +154,7 @@ fn g_super(cx: &mut Cx) -> Res {
     // Snap values that should be zero: a tiny cosine to a small power is far from zero.
     let pw = |x: f32, e: f32| if x.abs() < 1e-6 { 0.0 } else { x.signum() * x.abs().powf(e) }; let mut m = Mesh::default();
     sheet(&mut m, c, r, |u, v| { let (a, t) = (u * TAU, (v - 0.5) * PI); (Vec3::new(pw(t.cos(), e1) * pw(a.sin(), e2), pw(t.sin(), e1), pw(t.cos(), e1) * pw(a.cos(), e2)) * s, round(a, t)) });
-    m.smooth(); offset(cx, &mut m); done(cx, m)
+    m.smooth(); m.compact(); offset(cx, &mut m); done(cx, m)
 }
 fn g_helix(cx: &mut Cx) -> Res { let n = n_(cx, "points", 2); cap(n)?; let (r0, r1, h, t) = (cx.f("r0"), cx.f("r1"), cx.f("height"), cx.f("turns")); let mut m = Mesh::default(); let v = (0..n).map(|i| { let k = i as f32 / (n - 1) as f32; let a = k * t * TAU; let r = r0 + (r1 - r0) * k; m.pt(Vec3::new(a.sin() * r, (k - 0.5) * h, a.cos() * r), Vec3::new(a.sin(), 0.0, a.cos()), Vec2::new(k, 0.0)) }).collect(); m.line(v); done(cx, m) }
 fn platonic(kind: &str, r: f32) -> Mesh { let v = solid(kind); let mut m = Mesh::default(); for f in hull(&v) { let n = f.iter().map(|i| v[*i as usize]).sum::<Vec3>().normalize(); let k = f.len(); let ids: Vec<u32> = f.iter().enumerate().map(|(i, j)| m.pt(v[*j as usize] * r, n, disc_uv(i, k))).collect(); m.poly(&ids); } m }
@@ -692,7 +695,7 @@ mod tests {
         let mut e = engine(); let ops: Vec<&OpDef> = all().iter().filter(|o| o.family == M && o.in_family.is_none()).collect(); assert!(ops.len() >= 40);
         let mk = |e: &mut Engine, t: &str| e.g.create(ROOT, t, None, [0.0; 2]).unwrap(); let good = mk(&mut e, "sphere"); let line = mk(&mut e, "line"); let empty = mk(&mut e, "merge_mesh"); let bad = mk(&mut e, "script_mesh"); e.g.get_mut(bad).unwrap().text = "def mesh(p): return [(0,0,0),(0,0,0),(1e30,0,0),(float('nan'),1,2)], [[0,1,2],[0,0,0],[0,1,2,3]], [[0,1]]".into();
         let mut ids = vec![]; for o in &ops { let i = mk(&mut e, o.ty); if o.max_in > 0 { let _ = e.g.connect(good, 0, i, 0); if o.max_in > 1 { e.g.connect(line, 0, i, 1).unwrap(); } } ids.push((o, i)); }
-        for _ in 0..3 { e.step(1.0 / 60.0); for (o, i) in &ids { let m = mesh_of(&mut e, *i); if !matches!(o.ty, "select_mesh" | "mesh_file_in" | "in_mesh") { assert!(e.error(*i).is_none(), "{}: {:?}", o.ty, e.error(*i)); } if let Some(m) = m { check(&m, o.ty); } } e.finish(); }
+        for _ in 0..3 { e.step(1.0 / 60.0); for (o, i) in &ids { let m = mesh_of(&mut e, *i); if !matches!(o.ty, "select_mesh" | "mesh_file_in" | "in_mesh") && !extra::PICKY.contains(&o.ty) { assert!(e.error(*i).is_none(), "{}: {:?}", o.ty, e.error(*i)); } if let Some(m) = m { check(&m, o.ty); } } e.finish(); }
         for src in [line, empty, bad] { for (o, i) in &ids { if o.max_in > 0 && *i != src { e.g.connect(src, 0, *i, 0).unwrap(); } } e.step(0.02); for (o, i) in &ids { if let Some(m) = mesh_of(&mut e, *i) { check(&m, o.ty); } } }
         // One parameter at a time, far outside its range: an error is fine, a panic or runaway is not.
         for (o, i) in &ids { if o.max_in > 0 { e.g.connect(good, 0, *i, 0).unwrap(); } for (k, p) in o.params.iter().enumerate() { let vals: Vec<Value> = match &p.kind { Kind::Menu(m) => m.iter().map(|m| Value::Str(m.clone())).collect(), Kind::Str | Kind::File | Kind::Op => vec![Value::Str("((".into()), Value::Str(String::new())], Kind::Pulse => continue, _ => vec![Value::Num(0.0), Value::Num(-1e6), Value::Num(1e9)] };
@@ -706,5 +709,8 @@ mod tests {
         let s = g(&mut e, "s"); assert_eq!(s.pts.len(), 300); assert!(s.pts.iter().all(|p| (p.p.abs().max_element() - 0.5).abs() < 1e-4)); let h = g(&mut e, "h"); assert!((h.bounds().1.y - 0.6).abs() < 0.01);
         for _ in 0..60 { e.step(1.0 / 60.0); g(&mut e, "p"); g(&mut e, "w"); e.finish(); } let a = g(&mut e, "p"); assert!(a.pts.len() > 250 && a.pts.len() <= 310, "{}", a.pts.len()); let w = g(&mut e, "w"); assert!((w.bounds().1.y - 1.0).abs() < 1e-3); assert!(w.bounds().1.z > 0.05, "wind moves the cloth"); assert!(w.pts.iter().all(|p| p.p.length() < 4.0));
         let pi = e.g.resolve(ROOT, "p").unwrap(); e.pulse(pi, "reset"); for _ in 0..60 { e.step(1.0 / 60.0); g(&mut e, "p"); } let b = g(&mut e, "p"); assert_eq!(a.pts.len(), b.pts.len()); assert!(a.pts.iter().zip(&b.pts).all(|(p, q)| p.p.distance(q.p) < 1e-3), "same seed, same motion");
+    }
+    #[test] fn uses_every_point() {
+        for ty in ["sphere", "box", "torus", "tube", "superquad", "circle_mesh", "rectangle_mesh", "platonic"] { let mut e = engine(); e.run(ROOT, &format!("op('/').create('{ty}', 'x')")).unwrap(); let id = e.g.resolve(ROOT, "/x").unwrap(); e.step(0.016); let Out::Mesh(m) = e.output(id, 0) else { panic!("{ty}: {:?}", e.error(id)) }; let mut c = (*m).clone(); c.compact(); assert_eq!(c.pts.len(), m.pts.len(), "{ty} has loose points, drawn as dots"); }
     }
 }

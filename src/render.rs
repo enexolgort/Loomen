@@ -23,6 +23,8 @@ struct Gm { tri: Option<Batch>, line: Option<Batch>, point: Option<Batch>, wire:
 
 pub struct Renderer { sl: BindGroupLayout, ml: BindGroupLayout, layout: PipelineLayout, pipes: HashMap<(u64, Pk, bool, bool, u32), Result<RenderPipeline, String>>, shadow_pipe: RenderPipeline, meshes: HashMap<usize, Gm>, tick: u64, targets: HashMap<(u32, u32, u32), (TextureView, TextureView)>, cmp: Sampler, shadow_view: TextureView, dummy_shadow: TextureView }
 
+/// Surface code of invisible occluders. They are drawn first, so that they hide what lies behind them.
+pub const HOLDOUT: &str = "fn material(f: F, n: vec3f, v: vec3f, base: vec4f) -> vec4f { return vec4f(0.0); }";
 const FMT: TextureFormat = TextureFormat::Rgba16Float;
 const DEPTH: TextureFormat = TextureFormat::Depth32Float;
 const SRC: &str = include_str!("shaders/scene.wgsl");
@@ -96,7 +98,7 @@ impl Renderer {
             let mb = g.device.create_bind_group(&BindGroupDescriptor { label: None, layout: &self.ml, entries: &[BindGroupEntry { binding: 0, resource: b.as_entire_binding() }, BindGroupEntry { binding: 1, resource: BindingResource::Sampler(&g.repeat) }, BindGroupEntry { binding: 2, resource: BindingResource::TextureView(&m.map.as_ref().unwrap_or(&g.white).view) }, BindGroupEntry { binding: 3, resource: BindingResource::TextureView(&m.env.as_ref().unwrap_or(&g.black).view) }] });
             items.push(Item { key, mb, ib: g.buffer(bytemuck::cast_slice(&o.inst), BufferUsages::VERTEX), n: o.inst.len() as u32, mat: m.clone(), wire, blend: m.color.w < 1.0 });
         }
-        items.sort_by_key(|i| i.blend || i.mat.additive);
+        items.sort_by_key(|i| (i.mat.code != HOLDOUT, i.blend || i.mat.additive));
         // Resolve every pipeline up front so the render pass only borrows immutable state.
         let mut ps: Vec<[Option<RenderPipeline>; 3]> = vec![];
         for it in &items {
