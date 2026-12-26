@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
+### Added
+- Sound in: live sound from everything the computer plays, from one app such as Spotify, or from the microphone (needs PipeWire)
+- Music levels: level, bass, mid, high and beat, adapting to the volume
+
+### Changed
+- The Showcase demo reacts to music, with a slider for how strongly
+
 ## [0.2.1] - 2026-12-26
 
 ### Fixed

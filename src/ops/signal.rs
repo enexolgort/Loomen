@@ -26,9 +26,9 @@ fn wave(kind: &str, p: f32) -> f32 {
 /// Detects a pulse parameter's press. The first look only remembers the count.
 fn pressed(seen: &mut Option<f32>, now: f32) -> bool { let r = seen.is_some_and(|s| s != now); *seen = Some(now); r }
 /// Samples due since the previous cook, tied to the global clock so every audio operator agrees.
-#[derive(Default, Clone)] struct Slice { last: Option<i64> }
+#[derive(Default, Clone)] pub struct Slice { last: Option<i64> }
 impl Slice {
-    fn next(&mut self, time: f64, dt: f32) -> usize {
+    pub fn next(&mut self, time: f64, dt: f32) -> usize {
         let now = (time * RATE as f64 + 1e-6).floor() as i64; let first = (dt as f64 * RATE as f64).round() as i64;
         let n = match self.last { Some(l) if l <= now && now - l <= RATE as i64 / 4 => now - l, _ => first.clamp(0, RATE as i64 / 4) };
         self.last = Some(now); n as usize

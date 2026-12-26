@@ -6,7 +6,7 @@ The workflow is inspired by tools like TouchDesigner. PetDesigner is an independ
 
 ## Status
 
-Early (0.2), but usable: 238 operators in six families.
+Early (0.3), but usable: 240 operators in six families.
 
 | Family | What it carries |
 |---|---|
@@ -16,6 +16,8 @@ Early (0.2), but usable: 238 operators in six families.
 | Data | Tables, text, JSON, files, web requests, UDP and event scripts |
 | Material | Phong, physically based, toon, wireframe, custom shaders |
 | Component | Containers, 3D objects, cameras, lights, on-screen controls, output windows |
+
+React to music: add **Sound in**, turn on **Listen**, and wire it to **Music levels**. It hears everything the computer plays, one app (type part of its name, such as `spotify`), or the microphone. This needs PipeWire (`pw-record` and `pw-dump`). Sound is only measured live; nothing is recorded or sent.
 
 Known gaps:
 
@@ -38,7 +40,7 @@ Elsewhere you need Rust 1.95 or newer, `pkg-config`, the ALSA development files,
 petdesigner project.petd              # open a project
 petdesigner --gpu low                 # integrated GPU (or high, or part of a name)
 petdesigner --list                    # every operator with a description
-petdesigner examples/showcase.petd                          # a 41-node demo
+petdesigner examples/showcase.petd                          # a 45-node demo that reacts to music
 petdesigner show.petd --render final out.png --frames 120   # render without a window
 ```
 
