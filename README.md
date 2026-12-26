@@ -8,7 +8,7 @@ The workflow is inspired by tools like TouchDesigner. PetDesigner is an independ
 
 ## Status
 
-Early (0.5), but usable: 509 operators in seven families.
+Early (0.6), but usable: 509 operators in seven families.
 
 | Family | What it carries |
 |---|---|
@@ -23,6 +23,10 @@ Early (0.5), but usable: 509 operators in seven families.
 React to music: add **Sound in**, turn on **Listen**, and wire it to **Music levels**. It hears everything the computer plays, one app (type part of its name, such as `spotify`), or the microphone. This needs PipeWire (`pw-record` and `pw-dump`). Sound is only measured live; nothing is recorded or sent.
 
 Writing shaders with an AI assistant? Give it [docs/shader-prompt.md](docs/shader-prompt.md).
+
+See every operator at work: open a page of the atlas, such as `examples/atlas/image.petd`. There is one page per family.
+
+Cut a person out of a webcam picture: add **Remove background** after **Camera in**, leave the view, press **Learn background**, and step back in.
 
 Known gaps:
 
@@ -49,6 +53,9 @@ petdesigner --gpu low                 # integrated GPU (or high, or part of a na
 petdesigner --list                    # every operator with a description
 petdesigner examples/showcase.petd                          # a 45-node demo that reacts to music
 petdesigner show.petd --render final out.png --frames 120   # render without a window
+petdesigner show.petd --render final out.mp4 --frames 600   # the same as a video
+petdesigner show.petd --shot ui.mp4 1920x1080 --frames 300  # film the editor
+petdesigner --about noise_image                             # settings of one operator
 ```
 
 The GPU in use is shown at the top right, in red if it is a software renderer.
@@ -96,3 +103,7 @@ Pick one under **Theme**, or choose **Customize**. Tokyo Night is the default. S
 ## Tests
 
 `cargo test` needs a GPU and `ffmpeg`.
+
+## Licence
+
+Apache 2.0, see [LICENSE](LICENSE).

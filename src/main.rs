@@ -10,19 +10,25 @@ usage: petdesigner [project.petd] [options]
   --gpu high|low|NAME     which graphics card to use (default: high)
   --example N             start with example N instead of the welcome project
   --edit OP               open the text or curve editor of operator OP
-  --render OP FILE.png    render operator OP without a window, then exit
+  --render OP FILE.png    render operator OP without a window, then exit (.mp4 records every frame)
   --frames N              frames to advance before --render or --shot (default 60)
   --shot FILE.png WxH     draw the editor into an image without a window
+  --view 'F X Y ZOOM; ..'  fly over the network during --shot: frame, middle of the view, zoom
+  --scale N               size of the interface for --shot
   --save FILE.petd        write the loaded project or example to a file, then exit
+  --size WxH              picture size for --render, for projects that use the default size
   --list                  list every operator
+  --about OP              settings of one operator
   --version, --help";
-struct Args { file: Option<String>, gpu: String, example: usize, render: Option<(String, String)>, shot: Option<(String, u32, u32)>, frames: u32, script: Option<String>, edit: Option<String>, save: Option<String> }
+struct Args { file: Option<String>, gpu: String, example: usize, render: Option<(String, String)>, shot: Option<(String, u32, u32)>, frames: u32, script: Option<String>, edit: Option<String>, view: Option<String>, scale: f32, size: Option<(u32, u32)>, save: Option<String> }
 fn args() -> Result<Args, String> {
-    let mut a = Args { file: None, gpu: "high".into(), example: 0, render: None, shot: None, frames: 60, script: None, edit: None, save: None }; let mut it = std::env::args().skip(1);
+    let mut a = Args { file: None, gpu: "high".into(), example: 0, render: None, shot: None, frames: 60, script: None, edit: None, view: None, scale: 1.0, size: None, save: None }; let mut it = std::env::args().skip(1);
     while let Some(x) = it.next() { let mut nx = |w: &str| it.next().ok_or(format!("{x} needs {w}")); match x.as_str() {
         "--help" | "-h" => { println!("{USAGE}"); std::process::exit(0) } "--version" => { println!("petdesigner {}", env!("CARGO_PKG_VERSION")); std::process::exit(0) }
         "--list" => { for d in ops::all() { println!("{:<10} {:<18} {}", d.family.name(), d.ty, d.help); } std::process::exit(0) }
-        "--save" => a.save = Some(nx("a file")?), "--edit" => a.edit = Some(nx("an operator path")?), "--gpu" => a.gpu = nx("a name")?, "--example" => { a.example = nx("a number")?.parse().map_err(|_| "--example needs a number")?; if a.example >= ui::EXAMPLES.len() { return Err(format!("examples are numbered 0 to {}", ui::EXAMPLES.len() - 1)); } } "--frames" => a.frames = nx("a number")?.parse().map_err(|_| "--frames needs a number")?, "--run" => a.script = Some(nx("a script")?),
+        "--about" => { let o = nx("an operator type, or all")?; for d in ops::all().iter().filter(|d| o == "all" || d.ty == o) { println!("{} ({}, inputs {}-{}): {}", d.ty, d.family.name(), d.min_in, d.max_in, d.help); for p in &d.params { println!("    {:<14} {:<24} {} [{}]", p.name, p.label, match &p.kind { graph::Kind::Menu(m) => m.join("|"), graph::Kind::Float { min, max } => format!("{min}..{max}"), graph::Kind::Int { min, max } => format!("{min}..{max}"), k => format!("{k:?}").to_lowercase() }, p.default.text()); } } std::process::exit(0) }
+        "--size" => { let s = nx("a size such as 1080x1920")?; a.size = Some(s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))).ok_or("size must look like 1080x1920")?); }
+        "--save" => a.save = Some(nx("a file")?), "--edit" => a.edit = Some(nx("an operator path")?), "--gpu" => a.gpu = nx("a name")?, "--example" => { a.example = nx("a number")?.parse().map_err(|_| "--example needs a number")?; if a.example >= ui::EXAMPLES.len() { return Err(format!("examples are numbered 0 to {}", ui::EXAMPLES.len() - 1)); } } "--frames" => a.frames = nx("a number")?.parse().map_err(|_| "--frames needs a number")?, "--view" => a.view = Some(nx("camera positions")?), "--scale" => a.scale = nx("a number")?.parse::<f32>().ok().filter(|s| (0.25..=8.0).contains(s)).ok_or("--scale needs a number from 0.25 to 8")?, "--run" => a.script = Some(nx("a script")?),
         "--render" => a.render = Some((nx("an operator path")?, nx("a file")?)), "--shot" => { let f = nx("a file")?; let s = nx("a size such as 1600x900")?; let (w, h) = s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))).ok_or("size must look like 1600x900")?; a.shot = Some((f, w, h)); }
         f if f.starts_with('-') => return Err(format!("unknown option {f}\n\n{USAGE}")), f => a.file = Some(f.into()) } }
     Ok(a)
@@ -46,14 +52,36 @@ fn run() -> Result<(), String> {
         Ok(Box::new(app))
     })).map_err(|e| e.to_string())
 }
+fn is_video(f: &str) -> bool { [".mp4", ".mov", ".mkv", ".webm"].iter().any(|x| f.to_lowercase().ends_with(x)) }
+/// Camera moves for --view: `frame x y zoom; ...` with x, y the point of the network in the middle.
+fn camera(s: &str) -> Result<Vec<[f32; 4]>, String> {
+    let v: Vec<[f32; 4]> = s.split(';').filter(|k| !k.trim().is_empty()).map(|k| { let n: Vec<f32> = k.split_whitespace().filter_map(|x| x.parse().ok()).collect(); <[f32; 4]>::try_from(n).map_err(|_| format!("--view: '{}' is not: frame x y zoom", k.trim())) }).collect::<Result<_, _>>()?;
+    if v.is_empty() { Err("--view needs at least one position".into()) } else { Ok(v) }
+}
+/// Eased position between the keys; zoom changes evenly to the eye.
+fn fly(v: &[[f32; 4]], f: f32) -> [f32; 3] {
+    let i = v.iter().rposition(|k| k[0] <= f).unwrap_or(0); let a = v[i]; let Some(b) = v.get(i + 1).filter(|_| f > a[0]) else { return [a[1], a[2], a[3]] };
+    let t = (f - a[0]) / (b[0] - a[0]).max(1e-3); let t = t * t * t * (t * (t * 6.0 - 15.0) + 10.0); let z = a[3] * (b[3] / a[3]).powf(t); let q = if (a[3] - b[3]).abs() < 1e-3 { t } else { (1.0 / a[3] - 1.0 / z) / (1.0 / a[3] - 1.0 / b[3]) };
+    [a[1] + (b[1] - a[1]) * q, a[2] + (b[2] - a[2]) * q, z]
+}
 fn headless(a: Args) -> Result<(), String> {
-    let mut e = engine::Engine::new(gpu::Gpu::headless()?); e.offline = true;
+    let mut e = engine::Engine::new(gpu::Gpu::headless_on(a.gpu != "low")?); e.offline = true;
     if a.render.is_some() || a.save.is_some() {
         match &a.file { Some(f) => { let (g, w) = Graph::load(&std::fs::read_to_string(f).map_err(|x| format!("{f}: {x}"))?)?; for x in w { eprintln!("warning: {x}"); } e.project_dir = std::path::Path::new(f).parent().map(|p| p.into()).unwrap_or_default(); e.replace_graph(g); } None => e.run(ROOT, ui::EXAMPLES[a.example].1)? }
         if let Some(s) = &a.script { e.run(ROOT, s)?; }
+        if let Some((w, h)) = a.size { for n in e.g.nodes.values_mut() { if n.family() == graph::Family::Image && n.param("resw").is_some_and(|p| p.value.num() == p.def.default.num() && p.expr.is_none()) { n.set("resw", graph::Value::Num(w as f64)); n.set("resh", graph::Value::Num(h as f64)); } } }
         if let Some(f) = &a.save { std::fs::write(f, e.g.save()).map_err(|x| format!("{f}: {x}"))?; }
         let Some((op, out)) = &a.render else { return Ok(()) };
         let id = e.g.resolve(ROOT, op).ok_or(format!("no operator '{op}'"))?; let dt = 1.0 / e.g.timeline.fps;
+        if is_video(out) {
+            let mut enc: Option<io::Encoder> = None;
+            for _ in 0..a.frames.max(1) {
+                e.step(dt); let o = e.output(id, 0); if let Some(x) = e.error(id) { return Err(format!("{op}: {x}")); }
+                let data::Out::Image(t) = o else { return Err(format!("{op} is not an image")) }; let px = e.gpu.read_rgba8(&t)?; e.finish();
+                if enc.is_none() { enc = Some(io::Encoder::start(std::path::Path::new(out), t.w, t.h, (1.0 / dt) as f32, "high")?); } enc.as_mut().unwrap().write(&px, t.w, t.h)?;
+            }
+            return enc.map_or(Ok(()), |e| e.finish());
+        }
         for _ in 0..a.frames.max(1) - 1 { e.step(dt); e.output(id, 0); e.finish(); }
         e.step(dt); let o = e.output(id, 0); if let Some(x) = e.error(id) { return Err(format!("{op}: {x}")); }
         let data::Out::Image(t) = o else { return Err(format!("{op} is not an image")) }; let px = e.gpu.read_rgba8(&t)?;
@@ -63,16 +91,21 @@ fn headless(a: Args) -> Result<(), String> {
     let rend = Arc::new(egui::mutex::RwLock::new(egui_wgpu::Renderer::new(&e.gpu.device, fmt, Default::default())));
     let mut app = ui::App::new(e, rend.clone(), "headless".into(), false); match &a.file { Some(f) => app.open(f.into()), None => app.example(a.example) } if let Some(s) = &a.script { app.e.run(ROOT, s)?; app.want_frame = true; } app.edit(a.edit.as_deref());
     if let Some(i) = app.e.g.nodes[&ROOT].children.last() { app.sel = vec![*i]; } app.want_frame = false;
-    let ctx = egui::Context::default(); let target = app.e.gpu.texture(w, h, fmt); let sd = egui_wgpu::ScreenDescriptor { size_in_pixels: [w, h], pixels_per_point: 1.0 };
+    let ctx = egui::Context::default(); let target = app.e.gpu.texture(w, h, fmt); let sd = egui_wgpu::ScreenDescriptor { size_in_pixels: [w, h], pixels_per_point: a.scale };
+    let cam = a.view.as_deref().map(camera).transpose()?; let mut enc = if is_video(&out) { Some(io::Encoder::start(std::path::Path::new(&out), w, h, 60.0, "high")?) } else { None };
     for k in 0..a.frames.max(2) {
-        if k == 0 { app.sel.clear(); app.want_frame = true; } if k == 1 && let Some(i) = app.e.g.nodes[&ROOT].children.last() { app.sel = vec![*i]; }
-        let inp = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(w as f32, h as f32))), time: Some(k as f64 / 60.0), ..Default::default() };
-        let mut o = ctx.run_ui(inp, |ui| app.frame(ui, Some(1.0 / 60.0))); let prims = ctx.tessellate(std::mem::take(&mut o.shapes), 1.0); let g = &mut app.e.gpu; let (d, q) = (g.device.clone(), g.queue.clone()); let mut r = rend.write();
+        if k == 0 { app.sel.clear(); app.want_frame = true; } if k == 1 && cam.is_none() && enc.is_none() && let Some(i) = app.e.g.nodes[&ROOT].children.last() { app.sel = vec![*i]; }
+        if enc.is_some() { app.quiet(); }
+        if let Some(v) = &cam { let [x, y, z] = fly(v, k as f32); let area = egui::vec2(w as f32, h as f32 - 38.0 * a.scale) / a.scale; app.want_frame = false; app.views.insert(app.cur, (area * 0.5 - egui::vec2(x, y) * z, z)); }
+        let inp = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(w as f32, h as f32) / a.scale)), viewports: std::iter::once((egui::ViewportId::ROOT, egui::ViewportInfo { native_pixels_per_point: Some(a.scale), ..Default::default() })).collect(), time: Some(k as f64 / 60.0), ..Default::default() };
+        let mut o = ctx.run_ui(inp, |ui| app.frame(ui, Some(1.0 / 60.0))); let prims = ctx.tessellate(std::mem::take(&mut o.shapes), a.scale); let g = &mut app.e.gpu; let (d, q) = (g.device.clone(), g.queue.clone()); let mut r = rend.write();
         for (id, ds) in &o.textures_delta.set { for x in ds.iter() { r.update_texture(&d, &q, *id, x); } }
         let cb = r.update_buffers(&d, &q, g.enc(), &prims, &sd); q.submit(cb);
         { let mut rp = g.enc().begin_render_pass(&wgpu::RenderPassDescriptor { color_attachments: &[Some(wgpu::RenderPassColorAttachment { view: &target.view, depth_slice: None, resolve_target: None, ops: wgpu::Operations { load: wgpu::LoadOp::Clear(wgpu::Color::BLACK), store: wgpu::StoreOp::Store } })], ..Default::default() }).forget_lifetime(); r.render(&mut rp, &prims, &sd); }
         g.flush(); for id in &o.textures_delta.free { r.free_texture(id); } o.textures_delta.clear();
+        if let Some(v) = &mut enc && k > 1 { let px = app.e.gpu.read_rgba8(&target)?; v.write(&px, w, h)?; }
     }
+    if let Some(v) = enc { return v.finish(); }
     let px = app.e.gpu.read_rgba8(&target)?; for (l, m) in &app.e.log { if *l == engine::Level::Error { eprintln!("{m}"); } }
     image::save_buffer(&out, &px, w, h, image::ColorType::Rgba8).map_err(|x| x.to_string())
 }

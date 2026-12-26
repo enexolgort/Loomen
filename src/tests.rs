@@ -75,3 +75,51 @@ fn ev(e: &mut Engine, s: &str) -> String { match e.eval(ROOT, s) { Ok(v) => Host
     let s = e.g.resolve(ROOT, "/s").unwrap();
     for c in codes { let n = e.g.nodes.get_mut(&s).unwrap(); n.text = c.into(); n.touched += 1; e.step(0.5); let o = e.output(s, 0); assert!(e.error(s).is_none(), "{}\n{c}", e.error(s).unwrap()); let Out::Image(t) = o else { panic!("no image") }; let px = e.gpu.read(&t).unwrap(); assert!(px.iter().flatten().all(|x| x.is_finite()), "{c}"); let l: Vec<f32> = px.iter().map(|x| x[0] + x[1] + x[2]).collect(); assert!(l.iter().fold(f32::MIN, |a, b| a.max(*b)) - l.iter().fold(f32::MAX, |a, b| a.min(*b)) > 0.1, "a flat picture:\n{c}"); }
 }
+
+/// Writes examples/atlas: one project per family with every operator in it, wired and grouped. Run it after adding operators:
+/// `cargo test write_atlas -- --ignored`
+#[test] #[ignore] fn write_atlas() {
+    { let mut e = eng(); e.project_dir = "examples/atlas".into(); e.run(ROOT, include_str!("../examples/atlas/models.py")).unwrap(); e.step(0.1); for n in ["out", "obj"] { let i = e.g.resolve(ROOT, n).unwrap(); e.pulse(i, "write"); } for _ in 0..20 { e.step(0.1); std::thread::sleep(std::time::Duration::from_millis(20)); } for f in ["shapes.glb", "shapes.obj"] { assert!(e.project_dir.join(f).exists(), "{f}: {:?}", e.log); } }
+    let settings: Vec<Vec<String>> = std::fs::read_to_string("examples/atlas/settings.txt").unwrap().lines().filter(|l| !l.starts_with('#')).map(|l| l.split_whitespace().map(String::from).collect()).collect();
+    let mut total = 0; let mut bad = String::new();
+    for f in [Family::Image, Family::Signal, Family::Mesh, Family::Points, Family::Data, Family::Material, Family::Component] {
+        let mut e = eng(); e.project_dir = "examples/atlas".into(); let name = f.name().to_lowercase();
+        // Sources, one frame at the top.
+        e.run(ROOT, &std::fs::read_to_string("examples/atlas/sources.py").unwrap()).unwrap();
+        let src = |e: &Engine, n: &str| e.g.resolve(ROOT, n); let mut groups: Vec<(&str, Vec<&ops::OpDef>)> = vec![];
+        for d in ops::all().iter().filter(|d| d.family == f && d.ty != "annotation") { match groups.iter_mut().find(|g| g.0 == d.group) { Some(g) => g.1.push(d), None => groups.push((d.group, vec![d])) } }
+        let (cw, ch, cols) = (170.0f32, 130.0f32, 6usize); let mut tall = [0.0f32; 3]; let mut made = vec![];
+        for (g, defs) in groups {
+            // The shortest of three columns gets the next group.
+            let c = (0..3).min_by(|a, b| tall[*a].total_cmp(&tall[*b])).unwrap(); let (x0, y0) = (c as f32 * (cols as f32 * cw + 90.0), tall[c]);
+            let a = e.g.create(ROOT, "annotation", None, [x0, y0]).unwrap(); let n = e.g.nodes.get_mut(&a).unwrap(); n.size = [cols as f32 * cw + 20.0, 100.0]; n.set("title", Value::Str(format!("{}: {g}", f.name()))); n.set("size", Value::Num(22.0));
+            // Each frame fetches its own copy of what its operators need, so that wires stay short.
+            let mut local: std::collections::HashMap<&str, NodeId> = Default::default(); let mut at = 0;
+            for d in &defs {
+                let fam = d.in_family.unwrap_or(d.family); let pick: &[&'static str] = match fam { Family::Image => &["picture", "shapes", "slope"], Family::Signal => &["waves", "steps", "waves"], Family::Mesh => &["solid", "small", "solid"], Family::Points => &["dots", "few", "dots"], Family::Data => &["cells", "words", "cells"], _ => &[] };
+                let mut wires = vec![]; for k in 0..d.max_in.min(3).min(d.min_in.max(1)) { if let Some(s) = pick.get(k) { wires.push(*s); } }
+                if let Some(l) = settings.iter().find(|l| l[0] == d.ty && l[1] == "<") { wires = l[2..].iter().map(|s| s.as_str()).collect::<Vec<_>>().into_iter().map(|s| &*s.to_string().leak()).collect(); }
+                for s in &wires { if !local.contains_key(s) { let o = src(&e, s).unwrap(); let sel = format!("select_{}", e.g.nodes[&o].family().name().to_lowercase()); let i = e.g.create(ROOT, &sel, Some(&format!("{s}_{c}_{}", tall[c] as i32)), [x0 + 20.0 + (at % cols) as f32 * cw, y0 + 48.0 + (at / cols) as f32 * ch]).unwrap(); e.g.nodes.get_mut(&i).unwrap().set("op", Value::Str(s.to_string())); local.insert(s, i); at += 1; } }
+                let id = e.g.create(ROOT, d.ty, Some(d.ty), [x0 + 20.0 + (at % cols) as f32 * cw, y0 + 48.0 + (at / cols) as f32 * ch]).unwrap(); made.push(id); total += 1; at += 1;
+                for (k, s) in wires.iter().enumerate() { let _ = e.g.connect(local[s], 0, id, k); }
+            }
+            let rows = at.div_ceil(cols); e.g.nodes.get_mut(&a).unwrap().size[1] = rows as f32 * ch + 50.0; tall[c] += rows as f32 * ch + 100.0;
+        }
+        for l in std::fs::read_to_string("examples/atlas/settings.txt").unwrap().lines().filter(|l| !l.starts_with('#')) {
+            let w: Vec<&str> = l.split_whitespace().collect(); let Some(id) = src(&e, w[0]).filter(|i| made.contains(i)) else { continue };
+            if w[1] == "<" { continue; }
+            else if w[1] == "bypass" { e.g.nodes.get_mut(&id).unwrap().bypass = true; }
+            else { let p = e.g.nodes.get_mut(&id).unwrap(); let p = p.param_mut(w[1]).unwrap_or_else(|| panic!("{l}")); p.value = Value::Str(w[2].into()); }
+        }
+        for _ in 0..40 { e.step(1.0 / 60.0); for i in &made { e.output(*i, 0); } e.finish(); }
+        for i in &made { if let Some(x) = e.error(*i) { bad += &format!("{:<10} {:<20} {}\n", f.name(), e.g.nodes[i].ty.ty, x.lines().next().unwrap_or("")); } }
+        std::fs::write(format!("examples/atlas/{name}.petd"), e.g.save()).unwrap();
+    }
+    println!("{total} operators\n{bad}");
+}
+/// The atlas has to keep up with the catalogue.
+#[test] fn atlas_shows_every_operator() {
+    let mut seen = std::collections::HashSet::new();
+    for f in std::fs::read_dir("examples/atlas").unwrap().flatten().filter(|f| f.path().extension().is_some_and(|x| x == "petd")) { let (g, w) = crate::graph::Graph::load(&std::fs::read_to_string(f.path()).unwrap()).unwrap(); assert!(w.is_empty(), "{w:?}"); seen.extend(g.nodes.values().map(|n| n.ty.ty)); }
+    let missing: Vec<&str> = ops::all().iter().map(|d| d.ty).filter(|t| !seen.contains(t)).collect(); assert!(missing.is_empty(), "run write_atlas again, missing: {missing:?}");
+}

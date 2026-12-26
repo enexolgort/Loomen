@@ -1,0 +1,938 @@
+{
+  "format": 1,
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "clouds",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.15
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "slope",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "picture",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        },
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "shapes",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "waves",
+      "type": "lfo",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chans": 3.0,
+        "freq": 0.5,
+        "spread": 0.33
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "steps",
+      "type": "noise_signal",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "solid",
+      "type": "torus",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 32.0,
+        "rows": 16.0,
+        "thick": 0.4
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "small",
+      "type": "box",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "dots",
+      "type": "sphere_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 4000.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "few",
+      "type": "grid_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 12.0,
+        "rows": 12.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "cells",
+      "type": "table",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "name,value,colour\ncircle,1,red\nsquare,4,green\nstar,5,blue\n"
+    },
+    {
+      "id": 12,
+      "name": "words",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "Wire it. Watch it. Change it."
+    },
+    {
+      "id": 13,
+      "name": "paint",
+      "type": "phong",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.97,
+        "colorg": 0.64,
+        "colorr": 0.48
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "tone",
+      "type": "audio_osc",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "light1",
+      "type": "light",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "model",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "ring",
+      "type": "torus",
+      "parent": 17,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "scene",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "geometry": "model"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "controls",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "amount",
+      "type": "slider",
+      "parent": 20,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "value": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "film",
+      "type": "movie_in",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "picture.png"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "json",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "{\"name\": \"circle\", \"size\": 3, \"colours\": [\"red\", \"blue\"]}"
+    },
+    {
+      "id": 24,
+      "name": "xml",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "<shapes><shape name=\"circle\" size=\"3\"/><shape name=\"square\" size=\"5\"/></shapes>"
+    },
+    {
+      "id": 25,
+      "name": "spiral",
+      "type": "file_in",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "spiral.csv"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "blobs",
+      "type": "blob_track",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "stick",
+      "type": "line",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "sheet",
+      "type": "grid",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "annotation1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Material: Utility"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "paint_0_0",
+      "type": "select_material",
+      "parent": 0,
+      "pos": [
+        20.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "null_material",
+      "type": "null_material",
+      "parent": 0,
+      "pos": [
+        190.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "switch_material",
+      "type": "switch_material",
+      "parent": 0,
+      "pos": [
+        360.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "select_material",
+      "type": "select_material",
+      "parent": 0,
+      "pos": [
+        530.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "in_material",
+      "type": "in_material",
+      "parent": 0,
+      "pos": [
+        700.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "out_material",
+      "type": "out_material",
+      "parent": 0,
+      "pos": [
+        870.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "annotation2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Material: Material"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "flat",
+      "type": "flat",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "phong",
+      "type": "phong",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "pbr",
+      "type": "pbr",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "toon",
+      "type": "toon",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "wireframe_material",
+      "type": "wireframe_material",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "point_sprite",
+      "type": "point_sprite",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "normals_material",
+      "type": "normals_material",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "shader_material",
+      "type": "shader_material",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "// Colours the surface of 3D geometry. Runs once per pixel, on the GPU.\n// f.world  position in the world      f.uv  texture coordinates      f.c  point colour\n// n        surface normal             v     direction to the camera  base  colour so far\n// M.user.x, .y, .z   this node's Value parameters. For animation, set one to\n//                    the expression  absTime.seconds\n// textureSample(color_map, smp, f.uv)  samples the Color map\n\nfn material(f: F, n: vec3f, v: vec3f, base: vec4f) -> vec4f {\n  let bands = 0.5 + 0.5 * sin(f.world.y * 20.0 + M.user.x * 4.0);\n  let rim = pow(1.0 - max(dot(n, v), 0.0), 2.0);\n  let light = 0.3 + 0.7 * max(dot(n, normalize(vec3f(0.4, 0.8, 0.6))), 0.0);\n  let col = mix(vec3f(0.05, 0.25, 0.35), vec3f(0.95, 0.6, 0.35), bands) * light + rim * vec3f(0.3, 0.5, 0.8);\n  return vec4f(col * base.rgb, base.a);\n}\n"
+    },
+    {
+      "id": 45,
+      "name": "depth_material",
+      "type": "depth_material",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "holdout_material",
+      "type": "holdout_material",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "line_material",
+      "type": "line_material",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "gltf_material",
+      "type": "gltf_material",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "shapes.glb"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

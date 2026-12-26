@@ -1,0 +1,1980 @@
+{
+  "format": 1,
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "clouds",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.15
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "slope",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "picture",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        },
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "shapes",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "waves",
+      "type": "lfo",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chans": 3.0,
+        "freq": 0.5,
+        "spread": 0.33
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "steps",
+      "type": "noise_signal",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "solid",
+      "type": "torus",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 32.0,
+        "rows": 16.0,
+        "thick": 0.4
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "small",
+      "type": "box",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "dots",
+      "type": "sphere_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 4000.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "few",
+      "type": "grid_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 12.0,
+        "rows": 12.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "cells",
+      "type": "table",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "name,value,colour\ncircle,1,red\nsquare,4,green\nstar,5,blue\n"
+    },
+    {
+      "id": 12,
+      "name": "words",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "Wire it. Watch it. Change it."
+    },
+    {
+      "id": 13,
+      "name": "paint",
+      "type": "phong",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.97,
+        "colorg": 0.64,
+        "colorr": 0.48
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "tone",
+      "type": "audio_osc",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "light1",
+      "type": "light",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "model",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "ring",
+      "type": "torus",
+      "parent": 17,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "scene",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "geometry": "model"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "controls",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "amount",
+      "type": "slider",
+      "parent": 20,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "value": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "film",
+      "type": "movie_in",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "picture.png"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "json",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "{\"name\": \"circle\", \"size\": 3, \"colours\": [\"red\", \"blue\"]}"
+    },
+    {
+      "id": 24,
+      "name": "xml",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "<shapes><shape name=\"circle\" size=\"3\"/><shape name=\"square\" size=\"5\"/></shapes>"
+    },
+    {
+      "id": 25,
+      "name": "spiral",
+      "type": "file_in",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "spiral.csv"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "blobs",
+      "type": "blob_track",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "stick",
+      "type": "line",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "sheet",
+      "type": "grid",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "annotation1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Points: Generate"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "grid_points",
+      "type": "grid_points",
+      "parent": 0,
+      "pos": [
+        20.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "sphere_points",
+      "type": "sphere_points",
+      "parent": 0,
+      "pos": [
+        190.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "box_points",
+      "type": "box_points",
+      "parent": 0,
+      "pos": [
+        360.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "circle_points",
+      "type": "circle_points",
+      "parent": 0,
+      "pos": [
+        530.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "line_points",
+      "type": "line_points",
+      "parent": 0,
+      "pos": [
+        700.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "spiral_points",
+      "type": "spiral_points",
+      "parent": 0,
+      "pos": [
+        870.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "torus_points",
+      "type": "torus_points",
+      "parent": 0,
+      "pos": [
+        20.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "annotation2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Points: Convert"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "solid_1_0",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "mesh_to_points",
+      "type": "mesh_to_points",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "waves_1_0",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "signal_to_points",
+      "type": "signal_to_points",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 40,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "cells_1_0",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "data_to_points",
+      "type": "data_to_points",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 42,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "picture_1_0",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "image_to_points",
+      "type": "image_to_points",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 44,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "annotation3",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Points: Filter"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "dots_2_0",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "noise_points",
+      "type": "noise_points",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "transform_points",
+      "type": "transform_points",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 50,
+      "name": "twist_points",
+      "type": "twist_points",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "few_2_0",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "few"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "blend_points",
+      "type": "blend_points",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        },
+        {
+          "node": 51,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "delete_points",
+      "type": "delete_points",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "merge_points",
+      "type": "merge_points",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "copy_points",
+      "type": "copy_points",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "sort_points",
+      "type": "sort_points",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 57,
+      "name": "annotation4",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        360.0
+      ],
+      "size": [
+        1040.0,
+        440.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Points: Attributes"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 58,
+      "name": "dots_0_360",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        20.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 59,
+      "name": "color_points",
+      "type": "color_points",
+      "parent": 0,
+      "pos": [
+        190.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 60,
+      "name": "lookup_points",
+      "type": "lookup_points",
+      "parent": 0,
+      "pos": [
+        360.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "image": "picture"
+      },
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 61,
+      "name": "attribute_points",
+      "type": "attribute_points",
+      "parent": 0,
+      "pos": [
+        530.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 62,
+      "name": "attributes_points",
+      "type": "attributes_points",
+      "parent": 0,
+      "pos": [
+        700.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 63,
+      "name": "math_points",
+      "type": "math_points",
+      "parent": 0,
+      "pos": [
+        870.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 64,
+      "name": "combine_points",
+      "type": "combine_points",
+      "parent": 0,
+      "pos": [
+        20.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 65,
+      "name": "function_points",
+      "type": "function_points",
+      "parent": 0,
+      "pos": [
+        190.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "limit_points",
+      "type": "limit_points",
+      "parent": 0,
+      "pos": [
+        360.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
+      "name": "quantize_points",
+      "type": "quantize_points",
+      "parent": 0,
+      "pos": [
+        530.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 68,
+      "name": "remap_points",
+      "type": "remap_points",
+      "parent": 0,
+      "pos": [
+        700.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 69,
+      "name": "pattern_points",
+      "type": "pattern_points",
+      "parent": 0,
+      "pos": [
+        870.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 70,
+      "name": "aim_points",
+      "type": "aim_points",
+      "parent": 0,
+      "pos": [
+        20.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 71,
+      "name": "annotation5",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        360.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Points: Simulate"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 72,
+      "name": "dots_1_360",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 73,
+      "name": "particles_points",
+      "type": "particles_points",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 72,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 74,
+      "name": "force_points",
+      "type": "force_points",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 72,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 75,
+      "name": "move_points",
+      "type": "move_points",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 72,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 76,
+      "name": "feedback_points",
+      "type": "feedback_points",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "target": "dots"
+      },
+      "inputs": [
+        {
+          "node": 72,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 77,
+      "name": "trail_points",
+      "type": "trail_points",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 72,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 78,
+      "name": "cache_points",
+      "type": "cache_points",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 72,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 79,
+      "name": "annotation6",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        360.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Points: Neighbors"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 80,
+      "name": "dots_2_360",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "neighbors_points",
+      "type": "neighbors_points",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 80,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 82,
+      "name": "relax_points",
+      "type": "relax_points",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 80,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 83,
+      "name": "flock_points",
+      "type": "flock_points",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 80,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 84,
+      "name": "annotation7",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        590.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Points: Code"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 85,
+      "name": "dots_2_590",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        638.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 86,
+      "name": "shader_points",
+      "type": "shader_points",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        638.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 85,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "// Runs once for every point, on the GPU. It recompiles as you type.\n// pt.pos  pt.vel  pt.color  pt.size  pt.normal  pt.uv  pt.id  pt.age   this point\n// pt.heat          an attribute of your own: list it under New attributes, as heat:1\n// a_pos(k) b_pos(k)   any point of input 1 or 2       a_count() b_count()\n// p.name           this node's parameters (add your own with '+ Parameter')\n// u.time u.dt u.frame   clock       u.pass_   which pass this is\n// img(uv)          the Image parameter's picture\n// helpers: rnd(i, k) rnd3(i, k) dir3(i, k) perlin(vec3f) curl(vec3f, t) hsv2rgb(vec3f)\n\nfn point(i: u32) {\n  let wave = sin(length(pt.pos.xz) * 6.0 - u.time * 3.0);\n  pt.pos.y += wave * 0.1;\n  pt.color = vec4f(hsv2rgb(vec3f(0.55 + wave * 0.1, 0.7, 1.0)), 1.0);\n}\n"
+    },
+    {
+      "id": 87,
+      "name": "annotation8",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        720.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Points: Utility"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 88,
+      "name": "dots_1_720",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 89,
+      "name": "null_points",
+      "type": "null_points",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 88,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 90,
+      "name": "switch_points",
+      "type": "switch_points",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 88,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 91,
+      "name": "select_points",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 92,
+      "name": "in_points",
+      "type": "in_points",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 88,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 93,
+      "name": "out_points",
+      "type": "out_points",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 88,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

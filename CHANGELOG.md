@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+
+### Added
+- remove_background, an image operator that cuts out whatever stands in front of a still background
+- An atlas in examples/atlas: one project per family with every operator at work
+- Video export: --render and --shot can write .mp4 files, with --view for camera moves over the network, --scale and --size
+- --about, which prints the settings of an operator
+
+### Changed
+- 3D previews on operators fill their box
+- Command line renders use the fast graphics card unless --gpu low is given
+- The showcase has an extra outline and shader step
+
 ## [0.5.0] - 2026-12-26
 
 ### Added

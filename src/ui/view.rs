@@ -37,7 +37,7 @@ impl App {
         let live = self.e.g.nodes[&id].is_comp(); let out = self.e.output(id, 0); let seen = comp::framing(&mut self.e, id, &out); let key = crate::gpu::hash((self.e.version(id, 0), yaw.to_bits(), pitch.to_bits(), zoom.to_bits(), w, h, if live { self.e.tick } else { 0 }, seen));
         if self.previews.get(&id).is_none_or(|x| x.0 != key) {
             let scene = if let Out::Material(m) = out { Some(comp::material_scene(m, asp)) } else {
-                let mut s = comp::preview_scene(&mut self.e, id, crate::render::orbit(yaw, pitch, 5.0, glam::Vec3::ZERO, asp)); if let Some(s) = &mut s { let (c, r) = comp::scene_bounds(&s.objs); s.cam = crate::render::orbit(yaw, pitch, r.max(0.01) * 2.9 / asp.min(1.0) / zoom, c, asp); } s };
+                let mut s = comp::preview_scene(&mut self.e, id, crate::render::orbit(yaw, pitch, 5.0, glam::Vec3::ZERO, asp)); if let Some(s) = &mut s { let (c, d) = comp::fit_view(&s.objs, yaw, pitch, asp); s.cam = crate::render::orbit(yaw, pitch, d / zoom, c, asp); } s };
             if let Some(s) = scene { let t = match self.previews.remove(&id) { Some((_, t)) if (t.w, t.h) == (w, h) => t, _ => Arc::new(self.e.gpu.texture(w, h, wgpu::TextureFormat::Rgba16Float)) }; if let Some(mut rr) = self.e.render.take() { let _ = rr.draw(&mut self.e.gpu, &s, &t, true); self.e.render = Some(rr); } self.previews.insert(id, (key, t)); }
         }
         if let Some((_, t)) = self.previews.get(&id).cloned() { let k = self.tid(id as u64 | 1 << 40, &t); p.image(k, r, FULL, Color32::WHITE); }

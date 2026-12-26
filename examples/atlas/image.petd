@@ -1,0 +1,3525 @@
+{
+  "format": 1,
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "clouds",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.15
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "slope",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "picture",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        },
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "shapes",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "waves",
+      "type": "lfo",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chans": 3.0,
+        "freq": 0.5,
+        "spread": 0.33
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "steps",
+      "type": "noise_signal",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "solid",
+      "type": "torus",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 32.0,
+        "rows": 16.0,
+        "thick": 0.4
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "small",
+      "type": "box",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "dots",
+      "type": "sphere_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 4000.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "few",
+      "type": "grid_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 12.0,
+        "rows": 12.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "cells",
+      "type": "table",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "name,value,colour\ncircle,1,red\nsquare,4,green\nstar,5,blue\n"
+    },
+    {
+      "id": 12,
+      "name": "words",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "Wire it. Watch it. Change it."
+    },
+    {
+      "id": 13,
+      "name": "paint",
+      "type": "phong",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.97,
+        "colorg": 0.64,
+        "colorr": 0.48
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "tone",
+      "type": "audio_osc",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "light1",
+      "type": "light",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "model",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "ring",
+      "type": "torus",
+      "parent": 17,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "scene",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "geometry": "model"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "controls",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "amount",
+      "type": "slider",
+      "parent": 20,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "value": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "film",
+      "type": "movie_in",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "picture.png"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "json",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "{\"name\": \"circle\", \"size\": 3, \"colours\": [\"red\", \"blue\"]}"
+    },
+    {
+      "id": 24,
+      "name": "xml",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "<shapes><shape name=\"circle\" size=\"3\"/><shape name=\"square\" size=\"5\"/></shapes>"
+    },
+    {
+      "id": 25,
+      "name": "spiral",
+      "type": "file_in",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "spiral.csv"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "blobs",
+      "type": "blob_track",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "stick",
+      "type": "line",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "sheet",
+      "type": "grid",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "annotation1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Image: Utility"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "picture_0_0",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        20.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "null_image",
+      "type": "null_image",
+      "parent": 0,
+      "pos": [
+        190.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "switch_image",
+      "type": "switch_image",
+      "parent": 0,
+      "pos": [
+        360.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "select_image",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        530.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "in_image",
+      "type": "in_image",
+      "parent": 0,
+      "pos": [
+        700.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "out_image",
+      "type": "out_image",
+      "parent": 0,
+      "pos": [
+        870.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "annotation2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        440.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Image: Generate"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "constant_image",
+      "type": "constant_image",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "picture_1_0",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "noise_image",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "ramp",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "circle_image",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "rectangle_image",
+      "type": "rectangle_image",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "polygon",
+      "type": "polygon",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "checker",
+      "type": "checker",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "text_image",
+      "type": "text_image",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "shader",
+      "type": "shader",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "// Write any WGSL here. It recompiles as you type.\n// uv         0..1, origin bottom left        u.time, u.frame   clock\n// u.res      output size in pixels           u.pass_           pass index\n// t0(uv)..t3(uv)  the four inputs            tp(uv)            previous pass\n// p.name     this node's parameters (add your own with '+ Parameter')\n// helpers: perlin(vec3f) worley(vec3f) hsv2rgb() rgb2hsv() luma() rot() aspect() px()\n\nfn image(uv: vec2f) -> vec4f {\n  let q = (uv - 0.5) * vec2f(aspect(), 1.0);\n  let d = length(q);\n  let wave = 0.5 + 0.5 * sin(d * 24.0 - u.time * 2.0 + perlin(vec3f(q * 3.0, u.time * 0.2)) * 6.0);\n  let col = hsv2rgb(vec3f(d * 0.5 + p.value0, 0.7, wave));\n  return vec4f(col, 1.0);\n}\n"
+    },
+    {
+      "id": 47,
+      "name": "reaction",
+      "type": "reaction",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "voronoi_image",
+      "type": "voronoi_image",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "script_image",
+      "type": "script_image",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Return the picture as a list of rows, top row first.\n# A pixel is a brightness, or (red, green, blue), or (red, green, blue, alpha).\n# inputs holds the connected operators, for example inputs[0].sample(u=0.5, v=0.5)\n\ndef cook(inputs):\n    size = 24\n    rows = []\n    for y in range(size):\n        row = []\n        for x in range(size):\n            row.append((x / size, y / size, 0.5 + 0.5 * math.sin(absTime.seconds)))\n        rows.append(row)\n    return rows\n"
+    },
+    {
+      "id": 50,
+      "name": "annotation3",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        440.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Image: Source & Output"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "render",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "geometry": "model"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "movie_in",
+      "type": "movie_in",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "picture.png"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "camera_in",
+      "type": "camera_in",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "picture_2_0",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "movie_out",
+      "type": "movie_out",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 54,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "waves_2_0",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 57,
+      "name": "signal_to_image",
+      "type": "signal_to_image",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 56,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 58,
+      "name": "cells_2_0",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 59,
+      "name": "data_to_image",
+      "type": "data_to_image",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 60,
+      "name": "panel_image",
+      "type": "panel_image",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "panel": "controls"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 61,
+      "name": "analyze_image",
+      "type": "analyze_image",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 54,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 62,
+      "name": "stream_in",
+      "type": "stream_in",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 63,
+      "name": "stream_out",
+      "type": "stream_out",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 54,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 64,
+      "name": "solid_2_0",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 65,
+      "name": "render_simple",
+      "type": "render_simple",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 64,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "render_pass",
+      "type": "render_pass",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "render": "scene"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
+      "name": "depth_image",
+      "type": "depth_image",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "render": "scene"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 68,
+      "name": "render_panorama",
+      "type": "render_panorama",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "render": "scene"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 69,
+      "name": "annotation4",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        230.0
+      ],
+      "size": [
+        1040.0,
+        960.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Image: Adjust"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 70,
+      "name": "picture_0_230",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        20.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 71,
+      "name": "level",
+      "type": "level",
+      "parent": 0,
+      "pos": [
+        190.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 72,
+      "name": "hsv_adjust",
+      "type": "hsv_adjust",
+      "parent": 0,
+      "pos": [
+        360.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 73,
+      "name": "mono",
+      "type": "mono",
+      "parent": 0,
+      "pos": [
+        530.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 74,
+      "name": "shapes_0_230",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        700.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "shapes"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 75,
+      "name": "lookup",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        870.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        },
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 76,
+      "name": "channel_mix",
+      "type": "channel_mix",
+      "parent": 0,
+      "pos": [
+        20.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 77,
+      "name": "posterize",
+      "type": "posterize",
+      "parent": 0,
+      "pos": [
+        190.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 78,
+      "name": "math_image",
+      "type": "math_image",
+      "parent": 0,
+      "pos": [
+        360.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 79,
+      "name": "limit_image",
+      "type": "limit_image",
+      "parent": 0,
+      "pos": [
+        530.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 80,
+      "name": "tonemap",
+      "type": "tonemap",
+      "parent": 0,
+      "pos": [
+        700.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "blur",
+      "type": "blur",
+      "parent": 0,
+      "pos": [
+        870.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 82,
+      "name": "directional_blur",
+      "type": "directional_blur",
+      "parent": 0,
+      "pos": [
+        20.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 83,
+      "name": "bloom",
+      "type": "bloom",
+      "parent": 0,
+      "pos": [
+        190.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 84,
+      "name": "sharpen",
+      "type": "sharpen",
+      "parent": 0,
+      "pos": [
+        360.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 85,
+      "name": "edge",
+      "type": "edge",
+      "parent": 0,
+      "pos": [
+        530.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 86,
+      "name": "emboss",
+      "type": "emboss",
+      "parent": 0,
+      "pos": [
+        700.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 87,
+      "name": "normal_map",
+      "type": "normal_map",
+      "parent": 0,
+      "pos": [
+        870.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 88,
+      "name": "grain",
+      "type": "grain",
+      "parent": 0,
+      "pos": [
+        20.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 89,
+      "name": "slope_image",
+      "type": "slope_image",
+      "parent": 0,
+      "pos": [
+        190.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 90,
+      "name": "auto_level",
+      "type": "auto_level",
+      "parent": 0,
+      "pos": [
+        360.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 91,
+      "name": "antialias",
+      "type": "antialias",
+      "parent": 0,
+      "pos": [
+        530.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 92,
+      "name": "convolve",
+      "type": "convolve",
+      "parent": 0,
+      "pos": [
+        700.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 93,
+      "name": "rgb_to_hsv",
+      "type": "rgb_to_hsv",
+      "parent": 0,
+      "pos": [
+        870.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 94,
+      "name": "hsv_to_rgb",
+      "type": "hsv_to_rgb",
+      "parent": 0,
+      "pos": [
+        20.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 95,
+      "name": "expression_image",
+      "type": "expression_image",
+      "parent": 0,
+      "pos": [
+        190.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 96,
+      "name": "luma_level",
+      "type": "luma_level",
+      "parent": 0,
+      "pos": [
+        360.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 97,
+      "name": "luma_blur",
+      "type": "luma_blur",
+      "parent": 0,
+      "pos": [
+        530.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 98,
+      "name": "color_grade",
+      "type": "color_grade",
+      "parent": 0,
+      "pos": [
+        700.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 99,
+      "name": "median",
+      "type": "median",
+      "parent": 0,
+      "pos": [
+        870.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 100,
+      "name": "denoise",
+      "type": "denoise",
+      "parent": 0,
+      "pos": [
+        20.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 101,
+      "name": "oil_paint",
+      "type": "oil_paint",
+      "parent": 0,
+      "pos": [
+        190.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 102,
+      "name": "morphology",
+      "type": "morphology",
+      "parent": 0,
+      "pos": [
+        360.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 103,
+      "name": "distance_image",
+      "type": "distance_image",
+      "parent": 0,
+      "pos": [
+        530.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 104,
+      "name": "halftone",
+      "type": "halftone",
+      "parent": 0,
+      "pos": [
+        700.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 105,
+      "name": "dither",
+      "type": "dither",
+      "parent": 0,
+      "pos": [
+        870.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 106,
+      "name": "light_rays",
+      "type": "light_rays",
+      "parent": 0,
+      "pos": [
+        20.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 107,
+      "name": "drop_shadow",
+      "type": "drop_shadow",
+      "parent": 0,
+      "pos": [
+        190.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 108,
+      "name": "pack_image",
+      "type": "pack_image",
+      "parent": 0,
+      "pos": [
+        360.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 109,
+      "name": "spectrum_image",
+      "type": "spectrum_image",
+      "parent": 0,
+      "pos": [
+        530.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 110,
+      "name": "ssao",
+      "type": "ssao",
+      "parent": 0,
+      "pos": [
+        700.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "render": "scene"
+      },
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 111,
+      "name": "annotation5",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        490.0
+      ],
+      "size": [
+        1040.0,
+        440.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Image: Combine"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 112,
+      "name": "picture_1_490",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 113,
+      "name": "composite",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 114,
+      "name": "shapes_1_490",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "shapes"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 115,
+      "name": "cross_image",
+      "type": "cross_image",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        },
+        {
+          "node": 114,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 116,
+      "name": "slope_1_490",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "slope"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 117,
+      "name": "matte",
+      "type": "matte",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        },
+        {
+          "node": 114,
+          "out": 0
+        },
+        {
+          "node": 116,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 118,
+      "name": "layout_image",
+      "type": "layout_image",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 119,
+      "name": "feedback",
+      "type": "feedback",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "target": "picture"
+      },
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 120,
+      "name": "cache_image",
+      "type": "cache_image",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 121,
+      "name": "hold_image",
+      "type": "hold_image",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 122,
+      "name": "layer",
+      "type": "layer",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 123,
+      "name": "layer_mix",
+      "type": "layer_mix",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 124,
+      "name": "time_displace",
+      "type": "time_displace",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 125,
+      "name": "frame_blend",
+      "type": "frame_blend",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 126,
+      "name": "cube_map",
+      "type": "cube_map",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 127,
+      "name": "annotation6",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        490.0
+      ],
+      "size": [
+        1040.0,
+        570.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Image: Distort"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 128,
+      "name": "picture_2_490",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 129,
+      "name": "transform_image",
+      "type": "transform_image",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 130,
+      "name": "flip",
+      "type": "flip",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 131,
+      "name": "crop",
+      "type": "crop",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 132,
+      "name": "fit_image",
+      "type": "fit_image",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 133,
+      "name": "tile",
+      "type": "tile",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 134,
+      "name": "kaleidoscope",
+      "type": "kaleidoscope",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 135,
+      "name": "shapes_2_490",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "shapes"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 136,
+      "name": "displace",
+      "type": "displace",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        },
+        {
+          "node": 135,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 137,
+      "name": "remap",
+      "type": "remap",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        },
+        {
+          "node": 135,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 138,
+      "name": "lens",
+      "type": "lens",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 139,
+      "name": "ripple",
+      "type": "ripple",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 140,
+      "name": "polar",
+      "type": "polar",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 141,
+      "name": "pixelate",
+      "type": "pixelate",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 142,
+      "name": "corner_pin",
+      "type": "corner_pin",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 143,
+      "name": "glitch",
+      "type": "glitch",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 144,
+      "name": "seamless",
+      "type": "seamless",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 145,
+      "name": "point_transform_image",
+      "type": "point_transform_image",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 146,
+      "name": "projection",
+      "type": "projection",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 128,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 147,
+      "name": "annotation7",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        980.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Image: Key"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 148,
+      "name": "picture_1_980",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 149,
+      "name": "threshold",
+      "type": "threshold",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 148,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 150,
+      "name": "chroma_key",
+      "type": "chroma_key",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 148,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 151,
+      "name": "shapes_1_980",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "shapes"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 152,
+      "name": "flow",
+      "type": "flow",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 148,
+          "out": 0
+        },
+        {
+          "node": 151,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 153,
+      "name": "rgb_key",
+      "type": "rgb_key",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 148,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 154,
+      "name": "remove_background",
+      "type": "remove_background",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 148,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 155,
+      "name": "optical_flow",
+      "type": "optical_flow",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 148,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 156,
+      "name": "blob_track",
+      "type": "blob_track",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 148,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 157,
+      "name": "annotation8",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        1110.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Image: Convert"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 158,
+      "name": "dots_2_1110",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 159,
+      "name": "points_to_image",
+      "type": "points_to_image",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 158,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 160,
+      "name": "annotation9",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        1240.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Image: Source"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 161,
+      "name": "gltf_image",
+      "type": "gltf_image",
+      "parent": 0,
+      "pos": [
+        20.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "shapes.glb"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

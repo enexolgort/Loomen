@@ -214,6 +214,17 @@ pub fn build_scene(cx: &mut Cx, aspect: f32) -> Result<Scene, String> {
     Ok(Scene { env, objs, cam, lights, ambient: ambient.truncate() + fill, fog: fc.truncate().extend(fog), bg, mode, shadow, overlay_wire })
 }
 /// Scene for the viewer of a mesh operator or a geometry component, without the component's own transform.
+/// Middle of the objects and the distance from which an orbiting camera sees all of them, as large as possible.
+pub fn fit_view(objs: &[Obj], yaw: f32, pitch: f32, aspect: f32) -> (Vec3, f32) {
+    let mut v: Vec<Vec3> = vec![]; let mut corners = |m: Mat4, a: Vec3, b: Vec3| for i in 0..8 { let p = m.transform_point3(Vec3::new(if i & 1 == 0 { a.x } else { b.x }, if i & 2 == 0 { a.y } else { b.y }, if i & 4 == 0 { a.z } else { b.z })); if p.is_finite() { v.push(p); } };
+    for o in objs {
+        if let Some(c) = &o.cloud { corners(Mat4::IDENTITY, c.bounds.0 - c.bounds.1, c.bounds.0 + c.bounds.1); continue; }
+        if o.mesh.pts.is_empty() { continue; } let (a, b) = o.mesh.bounds(); for i in o.inst.iter().step_by((o.inst.len() / 2000).max(1)) { corners(Mat4::from_cols_array_2d(&i.m), a, b); }
+    }
+    let (lo, hi) = v.iter().fold((Vec3::MAX, Vec3::MIN), |(l, h), p| (l.min(*p), h.max(*p))); if v.is_empty() { return (Vec3::ZERO, 3.0); }
+    let c = (lo + hi) * 0.5; let f = Vec3::new(yaw.sin() * pitch.cos(), pitch.sin(), yaw.cos() * pitch.cos()); let r = Vec3::Y.cross(f).normalize_or(Vec3::X); let u = f.cross(r); let t = 22.5f32.to_radians().tan();
+    let d = v.iter().map(|p| { let q = *p - c; (q.dot(r).abs() / (t * aspect)).max(q.dot(u).abs() / t) + q.dot(f) }).fold(0.0, f32::max); (c, (d * 1.12).max(0.01))
+}
 pub fn preview_scene(e: &mut Engine, id: NodeId, cam: Camera) -> Option<Scene> {
     let mut objs = vec![];
     if draws(e.g.get(id)?.ty.ty) { collect(e, id, Some(Mat4::IDENTITY), &mut Default::default(), &mut objs); }

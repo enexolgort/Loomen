@@ -52,6 +52,8 @@ impl App {
         App { e, rend, adapter, software, cur: ROOT, sel: vec![], views: HashMap::new(), want_frame: true, theme: Theme::load_active(), applied: None, editor: Default::default(), back: Backdrop { tex: None, screen: Rect::ZERO }, blur: None, texs: HashMap::new(), previews: HashMap::new(), orbits: HashMap::new(),
             undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), autosave: 0.0, close: false, touchpad: false, pinch: None, zoomed: 1.0, curves: Default::default(), code: Default::default(), carried: vec![] }
     }
+    /// Nothing but the network and its bars, for filming.
+    pub fn quiet(&mut self) { self.status.0.clear(); }
     pub fn toast(&mut self, m: impl Into<String>) { self.status = (m.into(), self.e.abs_time); }
     /// egui handle for a GPU image; `key` names the slot so handles are reused between frames.
     pub fn tid(&mut self, key: u64, t: &Tex) -> TextureId {

@@ -1,0 +1,4087 @@
+{
+  "format": 1,
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "clouds",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.15
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "slope",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "picture",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        },
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "shapes",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "waves",
+      "type": "lfo",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chans": 3.0,
+        "freq": 0.5,
+        "spread": 0.33
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "steps",
+      "type": "noise_signal",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "solid",
+      "type": "torus",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 32.0,
+        "rows": 16.0,
+        "thick": 0.4
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "small",
+      "type": "box",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "dots",
+      "type": "sphere_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 4000.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "few",
+      "type": "grid_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 12.0,
+        "rows": 12.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "cells",
+      "type": "table",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "name,value,colour\ncircle,1,red\nsquare,4,green\nstar,5,blue\n"
+    },
+    {
+      "id": 12,
+      "name": "words",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "Wire it. Watch it. Change it."
+    },
+    {
+      "id": 13,
+      "name": "paint",
+      "type": "phong",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.97,
+        "colorg": 0.64,
+        "colorr": 0.48
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "tone",
+      "type": "audio_osc",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "light1",
+      "type": "light",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "model",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "ring",
+      "type": "torus",
+      "parent": 17,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "scene",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "geometry": "model"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "controls",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "amount",
+      "type": "slider",
+      "parent": 20,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "value": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "film",
+      "type": "movie_in",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "picture.png"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "json",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "{\"name\": \"circle\", \"size\": 3, \"colours\": [\"red\", \"blue\"]}"
+    },
+    {
+      "id": 24,
+      "name": "xml",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "<shapes><shape name=\"circle\" size=\"3\"/><shape name=\"square\" size=\"5\"/></shapes>"
+    },
+    {
+      "id": 25,
+      "name": "spiral",
+      "type": "file_in",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "spiral.csv"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "blobs",
+      "type": "blob_track",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "stick",
+      "type": "line",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "sheet",
+      "type": "grid",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "annotation1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Utility"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "waves_0_0",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        20.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "null_signal",
+      "type": "null_signal",
+      "parent": 0,
+      "pos": [
+        190.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "switch_signal",
+      "type": "switch_signal",
+      "parent": 0,
+      "pos": [
+        360.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "select_signal",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        530.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "in_signal",
+      "type": "in_signal",
+      "parent": 0,
+      "pos": [
+        700.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "out_signal",
+      "type": "out_signal",
+      "parent": 0,
+      "pos": [
+        870.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "annotation2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Generate"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "constant_signal",
+      "type": "constant_signal",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "waves_1_0",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "lfo",
+      "type": "lfo",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "noise_signal",
+      "type": "noise_signal",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "pattern",
+      "type": "pattern",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "wave",
+      "type": "wave",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "s_curve",
+      "type": "s_curve",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "pulse_signal",
+      "type": "pulse_signal",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "random_walk",
+      "type": "random_walk",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "chaos",
+      "type": "chaos",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "annotation3",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        700.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Audio"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "tone_2_0",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "tone"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "audio_mix",
+      "type": "audio_mix",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 50,
+      "name": "audio_file_in",
+      "type": "audio_file_in",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "loop.flac"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "audio_device_in",
+      "type": "audio_device_in",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "waves_2_0",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "audio_osc",
+      "type": "audio_osc",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 52,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "audio_filter",
+      "type": "audio_filter",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "audio_gain",
+      "type": "audio_gain",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "audio_echo",
+      "type": "audio_echo",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 57,
+      "name": "audio_out",
+      "type": "audio_out",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 52,
+          "out": 0
+        }
+      ],
+      "bypass": true,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 58,
+      "name": "spectrum",
+      "type": "spectrum",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 52,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 59,
+      "name": "sound_in",
+      "type": "sound_in",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 60,
+      "name": "music_levels",
+      "type": "music_levels",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 52,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 61,
+      "name": "audio_eq",
+      "type": "audio_eq",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 62,
+      "name": "audio_band_eq",
+      "type": "audio_band_eq",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 63,
+      "name": "audio_dynamics",
+      "type": "audio_dynamics",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 64,
+      "name": "audio_binaural",
+      "type": "audio_binaural",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 65,
+      "name": "audio_reverb",
+      "type": "audio_reverb",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "audio_chorus",
+      "type": "audio_chorus",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
+      "name": "audio_play",
+      "type": "audio_play",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "loop.flac"
+      },
+      "inputs": [
+        {
+          "node": 52,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 68,
+      "name": "audio_movie",
+      "type": "audio_movie",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "movie": "film"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 69,
+      "name": "audio_file_out",
+      "type": "audio_file_out",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 70,
+      "name": "audio_stream_in",
+      "type": "audio_stream_in",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 71,
+      "name": "audio_pitch",
+      "type": "audio_pitch",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 72,
+      "name": "audio_onset",
+      "type": "audio_onset",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        568.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 73,
+      "name": "annotation4",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        230.0
+      ],
+      "size": [
+        1040.0,
+        440.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Math"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 74,
+      "name": "waves_0_230",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        20.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 75,
+      "name": "math_signal",
+      "type": "math_signal",
+      "parent": 0,
+      "pos": [
+        190.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 76,
+      "name": "function",
+      "type": "function",
+      "parent": 0,
+      "pos": [
+        360.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 77,
+      "name": "expression_signal",
+      "type": "expression_signal",
+      "parent": 0,
+      "pos": [
+        530.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 78,
+      "name": "limit_signal",
+      "type": "limit_signal",
+      "parent": 0,
+      "pos": [
+        700.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 79,
+      "name": "logic",
+      "type": "logic",
+      "parent": 0,
+      "pos": [
+        870.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 80,
+      "name": "analyze",
+      "type": "analyze",
+      "parent": 0,
+      "pos": [
+        20.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "steps_0_230",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        190.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "steps"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 82,
+      "name": "cross_signal",
+      "type": "cross_signal",
+      "parent": 0,
+      "pos": [
+        360.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        },
+        {
+          "node": 81,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 83,
+      "name": "lookup_signal",
+      "type": "lookup_signal",
+      "parent": 0,
+      "pos": [
+        530.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        },
+        {
+          "node": 81,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 84,
+      "name": "blend_signal",
+      "type": "blend_signal",
+      "parent": 0,
+      "pos": [
+        700.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 85,
+      "name": "interpolate_signal",
+      "type": "interpolate_signal",
+      "parent": 0,
+      "pos": [
+        870.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 86,
+      "name": "normalize_signal",
+      "type": "normalize_signal",
+      "parent": 0,
+      "pos": [
+        20.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 87,
+      "name": "ease_signal",
+      "type": "ease_signal",
+      "parent": 0,
+      "pos": [
+        190.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 88,
+      "name": "musical_scale",
+      "type": "musical_scale",
+      "parent": 0,
+      "pos": [
+        360.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 89,
+      "name": "vector_signal",
+      "type": "vector_signal",
+      "parent": 0,
+      "pos": [
+        530.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 90,
+      "name": "color_signal",
+      "type": "color_signal",
+      "parent": 0,
+      "pos": [
+        700.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 91,
+      "name": "annotation5",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        360.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Channels"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 92,
+      "name": "waves_1_360",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 93,
+      "name": "merge_signal",
+      "type": "merge_signal",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 94,
+      "name": "rename",
+      "type": "rename",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 95,
+      "name": "reorder",
+      "type": "reorder",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 96,
+      "name": "shuffle",
+      "type": "shuffle",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 97,
+      "name": "sort_signal",
+      "type": "sort_signal",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 98,
+      "name": "fan",
+      "type": "fan",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 99,
+      "name": "override_signal",
+      "type": "override_signal",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 100,
+      "name": "delete_channels",
+      "type": "delete_channels",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 101,
+      "name": "feedback_signal",
+      "type": "feedback_signal",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "target": "waves"
+      },
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 102,
+      "name": "annotation6",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        720.0
+      ],
+      "size": [
+        1040.0,
+        960.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Time"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 103,
+      "name": "waves_0_720",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        20.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 104,
+      "name": "speed",
+      "type": "speed",
+      "parent": 0,
+      "pos": [
+        190.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 105,
+      "name": "filter_signal",
+      "type": "filter_signal",
+      "parent": 0,
+      "pos": [
+        360.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 106,
+      "name": "lag",
+      "type": "lag",
+      "parent": 0,
+      "pos": [
+        530.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 107,
+      "name": "spring",
+      "type": "spring",
+      "parent": 0,
+      "pos": [
+        700.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 108,
+      "name": "slope_signal",
+      "type": "slope_signal",
+      "parent": 0,
+      "pos": [
+        870.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 109,
+      "name": "trigger",
+      "type": "trigger",
+      "parent": 0,
+      "pos": [
+        20.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 110,
+      "name": "count",
+      "type": "count",
+      "parent": 0,
+      "pos": [
+        190.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 111,
+      "name": "hold_signal",
+      "type": "hold_signal",
+      "parent": 0,
+      "pos": [
+        360.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 112,
+      "name": "delay_signal",
+      "type": "delay_signal",
+      "parent": 0,
+      "pos": [
+        530.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 113,
+      "name": "trail",
+      "type": "trail",
+      "parent": 0,
+      "pos": [
+        700.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 114,
+      "name": "record",
+      "type": "record",
+      "parent": 0,
+      "pos": [
+        870.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 115,
+      "name": "resample",
+      "type": "resample",
+      "parent": 0,
+      "pos": [
+        20.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 116,
+      "name": "trim",
+      "type": "trim",
+      "parent": 0,
+      "pos": [
+        190.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 117,
+      "name": "envelope",
+      "type": "envelope",
+      "parent": 0,
+      "pos": [
+        360.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 118,
+      "name": "timer",
+      "type": "timer",
+      "parent": 0,
+      "pos": [
+        530.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 119,
+      "name": "beat",
+      "type": "beat",
+      "parent": 0,
+      "pos": [
+        700.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 120,
+      "name": "keyframe",
+      "type": "keyframe",
+      "parent": 0,
+      "pos": [
+        870.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# channel,seconds,value,interp\nchan1,0,0,smooth\nchan1,2,1,smooth\nchan1,4,0,smooth\n"
+    },
+    {
+      "id": 121,
+      "name": "timeline_in",
+      "type": "timeline_in",
+      "parent": 0,
+      "pos": [
+        20.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 122,
+      "name": "extend_signal",
+      "type": "extend_signal",
+      "parent": 0,
+      "pos": [
+        190.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 123,
+      "name": "cycle_signal",
+      "type": "cycle_signal",
+      "parent": 0,
+      "pos": [
+        360.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 124,
+      "name": "join_signal",
+      "type": "join_signal",
+      "parent": 0,
+      "pos": [
+        530.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 125,
+      "name": "steps_0_720",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        700.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "steps"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 126,
+      "name": "splice_signal",
+      "type": "splice_signal",
+      "parent": 0,
+      "pos": [
+        870.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        },
+        {
+          "node": 125,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 127,
+      "name": "stretch_signal",
+      "type": "stretch_signal",
+      "parent": 0,
+      "pos": [
+        20.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 128,
+      "name": "shift_signal",
+      "type": "shift_signal",
+      "parent": 0,
+      "pos": [
+        190.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 129,
+      "name": "warp_signal",
+      "type": "warp_signal",
+      "parent": 0,
+      "pos": [
+        360.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        },
+        {
+          "node": 125,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 130,
+      "name": "copy_signal",
+      "type": "copy_signal",
+      "parent": 0,
+      "pos": [
+        530.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        },
+        {
+          "node": 125,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 131,
+      "name": "clock_signal",
+      "type": "clock_signal",
+      "parent": 0,
+      "pos": [
+        700.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 132,
+      "name": "timecode",
+      "type": "timecode",
+      "parent": 0,
+      "pos": [
+        870.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 133,
+      "name": "event_signal",
+      "type": "event_signal",
+      "parent": 0,
+      "pos": [
+        20.0,
+        1418.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 134,
+      "name": "gate_signal",
+      "type": "gate_signal",
+      "parent": 0,
+      "pos": [
+        190.0,
+        1418.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 135,
+      "name": "change_signal",
+      "type": "change_signal",
+      "parent": 0,
+      "pos": [
+        360.0,
+        1418.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 136,
+      "name": "peak_hold",
+      "type": "peak_hold",
+      "parent": 0,
+      "pos": [
+        530.0,
+        1418.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 137,
+      "name": "clip_player",
+      "type": "clip_player",
+      "parent": 0,
+      "pos": [
+        700.0,
+        1418.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 138,
+      "name": "gesture_signal",
+      "type": "gesture_signal",
+      "parent": 0,
+      "pos": [
+        870.0,
+        1418.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 139,
+      "name": "stagger",
+      "type": "stagger",
+      "parent": 0,
+      "pos": [
+        20.0,
+        1548.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 140,
+      "name": "annotation7",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        720.0
+      ],
+      "size": [
+        1040.0,
+        440.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Devices"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 141,
+      "name": "mouse_in",
+      "type": "mouse_in",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 142,
+      "name": "keyboard_in",
+      "type": "keyboard_in",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 143,
+      "name": "midi_in",
+      "type": "midi_in",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 144,
+      "name": "waves_1_720",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 145,
+      "name": "midi_out",
+      "type": "midi_out",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 144,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 146,
+      "name": "osc_in",
+      "type": "osc_in",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 147,
+      "name": "osc_out",
+      "type": "osc_out",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 144,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 148,
+      "name": "joystick",
+      "type": "joystick",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 149,
+      "name": "midi_map",
+      "type": "midi_map",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 144,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# source name low high start\n# The source is a channel of the MIDI input, such as ch1c7 or ch1n60.\nch1c7 volume 0 1 0.5\nch1c10 pan -1 1 0\n"
+    },
+    {
+      "id": 150,
+      "name": "dmx_out",
+      "type": "dmx_out",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 144,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 151,
+      "name": "dmx_in",
+      "type": "dmx_in",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 152,
+      "name": "pipe_out",
+      "type": "pipe_out",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        898.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 144,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 153,
+      "name": "pipe_in",
+      "type": "pipe_in",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 154,
+      "name": "annotation8",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        750.0
+      ],
+      "size": [
+        1040.0,
+        440.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Convert"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 155,
+      "name": "cells_2_750",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 156,
+      "name": "data_to_signal",
+      "type": "data_to_signal",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 155,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 157,
+      "name": "solid_2_750",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 158,
+      "name": "mesh_to_signal",
+      "type": "mesh_to_signal",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 157,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 159,
+      "name": "picture_2_750",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 160,
+      "name": "image_to_signal",
+      "type": "image_to_signal",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 159,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 161,
+      "name": "info_signal",
+      "type": "info_signal",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 162,
+      "name": "waves_2_750",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 163,
+      "name": "script_signal",
+      "type": "script_signal",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 162,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Return a dict: channel name -> number, or a list of numbers.\n# `me` is this operator; read its first input with me.inputs[0]['chan1'].\ndef cook(me):\n    t = absTime.seconds\n    return {'x': math.cos(t), 'y': math.sin(t)}\n"
+    },
+    {
+      "id": 164,
+      "name": "scan_signal",
+      "type": "scan_signal",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 157,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 165,
+      "name": "measure",
+      "type": "measure",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 157,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 166,
+      "name": "dots_2_750",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 167,
+      "name": "points_to_signal",
+      "type": "points_to_signal",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 166,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 168,
+      "name": "analyze_points",
+      "type": "analyze_points",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 166,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 169,
+      "name": "annotation9",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        1210.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Rhythm"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 170,
+      "name": "waves_1_1210",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        1258.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 171,
+      "name": "step_sequencer",
+      "type": "step_sequencer",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        1258.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 170,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# name: steps. x = hit, o = soft hit, . = rest, or numbers\nkick: x... x... x... x...\nsnare: .... x... .... x..o\nnote: 60 63 67 70 72 70 67 63\n"
+    },
+    {
+      "id": 172,
+      "name": "euclid_rhythm",
+      "type": "euclid_rhythm",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        1258.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 170,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 173,
+      "name": "tap_tempo",
+      "type": "tap_tempo",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        1258.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 170,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 174,
+      "name": "chance",
+      "type": "chance",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        1258.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 170,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 175,
+      "name": "annotation10",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        1240.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: 3D"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 176,
+      "name": "waves_2_1240",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 177,
+      "name": "angle_signal",
+      "type": "angle_signal",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 176,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 178,
+      "name": "transform_signal",
+      "type": "transform_signal",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 176,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 179,
+      "name": "object_signal",
+      "type": "object_signal",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "model"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 180,
+      "name": "inverse_kin",
+      "type": "inverse_kin",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 176,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 181,
+      "name": "solid_2_1240",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        1288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 182,
+      "name": "path_signal",
+      "type": "path_signal",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        1418.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 181,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 183,
+      "name": "annotation11",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        1440.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Project"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 184,
+      "name": "panel_signal",
+      "type": "panel_signal",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        1488.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "panels": "controls/amount"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 185,
+      "name": "parameter_signal",
+      "type": "parameter_signal",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        1488.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ops": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 186,
+      "name": "perform_signal",
+      "type": "perform_signal",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        1488.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 187,
+      "name": "annotation12",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        1600.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Signal: Files"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 188,
+      "name": "file_in_signal",
+      "type": "file_in_signal",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        1648.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "spiral.csv"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 189,
+      "name": "waves_2_1600",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        1648.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 190,
+      "name": "file_out_signal",
+      "type": "file_out_signal",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        1648.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 189,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

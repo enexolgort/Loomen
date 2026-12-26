@@ -1,0 +1,3179 @@
+{
+  "format": 1,
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "clouds",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.15
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "slope",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "picture",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        },
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "shapes",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "waves",
+      "type": "lfo",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chans": 3.0,
+        "freq": 0.5,
+        "spread": 0.33
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "steps",
+      "type": "noise_signal",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "solid",
+      "type": "torus",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 32.0,
+        "rows": 16.0,
+        "thick": 0.4
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "small",
+      "type": "box",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "dots",
+      "type": "sphere_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 4000.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "few",
+      "type": "grid_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 12.0,
+        "rows": 12.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "cells",
+      "type": "table",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "name,value,colour\ncircle,1,red\nsquare,4,green\nstar,5,blue\n"
+    },
+    {
+      "id": 12,
+      "name": "words",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "Wire it. Watch it. Change it."
+    },
+    {
+      "id": 13,
+      "name": "paint",
+      "type": "phong",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.97,
+        "colorg": 0.64,
+        "colorr": 0.48
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "tone",
+      "type": "audio_osc",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "light1",
+      "type": "light",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "model",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "ring",
+      "type": "torus",
+      "parent": 17,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "scene",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "geometry": "model"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "controls",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "amount",
+      "type": "slider",
+      "parent": 20,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "value": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "film",
+      "type": "movie_in",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "picture.png"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "json",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "{\"name\": \"circle\", \"size\": 3, \"colours\": [\"red\", \"blue\"]}"
+    },
+    {
+      "id": 24,
+      "name": "xml",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "<shapes><shape name=\"circle\" size=\"3\"/><shape name=\"square\" size=\"5\"/></shapes>"
+    },
+    {
+      "id": 25,
+      "name": "spiral",
+      "type": "file_in",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "spiral.csv"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "blobs",
+      "type": "blob_track",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "stick",
+      "type": "line",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "sheet",
+      "type": "grid",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "annotation1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Mesh: Utility"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "solid_0_0",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        20.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "null_mesh",
+      "type": "null_mesh",
+      "parent": 0,
+      "pos": [
+        190.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "switch_mesh",
+      "type": "switch_mesh",
+      "parent": 0,
+      "pos": [
+        360.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "select_mesh",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        530.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "in_mesh",
+      "type": "in_mesh",
+      "parent": 0,
+      "pos": [
+        700.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "out_mesh",
+      "type": "out_mesh",
+      "parent": 0,
+      "pos": [
+        870.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "lod",
+      "type": "lod",
+      "parent": 0,
+      "pos": [
+        20.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "annotation2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        700.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Mesh: Generate"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "box",
+      "type": "box",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "sphere",
+      "type": "sphere",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "grid",
+      "type": "grid",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "torus",
+      "type": "torus",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "tube",
+      "type": "tube",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "circle_mesh",
+      "type": "circle_mesh",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "rectangle_mesh",
+      "type": "rectangle_mesh",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "line",
+      "type": "line",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "superquad",
+      "type": "superquad",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "helix",
+      "type": "helix",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "platonic",
+      "type": "platonic",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "text_mesh",
+      "type": "text_mesh",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 50,
+      "name": "solid_1_0",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "metaballs",
+      "type": "metaballs",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 50,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "lsystem",
+      "type": "lsystem",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "dome",
+      "type": "dome",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "torus_knot",
+      "type": "torus_knot",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "gear",
+      "type": "gear",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "star_mesh",
+      "type": "star_mesh",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 57,
+      "name": "terrain",
+      "type": "terrain",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 58,
+      "name": "phyllotaxis",
+      "type": "phyllotaxis",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 59,
+      "name": "point_cloud",
+      "type": "point_cloud",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 60,
+      "name": "attractor",
+      "type": "attractor",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 61,
+      "name": "curve",
+      "type": "curve",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 62,
+      "name": "cage",
+      "type": "cage",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        568.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 50,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 63,
+      "name": "isosurface",
+      "type": "isosurface",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        568.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 64,
+      "name": "annotation3",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        830.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Mesh: Modify"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 65,
+      "name": "solid_2_0",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "transform_mesh",
+      "type": "transform_mesh",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
+      "name": "noise_mesh",
+      "type": "noise_mesh",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 68,
+      "name": "facet",
+      "type": "facet",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 69,
+      "name": "subdivide",
+      "type": "subdivide",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 70,
+      "name": "extrude",
+      "type": "extrude",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 71,
+      "name": "revolve",
+      "type": "revolve",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 72,
+      "name": "sweep",
+      "type": "sweep",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 73,
+      "name": "twist",
+      "type": "twist",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 74,
+      "name": "mirror_mesh",
+      "type": "mirror_mesh",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 75,
+      "name": "clip",
+      "type": "clip",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 76,
+      "name": "delete",
+      "type": "delete",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 77,
+      "name": "sort_mesh",
+      "type": "sort_mesh",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 78,
+      "name": "resample_mesh",
+      "type": "resample_mesh",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 79,
+      "name": "carve",
+      "type": "carve",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 80,
+      "name": "relax",
+      "type": "relax",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "uv_project",
+      "type": "uv_project",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 82,
+      "name": "color_mesh",
+      "type": "color_mesh",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 83,
+      "name": "point_expression",
+      "type": "point_expression",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 84,
+      "name": "align_mesh",
+      "type": "align_mesh",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 85,
+      "name": "fit_mesh",
+      "type": "fit_mesh",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 86,
+      "name": "limit_mesh",
+      "type": "limit_mesh",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 87,
+      "name": "deform",
+      "type": "deform",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 88,
+      "name": "magnet",
+      "type": "magnet",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 89,
+      "name": "fractal",
+      "type": "fractal",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        568.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 90,
+      "name": "primitive_transform",
+      "type": "primitive_transform",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        568.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 91,
+      "name": "attribute",
+      "type": "attribute",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        568.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 92,
+      "name": "polyreduce",
+      "type": "polyreduce",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        568.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 93,
+      "name": "refine",
+      "type": "refine",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        568.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 94,
+      "name": "dual",
+      "type": "dual",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        568.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 95,
+      "name": "delaunay",
+      "type": "delaunay",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        698.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 96,
+      "name": "fracture",
+      "type": "fracture",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        698.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 97,
+      "name": "cap_holes",
+      "type": "cap_holes",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        698.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 98,
+      "name": "spline_mesh",
+      "type": "spline_mesh",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        698.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 99,
+      "name": "fillet",
+      "type": "fillet",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        698.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 100,
+      "name": "ribbon",
+      "type": "ribbon",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        698.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 101,
+      "name": "annotation4",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        360.0
+      ],
+      "size": [
+        1040.0,
+        570.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Mesh: Combine"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 102,
+      "name": "solid_0_360",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        20.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 103,
+      "name": "merge_mesh",
+      "type": "merge_mesh",
+      "parent": 0,
+      "pos": [
+        190.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 104,
+      "name": "copy",
+      "type": "copy",
+      "parent": 0,
+      "pos": [
+        360.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 105,
+      "name": "skin",
+      "type": "skin",
+      "parent": 0,
+      "pos": [
+        530.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 106,
+      "name": "scatter",
+      "type": "scatter",
+      "parent": 0,
+      "pos": [
+        700.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 107,
+      "name": "connect_near",
+      "type": "connect_near",
+      "parent": 0,
+      "pos": [
+        870.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 108,
+      "name": "bounds",
+      "type": "bounds",
+      "parent": 0,
+      "pos": [
+        20.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 109,
+      "name": "cage_0_360",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        190.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cage"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 110,
+      "name": "lattice",
+      "type": "lattice",
+      "parent": 0,
+      "pos": [
+        360.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        },
+        {
+          "node": 109,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 111,
+      "name": "blend_shapes",
+      "type": "blend_shapes",
+      "parent": 0,
+      "pos": [
+        530.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 112,
+      "name": "stick_0_360",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        700.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "stick"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 113,
+      "name": "bone_deform",
+      "type": "bone_deform",
+      "parent": 0,
+      "pos": [
+        870.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        },
+        {
+          "node": 112,
+          "out": 0
+        },
+        {
+          "node": 112,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 114,
+      "name": "small_0_360",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        20.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "small"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 115,
+      "name": "ray_project",
+      "type": "ray_project",
+      "parent": 0,
+      "pos": [
+        190.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        },
+        {
+          "node": 114,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 116,
+      "name": "attribute_transfer",
+      "type": "attribute_transfer",
+      "parent": 0,
+      "pos": [
+        360.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        },
+        {
+          "node": 114,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 117,
+      "name": "creep",
+      "type": "creep",
+      "parent": 0,
+      "pos": [
+        530.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        },
+        {
+          "node": 114,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 118,
+      "name": "object_merge",
+      "type": "object_merge",
+      "parent": 0,
+      "pos": [
+        700.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "from": "model"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 119,
+      "name": "boolean",
+      "type": "boolean",
+      "parent": 0,
+      "pos": [
+        870.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        },
+        {
+          "node": 114,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 120,
+      "name": "convex_hull",
+      "type": "convex_hull",
+      "parent": 0,
+      "pos": [
+        20.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 121,
+      "name": "bridge",
+      "type": "bridge",
+      "parent": 0,
+      "pos": [
+        190.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 122,
+      "name": "stitch",
+      "type": "stitch",
+      "parent": 0,
+      "pos": [
+        360.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 123,
+      "name": "join_lines",
+      "type": "join_lines",
+      "parent": 0,
+      "pos": [
+        530.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 124,
+      "name": "rails",
+      "type": "rails",
+      "parent": 0,
+      "pos": [
+        700.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        },
+        {
+          "node": 114,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 125,
+      "name": "sprites",
+      "type": "sprites",
+      "parent": 0,
+      "pos": [
+        870.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 126,
+      "name": "annotation5",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        750.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Mesh: Simulate"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 127,
+      "name": "solid_1_750",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 128,
+      "name": "particles",
+      "type": "particles",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 127,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 129,
+      "name": "cloth",
+      "type": "cloth",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 127,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 130,
+      "name": "trail_mesh",
+      "type": "trail_mesh",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 127,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 131,
+      "name": "cache_mesh",
+      "type": "cache_mesh",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        798.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 127,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 132,
+      "name": "annotation6",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        880.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Mesh: Convert & Files"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 133,
+      "name": "solid_2_880",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 134,
+      "name": "convert",
+      "type": "convert",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 133,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 135,
+      "name": "waves_2_880",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 136,
+      "name": "signal_to_mesh",
+      "type": "signal_to_mesh",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 135,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 137,
+      "name": "spiral_2_880",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "spiral"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 138,
+      "name": "data_to_mesh",
+      "type": "data_to_mesh",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 137,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 139,
+      "name": "picture_2_880",
+      "type": "select_image",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 140,
+      "name": "image_to_mesh",
+      "type": "image_to_mesh",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 139,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 141,
+      "name": "script_mesh",
+      "type": "script_mesh",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 133,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Return points and polygons. Points are (x, y, z) or (x, y, z, r, g, b).\n# A third list, if given, holds open lines.\ndef mesh(points):\n    pts = []\n    polys = []\n    for i in range(12):\n        a = i / 12 * 6.28318\n        pts.append((math.cos(a), math.sin(a), 0.3 * math.sin(a * 3 + absTime.seconds)))\n    polys.append(list(range(12)))\n    return pts, polys\n"
+    },
+    {
+      "id": 142,
+      "name": "mesh_file_in",
+      "type": "mesh_file_in",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "shapes.obj"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 143,
+      "name": "mesh_file_out",
+      "type": "mesh_file_out",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 133,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 144,
+      "name": "trace",
+      "type": "trace",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 139,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 145,
+      "name": "annotation7",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        980.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Mesh: Convert"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 146,
+      "name": "dots_0_980",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        20.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 147,
+      "name": "points_to_mesh",
+      "type": "points_to_mesh",
+      "parent": 0,
+      "pos": [
+        190.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 146,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 148,
+      "name": "annotation8",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        980.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Mesh: File"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 149,
+      "name": "gltf_mesh",
+      "type": "gltf_mesh",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        1028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "shapes.glb"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

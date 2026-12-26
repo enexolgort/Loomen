@@ -1,0 +1,2277 @@
+{
+  "format": 1,
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "clouds",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.15
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "slope",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "picture",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        },
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "shapes",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "waves",
+      "type": "lfo",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chans": 3.0,
+        "freq": 0.5,
+        "spread": 0.33
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "steps",
+      "type": "noise_signal",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "solid",
+      "type": "torus",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 32.0,
+        "rows": 16.0,
+        "thick": 0.4
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "small",
+      "type": "box",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "dots",
+      "type": "sphere_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 4000.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "few",
+      "type": "grid_points",
+      "parent": 0,
+      "pos": [
+        -780.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 12.0,
+        "rows": 12.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "cells",
+      "type": "table",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "name,value,colour\ncircle,1,red\nsquare,4,green\nstar,5,blue\n"
+    },
+    {
+      "id": 12,
+      "name": "words",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "Wire it. Watch it. Change it."
+    },
+    {
+      "id": 13,
+      "name": "paint",
+      "type": "phong",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.97,
+        "colorg": 0.64,
+        "colorr": 0.48
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "tone",
+      "type": "audio_osc",
+      "parent": 0,
+      "pos": [
+        -1140.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "light1",
+      "type": "light",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "model",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "ring",
+      "type": "torus",
+      "parent": 17,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "scene",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "geometry": "model"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "controls",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        -240.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "amount",
+      "type": "slider",
+      "parent": 20,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "value": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "film",
+      "type": "movie_in",
+      "parent": 0,
+      "pos": [
+        -1500.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "picture.png"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "json",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "{\"name\": \"circle\", \"size\": 3, \"colours\": [\"red\", \"blue\"]}"
+    },
+    {
+      "id": 24,
+      "name": "xml",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        -600.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "<shapes><shape name=\"circle\" size=\"3\"/><shape name=\"square\" size=\"5\"/></shapes>"
+    },
+    {
+      "id": 25,
+      "name": "spiral",
+      "type": "file_in",
+      "parent": 0,
+      "pos": [
+        -420.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "spiral.csv"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "blobs",
+      "type": "blob_track",
+      "parent": 0,
+      "pos": [
+        -1320.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "stick",
+      "type": "line",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "sheet",
+      "type": "grid",
+      "parent": 0,
+      "pos": [
+        -960.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "annotation1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Data: Utility"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "cells_0_0",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        20.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "null_data",
+      "type": "null_data",
+      "parent": 0,
+      "pos": [
+        190.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "switch_data",
+      "type": "switch_data",
+      "parent": 0,
+      "pos": [
+        360.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "select_data",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        530.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "in_data",
+      "type": "in_data",
+      "parent": 0,
+      "pos": [
+        700.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "out_data",
+      "type": "out_data",
+      "parent": 0,
+      "pos": [
+        870.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "annotation2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Data: Create"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "table",
+      "type": "table",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "name\tvalue\nfirst\t1\nsecond\t2\n"
+    },
+    {
+      "id": 38,
+      "name": "text",
+      "type": "text",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "template_text",
+      "type": "template_text",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "frame {timeline.frame:.0f}"
+    },
+    {
+      "id": 40,
+      "name": "clock",
+      "type": "clock",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "indices",
+      "type": "indices",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "annotation3",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        440.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Data: Edit"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "cells_2_0",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "merge_data",
+      "type": "merge_data",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "transpose",
+      "type": "transpose",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "insert",
+      "type": "insert",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "reorder_data",
+      "type": "reorder_data",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "sort_data",
+      "type": "sort_data",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "filter_data",
+      "type": "filter_data",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 50,
+      "name": "substitute",
+      "type": "substitute",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "convert_data",
+      "type": "convert_data",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "evaluate",
+      "type": "evaluate",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "json_2_0",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "json"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "json_to_data",
+      "type": "json_to_data",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 53,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "fifo",
+      "type": "fifo",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "words_2_0",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "words"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 57,
+      "name": "lookup_data",
+      "type": "lookup_data",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        },
+        {
+          "node": 56,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 58,
+      "name": "xml_2_0",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "xml"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 59,
+      "name": "xml_to_data",
+      "type": "xml_to_data",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 60,
+      "name": "ini_to_data",
+      "type": "ini_to_data",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        308.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 61,
+      "name": "annotation4",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        230.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Data: Files"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 62,
+      "name": "file_in",
+      "type": "file_in",
+      "parent": 0,
+      "pos": [
+        20.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "spiral.csv"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 63,
+      "name": "cells_0_230",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        190.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 64,
+      "name": "file_out",
+      "type": "file_out",
+      "parent": 0,
+      "pos": [
+        360.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 63,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 65,
+      "name": "folder",
+      "type": "folder",
+      "parent": 0,
+      "pos": [
+        530.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "media_info",
+      "type": "media_info",
+      "parent": 0,
+      "pos": [
+        700.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "picture.png"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
+      "name": "annotation5",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        230.0
+      ],
+      "size": [
+        1040.0,
+        440.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Data: Network"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 68,
+      "name": "web",
+      "type": "web",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 69,
+      "name": "udp_in",
+      "type": "udp_in",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Optional: runs for every message received.\n\ndef received(text, address):\n    pass\n"
+    },
+    {
+      "id": 70,
+      "name": "cells_1_230",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 71,
+      "name": "udp_out",
+      "type": "udp_out",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 72,
+      "name": "tcp_server",
+      "type": "tcp_server",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text, client):\n    pass\n\ndef connected(client, address):\n    pass\n\ndef disconnected(client):\n    pass\n"
+    },
+    {
+      "id": 73,
+      "name": "tcp_client",
+      "type": "tcp_client",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text, client):\n    pass\n\ndef connected(client, address):\n    pass\n\ndef disconnected(client):\n    pass\n"
+    },
+    {
+      "id": 74,
+      "name": "websocket_server",
+      "type": "websocket_server",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text, client):\n    pass\n\ndef connected(client, address):\n    pass\n\ndef disconnected(client):\n    pass\n"
+    },
+    {
+      "id": 75,
+      "name": "websocket_client",
+      "type": "websocket_client",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text, client):\n    pass\n\ndef connected(client, address):\n    pass\n\ndef disconnected(client):\n    pass\n"
+    },
+    {
+      "id": 76,
+      "name": "web_server",
+      "type": "web_server",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Answers web browsers. Return text for a page, a list or dictionary for JSON,\n# or (status, type, text), for example (404, 'text/plain', 'nothing here').\n# query is a dictionary: /size?x=2 gives {'x': '2'}. All its values are text.\n\ndef request(method, path, query, body):\n    if path == '/':\n        return '<h1>Hello from PetDesigner</h1>'\n    return None\n"
+    },
+    {
+      "id": 77,
+      "name": "mqtt",
+      "type": "mqtt",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Optional: runs for every message received.\n\ndef received(topic, text):\n    pass\n"
+    },
+    {
+      "id": 78,
+      "name": "osc_in_data",
+      "type": "osc_in_data",
+      "parent": 0,
+      "pos": [
+        1810.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Optional: runs for every message received.\n\ndef received(address, values, sender):\n    pass\n"
+    },
+    {
+      "id": 79,
+      "name": "osc_out_data",
+      "type": "osc_out_data",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        408.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 80,
+      "name": "tuio_in",
+      "type": "tuio_in",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "serial",
+      "type": "serial",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text):\n    pass\n"
+    },
+    {
+      "id": 82,
+      "name": "annotation6",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        460.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Data: Information"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 83,
+      "name": "waves_0_460",
+      "type": "select_signal",
+      "parent": 0,
+      "pos": [
+        20.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 84,
+      "name": "signal_to_data",
+      "type": "signal_to_data",
+      "parent": 0,
+      "pos": [
+        190.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 83,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 85,
+      "name": "solid_0_460",
+      "type": "select_mesh",
+      "parent": 0,
+      "pos": [
+        360.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "solid"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 86,
+      "name": "mesh_to_data",
+      "type": "mesh_to_data",
+      "parent": 0,
+      "pos": [
+        530.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 85,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 87,
+      "name": "info_data",
+      "type": "info_data",
+      "parent": 0,
+      "pos": [
+        700.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 88,
+      "name": "operators",
+      "type": "operators",
+      "parent": 0,
+      "pos": [
+        870.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 89,
+      "name": "log_data",
+      "type": "log_data",
+      "parent": 0,
+      "pos": [
+        20.0,
+        638.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 90,
+      "name": "storage_data",
+      "type": "storage_data",
+      "parent": 0,
+      "pos": [
+        190.0,
+        638.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 91,
+      "name": "parameters",
+      "type": "parameters",
+      "parent": 0,
+      "pos": [
+        360.0,
+        638.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 92,
+      "name": "performance",
+      "type": "performance",
+      "parent": 0,
+      "pos": [
+        530.0,
+        638.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 93,
+      "name": "devices",
+      "type": "devices",
+      "parent": 0,
+      "pos": [
+        700.0,
+        638.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 94,
+      "name": "annotation7",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2220.0,
+        490.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Data: Scripts"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 95,
+      "name": "cells_2_490",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 96,
+      "name": "script_data",
+      "type": "script_data",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 95,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Builds a table or text. Return a list of rows, a dictionary, or a string.\n# inputs is the list of connected operators.\n\ndef cook(inputs):\n    rows = [['n', 'square']]\n    for i in range(5):\n        rows.append([i, i * i])\n    return rows\n"
+    },
+    {
+      "id": 97,
+      "name": "on_frame",
+      "type": "on_frame",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Runs along with the timeline. Delete the functions you do not need.\n\ndef start():\n    # the timeline began or looped\n    pass\n\ndef frame(n):\n    # every frame\n    # op('circle1').par.radx = 0.2 + 0.1 * sin(n * 0.05)\n    pass\n\ndef beat(n):\n    # every beat, following the tempo of the timeline\n    pass\n"
+    },
+    {
+      "id": 98,
+      "name": "on_signal",
+      "type": "on_signal",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "signal": "waves"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Reacts to channels of the watched signal.\n\ndef changed(channel, value, prev):\n    pass\n\ndef turned_on(channel):\n    # the value rose above the threshold\n    print(channel, 'on')\n\ndef turned_off(channel):\n    print(channel, 'off')\n\ndef while_on(channel, value):\n    # every frame while above the threshold\n    pass\n"
+    },
+    {
+      "id": 99,
+      "name": "on_data",
+      "type": "on_data",
+      "parent": 0,
+      "pos": [
+        2920.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "data": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Runs when the watched data changes.\n\ndef changed(data):\n    # data[0, 1] is a cell, data.numRows the row count, data.text everything\n    print(data.name, 'changed')\n"
+    },
+    {
+      "id": 100,
+      "name": "on_parameter",
+      "type": "on_parameter",
+      "parent": 0,
+      "pos": [
+        3090.0,
+        538.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Runs when a parameter of the watched operator changes.\n\ndef changed(par, prev):\n    print(par.name, prev, '->', par.eval())\n"
+    },
+    {
+      "id": 101,
+      "name": "on_panel",
+      "type": "on_panel",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "panels": "controls/amount"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Reacts to buttons, sliders and pads.\n\ndef pressed(panel):\n    print(panel.name, 'pressed')\n\ndef released(panel):\n    pass\n\ndef changed(panel, u, v):\n    # a slider or pad moved; u and v run from 0 to 1\n    pass\n"
+    },
+    {
+      "id": 102,
+      "name": "midi_events",
+      "type": "midi_events",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Optional: runs for every MIDI message.\n# kind is note_on, note_off, control, program, bend, pressure or key_pressure.\n\ndef received(kind, channel, number, value):\n    pass\n"
+    },
+    {
+      "id": 103,
+      "name": "keyboard_events",
+      "type": "keyboard_events",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Runs when keys go down and up.\n\ndef pressed(key):\n    print(key, 'down')\n\ndef released(key):\n    pass\n"
+    },
+    {
+      "id": 104,
+      "name": "on_operator",
+      "type": "on_operator",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        668.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "# Reacts to changes in the network.\n\ndef created(node):\n    print(node.name, 'was created')\n\ndef removed(name):\n    pass\n\ndef renamed(node, old):\n    pass\n\ndef rewired(node):\n    pass\n\ndef failed(node, message):\n    print(node.path, message)\n\ndef recovered(node):\n    pass\n"
+    },
+    {
+      "id": 105,
+      "name": "annotation8",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        720.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Data: Convert"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 106,
+      "name": "blobs_data",
+      "type": "blobs_data",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "blobs": "blobs"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 107,
+      "name": "dots_1_720",
+      "type": "select_points",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 108,
+      "name": "points_to_data",
+      "type": "points_to_data",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        768.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 107,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 109,
+      "name": "annotation9",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        820.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Data: File"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 110,
+      "name": "gltf_data",
+      "type": "gltf_data",
+      "parent": 0,
+      "pos": [
+        20.0,
+        868.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "shapes.glb"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

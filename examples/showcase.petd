@@ -204,6 +204,9 @@
         130.0,
         90.0
       ],
+      "values": {
+        "gain": 0.0
+      },
       "inputs": [
         {
           "node": 8,
@@ -1073,8 +1076,8 @@
       "type": "grain",
       "parent": 0,
       "pos": [
-        2420.0,
-        240.0
+        2584.1597,
+        265.8435
       ],
       "size": [
         130.0,
@@ -1086,12 +1089,62 @@
       },
       "inputs": [
         {
-          "node": 43,
+          "node": 45,
           "out": 0
         }
       ],
       "bypass": false,
       "display": true,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "shader1",
+      "type": "shader",
+      "parent": 0,
+      "pos": [
+        2425.7585,
+        257.85025
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 46,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "fn image(uv: vec2f) -> vec4f {\n    let q = (uv - 0.5) * vec2f(aspect(), 1.0);\n    let dist = length(q);\n\n    // Radial distortion direction\n    let dir = q / max(dist, 0.0001);\n\n    // Adjustable chromatic separation\n    let strength = 0.035 + p.value0 * 0.08;\n    let falloff = pow(dist / 0.75, 2.0);\n\n    let offset = dir * strength * falloff;\n\n    // Sample RGB channels independently\n    let red = unpre(t0(uv + offset)).r;\n    let green = unpre(t0(uv)).g;\n    let blue = unpre(t0(uv - offset)).b;\n\n    // Preserve original alpha\n    let original = unpre(t0(uv));\n\n    return pre(vec4f(red, green, blue, original.a));\n}"
+    },
+    {
+      "id": 46,
+      "name": "edge1",
+      "type": "edge",
+      "parent": 0,
+      "pos": [
+        2390.0,
+        410.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "over": 0.05
+      },
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
       "viewer": true
     }
   ]
