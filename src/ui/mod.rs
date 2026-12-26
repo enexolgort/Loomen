@@ -1,4 +1,5 @@
 //! The editor: application state, panels and shortcuts.
+pub mod curves;
 pub mod gesture;
 pub mod network;
 pub mod params;
@@ -19,6 +20,8 @@ pub const EXAMPLES: &[(&str, &str)] = &[
     ("3D scene", include_str!("../../examples/scene.py")),
     ("Control panel", include_str!("../../examples/control_panel.py")),
     ("Shader playground", include_str!("../../examples/shader_playground.py")),
+    ("Keyframes", include_str!("../../examples/keyframes.py")),
+    ("Showcase", include_str!("../../examples/showcase.py")),
 ];
 #[derive(Clone)] pub enum Pending { New, Open(PathBuf), Example(usize), Quit }
 pub struct Creator { pub at: [f32; 2], pub screen: Pos2, pub search: String, pub family: Option<Family>, pub from: Option<(NodeId, usize)>, pub fresh: bool }
@@ -33,16 +36,16 @@ pub struct App {
     undo: Vec<String>, redo: Vec<String>, last: String, saved: String, pub dirty: bool, path: Option<PathBuf>,
     pub creator: Option<Creator>, pub wire: Option<(NodeId, usize, bool)>, pub boxsel: Option<Pos2>, pub text_node: Option<NodeId>, pub viewer: Option<NodeId>,
     console: bool, input: String, history: Vec<String>, hist: usize, perf: bool, perform: bool, help: bool, status: (String, f64), pending: Option<Pending>, clip: String, pub page: String,
-    pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, autosave: f64, pub close: bool, touchpad: bool, pub pinch: Option<gesture::Pinch>, zoomed: f32,
+    pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, autosave: f64, pub close: bool, touchpad: bool, pub pinch: Option<gesture::Pinch>, zoomed: f32, curves: curves::Curves,
 }
 
-const KEYS: &str = "Tab or double-click   add an operator\nDrag from a connector   wire operators\nClick a wire   remove it\nTwo-finger swipe   pan (trackpad)\nPinch, or Ctrl + swipe   zoom (trackpad)\nMouse wheel   zoom\nHold Space and move, middle drag, arrows   pan\n+ and -   zoom\nF   frame selection / all\nEnter   go inside a component\nU or Backspace   go up\nDelete   delete\nCtrl C / V / D   copy, paste, duplicate\nCtrl G   collapse into a component\nCtrl Z / Shift Z   undo, redo\nE   edit text or shader\nP   open in the viewer\nB   bypass      R   display\nCtrl Space   play / pause\nF1   full-screen output\nF2   rename      F4   console";
+const KEYS: &str = "Tab or double-click   add an operator\nDrag from a connector   wire operators\nClick a wire   remove it\nTwo-finger swipe   pan (trackpad)\nPinch, or Ctrl + swipe   zoom (trackpad)\nMouse wheel   zoom\nHold Space and move, middle drag, arrows   pan\n+ and -   zoom\nF   frame selection / all\nEnter   go inside a component\nU or Backspace   go up\nDelete   delete\nCtrl C / V / D   copy, paste, duplicate\nCtrl G   collapse into a component\nCtrl Z / Shift Z   undo, redo\nE   edit text, shader or curves\nP   open in the viewer\nB   bypass      R   display\nCtrl Space   play / pause\nF1   full-screen output\nF2   rename      F4   console";
 
 impl App {
     pub fn new(e: Engine, rend: Rend, adapter: String, software: bool) -> App {
         let last = e.g.save();
         App { e, rend, adapter, software, cur: ROOT, sel: vec![], views: HashMap::new(), want_frame: true, theme: Theme::load_active(), applied: None, editor: Default::default(), back: Backdrop { tex: None, screen: Rect::ZERO }, blur: None, texs: HashMap::new(), previews: HashMap::new(), orbits: HashMap::new(),
-            undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), autosave: 0.0, close: false, touchpad: false, pinch: None, zoomed: 1.0 }
+            undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), autosave: 0.0, close: false, touchpad: false, pinch: None, zoomed: 1.0, curves: Default::default() }
     }
     pub fn toast(&mut self, m: impl Into<String>) { self.status = (m.into(), self.e.abs_time); }
     /// egui handle for a GPU image; `key` names the slot so handles are reused between frames.
@@ -56,7 +59,7 @@ impl App {
     }
 
     // ----- document -----
-    fn reset(&mut self) { self.cur = ROOT; self.sel.clear(); self.views.clear(); self.want_frame = true; self.undo.clear(); self.redo.clear(); self.viewer = None; self.text_node = None; self.previews.clear(); self.orbits.clear(); self.creator = None; self.last = self.e.g.save(); self.saved = self.last.clone(); }
+    fn reset(&mut self) { self.cur = ROOT; self.sel.clear(); self.views.clear(); self.want_frame = true; self.undo.clear(); self.redo.clear(); self.viewer = None; self.text_node = None; self.curves = Default::default(); self.previews.clear(); self.orbits.clear(); self.creator = None; self.last = self.e.g.save(); self.saved = self.last.clone(); }
     pub fn example(&mut self, i: usize) {
         self.e.replace_graph(Graph::new()); self.path = None;
         if let Err(x) = self.e.run(ROOT, EXAMPLES[i].1) { self.e.say(Level::Error, format!("example: {x}")); self.toast(x); }
@@ -76,6 +79,8 @@ impl App {
             Err(x) => { self.toast(format!("could not save: {x}")); false }
         }
     }
+    /// Open the text or curve editor of the operator at `path`.
+    pub fn edit(&mut self, path: Option<&str>) { if let Some(p) = path { self.text_node = self.e.g.resolve(ROOT, p).filter(|i| self.text_target(*i)); if self.text_node.is_none() { eprintln!("nothing to edit at '{p}'"); } } }
     fn unsaved(&self) -> bool { self.last != self.saved }
     pub fn ask(&mut self, p: Pending) { if self.unsaved() { self.pending = Some(p); } else { self.go(p); } }
     fn go(&mut self, p: Pending) { match p { Pending::New => { self.e.replace_graph(Graph::new()); self.path = None; self.reset(); } Pending::Open(f) => self.open(f), Pending::Example(i) => self.example(i), Pending::Quit => { self.saved = self.last.clone(); self.close = true; } } }
@@ -172,6 +177,7 @@ impl App {
         if k(Key::F4, none) { self.console = !self.console; } if k(Key::Space, ctrl) { self.e.playing = !self.e.playing; }
         if typing || self.creator.is_some() { return; }
         if k(Key::Z, cs) || k(Key::Y, ctrl) { self.travel(false); } if k(Key::Z, ctrl) { self.travel(true); }
+        if ctx.memory(|m| m.has_focus(curves::canvas_id())) { return; } // the curve editor has the keyboard
         if k(Key::Delete, none) || k(Key::X, none) { self.delete_sel(); }
         if k(Key::A, ctrl) { self.sel = self.e.g.nodes[&self.cur].children.clone(); }
         if k(Key::D, ctrl) && !self.sel.is_empty() { let d = self.e.g.copy(&self.sel); self.paste(&d); }
@@ -259,7 +265,8 @@ impl App {
             let mut open = true; let n = &self.e.g.nodes[&id]; let title = format!("{}  ·  {}", n.name, n.ty.label);
             self.window("Text").id(Id::new("texted")).title_bar(false).default_size([620.0, 460.0]).resizable(true).show(ctx, |ui| {
                 self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius);
-                ui.horizontal(|ui| { ui.strong(title); ui.with_layout(Layout::right_to_left(Align::Center), |ui| { if ui.button("Close").clicked() { open = false; } let n = &self.e.g.nodes[&id]; if !n.ty.text.is_empty() && ui.button("Template").on_hover_text("Replace with the starter template").clicked() { let t = n.ty.text.to_string(); let n = self.e.g.nodes.get_mut(&id).unwrap(); n.text = t; n.touched += 1; self.dirty = true; } }); });
+                ui.horizontal(|ui| { ui.strong(title); ui.with_layout(Layout::right_to_left(Align::Center), |ui| { if ui.button("Close").clicked() { open = false; } if self.has_curves(id) { let l = if self.curves.text { "Curves" } else { "Text" }; if ui.button(l).clicked() { self.curves.text = !self.curves.text; } } let n = &self.e.g.nodes[&id]; if !n.ty.text.is_empty() && ui.button("Template").on_hover_text("Replace with the starter template").clicked() { let t = n.ty.text.to_string(); let n = self.e.g.nodes.get_mut(&id).unwrap(); n.text = t; n.touched += 1; self.dirty = true; } }); });
+                if self.has_curves(id) && !self.curves.text { self.curve_editor(ui, id); return; }
                 let err = self.e.error(id).map(String::from); let h = ui.available_height() - if err.is_some() { 96.0 } else { 6.0 };
                 ScrollArea::both().max_height(h).auto_shrink(false).show(ui, |ui| { let n = self.e.g.nodes.get_mut(&id).unwrap(); if ui.add(TextEdit::multiline(&mut n.text).code_editor().desired_width(f32::INFINITY).desired_rows(24)).changed() { n.touched += 1; self.dirty = true; } });
                 if let Some(x) = err { ScrollArea::vertical().id_salt("err").max_height(86.0).show(ui, |ui| ui.label(RichText::new(x).monospace().size(12.0).color(self.theme.error.c()))); }

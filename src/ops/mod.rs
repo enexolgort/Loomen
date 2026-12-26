@@ -8,6 +8,11 @@ pub mod signal;
 pub mod mesh;
 pub mod data;
 pub mod comp;
+pub mod image_more;
+pub mod signal_more;
+pub mod device_more;
+pub mod mesh_more;
+pub mod points;
 
 pub type Res = Result<Out, String>;
 pub type CookFn = fn(&mut Cx) -> Res;
@@ -28,7 +33,8 @@ impl std::fmt::Debug for OpDef { fn fmt(&self, f: &mut std::fmt::Formatter) -> s
 
 pub fn all() -> &'static [OpDef] {
     static R: OnceLock<Vec<OpDef>> = OnceLock::new();
-    R.get_or_init(|| { let mut v = vec![]; comp::register(&mut v); image::register(&mut v); signal::register(&mut v); mesh::register(&mut v); data::register(&mut v); v })
+    R.get_or_init(|| { let mut v = vec![]; comp::register(&mut v); image::register(&mut v); signal::register(&mut v); mesh::register(&mut v); data::register(&mut v);
+        image_more::register(&mut v); signal_more::register(&mut v); device_more::register(&mut v); mesh_more::register(&mut v); points::register(&mut v); v })
 }
 pub fn find(ty: &str) -> Option<&'static OpDef> {
     static M: OnceLock<std::collections::HashMap<&'static str, usize>> = OnceLock::new();

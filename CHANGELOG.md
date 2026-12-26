@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-26
+
+### Added
+- Curve editor for Keyframe operators: draw, drag, box-select and shape keys, with a playhead you can scrub (press E)
+- Showcase demo with 41 operators, and a Keyframes example
+- --edit opens an operator's editor at start, --save writes a project or example to a file
+
+### Changed
+- The parameter pane hides when nothing is selected
+- Keyframe channels keep their order when keys move
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

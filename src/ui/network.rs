@@ -100,7 +100,7 @@ impl App {
     fn node_menu(&mut self, ui: &mut Ui, id: NodeId) {
         if !self.sel.contains(&id) { self.sel = vec![id]; }
         if self.e.g.nodes[&id].is_comp() && ui.button("Go inside").clicked() { self.enter(id); return; }
-        if ui.button("Open viewer").clicked() { self.viewer = Some(id); } if self.text_target(id) && ui.button("Edit text").clicked() { self.text_node = Some(id); }
+        if ui.button("Open viewer").clicked() { self.viewer = Some(id); } if self.text_target(id) && ui.button(if self.has_curves(id) { "Edit curves" } else { "Edit text" }).clicked() { self.text_node = Some(id); }
         if ui.button("Rename").clicked() { self.rename = Some((id, self.e.g.nodes[&id].name.clone())); } if ui.button("Copy path").clicked() { let p = self.e.g.path(id); ui.ctx().copy_text(p); }
         if ui.button("Collapse into component").clicked() { let s = self.sel.clone(); match self.e.g.collapse(&s) { Ok(c) => { self.sel = vec![c]; self.dirty = true; } Err(x) => self.toast(x) } }
         ui.menu_button("Comment", |ui| if ui.text_edit_singleline(&mut self.e.g.nodes.get_mut(&id).unwrap().comment).changed() { self.dirty = true; });

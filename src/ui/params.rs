@@ -2,6 +2,7 @@
 use super::*;
 impl App {
     pub fn param_panel(&mut self, ui: &mut Ui) {
+        if self.sel.is_empty() { return; } // nothing to show: give the space to the network
         Panel::right("params").default_size(330.0).min_size(260.0).max_size(620.0).resizable(true).frame(Frame::NONE.inner_margin(Margin::symmetric(16, 12))).show_separator_line(false).show(ui, |ui| {
             self.glass(ui, ui.max_rect().expand2(vec2(9.0, 7.0)), self.theme.radius);
             // Contents live in a fixed child: a wide row must never push the panel wider.
@@ -21,7 +22,7 @@ impl App {
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
                     ui.menu_button("+ Parameter", |ui| { let k = Id::new("newpar"); let mut t: String = ui.data(|d| d.get_temp(k)).unwrap_or_else(|| "speed".into()); ui.text_edit_singleline(&mut t); for kind in ["float", "int", "toggle", "text", "file", "op", "pulse"] { if ui.button(kind).clicked() { let c = Graph::clean_name(&t); match self.e.g.nodes.get_mut(&id).unwrap().add_custom(&c, kind) { Ok(_) => { self.page = "Custom".into(); self.dirty = true; } Err(x) => self.toast(x) } } } ui.data_mut(|d| d.insert_temp(k, t)); });
-                    if self.text_target(id) && ui.button("Edit text").clicked() { self.text_node = Some(id); } if ui.button("View").clicked() { self.viewer = Some(id); }
+                    if self.text_target(id) && ui.button(if self.has_curves(id) { "Edit curves" } else { "Edit text" }).clicked() { self.text_node = Some(id); } if ui.button("View").clicked() { self.viewer = Some(id); }
                 });
                 let info = self.info(id); if !info.is_empty() { ui.add_space(4.0); ui.label(RichText::new(info).monospace().size(11.0).color(self.theme.text_dim.c())); }
                 self.channels(ui, id);

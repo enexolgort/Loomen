@@ -298,7 +298,8 @@ fn timeline(cx: &mut Cx) -> Res { let e = &cx.e; let t = &e.g.timeline; let b = 
 /// Lines of `channel,seconds,value,interp`; malformed lines and `#` comments are skipped.
 pub fn parse_keys(s: &str) -> Vec<Key> {
     let mut k: Vec<Key> = s.lines().filter(|l| !l.trim_start().starts_with('#')).filter_map(|l| { let p: Vec<&str> = l.split(',').map(|x| x.trim()).collect(); if p.len() < 3 || p[0].is_empty() { return None; } let f = |x: &str| x.parse::<f32>().ok().filter(|f| f.is_finite()); Some(Key { channel: p[0].into(), t: f(p[1])?, v: f(p[2])?, interp: p.get(3).copied().filter(|i| matches!(*i, "hold" | "linear" | "smooth")).unwrap_or("smooth").into() }) }).collect();
-    k.sort_by(|a, b| a.t.total_cmp(&b.t)); k
+    // By channel in the order they first appear, then by time, so moving a key never reorders the channels.
+    let n = key_channels(&k); k.sort_by(|a, b| { let at = |k: &Key| n.iter().position(|n| *n == k.channel); at(a).cmp(&at(b)).then(a.t.total_cmp(&b.t)) }); k
 }
 pub fn write_keys(k: &[Key]) -> String { let names = key_channels(k); let mut o = String::from("# channel,seconds,value,interp\n"); for n in names { let mut c: Vec<&Key> = k.iter().filter(|k| k.channel == n).collect(); c.sort_by(|a, b| a.t.total_cmp(&b.t)); for k in c { o += &format!("{},{},{},{}\n", k.channel.replace([',', '\n'], "_"), k.t, k.v, k.interp); } } o }
 /// Channel names in order of first appearance.
@@ -313,10 +314,18 @@ pub fn eval_keys(k: &[Key], channel: &str, t: f32) -> f32 {
         let m = |i: usize| { if i == 0 || i + 1 >= c.len() { return 0.0; } let (p, q, r) = (c[i - 1], c[i], c[i + 1]); let (s0, s1) = ((q.v - p.v) / (q.t - p.t).max(1e-6), (r.v - q.v) / (r.t - q.t).max(1e-6)); if s0 * s1 <= 0.0 { 0.0 } else { 2.0 * s0 * s1 / (s0 + s1) } };
         let (u2, u3) = (u * u, u * u * u); (2.0 * u3 - 3.0 * u2 + 1.0) * a.v + (u3 - 2.0 * u2 + u) * d * m(i) + (3.0 * u2 - 2.0 * u3) * b.v + (u3 - u2) * d * m(i + 1) } }
 }
+/// Time a keyframe operator is reading, after its clock, speed and end behaviour.
+pub fn keyframe_time(e: &mut Engine, id: crate::graph::NodeId, k: &[Key]) -> Option<f32> {
+    let t = match e.pstr(id, "clock").as_str() { "absolute" => e.abs_time as f32, "position" => e.pnum(id, "position") as f32, "input" => return None, _ => e.seconds() as f32 } * e.pnum(id, "speed") as f32;
+    Some(wrap_time(t, k, &e.pstr(id, "extend")))
+}
+fn wrap_time(t: f32, k: &[Key], extend: &str) -> f32 {
+    let end = k.iter().map(|k| k.t).fold(0.0, f32::max);
+    match extend { "loop" if end > 0.0 => t.rem_euclid(end), "mirror" if end > 0.0 => { let m = t.rem_euclid(end * 2.0); if m > end { end * 2.0 - m } else { m } } _ => t }
+}
 fn keyframe(cx: &mut Cx) -> Res {
-    let k = parse_keys(&cx.node().text); if k.is_empty() { return Err("no keys; add lines like: chan1,0,0,smooth".into()); }
-    let mut t = match cx.m("clock") { "absolute" => cx.e.abs_time as f32, "position" => cx.f("position"), "input" => cx.sig(0).map_or(0.0, |s| s.last(0)), _ => cx.e.seconds() as f32 } * cx.f("speed");
-    let end = k.iter().map(|k| k.t).fold(0.0, f32::max); match cx.m("extend") { "loop" if end > 0.0 => t = t.rem_euclid(end), "mirror" if end > 0.0 => { let m = t.rem_euclid(end * 2.0); t = if m > end { end * 2.0 - m } else { m }; } _ => {} }
+    let k = parse_keys(&cx.node().text); if k.is_empty() { return Err("no keys yet: press E to open the curve editor".into()); }
+    let id = cx.id; let t = match keyframe_time(cx.e, id, &k) { Some(t) => t, None => { let t = cx.sig(0).map_or(0.0, |s| s.last(0)) * cx.f("speed"); wrap_time(t, &k, cx.m("extend")) } };
     ok(Signal::single(fps(cx.e), key_channels(&k).into_iter().map(|n| { let v = eval_keys(&k, &n, t); (n, v) })))
 }
 

@@ -6,7 +6,7 @@ The workflow is inspired by tools like TouchDesigner. PetDesigner is an independ
 
 ## Status
 
-Early (0.1), but usable: 238 operators in six families.
+Early (0.2), but usable: 238 operators in six families.
 
 | Family | What it carries |
 |---|---|
@@ -20,7 +20,6 @@ Early (0.1), but usable: 238 operators in six families.
 Known gaps:
 
 - Not tried on real hardware yet: webcam, microphone, MIDI devices, sound output.
-- Keyframes are edited as text; there is no curve editor.
 - No NDI, Spout, Kinect, DMX, VST or multi-machine support, and no GPU particles.
 - The script language is not full Python and can't load Python packages.
 
@@ -39,6 +38,7 @@ Elsewhere you need Rust 1.95 or newer, `pkg-config`, the ALSA development files,
 petdesigner project.petd              # open a project
 petdesigner --gpu low                 # integrated GPU (or high, or part of a name)
 petdesigner --list                    # every operator with a description
+petdesigner examples/showcase.petd                          # a 41-node demo
 petdesigner show.petd --render final out.png --frames 120   # render without a window
 ```
 
@@ -53,7 +53,7 @@ The GPU in use is shown at the top right, in red if it is a software renderer.
 | Zoom | Pinch, Ctrl + swipe, mouse wheel, or + and - |
 | Show everything | F |
 | Wire | Drag from one connector to another; click a wire to remove it |
-| Edit a script or shader | E |
+| Edit a script, shader or animation curves | E |
 | Go into or out of a component | Enter / U |
 | Full-screen output | F1 |
 
