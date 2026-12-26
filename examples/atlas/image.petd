@@ -3349,8 +3349,8 @@
     },
     {
       "id": 154,
-      "name": "remove_background",
-      "type": "remove_background",
+      "name": "optical_flow",
+      "type": "optical_flow",
       "parent": 0,
       "pos": [
         1130.0,
@@ -3372,8 +3372,8 @@
     },
     {
       "id": 155,
-      "name": "optical_flow",
-      "type": "optical_flow",
+      "name": "blob_track",
+      "type": "blob_track",
       "parent": 0,
       "pos": [
         1300.0,
@@ -3395,8 +3395,8 @@
     },
     {
       "id": 156,
-      "name": "blob_track",
-      "type": "blob_track",
+      "name": "remove_background",
+      "type": "remove_background",
       "parent": 0,
       "pos": [
         1470.0,
@@ -3418,6 +3418,29 @@
     },
     {
       "id": 157,
+      "name": "person_cutout",
+      "type": "person_cutout",
+      "parent": 0,
+      "pos": [
+        1640.0,
+        1158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 148,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 158,
       "name": "annotation8",
       "type": "annotation",
       "parent": 0,
@@ -3438,7 +3461,7 @@
       "viewer": true
     },
     {
-      "id": 158,
+      "id": 159,
       "name": "dots_2_1110",
       "type": "select_points",
       "parent": 0,
@@ -3458,7 +3481,7 @@
       "viewer": true
     },
     {
-      "id": 159,
+      "id": 160,
       "name": "points_to_image",
       "type": "points_to_image",
       "parent": 0,
@@ -3472,7 +3495,7 @@
       ],
       "inputs": [
         {
-          "node": 158,
+          "node": 159,
           "out": 0
         }
       ],
@@ -3481,7 +3504,7 @@
       "viewer": true
     },
     {
-      "id": 160,
+      "id": 161,
       "name": "annotation9",
       "type": "annotation",
       "parent": 0,
@@ -3502,7 +3525,7 @@
       "viewer": true
     },
     {
-      "id": 161,
+      "id": 162,
       "name": "gltf_image",
       "type": "gltf_image",
       "parent": 0,

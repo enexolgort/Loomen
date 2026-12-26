@@ -10,13 +10,13 @@ g.create('box', 'bar', sizex=0.13, sizey=1, sizez=0.13, ty=0.5)
 d = r.create('script_signal', 'places', x=400, y=0)
 d.connect(s)
 d.text = """def cook(me):
-    v = op('bands')
+    v = op('bands')[0].vals
     n = 64
     out = {'tx': [], 'tz': [], 'ry': [], 'sy': [], 'r': [], 'g': [], 'b': []}
     for i in range(n):
         a = i / n * 2 * math.pi
         k = i if i < 32 else 63 - i
-        h = min(2.4, v[k][0] * (1 + k * 0.12))
+        h = min(2.4, v[k] * (1 + k * 0.12))
         out['tx'].append(math.sin(a) * 2)
         out['tz'].append(math.cos(a) * 2)
         out['ry'].append(a * 57.2958)

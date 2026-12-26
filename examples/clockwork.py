@@ -5,7 +5,7 @@ c = r.create('ramp', 'tint', x=0, y=450, ar=0.02, ag=0.03, ab=0.08, br=0.45, bg=
 s = r.create('lookup', 'studio', x=160, y=300)
 s.connect(n, 0)
 s.connect(c, 1)
-r.create('light_environment', 'light_studio', x=320, y=300, image='studio', dimmer=1.6)
+r.create('light_environment', 'light_studio', x=320, y=300, image='studio', dimmer=0.55)
 mats = [('lime', 0.6, 0.85, 0.12), ('steel', 0.6, 0.62, 0.72), ('blue', 0.25, 0.42, 0.95)]
 for i, (n, a, b, c) in enumerate(mats):
     r.create('pbr', n, x=200 + i * 160, y=450, colorr=a, colorg=b, colorb=c, metal=0.55, rough=0.3)
@@ -16,8 +16,8 @@ for i, (n, teeth, x, y, z, a, m) in enumerate(wheels):
     g.create('gear', 'wheel', teeth=teeth, radius=teeth * 0.05, deep=0.16, depth=0.35, hole=teeth * 0.014)
     way = 1 if i in (0, 4, 5) else -1
     g.par.rz.expr = str(a) + ' + absTime.seconds * ' + str(way * 32 * 14 / teeth)
-r.create('light', 'light1', x=400, y=300, tx=3, ty=5, tz=6, dimmer=1.6)
-r.create('light', 'light2', x=500, y=300, tx=-5, ty=-2, tz=5, dimmer=1.1, colorr=0.6, colorg=0.7, colorb=1)
+r.create('light', 'light1', x=400, y=300, tx=3, ty=5, tz=6, dimmer=0.55)
+r.create('light', 'light2', x=500, y=300, tx=-5, ty=-2, tz=5, dimmer=0.35, colorr=0.6, colorg=0.7, colorb=1)
 k = r.create('camera', 'camera1', x=600, y=300, lookat='middle', fov=42)
 k.par.tx.expr = 'math.sin(absTime.seconds * 0.5) * 3.5'
 k.par.ty.expr = '1 + math.sin(absTime.seconds * 0.33)'

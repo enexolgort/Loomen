@@ -1,0 +1,496 @@
+{
+  "format": 1,
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "music",
+      "type": "audio_file_in",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "file": "atlas/loop.flac"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "live",
+      "type": "sound_in",
+      "parent": 0,
+      "pos": [
+        0.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "choose",
+      "type": "switch_signal",
+      "parent": 0,
+      "pos": [
+        200.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        },
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "notes",
+      "type": "spectrum",
+      "parent": 0,
+      "pos": [
+        400.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bands": 96.0,
+        "gain": 4.0,
+        "smooth": 0.6
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "now",
+      "type": "signal_to_image",
+      "parent": 0,
+      "pos": [
+        600.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "last_frame",
+      "type": "feedback",
+      "parent": 0,
+      "pos": [
+        600.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "target": "history"
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "history",
+      "type": "shader",
+      "parent": 0,
+      "pos": [
+        800.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "res": "custom",
+        "resh": 180.0,
+        "resw": 96.0
+      },
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        },
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "fn image(uv: vec2f) -> vec4f {\n  let line = 1.0 / u.res.y;\n  if (uv.y < line) {\n    let v = t0(vec2f(uv.x, 0.25)).r * exp(uv.x * 3.4);\n    return vec4f(vec3f(1.0 - exp(-v * 1.6)), 1.0);\n  }\n  return vec4f(t1(uv - vec2f(0.0, line)).rgb, 1.0);\n}\n"
+    },
+    {
+      "id": 8,
+      "name": "silence",
+      "type": "constant_image",
+      "parent": 0,
+      "pos": [
+        400.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.0,
+        "colorg": 0.0,
+        "colorr": 0.0,
+        "res": "custom",
+        "resh": 180.0,
+        "resw": 96.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "colours",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        800.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ab": 0.12,
+        "ag": 0.04,
+        "ar": 0.03,
+        "bb": 0.95,
+        "bg": 0.36,
+        "br": 0.42,
+        "cb": 0.3,
+        "cg": 1.0,
+        "cr": 0.78,
+        "middle": 0.3
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "paint",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        1000.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        },
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "landscape",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        1200.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "surface"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "picture",
+      "type": "select_image",
+      "parent": 11,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "/paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "hills",
+      "type": "image_to_mesh",
+      "parent": 11,
+      "pos": [
+        200.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cols": 96.0,
+        "height": 1.1,
+        "rows": 180.0,
+        "width": 4.0
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "surface",
+      "type": "pbr",
+      "parent": 0,
+      "pos": [
+        1200.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 1.0,
+        "colorg": 1.0,
+        "colorr": 1.0,
+        "rim": 0.3,
+        "rough": 0.45
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "light1",
+      "type": "light",
+      "parent": 0,
+      "pos": [
+        1200.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "dimmer": 1.1,
+        "tx": -3.0,
+        "ty": 5.0,
+        "tz": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "middle",
+      "type": "null_object",
+      "parent": 0,
+      "pos": [
+        1000.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ty": 0.1
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        1400.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lookat": "middle",
+        "ty": 2.7,
+        "tz": 5.2
+      },
+      "exprs": {
+        "tx": "math.sin(absTime.seconds * 0.3) * 1.6"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "picture",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        1400.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "bgb": 0.08,
+        "bgg": 0.035,
+        "bgr": 0.03,
+        "geometry": "landscape"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "spectrogram",
+      "type": "bloom",
+      "parent": 0,
+      "pos": [
+        1600.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "strength": 0.4
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    }
+  ]
+}

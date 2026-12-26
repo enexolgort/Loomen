@@ -6,6 +6,7 @@ use crate::gpu::Uniform;
 use std::collections::VecDeque;
 use wgpu::TextureFormat;
 mod cpu;
+mod cutout;
 mod scene;
 
 const I: Family = Family::Image;
@@ -256,44 +257,11 @@ fn px_(uv: vec2f) -> vec4f { let t = floor(u.time * max(p.rate, 0.0)); var q = u
         sh("point_transform_image", d, "Moves, turns and scales positions stored as x, y, z in red, green and blue.", (1, 1), "fn px_(uv: vec2f) -> vec4f { let c = t0(uv); var q = c.rgb * s_() * p.scale; let a = radians(r_()); let yz = rot(q.yz, a.x); q = vec3f(q.x, yz); let zx = rot(q.zx, a.y); q = vec3f(zx.y, q.y, zx.x); let xy = rot(q.xy, a.z); q = vec3f(xy, q.z); if (p.normals < 0.5) { q += t_(); } else { q = q / max(length(q), 1e-6); } return vec4f(select(c.rgb, q, c.a > 0.0 || p.empty > 0.5), c.a); }").xf().tog("normals", "Directions, not positions", false).tog("empty", "Also where alpha is 0", false),
 
         sh("rgb_key", k, "Selects or removes pixels whose red, green and blue lie inside chosen ranges.", (1, 2), "fn px_(uv: vec2f) -> vec4f { let s = t0(uv); let c = unpre(s).rgb; let w = max(p.soft, 1e-4); let m = smoothstep(low_() - w, low_(), c) * (1.0 - smoothstep(high_(), high_() + w, c)); var k = m.r * m.g * m.b; if (p.keep < 0.5) { k = 1.0 - k; } if (p.show > 0.5) { return vec4f(vec3f(k), 1.0); } let o = s * k; return o + t1(uv) * (1.0 - o.a); }").vec("low", "Low", "rgb", &[0.0, 0.5, 0.0], 0.0, 1.0).vec("high", "High", "rgb", &[0.4, 1.0, 0.4], 0.0, 1.0).f("soft", "Softness", 0.05, 0.0, 0.5).menu("keep", "Inside range", "remove keep").tog("show", "Show matte", false),
-        def(I, "remove_background", k, "Cuts out whatever stands in front of a still background. Clear the view, press Learn, then step in. Or connect a picture of the empty background to input 2.", remove_background).ins(1, 2).always().pulse("learn", "Learn background").pulse("forget", "Forget").int("frames", "Frames to learn", 30, 1, 240).f("threshold", "Threshold", 0.1, 0.0, 1.0).f("edge", "Edge softness", 0.08, 0.0, 0.5).f("smooth_", "Smoothing", 5.0, 0.0, 40.0).f("shadows", "Ignore shadows", 0.4, 0.0, 1.0).f("adapt", "Follow light changes", 0.0, 0.0, 1.0).menu("show", "Show", "cutout mask").tog("invert", "Keep background instead", false).common(),
         def(I, "optical_flow", k, "Measures how the picture moves between frames: red is sideways, green is up. Feed it to Displace.", optical_flow).ins(1, 1).always().menu("quality", "Detail", "medium low high").f("strength", "Strength", 10.0, 0.0, 50.0).f("threshold", "Ignore below", 0.0005, 0.0, 0.02).f("steady", "Smoothing", 0.3, 0.0, 0.95).f("offset", "Offset", 0.5, 0.0, 1.0).menu("show", "Show", "vectors colors").common(),
     ];
     for o in ops { v.push(if o.shader.is_empty() { o } else { o.common() }); }
-    cpu::register(v); scene::register(v);
+    cpu::register(v); cutout::register(v); scene::register(v);
 }
-
-// ----- background removal -----
-#[derive(Default)] struct Plate { back: Option<Arc<Tex>>, seen: u32, learn: Option<f32>, forget: Option<f32>, left: u32 }
-/// Difference from a learned empty background. Without one on input 2, *Learn* averages the next frames of the picture.
-fn remove_background(cx: &mut Cx) -> Res {
-    let t = input(cx)?; let clean = cx.img(1).cloned(); let mut st: Box<Plate> = cx.take(); let f16 = TextureFormat::Rgba16Float;
-    let (learn, forget) = (cx.f("learn"), cx.f("forget"));
-    if st.forget.replace(forget).is_some_and(|o| o != forget) || st.back.as_ref().is_some_and(|b| (b.w, b.h) != (t.w, t.h)) { st.back = None; st.left = 0; }
-    if st.learn.replace(learn).is_some_and(|o| o != learn) { st.left = cx.i("frames").clamp(1, 240) as u32; st.seen = 0; }
-    let r = (|| {
-        if clean.is_none() && st.left > 0 {
-            let k = 1.0 / (st.seen + 1) as f32; let old = st.back.clone().filter(|_| st.seen > 0);
-            st.back = Some(pass(cx, "fn px_(uv: vec2f) -> vec4f { return vec4f(mix(t1(uv).rgb, t0(uv).rgb, p.part_), 1.0); }", &[("part_", k)], [Some(&t), old.as_deref(), None, None, None], (t.w, t.h, f16), (0, 1), false)?); st.seen += 1; st.left -= 1;
-        } else if clean.is_none() && cx.f("adapt") > 0.0 && let Some(b) = st.back.clone() {
-            // Follow slow changes of light, but only where nothing stands in front.
-            let k = 1.0 - (-cx.e.dt * cx.f("adapt")).exp();
-            st.back = Some(pass(cx, &format!("{DIFFERENT}fn px_(uv: vec2f) -> vec4f {{ let b = t1(uv); let d = different(t0(uv).rgb, b.rgb); return vec4f(mix(b.rgb, t0(uv).rgb, p.part_ * (1.0 - smoothstep(p.threshold * 0.5, p.threshold, d))), 1.0); }}"), &[("part_", k)], [Some(&t), Some(&b), None, None, None], (t.w, t.h, f16), (0, 1), false)?);
-        }
-        let Some(b) = clean.clone().or_else(|| st.back.clone()) else { cx.info("no background yet: clear the view and press Learn".into()); return Ok(Out::Image(t.clone())) };
-        cx.info(if clean.is_some() { "background from input 2".into() } else if st.left > 0 { format!("learning: {} frames left", st.left) } else { "background learned".to_string() });
-        let ins = |m: Option<&Arc<Tex>>| [Some(t.clone()), Some(b.clone()), m.cloned()]; let mut m: Option<Arc<Tex>> = None;
-        for k in 0..3u32 { let i = ins(None); m = Some(pass(cx, &format!("{DIFFERENT}{MASK}"), &[], [i[0].as_deref(), i[1].as_deref(), None, None, m.as_deref()], (t.w, t.h, f16), (k, 3), false)?); }
-        let i = ins(m.as_ref()); let d = target_size(cx);
-        pass(cx, "fn px_(uv: vec2f) -> vec4f { var k = smoothstep(p.threshold, p.threshold + p.edge + 0.001, t2(uv).r); if (p.invert > 0.5) { k = 1.0 - k; } if (p.show > 0.5) { return vec4f(k, k, k, 1.0); } return t0(uv) * k; }", &[], [i[0].as_deref(), i[1].as_deref(), i[2].as_deref(), None, None], d, (0, 1), true).map(Out::Image)
-    })();
-    cx.put(st); r
-}
-/// Colour counts more than brightness, so that soft shadows stay part of the background.
-const DIFFERENT: &str = "fn different(a: vec3f, b: vec3f) -> f32 { let x = clamp(a, vec3f(0.0), vec3f(8.0)); let y = clamp(b, vec3f(0.0), vec3f(8.0)); let la = luma(x); let lb = luma(y); return length((x - la) - (y - lb)) * 1.6 + abs(la - lb) * (1.0 - 0.8 * p.shadows); }
-";
-/// Three passes: difference, then a blur along each axis.
-const MASK: &str = "fn px_(uv: vec2f) -> vec4f { let k = i32(u.pass_); if (k == 0) { return vec4f(different(t0(uv).rgb, t1(uv).rgb), 0.0, 0.0, 1.0); } let dir = select(vec2f(0.0, 1.0), vec2f(1.0, 0.0), k == 1); var s = 0.0; var w = 0.0; for (var i = -8; i <= 8; i++) { let x = f32(i) / 8.0; let g = exp(-x * x * 3.0); s += tp(clamp(uv + dir * x * p.smooth_ * px(), vec2f(0.0), vec2f(1.0))).r * g; w += g; } return vec4f(s / w, 0.0, 0.0, 1.0); }";
 
 #[cfg(test)]
 mod tests {
@@ -330,6 +298,10 @@ mod tests {
         text(&mut e, a, "find", "sum"); near(pixels(&mut e, a)[0], [512.0, 512.0, 0.0, 1024.0], 0.5); text(&mut e, a, "find", "minimum"); text(&mut e, a, "over", "each-row"); let p = pixels(&mut e, a); assert_eq!(p.len(), 32); near(p[0], [0.5 / 32.0, 31.5 / 32.0, 0.0, 1.0], 1e-3);
         text(&mut e, a, "over", "each-column"); let p = pixels(&mut e, a); near(p[31], [31.5 / 32.0, 0.5 / 32.0, 0.0, 1.0], 1e-3);
         let l = add(&mut e, "level", &[("low", 0.4), ("high", 0.6)], &[r]); let k = add(&mut e, "auto_level", &[("each", 1.0)], &[l]); let p = pixels(&mut e, k); near(p[0], [0.0, 1.0, 0.4, 1.0], 0.01); near(p[1023], [1.0, 0.0, 0.4, 1.0], 0.01);
+    }
+    #[test] fn lookup_keeps_black_at_the_start() {
+        let mut e = eng(); let g = ramp(&mut e); for v in [0.0, 2e-6, 1e-3] { let dark = flat(&mut e, v, v, v, 1.0); let l = add(&mut e, "lookup", &[], &[dark, g]); let a = pixels(&mut e, l)[5][0]; assert!(a < 0.05, "{v}: {a}"); }
+        let white = flat(&mut e, 1.0, 1.0, 1.0, 1.0); let l = add(&mut e, "lookup", &[], &[white, g]); let b = pixels(&mut e, l)[5][0]; assert!(b > 0.95, "{b}");
     }
     #[test] fn colour_maths() {
         let mut e = eng(); let c = flat(&mut e, 0.2, 0.6, 0.4, 1.0); let h = add(&mut e, "rgb_to_hsv", &[], &[c]); near(pixels(&mut e, h)[5], [0.4167, 0.6667, 0.6, 1.0], 2e-3); let b = add(&mut e, "hsv_to_rgb", &[], &[h]); near(pixels(&mut e, b)[5], [0.2, 0.6, 0.4, 1.0], 3e-3);
@@ -374,7 +346,7 @@ mod tests {
     }
     #[test] fn background_removal() {
         let mut e = eng(); let wall = ramp(&mut e); let man = add(&mut e, "circle_image", &[("resw", 32.0), ("resh", 32.0)], &[]); let c = add(&mut e, "composite", &[("opacity", 1.0)], &[man, wall]); let cam = add(&mut e, "switch_image", &[], &[wall, c]);
-        let k = add(&mut e, "remove_background", &[("frames", 3.0), ("smooth_", 0.0)], &[cam]); let p = pixels(&mut e, k); assert!(p[0][3] > 0.99, "everything shows before learning"); e.pulse(k, "learn"); for _ in 0..4 { pixels(&mut e, k); }
+        let k = add(&mut e, "remove_background", &[("frames", 3.0), ("wait", 0.0), ("smooth_", 0.0)], &[cam]); let p = pixels(&mut e, k); assert!(p[0][3] > 0.99, "everything shows before learning"); e.pulse(k, "learn"); for _ in 0..4 { pixels(&mut e, k); }
         let p = pixels(&mut e, k); assert!(p.iter().all(|p| p[3] < 0.01), "an empty room is cut away"); e.g.nodes.get_mut(&cam).unwrap().set("index", Value::Num(1.0));
         let p = pixels(&mut e, k); near(p[16 * 32 + 16], [1.0; 4], 0.01); assert!(p[33][3] < 0.01); text(&mut e, k, "show", "mask"); near(pixels(&mut e, k)[33], [0.0, 0.0, 0.0, 1.0], 0.01); text(&mut e, k, "show", "cutout");
         e.pulse(k, "forget"); assert!(pixels(&mut e, k)[33][3] > 0.99); e.g.connect(wall, 0, k, 1).unwrap(); let p = pixels(&mut e, k); assert!(p[33][3] < 0.01 && p[16 * 32 + 16][3] > 0.99, "a clean picture on input 2 works too");

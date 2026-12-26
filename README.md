@@ -8,7 +8,7 @@ The workflow is inspired by tools like TouchDesigner. PetDesigner is an independ
 
 ## Status
 
-Early (0.6), but usable: 509 operators in seven families.
+Early (0.7), but usable: 511 operators in seven families.
 
 | Family | What it carries |
 |---|---|
@@ -26,7 +26,11 @@ Writing shaders with an AI assistant? Give it [docs/shader-prompt.md](docs/shade
 
 See every operator at work: open a page of the atlas, such as `examples/atlas/image.petd`. There is one page per family.
 
-Cut a person out of a webcam picture: add **Remove background** after **Camera in**, leave the view, press **Learn background**, and step back in.
+Cut yourself out of the background: wire **Camera in** to **Person cutout**. It finds people by itself, on your computer. **Remove background** compares with the empty room instead, so it also keeps things you hold. Try `examples/cutout.petd`. The person models are Google's MediaPipe Selfie Segmentation, Apache License 2.0; see [assets/models](assets/models/README.md).
+
+Turn sound into a landscape: open `examples/spectrogram.petd`. For your own music, turn on **Listen** in `live` and set **Index** in `choose` to 1.
+
+More demo scenes are in the Examples menu: ink, clockwork, avalanche, night drive, a million particles and a poster. The title font in `examples/fonts` is Oxanium, under the SIL Open Font License.
 
 Known gaps:
 
@@ -55,6 +59,7 @@ petdesigner examples/showcase.petd                          # a 45-node demo tha
 petdesigner show.petd --render final out.png --frames 120   # render without a window
 petdesigner show.petd --render final out.mp4 --frames 600   # the same as a video
 petdesigner show.petd --shot ui.mp4 1920x1080 --frames 300  # film the editor
+petdesigner show.petd --render final out.mp4 --fps 30 --skip 60 --frames 300   # 30 fps, starting 60 frames in
 petdesigner --about noise_image                             # settings of one operator
 ```
 

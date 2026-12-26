@@ -26,6 +26,12 @@ pub const EXAMPLES: &[(&str, &str)] = &[
     ("Keyframes", include_str!("../../examples/keyframes.py")),
     ("Showcase", include_str!("../../examples/showcase.py")),
     ("Points", include_str!("../../examples/points.py")),
+    ("Ink", include_str!("../../examples/ink.py")),
+    ("Clockwork", include_str!("../../examples/clockwork.py")),
+    ("Avalanche", include_str!("../../examples/avalanche.py")),
+    ("Night drive", include_str!("../../examples/night_drive.py")),
+    ("Million particles", include_str!("../../examples/million.py")),
+    ("Poster", include_str!("../../examples/poster.py")),
 ];
 #[derive(Clone)] pub enum Pending { New, Open(PathBuf), Example(usize), Quit }
 pub struct Creator { pub at: [f32; 2], pub screen: Pos2, pub search: String, pub family: Option<Family>, pub from: Option<(NodeId, usize)>, pub fresh: bool }

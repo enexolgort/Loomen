@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-26
+
+### Added
+- Person cutout, which cuts people out of a camera picture, film or photo without an empty view or a green wall. It runs on your computer and sends nothing anywhere
+- A 3D spectrogram demo, examples/spectrogram.petd, and six new scenes in the Examples menu
+- A cut-out demo that works as soon as it is opened, examples/cutout.petd
+- --fps and --skip for videos, and a list of failing operators after a render
+
+### Changed
+- Remove background copes with camera grain, automatic brightness and soft shadows, fills small holes and follows real edges
+- Remove background waits 3 seconds after Learn so that you can step out of the view; set Seconds to step out to 0 for the old behaviour
+
+### Fixed
+- Lookup coloured pure black with the end of the gradient instead of the start
+- Long videos no longer run out of graphics memory while skipping frames
+
 ## [0.6.0] - 2026-12-26
 
 ### Added

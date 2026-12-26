@@ -11,12 +11,12 @@ c = g.create('color_points', 'tint', x=400, y=0, mode='blend', by='vel', lo=0, h
 c.connect(s)
 op('cloud/ring').display = 0
 c.display = 1
-r.create('point_sprite', 'dots', x=200, y=0, size=0.008, additive=1, colorr=0.2, colorg=0.2, colorb=0.2)
+r.create('point_sprite', 'dots', x=200, y=0, size=0.008, additive=1, colorr=0.11, colorg=0.11, colorb=0.11)
 k = r.create('camera', 'camera1', x=0, y=-150, lookat='cloud')
 k.par.tx.expr = 'math.sin(absTime.seconds * 0.35) * 4.4'
 k.par.tz.expr = 'math.cos(absTime.seconds * 0.35) * 4.4'
 k.par.ty.expr = '1.8 + 0.6 * math.sin(absTime.seconds * 0.4)'
-v = r.create('render', 'picture', x=440, y=0, geometry='cloud', camera='camera1')
+v = r.create('render', 'picture', x=440, y=0, bgr=0.02, bgg=0.022, bgb=0.05, bga=1, geometry='cloud', camera='camera1')
 b = r.create('bloom', 'million', x=660, y=0, strength=0.5, threshold=0.5)
 b.connect(v)
 b.display = 1

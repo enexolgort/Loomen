@@ -16,7 +16,7 @@ f.display = 1
 g.par.ry.expr = '12 * math.sin(absTime.seconds * 0.6)'
 r.create('point_sprite', 'spark', x=200, y=300, size=0.013, additive=1, colorr=0.7, colorg=0.7, colorb=0.7)
 r.create('camera', 'camera1', x=400, y=300, tz=4.2)
-v = r.create('render', 'render1', x=600, y=300)
+v = r.create('render', 'render1', x=600, y=300, bgr=0.02, bgg=0.022, bgb=0.05, bga=1)
 o = r.create('bloom', 'stardust', x=800, y=300, strength=0.7, threshold=0.45, size=14)
 o.connect(v)
 o.display = 1
