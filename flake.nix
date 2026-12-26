@@ -1,0 +1,34 @@
+{
+  description = "PetDesigner - real-time node-based visual programming";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/ac588ef1c914865dad517b337ea0eb9694a4021c";
+  outputs = { self, nixpkgs }:
+    let
+      systems = [ "x86_64-linux" "aarch64-linux" ];
+      each = f: nixpkgs.lib.genAttrs systems (s: f nixpkgs.legacyPackages.${s});
+      libs = p: with p; [ alsa-lib vulkan-loader libGL wayland libxkbcommon libx11 libxcursor libxi libxrandr libxcb ];
+    in {
+      devShells = each (pkgs: {
+        default = pkgs.mkShell {
+          nativeBuildInputs = [ pkgs.pkg-config pkgs.cargo pkgs.rustc pkgs.clippy pkgs.rustfmt ];
+          buildInputs = libs pkgs;
+          LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (libs pkgs);
+        };
+      });
+      packages = each (pkgs: {
+        default = pkgs.rustPlatform.buildRustPackage {
+          pname = "petdesigner";
+          version = pkgs.lib.fileContents ./VERSION;
+          src = self;
+          cargoLock.lockFile = ./Cargo.lock;
+          nativeBuildInputs = [ pkgs.pkg-config pkgs.makeWrapper ];
+          buildInputs = libs pkgs;
+          doCheck = false; # the tests need a GPU
+          postInstall = ''
+            wrapProgram $out/bin/petdesigner \
+              --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath (libs pkgs)} \
+              --prefix PATH : ${pkgs.ffmpeg}/bin
+          '';
+        };
+      });
+    };
+}

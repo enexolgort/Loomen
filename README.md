@@ -1,0 +1,88 @@
+# PetDesigner
+
+A real-time, node-based visual programming app written in Rust. You wire small operators together and watch every step update live. Images and 3D run on the GPU.
+
+The workflow is inspired by tools like TouchDesigner. PetDesigner is an independent project with its own code, design and file format, and it can't open `.toe` files.
+
+## Status
+
+Early (0.1), but usable: 238 operators in six families.
+
+| Family | What it carries |
+|---|---|
+| Image | GPU pictures: generators, filters, compositing, feedback, video, webcam, custom shaders, 3D renders |
+| Signal | Channels of numbers and sound: LFOs, filters, triggers, timers, audio, MIDI, OSC |
+| Mesh | 3D shapes: primitives, modifiers, text, metaballs, particles, cloth |
+| Data | Tables, text, JSON, files, web requests, UDP and event scripts |
+| Material | Phong, physically based, toon, wireframe, custom shaders |
+| Component | Containers, 3D objects, cameras, lights, on-screen controls, output windows |
+
+Known gaps:
+
+- Not tried on real hardware yet: webcam, microphone, MIDI devices, sound output.
+- Keyframes are edited as text; there is no curve editor.
+- No NDI, Spout, Kinect, DMX, VST or multi-machine support, and no GPU particles.
+- The script language is not full Python and can't load Python packages.
+
+## Run it
+
+On NixOS or with Nix:
+
+```sh
+nix develop
+cargo run --release
+```
+
+Elsewhere you need Rust 1.95 or newer, `pkg-config`, the ALSA development files, a Vulkan driver, and `ffmpeg` on your PATH for video and audio files.
+
+```sh
+petdesigner project.petd              # open a project
+petdesigner --gpu low                 # integrated GPU (or high, or part of a name)
+petdesigner --list                    # every operator with a description
+petdesigner show.petd --render final out.png --frames 120   # render without a window
+```
+
+The GPU in use is shown at the top right, in red if it is a software renderer.
+
+## Getting around
+
+| Action | How |
+|---|---|
+| Add an operator | Tab or double-click, then type a name |
+| Pan | Two-finger swipe, hold Space and move, middle drag, or arrow keys |
+| Zoom | Pinch, Ctrl + swipe, mouse wheel, or + and - |
+| Show everything | F |
+| Wire | Drag from one connector to another; click a wire to remove it |
+| Edit a script or shader | E |
+| Go into or out of a component | Enter / U |
+| Full-screen output | F1 |
+
+Help > Shortcuts lists the rest.
+
+## Expressions and scripts
+
+Click a parameter's name to turn it into an expression. The language is a small Python dialect, not full Python: there are no classes or imports beyond `math` and `random`.
+
+```python
+0.5 + 0.5 * sin(absTime.seconds)
+op('lfo1')['chan1'] * 2
+```
+
+The console (F4) runs the same language and can build networks:
+
+```python
+n = op('/').create('noise_image', 'clouds', period=0.5)
+op('/').create('blur').connect(n)
+```
+
+## Shader node
+
+Add **Shader** and press E. Write `fn image(uv: vec2f) -> vec4f` in WGSL; it recompiles as you type and errors point at your line. Inputs are `t0(uv)` to `t3(uv)`, and parameters you add with **+ Parameter** appear as `p.name`.
+
+## Themes
+
+Pick one under **Theme**, or choose **Customize**. Tokyo Night is the default. See [docs/theming.md](docs/theming.md).
+
+## Tests
+
+`cargo test` needs a GPU and `ffmpeg`.
