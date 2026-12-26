@@ -316,6 +316,7 @@ pub fn eval_keys(k: &[Key], channel: &str, t: f32) -> f32 {
 }
 /// Time a keyframe operator is reading, after its clock, speed and end behaviour.
 pub fn keyframe_time(e: &mut Engine, id: crate::graph::NodeId, k: &[Key]) -> Option<f32> {
+    if e.g.get(id).is_some_and(|n| n.ty.ty == "animation") { return super::comp_more::animation_time(e, id); }
     let t = match e.pstr(id, "clock").as_str() { "absolute" => e.abs_time as f32, "position" => e.pnum(id, "position") as f32, "input" => return None, _ => e.seconds() as f32 } * e.pnum(id, "speed") as f32;
     Some(wrap_time(t, k, &e.pstr(id, "extend")))
 }

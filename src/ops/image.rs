@@ -85,6 +85,7 @@ fn user_shader(cx: &mut Cx) -> Res {
 pub fn shift_lines(e: &str, off: usize) -> String {
     e.lines().map(|l| {
         if let Some((a, b)) = l.split_once("wgsl:") && let Some((n, c)) = b.split_once(':') && let Ok(n) = n.trim().parse::<usize>() { return format!("{}line {}:{c}", a.replace("┌─", "at"), n.saturating_sub(off)); }
+        if let Some((_, b)) = l.split_once("┌─ :") && let Some((n, c)) = b.split_once(':') && let Ok(n) = n.trim().parse::<usize>() { return format!("   at line {}:{c}", n.saturating_sub(off)); }
         if let Some((a, b)) = l.split_once('│') && let Ok(n) = a.trim().parse::<usize>() { return format!("{} │{b}", n.saturating_sub(off)); }
         l.to_string()
     }).collect::<Vec<_>>().join("\n")

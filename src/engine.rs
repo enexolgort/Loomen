@@ -81,12 +81,12 @@ impl Engine {
     pub fn finish(&mut self) {
         for (fb, target) in std::mem::take(&mut self.feedback) {
             if !self.g.nodes.contains_key(&fb) { continue; }
-            if let Out::Image(t) = self.output(target, 0) { crate::ops::image::store_feedback(self, fb, &t); }
+            match self.output(target, 0) { Out::Image(t) => crate::ops::image::store_feedback(self, fb, &t), Out::Points(p) => crate::ops::points::store_feedback(self, fb, p), _ => {} }
         }
         for k in std::mem::take(&mut self.kill) { self.g.delete(k); }
         let g = &self.g; self.rt.retain(|k, _| g.nodes.contains_key(k));
         self.input.text.clear(); self.input.wheel = 0.0;
-        self.gpu.flush();
+        self.gpu.flush(); self.gpu.pts.end_frame();
         let _ = self.gpu.device.poll(wgpu::PollType::Poll);
     }
     pub fn seconds(&self) -> f64 { (self.frame - self.g.timeline.start as f64) / self.g.timeline.fps }
@@ -244,6 +244,7 @@ impl Cx<'_> {
     pub fn sig(&self, i: usize) -> Option<&Arc<Signal>> { if let Some(Out::Signal(s)) = self.ins.get(i) { Some(s) } else { None } }
     pub fn img(&self, i: usize) -> Option<&Arc<Tex>> { if let Some(Out::Image(s)) = self.ins.get(i) { Some(s) } else { None } }
     pub fn mesh(&self, i: usize) -> Option<&Arc<Mesh>> { if let Some(Out::Mesh(s)) = self.ins.get(i) { Some(s) } else { None } }
+    pub fn pts(&self, i: usize) -> Option<&Arc<crate::points::Points>> { if let Some(Out::Points(s)) = self.ins.get(i) { Some(s) } else { None } }
     pub fn data(&self, i: usize) -> Option<&Arc<Table>> { if let Some(Out::Data(s)) = self.ins.get(i) { Some(s) } else { None } }
     /// Take this operator's private state; give it back with `put`.
     pub fn take<T: Default + 'static>(&mut self) -> Box<T> { self.e.rt.entry(self.id).or_default().state.take().and_then(|b| b.downcast::<T>().ok()).unwrap_or_default() }
@@ -335,8 +336,9 @@ impl py::Host for HostCx<'_> {
                     "outputs" => py::list(self.e.g.nodes.values().filter(|m| m.inputs.iter().flatten().any(|w| w.node == id)).map(|m| op(m.id)).collect()),
                     "x" => V::Num(x.pos[0] as f64), "y" => V::Num(x.pos[1] as f64), "text" => { if x.family() != Family::Data { return Err(format!("{} has no text", x.name)); } let t = self.data(id)?; s(t.to_text()) }
                     "comment" => s(&x.comment), "bypass" => V::Bool(x.bypass), "display" => V::Bool(x.display), "error" => self.e.error(id).map_or(V::None, s), "cookTime" => V::Num(self.e.rt.get(&id).map_or(0.0, |r| r.ms as f64)),
+                    "attributes" => match self.e.output(id, 0) { Out::Points(p) => py::list(p.names().iter().map(s).collect()), _ => return Err(format!("{} holds no points", self.e.g.path(id))) },
                     "numRows" => V::Int(self.data(id)?.grid().len() as i64), "numCols" => V::Int(self.data(id)?.cols().max(1) as i64),
-                    "width" | "height" | "numChans" | "numSamples" | "rate" | "numPoints" | "numPrims" | "chans" => match (self.e.output(id, 0), n) { (Out::Image(t), "width") => V::Int(t.w as i64), (Out::Image(t), "height") => V::Int(t.h as i64), (Out::Signal(g), "numChans") => V::Int(g.ch.len() as i64), (Out::Signal(g), "numSamples") => V::Int(g.len() as i64), (Out::Signal(g), "rate") => V::Num(g.rate as f64), (Out::Signal(g), "chans") => py::list(g.ch.iter().map(|c| V::Obj("channel", id, c.name.as_str().into())).collect()), (Out::Mesh(m), "numPoints") => V::Int(m.pts.len() as i64), (Out::Mesh(m), "numPrims") => V::Int(m.prims.len() as i64), _ => return Err(format!("{} has no '{n}'", self.e.g.path(id))) },
+                    "width" | "height" | "numChans" | "numSamples" | "rate" | "numPoints" | "numPrims" | "chans" => match (self.e.output(id, 0), n) { (Out::Image(t), "width") => V::Int(t.w as i64), (Out::Image(t), "height") => V::Int(t.h as i64), (Out::Signal(g), "numChans") => V::Int(g.ch.len() as i64), (Out::Signal(g), "numSamples") => V::Int(g.len() as i64), (Out::Signal(g), "rate") => V::Num(g.rate as f64), (Out::Signal(g), "chans") => py::list(g.ch.iter().map(|c| V::Obj("channel", id, c.name.as_str().into())).collect()), (Out::Mesh(m), "numPoints") => V::Int(m.pts.len() as i64), (Out::Mesh(m), "numPrims") => V::Int(m.prims.len() as i64), (Out::Points(p), "numPoints") => V::Int(self.e.gpu.count_of(&p)? as i64), _ => return Err(format!("{} has no '{n}'", self.e.g.path(id))) },
                     _ => V::Bound(Box::new(o.clone()), n.into()),
                 }
             }
@@ -408,6 +410,7 @@ impl py::Host for HostCx<'_> {
             "cook" => { if let Some(n) = self.e.g.get_mut(id) { n.touched += 1; } V::None }
             "run" => { let f = match a.first() { Some(v) => self.show(v), None => String::new() }; if f.is_empty() { let t = self.e.g.nodes[&id].text.clone(); self.e.run(id, &t)?; V::None } else { self.e.callback(id, &f, &a[1..])?.unwrap_or(V::None) } }
             "sample" => { let Out::Image(t) = self.e.output(id, 0) else { return Err("sample() needs an Image operator".into()) }; let mut g = |n: &str, i: usize| -> R<f64> { match kw.iter().find(|k| k.0 == n).map(|k| k.1.clone()).or(a.get(i).cloned()) { Some(v) => self.to_num(&v), None => Ok(0.5) } }; let (u, v) = (g("u", 0)?, g("v", 1)?); let px = self.e.gpu.read(&t)?; let x = ((u * t.w as f64) as usize).min(t.w as usize - 1); let y = (((1.0 - v) * t.h as f64).max(0.0) as usize).min(t.h as usize - 1); V::Tuple(Rc::new(px[y * t.w as usize + x].iter().map(|c| V::Num(*c as f64)).collect())) }
+            "point" => { let Out::Points(p) = self.e.output(id, 0) else { return Err("point() needs a Points operator".into()) }; let k = match a.first() { Some(v) => self.to_num(v)?.max(0.0) as usize, None => 0 }; let n = match a.get(1) { Some(v) => self.show(v), None => "pos".into() }; let v = self.e.gpu.read_attr(&p, &n, k.saturating_add(1).min(u32::MAX as usize) as u32)?; let w = p.width(&n).unwrap_or(1) as usize; let c = v.get(k * w..k * w + w).ok_or_else(|| format!("there is no point {k}"))?; if w == 1 { V::Num(c[0] as f64) } else { V::Tuple(Rc::new(c.iter().map(|c| V::Num(*c as f64)).collect())) } }
             "row" => { let g = self.data(id)?; let r = match a.first() { Some(V::Str(n)) => g.row(n), Some(v) => Some(self.to_num(v)? as usize), None => Some(0) }; r.and_then(|r| g.grid().get(r).cloned()).map_or(V::None, |r| py::list(r.iter().map(s).collect())) }
             "col" => { let g = self.data(id)?; let c = match a.first() { Some(V::Str(n)) => g.col(n), Some(v) => Some(self.to_num(v)? as usize), None => Some(0) }; c.map_or(V::None, |c| py::list(g.grid().iter().map(|r| s(r.get(c).map_or("", |x| x))).collect())) }
             "appendRow" | "appendCol" => { let cells: Vec<String> = match a.first() { Some(V::List(l)) => l.borrow().clone().iter().map(|v| self.show(v)).collect(), Some(V::Tuple(l)) => l.iter().map(|v| self.show(v)).collect(), Some(v) => vec![self.show(v)], None => vec![String::new()] }; self.edit(id, |t| if m == "appendRow" { t.rows.push(cells) } else { let n = t.cols(); for (i, c) in cells.into_iter().enumerate() { if t.rows.len() <= i { t.rows.push(vec![]); } t.rows[i].resize(n, String::new()); t.rows[i].push(c); } })?; V::None }

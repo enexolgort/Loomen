@@ -76,6 +76,7 @@ fields! {
         "Families" {
             family_image 0xff9e64ff "Image"; family_signal 0x7dcfffff "Signal"; family_mesh 0x9ece6aff "Mesh";
             family_data 0xe0af68ff "Data"; family_material 0xf7768eff "Material"; family_component 0xbb9af7ff "Component";
+            family_points 0x73dacaff "Points";
         }
     }
     numbers {

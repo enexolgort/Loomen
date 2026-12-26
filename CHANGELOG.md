@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-26
+
+### Added
+- Points, a new family that keeps up to millions of points on the graphics card: generators, attributes, particles, neighbours and custom WGSL programs
+- Components for glTF files, physics, environment light, camera blends, path followers and animation players
+- On-screen controls: lists, tables, dropdowns, tabs, range sliders, colour pickers, meters, plots and more
+- Titled frames (annotation) to group and explain operators in the network
+- A real code editor for shaders and scripts, with syntax colours, suggestions, find and replace, several cursors and VS Code style shortcuts
+- examples/cutout.py, which cuts a person out of a webcam picture by learning the empty background
+
 ## [0.4.1] - 2026-12-26
 
 ### Added

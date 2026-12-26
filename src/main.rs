@@ -1,4 +1,4 @@
-mod data; mod engine; mod gpu; mod graph; mod io; mod noise; mod ops; mod py; mod render; mod ui;
+mod data; mod engine; mod gpu; mod graph; mod io; mod noise; mod ops; mod points; mod py; mod render; mod ui;
 #[cfg(test)] mod tests;
 use eframe::egui;
 use graph::{Graph, ROOT};

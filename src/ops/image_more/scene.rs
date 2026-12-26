@@ -75,7 +75,7 @@ fn render_simple(cx: &mut Cx) -> Res {
     let cam = orbit(cx.f("yaw").to_radians(), cx.f("pitch").clamp(-89.9, 89.9).to_radians(), dist, to + cx.v2("shift").extend(0.0) * r, asp);
     let (a, b) = (cx.f("lightyaw").to_radians(), cx.f("lightpitch").to_radians()); let dir = -Vec3::new(a.sin() * b.cos(), b.sin(), a.cos() * b.cos()); let col = cx.color("light").truncate();
     let mode = ["color", "depth", "normal", "position", "uv"].iter().position(|o| *o == cx.m("output")).unwrap_or(0) as u32;
-    let s = Scene { objs: vec![Obj { mesh, mat, inst: vec![Inst { m: Mat4::IDENTITY.to_cols_array_2d(), c: [1.0; 4] }] }], cam, lights: vec![light(dir, col), light(-dir, col * 0.12)], ambient: Vec3::splat(cx.f("ambient")), fog: Vec4::ZERO, bg: cx.color("bg"), mode, shadow: None, overlay_wire: cx.b("wires") };
+    let s = Scene { env: None, objs: vec![Obj { cloud: None, mesh, mat, inst: vec![Inst { m: Mat4::IDENTITY.to_cols_array_2d(), c: [1.0; 4] }] }], cam, lights: vec![light(dir, col), light(-dir, col * 0.12)], ambient: Vec3::splat(cx.f("ambient")), fog: Vec4::ZERO, bg: cx.color("bg"), mode, shadow: None, overlay_wire: cx.b("wires") };
     let aa = cx.b("aa"); draw(cx, &s, w, h, aa, true).map(Out::Image)
 }
 

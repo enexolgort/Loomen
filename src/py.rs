@@ -414,10 +414,10 @@ struct Scope { local: Option<Env>, outer: Option<Env>, globals: Vec<String> }
 pub struct Module { env: Env }
 impl Module { pub fn has(&self, n: &str) -> bool { matches!(self.env.borrow().get(n), Some(V::Func(_))) } }
 
-const NATIVES: &[&str] = &["print", "len", "range", "int", "float", "str", "bool", "abs", "min", "max", "sum", "round", "sorted", "reversed", "enumerate", "zip", "list", "tuple", "dict", "map", "filter", "any", "all", "ord", "chr", "isinstance", "type", "repr", "pow", "divmod", "Exception"];
+pub const NATIVES: &[&str] = &["print", "len", "range", "int", "float", "str", "bool", "abs", "min", "max", "sum", "round", "sorted", "reversed", "enumerate", "zip", "list", "tuple", "dict", "map", "filter", "any", "all", "ord", "chr", "isinstance", "type", "repr", "pow", "divmod", "Exception"];
 
 /// Maths helpers and host functions, so that a misspelt name is an error instead of a silent function value.
-const CALLABLE: &[&str] = &["sin", "cos", "tan", "asin", "acos", "atan", "atan2", "sqrt", "exp", "log", "log2", "log10", "floor", "ceil", "fmod", "hypot", "degrees", "radians", "fract", "sign", "clamp", "lerp", "mix", "smoothstep", "remap", "rand", "noise", "op", "ops", "parent", "key", "run"];
+pub const CALLABLE: &[&str] = &["sin", "cos", "tan", "asin", "acos", "atan", "atan2", "sqrt", "exp", "log", "log2", "log10", "floor", "ceil", "fmod", "hypot", "degrees", "radians", "fract", "sign", "clamp", "lerp", "mix", "smoothstep", "remap", "rand", "noise", "op", "ops", "parent", "key", "run"];
 
 /// Instruction budget: a runaway loop raises an error instead of freezing the app.
 const FUEL: u64 = 3_000_000;

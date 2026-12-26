@@ -12,8 +12,8 @@ impl App {
             Out::Image(t) => { let k = self.tid(id as u64, &t); p.image(k, fit(r, t.w as f32, t.h as f32), FULL, Color32::WHITE); }
             Out::Signal(s) => self.plot(&p, r, &s, r.height() > 60.0),
             Out::Data(d) => self.table(&p, r, &d),
-            Out::Mesh(_) | Out::Material(_) => self.preview(&p, r, id, 256),
-            Out::None => { if self.e.g.nodes[&id].is_comp() && self.e.g.nodes[&id].ty.ty == "geometry" { self.preview(&p, r, id, 256); } else if self.e.g.nodes[&id].is_comp() { let nd = &self.e.g.nodes[&id]; let t = if matches!(nd.ty.ty, "container" | "replicator") { format!("{} inside", nd.children.len()) } else { nd.ty.label.clone() }; p.text(r.center(), Align2::CENTER_CENTER, t, FontId::proportional((r.height() * 0.2).clamp(8.0, 14.0)), self.theme.text_dim.c()); } }
+            Out::Mesh(_) | Out::Material(_) | Out::Points(_) => self.preview(&p, r, id, 256),
+            Out::None => { if comp::draws(self.e.g.nodes[&id].ty.ty) { self.preview(&p, r, id, 256); } else if self.e.g.nodes[&id].is_comp() { let nd = &self.e.g.nodes[&id]; let t = if matches!(nd.ty.ty, "container" | "replicator") { format!("{} inside", nd.children.len()) } else { nd.ty.label.clone() }; p.text(r.center(), Align2::CENTER_CENTER, t, FontId::proportional((r.height() * 0.2).clamp(8.0, 14.0)), self.theme.text_dim.c()); } }
         }
     }
     pub fn plot(&self, p: &Painter, r: Rect, s: &Signal, names: bool) {
@@ -34,7 +34,7 @@ impl App {
     /// Render a mesh, geometry or material into an image and paint it.
     fn preview(&mut self, p: &Painter, r: Rect, id: NodeId, res: u32) {
         let asp = (r.width() / r.height().max(1.0)).clamp(0.2, 5.0); let (w, h) = (res, (res as f32 / asp) as u32); let o = self.orbits.entry(id).or_default(); let (yaw, pitch, zoom) = (o.yaw, o.pitch, o.zoom);
-        let live = self.e.g.nodes[&id].is_comp(); let out = self.e.output(id, 0); let key = crate::gpu::hash((self.e.version(id, 0), yaw.to_bits(), pitch.to_bits(), zoom.to_bits(), w, h, if live { self.e.tick } else { 0 }));
+        let live = self.e.g.nodes[&id].is_comp(); let out = self.e.output(id, 0); let seen = comp::framing(&mut self.e, id, &out); let key = crate::gpu::hash((self.e.version(id, 0), yaw.to_bits(), pitch.to_bits(), zoom.to_bits(), w, h, if live { self.e.tick } else { 0 }, seen));
         if self.previews.get(&id).is_none_or(|x| x.0 != key) {
             let scene = if let Out::Material(m) = out { Some(comp::material_scene(m, asp)) } else {
                 let mut s = comp::preview_scene(&mut self.e, id, crate::render::orbit(yaw, pitch, 5.0, glam::Vec3::ZERO, asp)); if let Some(s) = &mut s { let (c, r) = comp::scene_bounds(&s.objs); s.cam = crate::render::orbit(yaw, pitch, r.max(0.01) * 2.9 / asp.min(1.0) / zoom, c, asp); } s };
@@ -50,8 +50,8 @@ impl App {
             Out::Image(t) => { if bare { p.rect_filled(r, 0.0, Color32::BLACK); } let q = fit(r, t.w as f32, t.h as f32); let k = self.tid(id as u64, &t); p.image(k, q, FULL, Color32::WHITE); if !bare && let Some(m) = ui.input(|i| i.pointer.hover_pos()).filter(|m| q.contains(*m)) { let u = (m - q.min) / q.size(); p.text(r.left_bottom() + vec2(4.0, -4.0), Align2::LEFT_BOTTOM, format!("{} x {}   u {:.3}  v {:.3}", t.w, t.h, u.x, 1.0 - u.y), FontId::monospace(11.0), self.theme.text.c()); } }
             Out::Signal(s) => self.plot(&p, r, &s, true),
             Out::Data(d) => { ui.scope_builder(UiBuilder::new().max_rect(r), |ui| ScrollArea::both().auto_shrink(false).show(ui, |ui| { if d.is_text { ui.monospace(&d.text); } else { Grid::new("tbl").striped(true).show(ui, |ui| for row in d.rows.iter().take(500) { for c in row { ui.monospace(c); } ui.end_row(); }); } })); }
-            Out::Mesh(_) | Out::Material(_) => self.orbit_view(ui, &p, r, id),
-            Out::None => if self.e.g.nodes[&id].ty.ty == "geometry" { self.orbit_view(ui, &p, r, id) },
+            Out::Mesh(_) | Out::Material(_) | Out::Points(_) => self.orbit_view(ui, &p, r, id),
+            Out::None => if comp::draws(self.e.g.nodes[&id].ty.ty) { self.orbit_view(ui, &p, r, id) },
         }
     }
     fn orbit_view(&mut self, ui: &mut Ui, p: &Painter, r: Rect, id: NodeId) {
@@ -65,6 +65,7 @@ impl App {
         let col = |c: [f32; 4]| Color32::from_rgba_unmultiplied((c[0] * 255.0) as u8, (c[1] * 255.0) as u8, (c[2] * 255.0) as u8, (c[3] * 255.0) as u8);
         for (n, i) in items.iter().enumerate() {
             let q = Rect::from_min_size(f.min + (vec2(i.rect[0], i.rect[1]) - b.min.to_vec2()) * k, vec2(i.rect[2], i.rect[3]) * k); let (bg, fg, rad) = (col(i.bg), col(i.fg), i.radius * k); let mut v = i.value; let c = q.center(); let font = FontId::proportional((i.font * k).max(1.0));
+            if !matches!(i.more, crate::ops::comp_more::widgets::More::No) || i.kind == "operator_viewer" { self.widget(ui, p, q, i, Id::new(("pw", id, i.id, n)), &widgets::Look { bg, fg, rad, font: i.font, k, live }); continue; }
             if live && !matches!(i.kind, "panel" | "label" | "field") {
                 let s = ui.interact(q, Id::new(("pi", id, i.id, n)), Sense::click_and_drag()); let down = s.is_pointer_button_down_on();
                 if let Some(m) = s.interact_pointer_pos().filter(|_| down) { let u = ((m - q.min) / q.size()).clamp(Vec2::ZERO, Vec2::splat(1.0)); match i.kind { "slider" => v[0] = if i.vertical { 1.0 - u.y } else { u.x }, "xypad" => { v[0] = u.x; v[1] = 1.0 - u.y; } "knob" => v[0] = (v[0] - s.drag_delta().y / 150.0 + s.drag_delta().x / 150.0).clamp(0.0, 1.0), _ => {} } }

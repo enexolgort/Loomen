@@ -135,4 +135,4 @@ pub struct Material { pub kind: MatKind, pub color: Vec4, pub specular: Vec3, pu
 impl Default for Material { fn default() -> Self { Material { kind: MatKind::Phong, color: Vec4::new(0.8, 0.8, 0.8, 1.0), specular: Vec3::splat(0.3), emit: Vec3::ZERO, rough: 0.5, metal: 0.0, shininess: 32.0, rim: 0.0, map: None, env: None, code: String::new(), user: Vec4::ZERO, additive: false, two_sided: true, wire_width: 1.0 } } }
 
 #[derive(Clone, Default, Debug)]
-pub enum Out { #[default] None, Image(Arc<Tex>), Signal(Arc<Signal>), Mesh(Arc<Mesh>), Data(Arc<Table>), Material(Arc<Material>) }
+pub enum Out { #[default] None, Image(Arc<Tex>), Signal(Arc<Signal>), Mesh(Arc<Mesh>), Data(Arc<Table>), Material(Arc<Material>), Points(Arc<crate::points::Points>) }

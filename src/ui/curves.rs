@@ -165,7 +165,7 @@ const SHAPES: [(&str, &str); 3] = [("smooth", "Smooth"), ("linear", "Linear"), (
 
 impl App {
     pub fn channel_colours(&self) -> [Color32; 6] { let t = &self.theme; [t.family_signal, t.family_image, t.family_mesh, t.family_material, t.family_data, t.accent].map(|c| c.c()) }
-    pub fn has_curves(&self, id: NodeId) -> bool { self.e.g.get(id).is_some_and(|n| n.ty.ty == "keyframe") }
+    pub fn has_curves(&self, id: NodeId) -> bool { self.e.g.get(id).is_some_and(|n| matches!(n.ty.ty, "keyframe" | "animation")) }
     pub fn curve_editor(&mut self, ui: &mut Ui, id: NodeId) {
         let mut k = sg::parse_keys(&self.e.g.nodes[&id].text); let mut cv = std::mem::take(&mut self.curves); cv.sync(id, &k); let cols = self.channel_colours();
         let mut ch = false; ui.horizontal(|ui| { if ui.button("Fit").on_hover_text("Show every key (F)").clicked() { cv.fit(&k); } ui.checkbox(&mut cv.snap, "Snap to grid"); });
@@ -173,7 +173,8 @@ impl App {
         let a = ui.available_rect_before_wrap(); let r = Rect::from_min_max(a.min, pos2(a.right(), a.bottom() - 34.0)); ui.allocate_rect(r, Sense::hover());
         let play = sg::keyframe_time(&mut self.e, id, &k); let nav = self.nav(ui);
         let did = cv.canvas(ui, r, &mut k, &self.theme, &cols, play, nav); ch |= did.changed;
-        if let Some(t) = did.seek && self.e.pstr(id, "clock") == "timeline" { let sp = self.e.pnum(id, "speed"); if sp > 0.0 { let tl = &self.e.g.timeline; self.e.frame = (tl.start as f64 + (t / sp) as f64 * tl.fps).min(tl.end as f64); } }
+        if let Some(t) = did.seek && self.e.g.nodes[&id].ty.ty == "animation" { crate::ops::comp_more::animation_seek(&mut self.e, id, t); }
+        else if let Some(t) = did.seek && self.e.pstr(id, "clock") == "timeline" { let sp = self.e.pnum(id, "speed"); if sp > 0.0 { let tl = &self.e.g.timeline; self.e.frame = (tl.start as f64 + (t / sp) as f64 * tl.fps).min(tl.end as f64); } }
         ch |= cv.details(ui, &mut k);
         if ch { let n = self.e.g.nodes.get_mut(&id).unwrap(); n.text = store(&n.text, &k); n.touched += 1; self.dirty = true; }
         self.curves = cv;

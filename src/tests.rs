@@ -44,7 +44,7 @@ fn ev(e: &mut Engine, s: &str) -> String { match e.eval(ROOT, s) { Ok(v) => Host
     let mut e = eng(); let mut bad = vec![];
     let src = e.g.create(ROOT, "noise_image", Some("src"), [0.0; 2]).unwrap();
     for d in ops::all().iter().filter(|d| d.family == Family::Image && d.in_family.is_none()) {
-        if matches!(d.ty, "select_image" | "feedback" | "movie_in" | "camera_in" | "panel_image" | "render" | "render_pass" | "depth_image" | "ssao" | "render_panorama" | "stream_in") { continue; }
+        if matches!(d.ty, "select_image" | "feedback" | "movie_in" | "camera_in" | "gltf_image" | "panel_image" | "render" | "render_pass" | "depth_image" | "ssao" | "render_panorama" | "stream_in") { continue; }
         let id = e.g.create(ROOT, d.ty, None, [0.0; 2]).unwrap();
         for i in 0..d.max_in.min(4) { e.g.connect(src, 0, id, i).unwrap(); }
         for n in ["resw", "resh"] { e.g.nodes.get_mut(&id).unwrap().set(n, Value::Num(64.0)); }

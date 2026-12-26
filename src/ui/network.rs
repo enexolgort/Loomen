@@ -6,7 +6,7 @@ fn bez(a: Pos2, b: Pos2, s: Stroke) -> Shape { let d = ((b.x - a.x).abs() * 0.5)
 fn near(a: Pos2, b: Pos2, p: Pos2) -> f32 { let d = ((b.x - a.x).abs() * 0.5).clamp(24.0, 160.0); let c = epaint::CubicBezierShape::from_points_stroke([a, a + vec2(d, 0.0), b - vec2(d, 0.0), b], false, Color32::TRANSPARENT, Stroke::NONE); (0..=24).map(|i| c.sample(i as f32 / 24.0).distance(p)).fold(f32::MAX, f32::min) }
 
 impl App {
-    pub fn fam(&self, f: Family) -> Color32 { let t = &self.theme; match f { Family::Image => t.family_image, Family::Signal => t.family_signal, Family::Mesh => t.family_mesh, Family::Data => t.family_data, Family::Material => t.family_material, Family::Component => t.family_component }.c() }
+    pub fn fam(&self, f: Family) -> Color32 { let t = &self.theme; match f { Family::Image => t.family_image, Family::Signal => t.family_signal, Family::Mesh => t.family_mesh, Family::Data => t.family_data, Family::Material => t.family_material, Family::Component => t.family_component, Family::Points => t.family_points }.c() }
     pub fn network(&mut self, ui: &mut Ui) {
         let area = ui.max_rect(); let bg = ui.interact(area, Id::new("net"), Sense::click_and_drag()); let cur = self.cur;
         if self.want_frame { self.want_frame = false; let ids = if self.sel.is_empty() { self.e.g.nodes[&cur].children.clone() } else { self.sel.clone() }; let mut r = Rect::NOTHING; for i in &ids { let n = &self.e.g.nodes[i]; r = r.union(Rect::from_min_size(Pos2::from(n.pos), Vec2::from(n.size))); } let z = if ids.is_empty() { r = Rect::from_center_size(Pos2::ZERO, vec2(10.0, 10.0)); 1.0 } else { ((area.width() - 100.0) / r.width()).min((area.height() - 100.0) / r.height()).clamp(0.15, 1.4) }; self.views.insert(cur, (area.size() * 0.5 - r.center().to_vec2() * z, z)); }
@@ -31,7 +31,8 @@ impl App {
         if bg.double_clicked() || (ui.input(|i| i.key_pressed(Key::Tab)) && !ui.ctx().text_edit_focused() && area.contains(mouse)) { self.creator = Some(Creator { at: world(mouse), screen: mouse, search: String::new(), family: None, from: None, fresh: true }); ui.memory_mut(|m| m.stop_text_input()); }
         self.dropped(ui, world(mouse));
 
-        let kids = self.e.g.nodes[&cur].children.clone();
+        self.annotations(ui, area, o, z);
+        let kids: Vec<NodeId> = self.e.g.nodes[&cur].children.iter().copied().filter(|i| self.e.g.nodes[i].ty.ty != "annotation").collect();
         // Connector positions are needed for wires before the nodes are drawn on top of them.
         let port = |e: &Engine, id: NodeId, k: usize, out: bool| { let n = &e.g.nodes[&id]; let cnt = if out { e.g.out_count(id) } else { e.g.max_inputs(id).min(n.inputs.len() + 1).max(e.g.nodes[&id].ty.min_in).max(if n.is_comp() { e.g.max_inputs(id) } else { 0 }) }; let y = n.pos[1] + n.size[1] * (k as f32 + 1.0) / (cnt as f32 + 1.0); (scr([n.pos[0] + if out { n.size[0] } else { 0.0 }, y]), cnt) };
         let mut cut = None;
@@ -56,8 +57,8 @@ impl App {
             if z > 0.35 { p.with_clip_rect(r.intersect(area)).text(r.min + vec2(9.0, 3.5) * z, Align2::LEFT_TOP, &name, FontId::proportional(11.5 * z), self.theme.node_title.c()); }
             if bypass { p.line_segment([body.left_top(), body.right_bottom()], Stroke::new(2.0, self.theme.warning.c())); }
             if !comment.is_empty() && z > 0.4 { p.text(r.left_bottom() + vec2(2.0, 3.0), Align2::LEFT_TOP, comment, FontId::proportional(10.5 * z), self.theme.text_dim.c()); }
-            if z > 0.5 { for (k, (on, tip, c)) in [(viewer, "Viewer", self.theme.text_dim.c()), (bypass, "Bypass", self.theme.warning.c()), (display, if f == Family::Mesh { "Draw this mesh in its geometry" } else { "Show in the background" }, self.theme.accent.c())].into_iter().enumerate() {
-                if k == 2 && !matches!(f, Family::Image | Family::Mesh) && self.e.g.out_family(id, 0) != Some(Family::Image) { continue; }
+            if z > 0.5 { for (k, (on, tip, c)) in [(viewer, "Viewer", self.theme.text_dim.c()), (bypass, "Bypass", self.theme.warning.c()), (display, if f == Family::Mesh { "Draw this mesh in its geometry" } else if f == Family::Points { "Draw these points in their geometry" } else { "Show in the background" }, self.theme.accent.c())].into_iter().enumerate() {
+                if k == 2 && !matches!(f, Family::Image | Family::Mesh | Family::Points) && self.e.g.out_family(id, 0) != Some(Family::Image) { continue; }
                 let q = r.right_top() + vec2(-10.0 - 13.0 * k as f32, 10.0) * z; let b = ui.interact(Rect::from_center_size(q, Vec2::splat(12.0 * z)), Id::new(("f", id, k)), Sense::click()).on_hover_text(tip);
                 if on { p.circle_filled(q, 4.0 * z, c); } else { p.circle_stroke(q, 3.6 * z, Stroke::new(1.0, self.theme.text_dim.c())); }
                 if b.clicked() { match k { 0 => self.e.g.nodes.get_mut(&id).unwrap().viewer ^= true, 1 => self.e.g.nodes.get_mut(&id).unwrap().bypass ^= true, _ => self.toggle_display(id) } self.dirty = true; } } }
@@ -97,7 +98,7 @@ impl App {
         if by != 1.0 { let nz = (z * by).clamp(0.1, 3.0); let m = area.size() * 0.5; self.views.insert(cur, (m - (m - pan) * (nz / z), nz)); }
         self.creator_ui(ui);
     }
-    fn node_menu(&mut self, ui: &mut Ui, id: NodeId) {
+    pub fn node_menu(&mut self, ui: &mut Ui, id: NodeId) {
         if !self.sel.contains(&id) { self.sel = vec![id]; }
         if self.e.g.nodes[&id].is_comp() && ui.button("Go inside").clicked() { self.enter(id); return; }
         if ui.button("Open viewer").clicked() { self.viewer = Some(id); } if self.text_target(id) && ui.button(if self.has_curves(id) { "Edit curves" } else { "Edit text" }).clicked() { self.text_node = Some(id); }
@@ -110,7 +111,7 @@ impl App {
         let files: Vec<std::path::PathBuf> = ui.input(|i| i.raw.dropped_files.iter().map(|f| std::path::PathBuf::from(f.path())).collect());
         for (k, f) in files.into_iter().enumerate() {
             let ext = f.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
-            let ty = match ext.as_str() { "petd" => { self.ask(Pending::Open(f)); return; } "petc" => { if let Ok(s) = std::fs::read_to_string(&f) { self.paste(&s); } continue; } "wav" | "mp3" | "flac" | "ogg" | "m4a" => "audio_file_in", "obj" | "stl" => "mesh_file_in", "csv" | "tsv" | "txt" | "json" => "file_in", _ => "movie_in" };
+            let ty = match ext.as_str() { "petd" => { self.ask(Pending::Open(f)); return; } "petc" => { if let Ok(s) = std::fs::read_to_string(&f) { self.paste(&s); } continue; } "wav" | "mp3" | "flac" | "ogg" | "m4a" => "audio_file_in", "obj" | "stl" => "mesh_file_in", "glb" | "gltf" => "geometry_file", "csv" | "tsv" | "txt" | "json" => "file_in", _ => "movie_in" };
             match self.e.g.create(self.cur, ty, None, [at[0], at[1] + k as f32 * 130.0]) { Ok(id) => { self.e.g.nodes.get_mut(&id).unwrap().set("file", Value::Str(f.to_string_lossy().into())); self.sel = vec![id]; self.dirty = true; } Err(x) => self.toast(x) }
         }
     }

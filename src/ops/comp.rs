@@ -3,38 +3,39 @@ use super::*;
 use crate::data::*;
 use crate::engine::Engine;
 use crate::graph::{NodeId, ROOT};
+use crate::points::Cloud;
 use crate::render::{Camera, Inst, Light, Obj, Scene, look_at, ortho, perspective};
 use glam::{Mat4, Vec3, Vec4};
 
 const C: Family = Family::Component;
 const M: Family = Family::Material;
 const SCENE_SRC: &str = include_str!("../shaders/scene.wgsl");
-const OBJECTS: [&str; 4] = ["geometry", "camera", "light", "null_object"];
-const PANELS: [&str; 7] = ["panel", "button", "slider", "knob", "xypad", "label", "field"];
+const OBJECTS: [&str; 13] = ["geometry", "camera", "light", "null_object", "geometry_file", "geometry_body", "camera_blend", "blend_object", "constraint", "path_follower", "reach_chain", "force", "force_impulse"];
+const PANELS: [&str; 7 + super::comp_more::widgets::KINDS.len()] = { let mut a = ["panel"; 7 + super::comp_more::widgets::KINDS.len()]; let old = ["panel", "button", "slider", "knob", "xypad", "label", "field"]; let mut i = 0; while i < a.len() { a[i] = if i < 7 { old[i] } else { super::comp_more::widgets::KINDS[i - 7] }; i += 1; } a };
 const MAX_REPLICAS: usize = 500;
 const MAX_INSTANCES: usize = 1_000_000;
 
-fn nothing(_: &mut Cx) -> Res { Ok(Out::None) }
+pub(super) fn nothing(_: &mut Cx) -> Res { Ok(Out::None) }
 
 // ---------- transforms ----------
 fn is_object(e: &Engine, id: NodeId) -> bool { e.g.get(id).is_some_and(|n| OBJECTS.contains(&n.ty.ty)) }
 /// Operator named by a path parameter of a component: looked up beside it, then inside it.
-fn linked(e: &mut Engine, id: NodeId, param: &str) -> Option<NodeId> {
+pub(super) fn linked(e: &mut Engine, id: NodeId, param: &str) -> Option<NodeId> {
     let p = e.pstr(id, param);
     let base = e.g.get(id)?.parent;
     e.g.resolve(base, &p).or_else(|| e.g.resolve(id, &p)).filter(|t| *t != id)
 }
-fn local(e: &mut Engine, id: NodeId) -> Mat4 { let k = e.pnum(id, "scale"); matrix(e.pvec(id, "t"), e.pvec(id, "r"), e.pvec(id, "s") * k) }
+pub(super) fn local(e: &mut Engine, id: NodeId) -> Mat4 { let k = e.pnum(id, "scale"); matrix(e.pvec(id, "t"), e.pvec(id, "r"), e.pvec(id, "s") * k) }
 /// Full transform of a component: its own, then its `parent` link or the components around it.
 pub fn world_matrix(e: &mut Engine, id: NodeId) -> Mat4 { world(e, id, 0) }
-fn world(e: &mut Engine, id: NodeId, depth: usize) -> Mat4 {
+pub(super) fn world(e: &mut Engine, id: NodeId, depth: usize) -> Mat4 {
     let Some(n) = e.g.get(id) else { return Mat4::IDENTITY };
     let outer = n.parent;
     // Parent links can form a loop; give up quietly rather than recurse forever.
     if id == ROOT || depth > 64 { return Mat4::IDENTITY; }
     if !is_object(e, id) { return world(e, outer, depth + 1); }
     let up = match linked(e, id, "parent") { Some(p) => p, None => outer };
-    let m = world(e, up, depth + 1) * local(e, id);
+    let m = match super::comp_more::placed(e, id, depth) { Some(m) => m, None => world(e, up, depth + 1) * local(e, id) };
     let Some(t) = linked(e, id, "lookat") else { return m };
     let (to, from) = (world(e, t, depth + 1).w_axis.truncate(), m.w_axis.truncate());
     if (to - from).length_squared() < 1e-10 { return m; }
@@ -45,6 +46,7 @@ fn world(e: &mut Engine, id: NodeId, depth: usize) -> Mat4 {
 // ---------- cameras and lights ----------
 pub fn camera_of(e: &mut Engine, id: NodeId, aspect: f32) -> Result<Camera, String> {
     let n = e.g.get(id).ok_or("camera no longer exists")?;
+    if n.ty.ty == "camera_blend" { return super::comp_more::blended_camera(e, id, aspect); }
     if n.ty.ty != "camera" { return Err(format!("{} is not a camera", n.name)); }
     let (_, r, eye) = world_matrix(e, id).to_scale_rotation_translation();
     let near = e.pnum(id, "near").max(1e-4);
@@ -63,13 +65,36 @@ fn light_of(e: &mut Engine, id: NodeId) -> Light {
 }
 
 // ---------- geometry ----------
-fn drawn(e: &mut Engine, id: NodeId) -> Vec<Arc<Mesh>> {
+pub(super) fn drawn(e: &mut Engine, id: NodeId) -> Vec<Arc<Mesh>> {
     let kids = e.g.get(id).map_or(vec![], |n| n.children.clone());
     let mut ids: Vec<NodeId> = kids.iter().copied().filter(|k| e.g.get(*k).is_some_and(|n| n.family() == Family::Mesh && n.display)).collect();
     if ids.is_empty() { ids.extend(e.g.ports(id, "out").into_iter().find(|p| e.g.get(*p).is_some_and(|n| n.family() == Family::Mesh))); }
     ids.into_iter().filter_map(|i| if let Out::Mesh(m) = e.output(i, 0) { Some(m) } else { None }).collect()
 }
-fn instances(e: &mut Engine, id: NodeId) -> Option<Vec<Inst>> {
+/// Displayed Points operators inside a geometry, or its Points output.
+fn drawn_points(e: &mut Engine, id: NodeId) -> Vec<NodeId> {
+    let Some(n) = e.g.get(id) else { return vec![] };
+    let is = |k: &NodeId, f: Family| e.g.get(*k).is_some_and(|n| n.family() == f);
+    let shown: Vec<NodeId> = n.children.iter().copied().filter(|k| e.g.get(*k).is_some_and(|n| n.display && matches!(n.family(), Family::Mesh | Family::Points))).collect();
+    if shown.is_empty() { return e.g.ports(id, "out").into_iter().find(|p| is(p, Family::Points)).into_iter().collect(); }
+    shown.into_iter().filter(|k| is(k, Family::Points)).collect()
+}
+fn unlit() -> Arc<Material> { Arc::new(Material { kind: MatKind::Flat, color: Vec4::ONE, ..Default::default() }) }
+/// The points of an operator, placed by `world`.
+fn cloud(e: &mut Engine, id: NodeId, world: Mat4) -> Option<Cloud> {
+    let Out::Points(pts) = e.output(id, 0) else { return None };
+    let (ver, now) = (e.version(id, 0), e.offline);
+    let (c, h) = e.gpu.bounds(id as u64, ver, &pts, now);
+    let h = world.x_axis.truncate().abs() * h.x + world.y_axis.truncate().abs() * h.y + world.z_axis.truncate().abs() * h.z;
+    Some(Cloud { pts, world, look: None, sprite: false, bounds: (world.transform_point3(c), h) })
+}
+/// What the viewer's framing depends on besides the operator itself: points move their bounds late.
+pub fn framing(e: &mut Engine, id: NodeId, o: &Out) -> u64 {
+    let Out::Points(p) = o else { return 0 };
+    let (ver, now) = (e.version(id, 0), e.offline); let (c, h) = e.gpu.bounds(id as u64, ver, p, now);
+    crate::gpu::hash([c.x, c.y, c.z, h.x, h.y, h.z].map(f32::to_bits))
+}
+pub(super) fn instances(e: &mut Engine, id: NodeId) -> Option<Vec<Inst>> {
     let src = linked(e, id, "instances")?;
     let names: Vec<String> = ["tx", "ty", "tz", "rx", "ry", "rz", "sx", "sy", "sz", "r", "g", "b", "a"].iter().map(|k| e.pstr(id, &format!("i_{k}"))).collect();
     let target = linked(e, id, "i_lookat").map(|t| world_matrix(e, t).w_axis.truncate());
@@ -90,11 +115,13 @@ fn instances(e: &mut Engine, id: NodeId) -> Option<Vec<Inst>> {
         Inst { m: m.to_cols_array_2d(), c: [at(9, i, 1.0), at(10, i, 1.0), at(11, i, 1.0), at(12, i, 1.0)] }
     }).collect())
 }
-fn material_of(e: &mut Engine, id: NodeId) -> Arc<Material> {
+pub(super) fn material_of(e: &mut Engine, id: NodeId) -> Arc<Material> {
     match linked(e, id, "material").map(|t| e.output(t, 0)) { Some(Out::Material(m)) => m, _ => Arc::new(Material::default()) }
 }
+/// Components with something of their own to show in 3D.
+pub fn draws(ty: &str) -> bool { matches!(ty, "geometry" | "geometry_file" | "geometry_body") }
 /// Everything a geometry draws, placed by `m`. Geometry nested inside it comes along.
-fn collect(e: &mut Engine, id: NodeId, m: Option<Mat4>, seen: &mut std::collections::HashSet<NodeId>, out: &mut Vec<Obj>) {
+pub(super) fn collect(e: &mut Engine, id: NodeId, m: Option<Mat4>, seen: &mut std::collections::HashSet<NodeId>, out: &mut Vec<Obj>) {
     let Some(n) = e.g.get(id) else { return };
     let (ty, kids, bypass) = (n.ty.ty, n.children.clone(), n.bypass);
     if bypass || !n.is_comp() || !seen.insert(id) { return; }
@@ -106,14 +133,28 @@ fn collect(e: &mut Engine, id: NodeId, m: Option<Mat4>, seen: &mut std::collecti
             Some(v) => v.into_iter().map(|i| Inst { m: (w * Mat4::from_cols_array_2d(&i.m)).to_cols_array_2d(), c: i.c }).collect(),
             None => vec![Inst { m: w.to_cols_array_2d(), c: [1.0; 4] }],
         };
-        for mesh in drawn(e, id) { out.push(Obj { mesh, mat: mat.clone(), inst: inst.clone() }); }
+        let spots = linked(e, id, "instances").and_then(|s| cloud(e, s, w));
+        let look = linked(e, id, "i_lookat").map(|t| world_matrix(e, t).w_axis.truncate());
+        for mesh in drawn(e, id) {
+            let cloud = spots.clone().map(|c| { let (a, b) = mesh.bounds(); let k = w.x_axis.truncate().length(); Cloud { bounds: (c.bounds.0, c.bounds.1 + a.abs().max(b.abs()).length() * k), look, ..c } });
+            out.push(Obj { mesh, mat: mat.clone(), inst: if cloud.is_some() { vec![] } else { inst.clone() }, cloud });
+        }
+        let dots = drawn_points(e, id);
+        if !dots.is_empty() {
+            // Points without a material of their own look best unlit.
+            let mat = if linked(e, id, "material").is_some() { mat } else { unlit() };
+            let places = if spots.is_some() { vec![w] } else { inst.iter().map(|i| Mat4::from_cols_array_2d(&i.m)).take(256).collect() };
+            for p in dots { for m in &places { if let Some(c) = cloud(e, p, *m) { out.push(Obj { mesh: crate::points::dot(), mat: mat.clone(), inst: vec![], cloud: Some(Cloud { sprite: true, ..c }) }); } } }
+        }
     }
+    else if draws(ty) { super::comp_more::draw(e, id, m, out); }
     for k in kids { if e.g.get(k).is_some_and(|c| c.is_comp()) { let km = match m { Some(m) if is_object(e, k) => Some(m * local(e, k)), m => m }; collect(e, k, km, seen, out); } }
 }
 /// Sphere around everything in the scene.
 pub fn scene_bounds(objs: &[Obj]) -> (Vec3, f32) {
     let (mut lo, mut hi) = (Vec3::MAX, Vec3::MIN);
     for o in objs {
+        if let Some(c) = &o.cloud { let (p, r) = c.bounds; if p.is_finite() && r.is_finite() { lo = lo.min(p - r); hi = hi.max(p + r); } continue; }
         if o.mesh.pts.is_empty() { continue; }
         let (a, b) = o.mesh.bounds();
         let (c, r) = ((a + b) * 0.5, (b - a).length() * 0.5);
@@ -157,7 +198,8 @@ pub fn build_scene(cx: &mut Cx, aspect: f32) -> Result<Scene, String> {
     let mut lights = vec![];
     let mut shadow = None;
     let ids = e.g.matches(base, &lp);
-    let any = ids.iter().any(|i| e.g.get(*i).is_some_and(|n| n.ty.ty == "light"));
+    let any = ids.iter().any(|i| e.g.get(*i).is_some_and(|n| n.ty.ty == "light" || n.ty.ty.starts_with("light_")));
+    let (fill, env) = super::comp_more::surroundings(e, &ids);
     for i in ids {
         if lights.len() == 8 { break; }
         if e.g.get(i).is_none_or(|n| n.ty.ty != "light" || n.bypass) { continue; }
@@ -167,16 +209,19 @@ pub fn build_scene(cx: &mut Cx, aspect: f32) -> Result<Scene, String> {
     }
     // A scene nobody lit yet still has to be visible.
     if !any { lights = headlight(&cam); }
-    Ok(Scene { objs, cam, lights, ambient: ambient.truncate(), fog: fc.truncate().extend(fog), bg, mode, shadow, overlay_wire })
+    if let (Some((v, Some(pic))), 0) = (&env, mode) { super::comp_more::sky(&cam, v, pic, &mut objs); }
+    let env = env.map(|e| e.0);
+    Ok(Scene { env, objs, cam, lights, ambient: ambient.truncate() + fill, fog: fc.truncate().extend(fog), bg, mode, shadow, overlay_wire })
 }
 /// Scene for the viewer of a mesh operator or a geometry component, without the component's own transform.
 pub fn preview_scene(e: &mut Engine, id: NodeId, cam: Camera) -> Option<Scene> {
     let mut objs = vec![];
-    if e.g.get(id)?.ty.ty == "geometry" { collect(e, id, Some(Mat4::IDENTITY), &mut Default::default(), &mut objs); }
-    else if let Out::Mesh(mesh) = e.output(id, 0) { objs.push(Obj { mesh, mat: Arc::new(Material::default()), inst: vec![Inst { m: Mat4::IDENTITY.to_cols_array_2d(), c: [1.0; 4] }] }); }
+    if draws(e.g.get(id)?.ty.ty) { collect(e, id, Some(Mat4::IDENTITY), &mut Default::default(), &mut objs); }
+    else if let Out::Mesh(mesh) = e.output(id, 0) { objs.push(Obj { mesh, mat: Arc::new(Material::default()), inst: vec![Inst { m: Mat4::IDENTITY.to_cols_array_2d(), c: [1.0; 4] }], cloud: None }); }
+    else if let Some(c) = cloud(e, id, Mat4::IDENTITY) { objs.push(Obj { mesh: crate::points::dot(), mat: unlit(), inst: vec![], cloud: Some(Cloud { sprite: true, ..c }) }); }
     else { return None; }
     let lights = headlight(&cam);
-    Some(Scene { objs, cam, lights, ambient: Vec3::splat(0.18), fog: Vec4::ZERO, bg: Vec4::ZERO, mode: 0, shadow: None, overlay_wire: false })
+    Some(Scene { env: None, objs, cam, lights, ambient: Vec3::splat(0.18), fog: Vec4::ZERO, bg: Vec4::ZERO, mode: 0, shadow: None, overlay_wire: false })
 }
 pub fn material_scene(mat: Arc<Material>, aspect: f32) -> Scene {
     static S: OnceLock<Arc<Mesh>> = OnceLock::new();
@@ -188,7 +233,7 @@ pub fn material_scene(mat: Arc<Material>, aspect: f32) -> Scene {
     }).clone();
     let cam = crate::render::orbit(0.4, 0.3, 3.2, Vec3::ZERO, aspect);
     let lights = headlight(&cam);
-    Scene { objs: vec![Obj { mesh, mat, inst: vec![Inst { m: Mat4::IDENTITY.to_cols_array_2d(), c: [1.0; 4] }] }], cam, lights, ambient: Vec3::splat(0.15), fog: Vec4::ZERO, bg: Vec4::ZERO, mode: 0, shadow: None, overlay_wire: false }
+    Scene { env: None, objs: vec![Obj { mesh, mat, inst: vec![Inst { m: Mat4::IDENTITY.to_cols_array_2d(), c: [1.0; 4] }], cloud: None }], cam, lights, ambient: Vec3::splat(0.15), fog: Vec4::ZERO, bg: Vec4::ZERO, mode: 0, shadow: None, overlay_wire: false }
 }
 
 // ---------- materials ----------
@@ -239,7 +284,7 @@ fn material(f: F, n: vec3f, v: vec3f, base: vec4f) -> vec4f {
 // ---------- panels ----------
 #[derive(Default)] struct Seed(Option<[f32; 2]>);
 /// Panel components keep their live value in `Rt::panel`; the Value parameter seeds it and re-seeds it when edited.
-fn seed(cx: &mut Cx, v: [f32; 2]) -> [f32; 3] {
+pub(super) fn seed(cx: &mut Cx, v: [f32; 2]) -> [f32; 3] {
     let mut st: Box<Seed> = cx.take();
     let id = cx.id;
     let p = &mut cx.e.rt.entry(id).or_default().panel;
@@ -247,7 +292,7 @@ fn seed(cx: &mut Cx, v: [f32; 2]) -> [f32; 3] {
     let p = *p;
     cx.put(st); p
 }
-fn sig(v: Vec<(&str, f32)>) -> Res { Ok(Out::Signal(Arc::new(Signal::single(60.0, v.into_iter().map(|(n, v)| (n.to_string(), v)))))) }
+pub(super) fn sig(v: Vec<(&str, f32)>) -> Res { Ok(Out::Signal(Arc::new(Signal::single(60.0, v.into_iter().map(|(n, v)| (n.to_string(), v)))))) }
 fn button(cx: &mut Cx) -> Res { let v = (cx.f("value") > 0.5) as u8 as f32; let p = seed(cx, [v, 0.0]); sig(vec![("value", (p[2] > 0.5) as u8 as f32)]) }
 fn unit(v: f32, lo: f32, hi: f32) -> f32 { if hi == lo { 0.0 } else { ((v - lo) / (hi - lo)).clamp(0.0, 1.0) } }
 fn slider(cx: &mut Cx) -> Res {
@@ -275,9 +320,12 @@ pub struct PanelItem {
     /// Text to display: the formatted value, or a field's contents (write back to `Node::text`).
     pub text: String,
     pub vertical: bool, pub toggle: bool, pub image: Option<Arc<Tex>>,
+    /// What the newer widgets need on top.
+    pub more: super::comp_more::widgets::More,
 }
 /// Buttons, sliders, panels and the like: things drawn as controls instead of as their output.
 pub fn is_panel(e: &Engine, id: NodeId) -> bool { panel_kind(e, id).is_some() }
+pub(super) fn panel_type(ty: &str) -> bool { PANELS.contains(&ty) }
 fn panel_kind(e: &Engine, id: NodeId) -> Option<&'static str> { let t = e.g.get(id)?.ty.ty; PANELS.iter().copied().find(|p| *p == t) }
 /// Flatten a panel (or a lone widget) into draw order: parents before children.
 pub fn panel_layout(e: &mut Engine, id: NodeId) -> Vec<PanelItem> { let mut v = vec![]; lay(e, id, [0.0, 0.0], None, 0, &mut v); v }
@@ -291,8 +339,10 @@ fn lay(e: &mut Engine, id: NodeId, at: [f32; 2], size: Option<[f32; 2]>, depth: 
     let (w, h) = (if w > 0.0 { w } else { e.pnum(id, "w").max(1.0) }, if h > 0.0 { h } else { e.pnum(id, "h").max(1.0) });
     let col = |e: &mut Engine, g: &str| ["r", "g", "b", "a"].map(|c| e.pnum(id, &format!("{g}{c}")));
     let text = match (kind, &o) { ("field", _) => e.g.nodes[&id].text.clone(), ("slider" | "knob", Out::Signal(s)) => crate::graph::fmt_num((s.val("value").unwrap_or(0.0) as f64 * 1000.0).round() / 1000.0), _ => String::new() };
-    let item = PanelItem { id, kind, rect: [at[0], at[1], w, h], label: e.pstr(id, "label"), bg: col(e, "bg"), fg: col(e, "fg"), radius: e.pnum(id, "radius").max(0.0), font: e.pnum(id, "font").max(1.0), value: e.rt.get(&id).map_or([0.0; 3], |r| r.panel), text, vertical: e.pstr(id, "direction") == "vertical", toggle: e.pstr(id, "mode") == "toggle", image: panel_image(e, id) };
+    let more = super::comp_more::widgets::more(e, id, kind, &o);
+    let item = PanelItem { more, id, kind, rect: [at[0], at[1], w, h], label: e.pstr(id, "label"), bg: col(e, "bg"), fg: col(e, "fg"), radius: e.pnum(id, "radius").max(0.0), font: e.pnum(id, "font").max(1.0), value: e.rt.get(&id).map_or([0.0; 3], |r| r.panel), text, vertical: e.pstr(id, "direction") == "vertical", toggle: e.pstr(id, "mode") == "toggle", image: panel_image(e, id) };
     out.push(item);
+    if let Some(v) = super::comp_more::widgets::inside(e, id, kind, [w, h]) { for (k, r) in v { lay(e, k, [at[0] + r[0], at[1] + r[1]], Some([r[2], r[3]]), depth + 1, out); } return; }
     if kind != "panel" { return; }
     let mut kids: Vec<NodeId> = e.g.nodes[&id].children.iter().copied().filter(|k| panel_kind(e, *k).is_some()).collect();
     kids.retain(|k| e.pnum(*k, "show") > 0.5);
@@ -363,11 +413,12 @@ fn replicate_with(cx: &mut Cx, st: &mut Repl, fresh: bool) -> Result<(), String>
 }
 
 impl OpDef {
-    fn object(self) -> Self { self.xf().page("Relations").op("parent", "Parent").op("lookat", "Look at") }
+    pub(super) fn object(self) -> Self { self.xf().page("Relations").op("parent", "Parent").op("lookat", "Look at") }
     /// Placement and colours every panel component shares.
-    fn panel_page(self, w: f32, h: f32, bg: [f32; 4]) -> Self {
+    pub(super) fn panel_page(self, w: f32, h: f32, bg: [f32; 4]) -> Self {
         self.page("Panel").f("x", "X", 0.0, 0.0, 1920.0).f("y", "Y", 0.0, 0.0, 1080.0).f("w", "Width", w, 1.0, 1920.0).f("h", "Height", h, 1.0, 1080.0).tog("show", "Visible", true).f("radius", "Corner radius", 8.0, 0.0, 60.0).f("font", "Text size", 14.0, 6.0, 96.0).color("bg", "Background", bg).color("fg", "Foreground", [0.92, 0.95, 0.97, 1.0])
     }
+    pub(super) fn instancing(self) -> Self { self.page("Instances").op("instances", "Instance from").str("i_tx", "Translate X", "tx").str("i_ty", "Translate Y", "ty").str("i_tz", "Translate Z", "tz").str("i_rx", "Rotate X", "rx").str("i_ry", "Rotate Y", "ry").str("i_rz", "Rotate Z", "rz").str("i_sx", "Scale X", "sx").str("i_sy", "Scale Y", "sy").str("i_sz", "Scale Z", "sz").str("i_r", "Red", "r").str("i_g", "Green", "g").str("i_b", "Blue", "b").str("i_a", "Alpha", "a").op("i_lookat", "Look at") }
     fn maps(self) -> Self { self.page("Maps").op("map", "Color map").op("env", "Environment map") }
     fn surface(self) -> Self { self.page("Options").tog("additive", "Additive", false).tog("twosided", "Two sided", true) }
 }
@@ -378,8 +429,8 @@ pub fn register(v: &mut Vec<OpDef>) {
     let mat = |ty, help| def(M, ty, "Material", help, material);
     v.extend([
         def(C, "container", "Network", "Groups operators. In and Out operators inside become its connectors.", nothing),
-        def(C, "geometry", "3D", "A 3D object. Draws the displayed meshes inside it, once or many times.", nothing).object().page("Render").op("material", "Material").tog("render", "Render", true)
-            .page("Instances").op("instances", "Instance from").str("i_tx", "Translate X", "tx").str("i_ty", "Translate Y", "ty").str("i_tz", "Translate Z", "tz").str("i_rx", "Rotate X", "rx").str("i_ry", "Rotate Y", "ry").str("i_rz", "Rotate Z", "rz").str("i_sx", "Scale X", "sx").str("i_sy", "Scale Y", "sy").str("i_sz", "Scale Z", "sz").str("i_r", "Red", "r").str("i_g", "Green", "g").str("i_b", "Blue", "b").str("i_a", "Alpha", "a").op("i_lookat", "Look at"),
+        def(C, "geometry", "3D", "A 3D object. Draws the displayed meshes and points inside it, once or many times.", nothing).object().page("Render").op("material", "Material").tog("render", "Render", true)
+            .instancing(),
         def(C, "camera", "3D", "The viewpoint for a Render operator.", nothing).vec("t", "Translate", "xyz", &[0.0, 0.0, 5.0], -10.0, 10.0).vec("r", "Rotate", "xyz", &[0.0], -180.0, 180.0).vec("s", "Scale", "xyz", &[1.0], 0.0, 5.0).f("scale", "Uniform scale", 1.0, 0.0, 5.0).page("Relations").op("parent", "Parent").op("lookat", "Look at").page("Lens").f("fov", "Field of view", 45.0, 5.0, 150.0).f("near", "Near", 0.05, 0.001, 1.0).f("far", "Far", 500.0, 1.0, 5000.0).tog("ortho", "Orthographic", false).f("width", "Ortho width", 5.0, 0.1, 50.0),
         def(C, "light", "3D", "Lights the scene: a point, a distant sun or a spot that can cast shadows. Shines along its -Z axis.", nothing).vec("t", "Translate", "xyz", &[2.0, 3.0, 4.0], -10.0, 10.0).vec("r", "Rotate", "xyz", &[-30.0, 27.0, 0.0], -180.0, 180.0).vec("s", "Scale", "xyz", &[1.0], 0.0, 5.0).f("scale", "Uniform scale", 1.0, 0.0, 5.0).page("Relations").op("parent", "Parent").op("lookat", "Look at").page("Light").menu("kind", "Type", "point directional spot").color("color", "Color", [1.0; 4]).f("dimmer", "Intensity", 1.0, 0.0, 5.0).f("range", "Range (0 = endless)", 0.0, 0.0, 50.0).f("cone", "Cone angle", 60.0, 1.0, 170.0).f("soft", "Cone softness", 0.3, 0.0, 1.0).tog("shadow", "Cast shadows", false),
         def(C, "null_object", "3D", "An invisible transform. Use it as a parent or a target.", nothing).object(),

@@ -14,6 +14,7 @@ pub mod signal_more;
 pub mod device_more;
 pub mod mesh_more;
 pub mod points;
+pub mod comp_more;
 
 pub type Res = Result<Out, String>;
 pub type CookFn = fn(&mut Cx) -> Res;
@@ -35,7 +36,7 @@ impl std::fmt::Debug for OpDef { fn fmt(&self, f: &mut std::fmt::Formatter) -> s
 pub fn all() -> &'static [OpDef] {
     static R: OnceLock<Vec<OpDef>> = OnceLock::new();
     R.get_or_init(|| { let mut v = vec![]; comp::register(&mut v); image::register(&mut v); signal::register(&mut v); sound_in::register(&mut v); mesh::register(&mut v); data::register(&mut v);
-        image_more::register(&mut v); signal_more::register(&mut v); device_more::register(&mut v); mesh_more::register(&mut v); points::register(&mut v); v })
+        image_more::register(&mut v); signal_more::register(&mut v); device_more::register(&mut v); mesh_more::register(&mut v); points::register(&mut v); comp_more::register(&mut v); v })
 }
 pub fn find(ty: &str) -> Option<&'static OpDef> {
     static M: OnceLock<std::collections::HashMap<&'static str, usize>> = OnceLock::new();
@@ -87,7 +88,7 @@ pub fn select(cx: &mut Cx) -> Res {
     if cx.s("op").is_empty() { return Err("choose an operator".into()); }
     let want = cx.ty.family;
     let o = cx.refer("op");
-    let ok = matches!((&o, want), (Out::Image(_), Family::Image) | (Out::Signal(_), Family::Signal) | (Out::Mesh(_), Family::Mesh) | (Out::Data(_), Family::Data) | (Out::Material(_), Family::Material));
+    let ok = matches!((&o, want), (Out::Image(_), Family::Image) | (Out::Signal(_), Family::Signal) | (Out::Mesh(_), Family::Mesh) | (Out::Data(_), Family::Data) | (Out::Material(_), Family::Material) | (Out::Points(_), Family::Points));
     if ok { Ok(o) } else { Err(format!("'{}' has no {} output", cx.s("op"), want.name())) }
 }
 /// Null, switch, select, in and out exist in every wire-carrying family.

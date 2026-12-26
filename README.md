@@ -8,16 +8,17 @@ The workflow is inspired by tools like TouchDesigner. PetDesigner is an independ
 
 ## Status
 
-Early (0.4), but usable: 422 operators in six families.
+Early (0.5), but usable: 509 operators in seven families.
 
 | Family | What it carries |
 |---|---|
 | Image | GPU pictures: generators, filters, compositing, feedback, video, webcam, custom shaders, 3D renders |
 | Signal | Channels of numbers and sound: LFOs, filters, triggers, timers, audio, MIDI, OSC |
 | Mesh | 3D shapes: primitives, modifiers, text, metaballs, particles, cloth |
+| Points | Millions of points on the GPU: generators, attributes, particles, neighbours, custom compute shaders |
 | Data | Tables, text, JSON, files, web requests, UDP and event scripts |
 | Material | Phong, physically based, toon, wireframe, custom shaders |
-| Component | Containers, 3D objects, cameras, lights, on-screen controls, output windows |
+| Component | Containers, 3D objects, glTF files, physics, cameras, lights, on-screen controls, output windows |
 
 React to music: add **Sound in**, turn on **Listen**, and wire it to **Music levels**. It hears everything the computer plays, one app (type part of its name, such as `spotify`), or the microphone. This needs PipeWire (`pw-record` and `pw-dump`). Sound is only measured live; nothing is recorded or sent.
 
@@ -26,7 +27,7 @@ Writing shaders with an AI assistant? Give it [docs/shader-prompt.md](docs/shade
 Known gaps:
 
 - Not tried on real hardware yet: webcam, microphone, MIDI devices, sound output, joystick, DMX lights, serial devices.
-- No NDI, Spout, Kinect, VST or multi-machine support, and no GPU particles.
+- No NDI, Spout, Kinect, VST or multi-machine support.
 - The script language is not full Python and can't load Python packages.
 
 ## Run it

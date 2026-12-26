@@ -13,7 +13,7 @@ pub struct Gpu {
     pub device: Device, pub queue: Queue, enc: Option<CommandEncoder>,
     layout: PipelineLayout, bgl: BindGroupLayout, pub clamp: Sampler, pub repeat: Sampler, pub nearest: Sampler,
     pipes: HashMap<(u64, TextureFormat), Result<RenderPipeline, String>>,
-    pub black: Arc<Tex>, pub white: Arc<Tex>, pub filter32: bool,
+    pub black: Arc<Tex>, pub white: Arc<Tex>, pub filter32: bool, pub pts: crate::points::Pool,
 }
 
 pub fn hash(b: impl std::hash::Hash) -> u64 { use std::hash::Hasher; let mut h = std::collections::hash_map::DefaultHasher::new(); b.hash(&mut h); h.finish() }
@@ -42,7 +42,7 @@ impl Gpu {
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor { label: None, bind_group_layouts: &[Some(&bgl)], immediate_size: 0 });
         let samp = |m, f| device.create_sampler(&SamplerDescriptor { address_mode_u: m, address_mode_v: m, mag_filter: f, min_filter: f, ..Default::default() });
         let (clamp, repeat, nearest) = (samp(AddressMode::ClampToEdge, FilterMode::Linear), samp(AddressMode::Repeat, FilterMode::Linear), samp(AddressMode::ClampToEdge, FilterMode::Nearest));
-        let mut g = Gpu { black: Arc::new(mk(&device, 1, 1, TextureFormat::Rgba8Unorm)), white: Arc::new(mk(&device, 1, 1, TextureFormat::Rgba8Unorm)), device, queue, enc: None, layout, bgl, clamp, repeat, nearest, pipes: HashMap::new(), filter32 };
+        let mut g = Gpu { black: Arc::new(mk(&device, 1, 1, TextureFormat::Rgba8Unorm)), white: Arc::new(mk(&device, 1, 1, TextureFormat::Rgba8Unorm)), device, queue, enc: None, layout, bgl, clamp, repeat, nearest, pipes: HashMap::new(), filter32, pts: Default::default() };
         let w = g.white.clone(); g.upload(&w, &[255; 4]);
         let b = g.black.clone(); g.upload(&b, &[0; 4]);
         g
@@ -142,8 +142,14 @@ fn mk(d: &Device, w: u32, h: u32, fmt: TextureFormat) -> Tex {
     Tex { tex, view, w, h, fmt }
 }
 fn bpp(f: TextureFormat) -> u32 { match f { TextureFormat::Rgba8Unorm => 4, TextureFormat::Rgba16Float => 8, _ => 16 } }
-/// Keep the useful part of naga's report.
-fn tidy(e: &str) -> String { e.lines().map(|l| l.trim_end()).filter(|l| !l.is_empty() && !l.contains("Validation Error") && !l.contains("Caused by") && !l.contains("In Device::")).take(8).collect::<Vec<_>>().join("\n") }
+/// Keep the useful part of naga's report: what is wrong, the lines it points at, and why.
+fn tidy(e: &str) -> String {
+    let l: Vec<&str> = e.lines().map(|l| l.trim_end()).filter(|l| !l.is_empty() && !l.contains("Validation Error") && !l.contains("Caused by") && !l.contains("In Device::")).collect();
+    if !l.iter().any(|s| s.contains('│')) { return l.into_iter().take(8).collect::<Vec<_>>().join("\n"); }
+    let quote = |s: &str| s.split_once('│').is_some_and(|x| x.0.trim().parse::<u32>().is_ok()); let mut o: Vec<&str> = vec![];
+    for (i, s) in l.iter().enumerate() { if (quote(s) && !s.contains('╭') && !l.get(i + 1).is_some_and(|n| n.contains('^'))) || (i > 0 && !s.contains('│') && !s.contains("┌─") && !s.trim_start().starts_with('=')) { continue; } o.push(s); if o.len() == 14 { break; } }
+    o.join("\n")
+}
 pub fn half(f: f32) -> u16 {
     let b = f.to_bits(); let s = ((b >> 16) & 0x8000) as u16; let e = ((b >> 23) & 0xff) as i32 - 112; let m = b & 0x7fffff;
     if e >= 31 { return s | 0x7c00 | if f.is_nan() { 0x200 } else { 0 }; }

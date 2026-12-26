@@ -7,17 +7,17 @@ pub type NodeId = u32;
 pub const ROOT: NodeId = 0;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash, Serialize, Deserialize)]
-pub enum Family { Image, Signal, Mesh, Data, Material, Component }
+pub enum Family { Image, Signal, Mesh, Data, Material, Component, Points }
 
 impl Family {
-    pub const ALL: [Family; 6] = [Family::Component, Family::Image, Family::Signal, Family::Mesh, Family::Material, Family::Data];
+    pub const ALL: [Family; 7] = [Family::Component, Family::Image, Family::Signal, Family::Mesh, Family::Points, Family::Material, Family::Data];
     pub fn name(self) -> &'static str {
-        match self { Family::Image => "Image", Family::Signal => "Signal", Family::Mesh => "Mesh", Family::Data => "Data", Family::Material => "Material", Family::Component => "Component" }
+        match self { Family::Image => "Image", Family::Signal => "Signal", Family::Mesh => "Mesh", Family::Data => "Data", Family::Material => "Material", Family::Component => "Component", Family::Points => "Points" }
     }
     pub fn color(self) -> [u8; 3] {
         match self {
             Family::Image => [240, 113, 103], Family::Signal => [94, 196, 182], Family::Mesh => [246, 189, 96],
-            Family::Data => [160, 160, 214], Family::Material => [214, 140, 190], Family::Component => [140, 170, 190],
+            Family::Data => [160, 160, 214], Family::Material => [214, 140, 190], Family::Component => [140, 170, 190], Family::Points => [115, 218, 202],
         }
     }
 }
@@ -178,7 +178,8 @@ impl Graph {
             None => self.unique_name(parent, &format!("{ty}1"), None),
         };
         // The first mesh of a geometry is the one that gets drawn.
-        if def.family == Family::Mesh && !self.nodes[&parent].children.iter().any(|c| self.nodes[c].display) { n.display = true; }
+        if matches!(def.family, Family::Mesh | Family::Points) && !self.nodes[&parent].children.iter().any(|c| self.nodes[c].display) { n.display = true; }
+        if ty == "annotation" { n.size = [360.0, 240.0]; }
         self.nodes.insert(id, n);
         self.nodes.get_mut(&parent).unwrap().children.push(id);
         Ok(id)
@@ -206,7 +207,7 @@ impl Graph {
         let Some(n) = self.get(comp) else { return vec![] };
         let mut v: Vec<NodeId> = n.children.iter().copied().filter(|c| {
             let t = self.nodes[c].ty.ty;
-            t.strip_prefix(which).is_some_and(|r| matches!(r, "_image" | "_signal" | "_mesh" | "_data" | "_material"))
+            t.strip_prefix(which).is_some_and(|r| matches!(r, "_image" | "_signal" | "_mesh" | "_data" | "_material" | "_points"))
         }).collect();
         v.sort_by(|a, b| self.nodes[a].pos[1].total_cmp(&self.nodes[b].pos[1]).then(a.cmp(b)));
         v
