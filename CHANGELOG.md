@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-26
+
+### Fixed
+- Sliders, knobs, buttons and pads can be used right on their node, not only in the viewer
+- A knob, slider or button outside a panel shows as a control instead of a bar graph
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

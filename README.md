@@ -54,6 +54,7 @@ The GPU in use is shown at the top right, in red if it is a software renderer.
 | Show everything | F |
 | Wire | Drag from one connector to another; click a wire to remove it |
 | Edit a script, shader or animation curves | E |
+| Use a slider, knob or button | drag it right on its node, or in the viewer (P) |
 | Go into or out of a component | Enter / U |
 | Full-screen output | F1 |
 

@@ -6,14 +6,15 @@ const FULL: Rect = Rect { min: pos2(0.0, 0.0), max: pos2(1.0, 1.0) };
 impl App {
     pub fn node_view(&mut self, ui: &mut Ui, p: &Painter, r: Rect, id: NodeId) {
         let p = p.with_clip_rect(r.intersect(p.clip_rect())); let o = self.e.output(id, 0);
+        // Controls work right on the node; its title still moves it.
+        if comp::is_panel(&self.e, id) { self.panel(ui, &p, r, id, true); return; }
         match o {
             Out::Image(t) => { let k = self.tid(id as u64, &t); p.image(k, fit(r, t.w as f32, t.h as f32), FULL, Color32::WHITE); }
             Out::Signal(s) => self.plot(&p, r, &s, r.height() > 60.0),
             Out::Data(d) => self.table(&p, r, &d),
             Out::Mesh(_) | Out::Material(_) => self.preview(&p, r, id, 256),
-            Out::None => { if comp::panel_layout(&mut self.e, id).is_empty() { if self.e.g.nodes[&id].is_comp() && self.e.g.nodes[&id].ty.ty == "geometry" { self.preview(&p, r, id, 256); } else if self.e.g.nodes[&id].is_comp() { let nd = &self.e.g.nodes[&id]; let t = if matches!(nd.ty.ty, "container" | "replicator") { format!("{} inside", nd.children.len()) } else { nd.ty.label.clone() }; p.text(r.center(), Align2::CENTER_CENTER, t, FontId::proportional((r.height() * 0.2).clamp(8.0, 14.0)), self.theme.text_dim.c()); } } }
+            Out::None => { if self.e.g.nodes[&id].is_comp() && self.e.g.nodes[&id].ty.ty == "geometry" { self.preview(&p, r, id, 256); } else if self.e.g.nodes[&id].is_comp() { let nd = &self.e.g.nodes[&id]; let t = if matches!(nd.ty.ty, "container" | "replicator") { format!("{} inside", nd.children.len()) } else { nd.ty.label.clone() }; p.text(r.center(), Align2::CENTER_CENTER, t, FontId::proportional((r.height() * 0.2).clamp(8.0, 14.0)), self.theme.text_dim.c()); } }
         }
-        if self.e.g.get(id).is_some_and(|n| n.is_comp()) { self.panel(ui, &p, r, id, false); }
     }
     pub fn plot(&self, p: &Painter, r: Rect, s: &Signal, names: bool) {
         if s.ch.is_empty() { return; }
@@ -44,12 +45,13 @@ impl App {
     pub fn big_view(&mut self, ui: &mut Ui, r: Rect, id: Option<NodeId>, bare: bool) {
         let Some(id) = id else { if bare { ui.painter().text(r.center(), Align2::CENTER_CENTER, "Turn on an image's display flag to see it here. F1 returns to the editor.", FontId::proportional(18.0), self.theme.text_dim.c()); } return };
         let p = ui.painter_at(r);
+        if comp::is_panel(&self.e, id) { self.panel(ui, &p, r, id, true); return; }
         match self.e.output(id, 0) {
             Out::Image(t) => { if bare { p.rect_filled(r, 0.0, Color32::BLACK); } let q = fit(r, t.w as f32, t.h as f32); let k = self.tid(id as u64, &t); p.image(k, q, FULL, Color32::WHITE); if !bare && let Some(m) = ui.input(|i| i.pointer.hover_pos()).filter(|m| q.contains(*m)) { let u = (m - q.min) / q.size(); p.text(r.left_bottom() + vec2(4.0, -4.0), Align2::LEFT_BOTTOM, format!("{} x {}   u {:.3}  v {:.3}", t.w, t.h, u.x, 1.0 - u.y), FontId::monospace(11.0), self.theme.text.c()); } }
             Out::Signal(s) => self.plot(&p, r, &s, true),
             Out::Data(d) => { ui.scope_builder(UiBuilder::new().max_rect(r), |ui| ScrollArea::both().auto_shrink(false).show(ui, |ui| { if d.is_text { ui.monospace(&d.text); } else { Grid::new("tbl").striped(true).show(ui, |ui| for row in d.rows.iter().take(500) { for c in row { ui.monospace(c); } ui.end_row(); }); } })); }
             Out::Mesh(_) | Out::Material(_) => self.orbit_view(ui, &p, r, id),
-            Out::None => if self.e.g.nodes[&id].ty.ty == "geometry" { self.orbit_view(ui, &p, r, id) } else { self.panel(ui, &p, r, id, true) },
+            Out::None => if self.e.g.nodes[&id].ty.ty == "geometry" { self.orbit_view(ui, &p, r, id) },
         }
     }
     fn orbit_view(&mut self, ui: &mut Ui, p: &Painter, r: Rect, id: NodeId) {
@@ -94,6 +96,44 @@ impl App {
                 if ui.input(|i| i.viewport().close_requested() || i.key_pressed(Key::Escape)) { self.e.g.nodes.get_mut(&w).unwrap().set("open", Value::Num(0.0)); self.dirty = true; }
                 self.e.gpu.flush(); // this window is drawn as soon as we return
             });
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    /// The whole editor, driven by made-up mouse events.
+    struct Rig { app: App, ctx: Context, t: f64 }
+    impl Rig {
+        fn new(script: &str) -> Rig {
+            let mut e = Engine::new(crate::gpu::Gpu::headless().unwrap()); e.offline = true; e.run(ROOT, script).unwrap();
+            let rend = Arc::new(egui::mutex::RwLock::new(egui_wgpu::Renderer::new(&e.gpu.device, wgpu::TextureFormat::Rgba8Unorm, Default::default())));
+            let mut r = Rig { app: App::new(e, rend, "test".into(), false), ctx: Context::default(), t: 0.0 }; for _ in 0..4 { r.go(vec![]); } r
+        }
+        fn go(&mut self, events: Vec<Event>) {
+            self.t += 0.05; let inp = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1400.0, 900.0))), time: Some(self.t), events, ..Default::default() };
+            let app = &mut self.app; let mut o = self.ctx.run_ui(inp, |ui| app.frame(ui, Some(1.0 / 60.0))); o.textures_delta.clear(); self.app.e.gpu.flush();
+        }
+        fn id(&self, path: &str) -> NodeId { self.app.e.g.resolve(ROOT, path).unwrap() }
+        fn rect(&self, panel: &str, item: &str, n: usize) -> Rect { self.ctx.read_response(Id::new(("pi", self.id(panel), self.id(item), n))).expect("the control is not on screen").rect }
+        fn btn(&mut self, p: Pos2, pressed: bool) { self.go(vec![Event::PointerMoved(p), Event::PointerButton { pos: p, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE }]); }
+        fn drag(&mut self, a: Pos2, b: Pos2) { self.go(vec![Event::PointerMoved(a)]); self.btn(a, true); for i in 1..=4 { self.go(vec![Event::PointerMoved(a.lerp(b, i as f32 / 4.0))]); } self.btn(b, false); self.go(vec![]); }
+        fn val(&mut self, path: &str) -> f32 { let id = self.id(path); let Out::Signal(s) = self.app.e.output(id, 0) else { panic!("{path} has no signal") }; s.val("value").unwrap() }
+        fn pos(&self, path: &str) -> [f32; 2] { self.app.e.g.nodes[&self.id(path)].pos }
+    }
+    const SCRIPT: &str = "r = op('/')\nc = r.create('panel', 'controls', x=0, y=0, layout='column')\nc.create('slider', 'a', y=0)\nc.create('knob', 'k', y=100)\nc.create('button', 'b', y=200, mode='toggle')\nr.create('knob', 'solo', x=300, y=0)\nr.create('slider', 'bar', x=300, y=200)\n";
+    #[test] fn controls_work_on_the_node_without_moving_it() {
+        let mut r = Rig::new(SCRIPT); let q = r.rect("controls", "controls/a", 1); r.drag(q.left_center() + vec2(3.0, 0.0), q.lerp_inside(vec2(0.75, 0.5))); assert!((r.val("controls/a") - 0.75).abs() < 0.03, "{}", r.val("controls/a"));
+        let q = r.rect("controls", "controls/b", 3); r.btn(q.center(), true); r.btn(q.center(), false); r.go(vec![]); assert_eq!(r.val("controls/b"), 1.0);
+        let q = r.rect("solo", "solo", 0); r.drag(q.center(), q.center() - vec2(0.0, 75.0)); assert!((r.val("solo") - 0.5).abs() < 0.05, "{}", r.val("solo"));
+        let q = r.rect("bar", "bar", 0); r.drag(q.left_center() + vec2(2.0, 0.0), q.center()); assert!((r.val("bar") - 0.5).abs() < 0.03);
+        assert_eq!((r.pos("controls"), r.pos("solo"), r.pos("bar")), ([0.0, 0.0], [300.0, 0.0], [300.0, 200.0]));
+    }
+    #[test] fn controls_work_in_the_viewer() {
+        for (p, w, n) in [("controls", "controls/k", 2), ("solo", "solo", 0)] {
+            let mut r = Rig::new(SCRIPT); r.app.viewer = Some(r.id(p)); for i in r.app.e.g.nodes.values_mut() { i.viewer = false; } for _ in 0..4 { r.go(vec![]); }
+            let q = r.rect(p, w, n); r.drag(q.center(), q.center() - vec2(0.0, 60.0)); assert!((r.val(w) - 0.4).abs() < 0.05, "{w} {}", r.val(w));
         }
     }
 }

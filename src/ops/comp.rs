@@ -276,6 +276,8 @@ pub struct PanelItem {
     pub text: String,
     pub vertical: bool, pub toggle: bool, pub image: Option<Arc<Tex>>,
 }
+/// Buttons, sliders, panels and the like: things drawn as controls instead of as their output.
+pub fn is_panel(e: &Engine, id: NodeId) -> bool { panel_kind(e, id).is_some() }
 fn panel_kind(e: &Engine, id: NodeId) -> Option<&'static str> { let t = e.g.get(id)?.ty.ty; PANELS.iter().copied().find(|p| *p == t) }
 /// Flatten a panel (or a lone widget) into draw order: parents before children.
 pub fn panel_layout(e: &mut Engine, id: NodeId) -> Vec<PanelItem> { let mut v = vec![]; lay(e, id, [0.0, 0.0], None, 0, &mut v); v }
