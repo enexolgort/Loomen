@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-26
+
+### Added
+- The petDesigner logo as app icon, in the top bar and in the README
+- A desktop menu entry, installed by the Nix package
+
+### Fixed
+- Running several headless instances of the GPU engine at once no longer crashes in the Vulkan loader
+
 ## [0.4.0] - 2026-12-26
 
 ### Added

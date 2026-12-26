@@ -22,8 +22,12 @@ pub fn wanted_features(a: &Adapter) -> Features { a.features() & Features::FLOAT
 
 impl Gpu {
     pub fn headless() -> Result<Gpu, String> {
-        let inst = Instance::new(InstanceDescriptor::new_without_display_handle());
-        let ad = pollster::block_on(inst.request_adapter(&RequestAdapterOptions { power_preference: PowerPreference::LowPower, force_fallback_adapter: false, compatible_surface: None, apply_limit_buckets: false })).map_err(|e| format!("no usable GPU: {e}"))?;
+        // Tests open many devices on several threads. The Vulkan loader can crash while instances come and go or debug names are set,
+        // so everyone shares one Vulkan instance without debug names. Other drivers get their own.
+        static VK: std::sync::OnceLock<Instance> = std::sync::OnceLock::new();
+        let vk = VK.get_or_init(|| Instance::new(InstanceDescriptor { flags: InstanceFlags::empty(), backends: Backends::VULKAN, ..InstanceDescriptor::new_without_display_handle() }));
+        let ask = |i: &Instance| pollster::block_on(i.request_adapter(&RequestAdapterOptions { power_preference: PowerPreference::LowPower, force_fallback_adapter: false, compatible_surface: None, apply_limit_buckets: false }));
+        let ad = ask(vk).or_else(|_| ask(&Instance::new(InstanceDescriptor::new_without_display_handle()))).map_err(|e| format!("no usable GPU: {e}"))?;
         let (d, q) = pollster::block_on(ad.request_device(&DeviceDescriptor { label: None, required_features: wanted_features(&ad), required_limits: ad.limits(), ..Default::default() })).map_err(|e| e.to_string())?;
         Ok(Self::new(d, q))
     }

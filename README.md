@@ -1,5 +1,7 @@
 # PetDesigner
 
+![petDesigner logo](assets/banner.png)
+
 A real-time, node-based visual programming app written in Rust. You wire small operators together and watch every step update live. Images and 3D run on the GPU.
 
 The workflow is inspired by tools like TouchDesigner. PetDesigner is an independent project with its own code, design and file format, and it can't open `.toe` files.
@@ -35,6 +37,8 @@ On NixOS or with Nix:
 nix develop
 cargo run --release
 ```
+
+`nix build` makes a complete package with the `petdesigner` command, menu entry and icon. The menu entry (`assets/petdesigner.desktop`) only works once `petdesigner` is on your PATH.
 
 Elsewhere you need Rust 1.95 or newer, `pkg-config`, the ALSA development files, a Vulkan driver, and `ffmpeg` on your PATH for video and audio files.
 

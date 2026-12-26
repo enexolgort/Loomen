@@ -14,6 +14,7 @@ use std::sync::Arc;
 use theme::{Backdrop, Theme};
 
 pub type Rend = Arc<egui::mutex::RwLock<egui_wgpu::Renderer>>;
+pub const ICON: &[u8] = include_bytes!("../../assets/icon.png");
 pub const EXAMPLES: &[(&str, &str)] = &[
     ("Welcome", include_str!("../../examples/welcome.py")),
     ("Feedback tunnel", include_str!("../../examples/feedback_tunnel.py")),
@@ -205,6 +206,8 @@ impl App {
         Panel::top("menu").exact_size(38.0).frame(Frame::NONE.inner_margin(Margin::symmetric(14, 5))).show_separator_line(false).show(ui, |ui| {
             self.glass(ui, ui.max_rect().expand2(vec2(8.0, 1.0)), self.theme.radius);
             ui.horizontal_centered(|ui| {
+                let logo = ui.data(|d| d.get_temp::<TextureHandle>(Id::new("logo"))).or_else(|| { let i = eframe::icon_data::from_png_bytes(ICON).ok()?; let t = ui.ctx().load_texture("logo", ColorImage::from_rgba_unmultiplied([i.width as usize, i.height as usize], &i.rgba), TextureOptions::LINEAR.with_mipmap_mode(Some(TextureFilter::Linear))); ui.data_mut(|d| d.insert_temp(Id::new("logo"), t.clone())); Some(t) });
+                if let Some(t) = logo { ui.add(Image::new((t.id(), vec2(24.0, 24.0)))); }
                 ui.label(RichText::new("PetDesigner").strong().color(self.theme.accent.c())); ui.add_space(6.0);
                 ui.menu_button("File", |ui| {
                     if ui.button("New").clicked() { self.ask(Pending::New); } if ui.button("Open...").clicked() { self.open_dialog(); } if ui.button("Save").clicked() { self.save(false); } if ui.button("Save as...").clicked() { self.save(true); }

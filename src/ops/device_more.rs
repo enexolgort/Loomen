@@ -291,7 +291,11 @@ mod tests {
     pub fn tick(e: &mut Engine) { e.step(1.0 / 60.0); e.finish(); }
     /// Step until `f` holds, for work that happens on other threads.
     pub fn until(e: &mut Engine, what: &str, mut f: impl FnMut(&mut Engine) -> bool) { let end = std::time::Instant::now() + std::time::Duration::from_secs(10); loop { tick(e); if f(e) { return; } assert!(std::time::Instant::now() < end, "timed out: {what}"); std::thread::sleep(std::time::Duration::from_millis(5)); } }
-    pub fn free_port() -> f64 { std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port() as f64 }
+    /// A port no other test gets, below the range the system hands out by itself.
+    pub fn free_port() -> f64 {
+        static NEXT: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+        loop { let p = 20000 + (std::process::id() % 10000 * 37 + NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)) % 10000; if std::net::TcpListener::bind(("127.0.0.1", p as u16)).is_ok() && std::net::UdpSocket::bind(("127.0.0.1", p as u16)).is_ok() { return p as f64; } }
+    }
 
     /// Everything registered from here cooks with its defaults, unwired and wired to awkward inputs.
     #[test] fn defaults_cook() {

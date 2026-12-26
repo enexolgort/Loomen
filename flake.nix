@@ -24,6 +24,8 @@
           buildInputs = libs pkgs;
           doCheck = false; # the tests need a GPU
           postInstall = ''
+            install -Dm644 assets/petdesigner.desktop -t $out/share/applications
+            install -Dm644 assets/icon.png $out/share/icons/hicolor/256x256/apps/petdesigner.png
             wrapProgram $out/bin/petdesigner \
               --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath (libs pkgs)} \
               --prefix PATH : ${pkgs.ffmpeg}/bin

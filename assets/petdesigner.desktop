@@ -1,0 +1,12 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=PetDesigner
+GenericName=Visual programming
+Comment=Real-time node-based visuals, sound and 3D
+Exec=petdesigner %f
+Icon=petdesigner
+Terminal=false
+Categories=Graphics;AudioVideo;Development;
+Keywords=nodes;shader;visuals;vj;generative;
+StartupWMClass=petdesigner
