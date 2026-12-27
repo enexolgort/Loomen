@@ -2,12 +2,31 @@
 use super::{theme, *};
 
 const HEAD: f32 = 20.0;
+/// Nodes snap to this. Every second line shows as the usual dots.
+pub const GRID: f32 = 20.0;
+fn snapped(v: f32) -> f32 { (v / GRID).round() * GRID }
 fn bez(a: Pos2, b: Pos2, s: Stroke) -> Shape { let d = ((b.x - a.x).abs() * 0.5).clamp(24.0, 160.0); epaint::CubicBezierShape::from_points_stroke([a, a + vec2(d, 0.0), b - vec2(d, 0.0), b], false, Color32::TRANSPARENT, s).into() }
 fn near(a: Pos2, b: Pos2, p: Pos2) -> f32 { let d = ((b.x - a.x).abs() * 0.5).clamp(24.0, 160.0); let c = epaint::CubicBezierShape::from_points_stroke([a, a + vec2(d, 0.0), b - vec2(d, 0.0), b], false, Color32::TRANSPARENT, Stroke::NONE); (0..=24).map(|i| c.sample(i as f32 / 24.0).distance(p)).fold(f32::MAX, f32::min) }
 
 impl App {
+    pub fn set_snap(&mut self, on: bool) { self.snap = on; if !cfg!(test) { let _ = theme::save_snap(on); } self.toast(if on { "Snap to grid is on" } else { "Snap to grid is off" }); }
+    /// Moves `ids` with the mouse. The node under it lands on the grid and the others keep their distance to it.
+    pub fn carry(&mut self, ui: &Ui, id: NodeId, ids: &[NodeId], d: Vec2) {
+        if self.held.as_ref().is_none_or(|h| h.id != id) { self.held = Some(Held { id, by: Vec2::ZERO, from: ids.iter().filter_map(|i| Some((*i, self.e.g.get(*i)?.pos))).collect() }); }
+        let on = self.snap != ui.input(|i| i.modifiers.command); let Some(h) = &mut self.held else { return }; h.by += d; let mut by = h.by;
+        if on && let Some((_, p)) = h.from.iter().find(|f| f.0 == id) { by = vec2(snapped(p[0] + by.x) - p[0], snapped(p[1] + by.y) - p[1]); }
+        for (i, p) in &h.from { if let Some(n) = self.e.g.nodes.get_mut(i) { n.pos = [p[0] + by.x, p[1] + by.y]; } } self.dirty = true;
+    }
+    /// Drags the corner of a node, which lands on the grid too.
+    pub fn stretch(&mut self, ui: &Ui, id: NodeId, d: Vec2, least: [f32; 2], most: [f32; 2]) {
+        let Some(n) = self.e.g.nodes.get_mut(&id) else { return }; if self.held.as_ref().is_none_or(|h| h.id != id) { self.held = Some(Held { id, by: Vec2::ZERO, from: vec![(id, n.size)] }); }
+        let on = self.snap != ui.input(|i| i.modifiers.command); let Some(h) = &mut self.held else { return }; h.by += d; let s = h.from[0].1; let by = [h.by.x, h.by.y];
+        for k in 0..2 { let mut v = s[k] + by[k]; if on { v = snapped(n.pos[k] + v) - n.pos[k]; if v < least[k] { v += GRID * ((least[k] - v) / GRID).ceil(); } } n.size[k] = v.clamp(least[k], most[k]); } self.dirty = true;
+    }
     pub fn fam(&self, f: Family) -> Color32 { let t = &self.theme; match f { Family::Image => t.family_image, Family::Signal => t.family_signal, Family::Mesh => t.family_mesh, Family::Data => t.family_data, Family::Material => t.family_material, Family::Component => t.family_component, Family::Points => t.family_points }.c() }
     pub fn network(&mut self, ui: &mut Ui) {
+        if !ui.input(|i| i.pointer.any_down()) { self.held = None; }
+        if ui.input(|i| i.key_pressed(Key::Tab) && i.modifiers.shift) && !ui.ctx().text_edit_focused() && self.creator.is_none() { self.set_snap(!self.snap); ui.memory_mut(|m| m.stop_text_input()); }
         let area = ui.max_rect(); let bg = ui.interact(area, Id::new("net"), Sense::click_and_drag()); let cur = self.cur;
         if self.want_frame { self.want_frame = false; let ids = if self.sel.is_empty() { self.e.g.nodes[&cur].children.clone() } else { self.sel.clone() }; let mut r = Rect::NOTHING; for i in &ids { let n = &self.e.g.nodes[i]; r = r.union(Rect::from_min_size(Pos2::from(n.pos), Vec2::from(n.size))); } let z = if ids.is_empty() { r = Rect::from_center_size(Pos2::ZERO, vec2(10.0, 10.0)); 1.0 } else { ((area.width() - 100.0) / r.width()).min((area.height() - 100.0) / r.height()).clamp(0.15, 1.4) }; self.views.insert(cur, (area.size() * 0.5 - r.center().to_vec2() * z, z)); }
         let (mut pan, mut z) = self.views.get(&cur).copied().unwrap_or((vec2(60.0, 60.0), 1.0));
@@ -25,10 +44,10 @@ impl App {
         self.views.insert(cur, (pan, z));
         let o = area.min + pan; let scr = |p: [f32; 2]| o + vec2(p[0], p[1]) * z; let world = |p: Pos2| { let v = (p - o) / z; [v.x, v.y] };
         let p = ui.painter_at(area);
-        let step = 40.0 * z * if z < 0.4 { 4.0 } else { 1.0 }; let c = self.theme.grid.c();
+        let step = 40.0 * z * if z < 0.4 { 4.0 } else if self.snap && z > 0.7 { 0.5 } else { 1.0 }; let c = self.theme.grid.c();
         let (mut x, x1) = (area.left() + (pan.x).rem_euclid(step), area.right()); while x < x1 { let mut y = area.top() + pan.y.rem_euclid(step); while y < area.bottom() { p.circle_filled(pos2(x, y), 1.1, c); y += step; } x += step; }
         if bg.clicked() { self.sel.clear(); self.creator = None; self.wire = None; }
-        if bg.double_clicked() || (ui.input(|i| i.key_pressed(Key::Tab)) && !ui.ctx().text_edit_focused() && area.contains(mouse)) { self.creator = Some(Creator { at: world(mouse), screen: mouse, search: String::new(), family: None, from: None, fresh: true }); ui.memory_mut(|m| m.stop_text_input()); }
+        if bg.double_clicked() || (ui.input(|i| i.key_pressed(Key::Tab) && !i.modifiers.shift) && !ui.ctx().text_edit_focused() && area.contains(mouse)) { self.creator = Some(Creator { at: world(mouse), screen: mouse, search: String::new(), family: None, from: None, fresh: true }); ui.memory_mut(|m| m.stop_text_input()); }
         self.dropped(ui, world(mouse));
 
         self.annotations(ui, area, o, z);
@@ -63,10 +82,10 @@ impl App {
                 if on { p.circle_filled(q, 4.0 * z, c); } else { p.circle_stroke(q, 3.6 * z, Stroke::new(1.0, self.theme.text_dim.c())); }
                 if b.clicked() { match k { 0 => self.e.g.nodes.get_mut(&id).unwrap().viewer ^= true, 1 => self.e.g.nodes.get_mut(&id).unwrap().bypass ^= true, _ => self.toggle_display(id) } self.dirty = true; } } }
             if resp.drag_started_by(PointerButton::Primary) || resp.clicked() { let add = ui.input(|i| i.modifiers.shift || i.modifiers.command); if resp.clicked() && add && selected { self.sel.retain(|s| *s != id); } else { if !selected && !add { self.sel.clear(); } self.sel.retain(|s| *s != id); self.sel.push(id); } }
-            if resp.dragged_by(PointerButton::Primary) && !space { let d = resp.drag_delta() / z; for s in &self.sel { if let Some(n) = self.e.g.nodes.get_mut(s) { n.pos[0] += d.x; n.pos[1] += d.y; } } self.dirty = true; }
+            if resp.dragged_by(PointerButton::Primary) && !space { let ids = self.sel.clone(); self.carry(ui, id, &ids, resp.drag_delta() / z); }
             if resp.double_clicked() { if self.e.g.nodes[&id].is_comp() { self.enter(id); return; } if self.text_target(id) { self.text_node = Some(id); } else { self.viewer = Some(id); } }
             // resize from the corner
-            let grip = ui.interact(Rect::from_center_size(r.right_bottom(), Vec2::splat(14.0)), Id::new(("g", id)), Sense::drag()).on_hover_cursor(CursorIcon::ResizeNwSe); if grip.dragged() { let d = grip.drag_delta() / z; let n = self.e.g.nodes.get_mut(&id).unwrap(); n.size[0] = (n.size[0] + d.x).clamp(90.0, 900.0); n.size[1] = (n.size[1] + d.y).clamp(44.0, 700.0); self.dirty = true; }
+            let grip = ui.interact(Rect::from_center_size(r.right_bottom(), Vec2::splat(14.0)), Id::new(("g", id)), Sense::drag()).on_hover_cursor(CursorIcon::ResizeNwSe); if grip.dragged() { self.stretch(ui, id, grip.drag_delta() / z, [90.0, 44.0], [900.0, 700.0]); }
             resp.context_menu(|ui| self.node_menu(ui, id));
             if let Some(x) = &err { if z > 0.4 { p.text(r.left_top() - vec2(0.0, 4.0), Align2::LEFT_BOTTOM, x.lines().next().unwrap_or("").chars().take(60).collect::<String>(), FontId::proportional(11.0), self.theme.error.c()); } if resp.hovered() { resp.clone().on_hover_text(x); } }
             // connectors
@@ -92,9 +111,9 @@ impl App {
         if let Some(a) = self.boxsel { let r = Rect::from_two_pos(a, mouse); p.rect(r, 4.0, self.theme.selection.fade(0.2), Stroke::new(1.0, self.theme.selection.c()), StrokeKind::Inside); if released { self.sel = self.e.g.nodes[&cur].children.iter().copied().filter(|i| { let n = &self.e.g.nodes[i]; r.intersects(Rect::from_min_size(scr(n.pos), Vec2::from(n.size) * z)) }).collect(); self.boxsel = None; } }
         if self.e.g.nodes[&cur].children.is_empty() { p.text(area.center(), Align2::CENTER_CENTER, "Press Tab or double-click to add an operator", FontId::proportional(16.0), self.theme.text_dim.c()); }
         // Zoom buttons, for when gestures are not available.
-        let at = area.left_bottom() + vec2(14.0, -44.0); let r = Rect::from_min_size(at, vec2(168.0, 32.0)); self.glass(ui, r, 10.0);
+        let at = area.left_bottom() + vec2(14.0, -44.0); let r = Rect::from_min_size(at, vec2(222.0, 32.0)); self.glass(ui, r, 10.0);
         let mut b = ui.new_child(UiBuilder::new().max_rect(r.shrink2(vec2(6.0, 4.0))).layout(Layout::left_to_right(Align::Center)));
-        let mut by = 1.0; if b.button(" - ").on_hover_text("Zoom out (-)").clicked() { by = 0.8; } b.monospace(format!("{:>3.0}%", z * 100.0)); if b.button(" + ").on_hover_text("Zoom in (+)").clicked() { by = 1.25; } if b.button("Fit").on_hover_text("Show everything (F)").clicked() { self.sel.clear(); self.want_frame = true; }
+        let mut by = 1.0; if b.button(" - ").on_hover_text("Zoom out (-)").clicked() { by = 0.8; } b.monospace(format!("{:>3.0}%", z * 100.0)); if b.button(" + ").on_hover_text("Zoom in (+)").clicked() { by = 1.25; } if b.button("Fit").on_hover_text("Show everything (F)").clicked() { self.sel.clear(); self.want_frame = true; } if b.selectable_label(self.snap, "Snap").on_hover_text("Snap to grid (Shift+Tab). Hold Ctrl while dragging for the opposite.").clicked() { self.set_snap(!self.snap); }
         if by != 1.0 { let nz = (z * by).clamp(0.1, 3.0); let m = area.size() * 0.5; self.views.insert(cur, (m - (m - pan) * (nz / z), nz)); }
         self.creator_ui(ui);
     }
@@ -136,6 +155,6 @@ impl App {
             if let Some(d) = hint { ui.add(Label::new(RichText::new(format!("{} ({}): {}", d.label, d.family.name(), d.help)).small().color(self.theme.text.c())).wrap()); }
         }).response;
         if ui.input(|i| i.pointer.any_pressed()) && !area.rect.contains(ui.input(|i| i.pointer.interact_pos()).unwrap_or(at)) { close = true; }
-        if let Some(t) = pick { let at = [(c.at[0] / 10.0).round() * 10.0, (c.at[1] / 10.0).round() * 10.0]; match self.e.g.create(self.cur, t, None, at) { Ok(id) => { if let Some((n, k)) = c.from { if let Err(x) = self.e.g.connect(n, k, id, 0) { self.toast(x); } } self.sel = vec![id]; self.dirty = true; } Err(x) => self.toast(x) } } else if !close { self.creator = Some(c); }
+        if let Some(t) = pick { let g = if self.snap { GRID } else { 10.0 }; let at = c.at.map(|v| (v / g).round() * g); match self.e.g.create(self.cur, t, None, at) { Ok(id) => { if let Some((n, k)) = c.from { if let Err(x) = self.e.g.connect(n, k, id, 0) { self.toast(x); } } self.sel = vec![id]; self.dirty = true; } Err(x) => self.toast(x) } } else if !close { self.creator = Some(c); }
     }
 }

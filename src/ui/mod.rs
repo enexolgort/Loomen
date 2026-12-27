@@ -34,7 +34,10 @@ pub const EXAMPLES: &[(&str, &str)] = &[
     ("Poster", include_str!("../../examples/poster.py")),
     ("Chladni plate", include_str!("../../examples/chladni.py")),
     ("Chladni cube", include_str!("../../examples/chladni_cube.py")),
+    ("Fire iris", include_str!("../../examples/fire_iris.py")),
 ];
+/// What is being dragged: the node under the mouse, how far the mouse went, and where everything was before.
+pub struct Held { id: NodeId, by: Vec2, from: Vec<(NodeId, [f32; 2])> }
 #[derive(Clone)] pub enum Pending { New, Open(PathBuf), Example(usize), Quit }
 pub struct Creator { pub at: [f32; 2], pub screen: Pos2, pub search: String, pub family: Option<Family>, pub from: Option<(NodeId, usize)>, pub fresh: bool }
 pub struct Orbit { pub yaw: f32, pub pitch: f32, pub zoom: f32 }
@@ -48,17 +51,17 @@ pub struct App {
     undo: Vec<String>, redo: Vec<String>, last: String, saved: String, pub dirty: bool, path: Option<PathBuf>,
     pub creator: Option<Creator>, pub wire: Option<(NodeId, usize, bool)>, pub boxsel: Option<Pos2>, pub text_node: Option<NodeId>, pub viewer: Option<NodeId>,
     console: bool, input: String, history: Vec<String>, hist: usize, perf: bool, pub perform: bool, help: bool, status: (String, f64), pending: Option<Pending>, clip: String, pub page: String,
-    pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, autosave: f64, pub close: bool, touchpad: bool, pub pinch: Option<gesture::Pinch>, zoomed: f32, curves: curves::Curves, code: code::Editor,
+    pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, autosave: f64, pub close: bool, touchpad: bool, pub snap: bool, held: Option<Held>, pub pinch: Option<gesture::Pinch>, zoomed: f32, curves: curves::Curves, code: code::Editor,
     pub carried: Vec<NodeId>,
 }
 
-const KEYS: &str = "Tab or double-click   add an operator\nDrag from a connector   wire operators\nClick a wire   remove it\nTwo-finger swipe   pan (trackpad)\nPinch, or Ctrl + swipe   zoom (trackpad)\nMouse wheel   zoom\nHold Space and move, middle drag, arrows   pan\n+ and -   zoom\nF   frame selection / all\nEnter   go inside a component\nU or Backspace   go up\nDelete   delete\nCtrl C / V / D   copy, paste, duplicate\nCtrl G   collapse into a component\nCtrl Z / Shift Z   undo, redo\nE   edit text, shader or curves\nP   open in the viewer\nB   bypass      R   display\nCtrl Space   play / pause\nF1   full-screen output\nF2   rename      F4   console";
+const KEYS: &str = "Tab or double-click   add an operator\nDrag from a connector   wire operators\nClick a wire   remove it\nTwo-finger swipe   pan (trackpad)\nPinch, or Ctrl + swipe   zoom (trackpad)\nMouse wheel   zoom\nHold Space and move, middle drag, arrows   pan\n+ and -   zoom\nF   frame selection / all\nShift + Tab   snap to grid on or off\nHold Ctrl while dragging   the opposite, for that move\nEnter   go inside a component\nU or Backspace   go up\nDelete   delete\nCtrl C / V / D   copy, paste, duplicate\nCtrl G   collapse into a component\nCtrl Z / Shift Z   undo, redo\nE   edit text, shader or curves\nP   open in the viewer\nB   bypass      R   display\nCtrl Space   play / pause\nF1   full-screen output\nF2   rename      F4   console";
 
 impl App {
     pub fn new(e: Engine, rend: Rend, adapter: String, software: bool) -> App {
         let last = e.g.save();
         App { e, rend, adapter, software, cur: ROOT, sel: vec![], views: HashMap::new(), want_frame: true, theme: Theme::load_active(), applied: None, editor: Default::default(), back: Backdrop { tex: None, screen: Rect::ZERO }, blur: None, texs: HashMap::new(), previews: HashMap::new(), orbits: HashMap::new(),
-            undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), autosave: 0.0, close: false, touchpad: false, pinch: None, zoomed: 1.0, curves: Default::default(), code: Default::default(), carried: vec![] }
+            undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), autosave: 0.0, close: false, touchpad: false, snap: !cfg!(test) && theme::load_snap(), held: None, pinch: None, zoomed: 1.0, curves: Default::default(), code: Default::default(), carried: vec![] }
     }
     /// Nothing but the network and its bars, for filming.
     pub fn quiet(&mut self) { self.status.0.clear(); }
@@ -238,7 +241,7 @@ impl App {
                     ui.separator(); if ui.button("Quit").clicked() { self.ask(Pending::Quit); }
                 });
                 ui.menu_button("Edit", |ui| { if ui.button("Undo").clicked() { self.travel(true); } if ui.button("Redo").clicked() { self.travel(false); } ui.separator(); if ui.button("Select all").clicked() { self.sel = self.e.g.nodes[&self.cur].children.clone(); } if ui.button("Delete").clicked() { self.delete_sel(); } });
-                ui.menu_button("View", |ui| { ui.checkbox(&mut self.console, "Console (F4)"); ui.checkbox(&mut self.perf, "Performance"); ui.checkbox(&mut self.editor.open, "Theme editor"); if ui.button("Frame all (F)").clicked() { self.sel.clear(); self.want_frame = true; } if ui.button("Full-screen output (F1)").clicked() { self.perform = true; ui.ctx().send_viewport_cmd(ViewportCommand::Fullscreen(true)); } });
+                ui.menu_button("View", |ui| { ui.checkbox(&mut self.console, "Console (F4)"); ui.checkbox(&mut self.perf, "Performance"); let mut s = self.snap; if ui.checkbox(&mut s, "Snap to grid (Shift+Tab)").changed() { self.set_snap(s); } ui.checkbox(&mut self.editor.open, "Theme editor"); if ui.button("Frame all (F)").clicked() { self.sel.clear(); self.want_frame = true; } if ui.button("Full-screen output (F1)").clicked() { self.perform = true; ui.ctx().send_viewport_cmd(ViewportCommand::Fullscreen(true)); } });
                 ui.menu_button("Theme", |ui| { for t in Theme::load_all() { if ui.selectable_label(t.name == self.theme.name, &t.name).clicked() { let _ = Theme::save_active(&t.name); self.theme = t; } } ui.separator(); if ui.button("Customize...").clicked() { self.editor.open = true; } });
                 ui.menu_button("Help", |ui| if ui.button("Shortcuts").clicked() { self.help = true; });
                 ui.separator();

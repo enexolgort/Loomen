@@ -25,7 +25,7 @@ struct Batch { v: Buffer, i: Buffer, n: u32 }
 struct Gm { tri: Option<Batch>, line: Option<Batch>, point: Option<Batch>, wire: Option<Batch>, used: u64, keep: std::sync::Weak<Mesh> }
 #[derive(Clone, Copy, PartialEq, Eq, Hash)] enum Pk { Tri, Line, Point, Dot }
 
-pub struct Renderer { sl: BindGroupLayout, ml: BindGroupLayout, layout: PipelineLayout, pipes: HashMap<(u64, Pk, bool, bool, u32), Result<RenderPipeline, String>>, shadow_pipe: RenderPipeline, meshes: HashMap<usize, Gm>, tick: u64, targets: HashMap<(u32, u32, u32), (TextureView, TextureView)>, cmp: Sampler, sky: Sampler, shadow_view: TextureView, dummy_shadow: TextureView }
+pub struct Renderer { sl: BindGroupLayout, ml: BindGroupLayout, layout: PipelineLayout, pipes: HashMap<(u64, Pk, (bool, bool), bool, u32), Result<RenderPipeline, String>>, shadow_pipe: RenderPipeline, meshes: HashMap<usize, Gm>, tick: u64, targets: HashMap<(u32, u32, u32), (TextureView, TextureView)>, cmp: Sampler, sky: Sampler, shadow_view: TextureView, dummy_shadow: TextureView }
 
 /// Surface code of invisible occluders. They are drawn first, so that they hide what lies behind them.
 pub const HOLDOUT: &str = "fn material(f: F, n: vec3f, v: vec3f, base: vec4f) -> vec4f { return vec4f(0.0); }";
@@ -59,13 +59,13 @@ impl Renderer {
         let shadow_view = attach(d, 2048, 2048, DEPTH, 1, TextureUsages::TEXTURE_BINDING); let dummy_shadow = attach(d, 1, 1, DEPTH, 1, TextureUsages::TEXTURE_BINDING);
         Renderer { sl, ml, layout, pipes: HashMap::new(), shadow_pipe, meshes: HashMap::new(), tick: 0, targets: HashMap::new(), cmp, sky, shadow_view, dummy_shadow }
     }
-    fn pipe(&mut self, g: &Gpu, code: &str, k: Pk, additive: bool, blend: bool, msaa: u32) -> Result<RenderPipeline, String> {
-        let key = (if code.is_empty() { 0 } else { crate::gpu::hash(code) }, k, additive, blend, msaa);
+    fn pipe(&mut self, g: &Gpu, code: &str, k: Pk, (additive, brightest): (bool, bool), blend: bool, msaa: u32) -> Result<RenderPipeline, String> {
+        let key = (if code.is_empty() { 0 } else { crate::gpu::hash(code) }, k, (additive, brightest), blend, msaa);
         if let Some(p) = self.pipes.get(&key) { return p.clone(); }
         let src = if code.is_empty() { SRC.to_string() } else { SRC.replace("//USER", code).replace("//CALL", "out = material(f, n, v, out);") };
         let r = g.module(&src).and_then(|m| {
             let sc = g.device.push_error_scope(ErrorFilter::Validation);
-            let bl = if additive { BlendState { color: BlendComponent { src_factor: BlendFactor::One, dst_factor: BlendFactor::One, operation: BlendOperation::Add }, alpha: BlendComponent::OVER } } else { BlendState::PREMULTIPLIED_ALPHA_BLENDING };
+            let bl = if brightest { let c = BlendComponent { src_factor: BlendFactor::One, dst_factor: BlendFactor::One, operation: BlendOperation::Max }; BlendState { color: c, alpha: c } } else if additive { BlendState { color: BlendComponent { src_factor: BlendFactor::One, dst_factor: BlendFactor::One, operation: BlendOperation::Add }, alpha: BlendComponent::OVER } } else { BlendState::PREMULTIPLIED_ALPHA_BLENDING };
             let p = g.device.create_render_pipeline(&RenderPipelineDescriptor { label: None, layout: Some(&self.layout),
                 vertex: VertexState { module: &m, entry_point: Some(match k { Pk::Tri => "vs_mesh", Pk::Line => "vs_line", Pk::Point | Pk::Dot => "vs_point" }), compilation_options: Default::default(), buffers: &bufs() }, primitive: Default::default(),
                 depth_stencil: Some(DepthStencilState { format: DEPTH, depth_write_enabled: Some(!blend && !additive), depth_compare: Some(CompareFunction::LessEqual), stencil: Default::default(), bias: Default::default() }),
@@ -104,7 +104,7 @@ impl Renderer {
             // The GPU knows how many copies there are, so it fills in the draw calls itself.
             let args = placed.as_ref().map(|(_, c)| { let m = &self.meshes[&key]; [&m.tri, &m.line, &m.point, &m.wire].map(|b| b.as_ref().map(|b| b.n)).map(|n| n.map(|n| { let a = g.buffer(bytemuck::cast_slice(&[n, 0u32, 0, 0, 0]), BufferUsages::INDIRECT); g.enc().copy_buffer_to_buffer(&c.pts.count, 0, &a, 4, 4); a })) });
             let dots = placed.as_ref().is_some_and(|(_, c)| c.sprite);
-            let mu = MatU { color: m.color.to_array(), spec: m.specular.extend(m.shininess).to_array(), emit: m.emit.extend(m.additive as u8 as f32).to_array(), k: [m.kind as u8 as f32, m.rough, m.metal, m.wire_width.max(1.0)], user: [m.user.x, m.user.y, m.user.z, if m.kind == MatKind::Custom { 1.0 } else { m.user.w.max(0.0) + if m.user.w == 0.0 { 1.0 } else { 0.0 } }], flags: [m.map.is_some() as u8 as f32, m.env.is_some() as u8 as f32, m.two_sided as u8 as f32, m.rim] };
+            let mu = MatU { color: m.color.to_array(), spec: m.specular.extend(m.shininess).to_array(), emit: m.emit.extend((m.additive && !m.brightest) as u8 as f32).to_array(), k: [m.kind as u8 as f32, m.rough, m.metal, m.wire_width.max(1.0)], user: [m.user.x, m.user.y, m.user.z, if m.kind == MatKind::Custom { 1.0 } else { m.user.w.max(0.0) + if m.user.w == 0.0 { 1.0 } else { 0.0 } }], flags: [m.map.is_some() as u8 as f32, m.env.is_some() as u8 as f32, m.two_sided as u8 as f32, m.rim] };
             let mut mu = mu; if dots { mu.user[3] = if m.user.w > 0.0 { -m.user.w } else { -0.02 }; }
             let b = g.buffer(bytemuck::bytes_of(&mu), BufferUsages::UNIFORM);
             let mb = g.device.create_bind_group(&BindGroupDescriptor { label: None, layout: &self.ml, entries: &[BindGroupEntry { binding: 0, resource: b.as_entire_binding() }, BindGroupEntry { binding: 1, resource: BindingResource::Sampler(&g.repeat) }, BindGroupEntry { binding: 2, resource: BindingResource::TextureView(&m.map.as_ref().unwrap_or(&g.white).view) }, BindGroupEntry { binding: 3, resource: BindingResource::TextureView(&m.env.as_ref().unwrap_or(&g.black).view) }] });
@@ -118,7 +118,7 @@ impl Renderer {
             for (k, slot) in [Pk::Tri, Pk::Line, Pk::Point].into_iter().zip(row.iter_mut()) {
                 let k = if k == Pk::Point && it.args.is_some() && !it.blend && !it.mat.additive { Pk::Dot } else { k };
                 let blend = it.blend || k == Pk::Point;
-                match self.pipe(g, &it.mat.code, k, it.mat.additive, blend, n) { Ok(p) => *slot = Some(p), Err(e) => first_err = Some(e) }
+                match self.pipe(g, &it.mat.code, k, (it.mat.additive, it.mat.brightest), blend, n) { Ok(p) => *slot = Some(p), Err(e) => first_err = Some(e) }
             }
             ps.push(row);
         }

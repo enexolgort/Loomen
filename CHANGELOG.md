@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-27
+
+### Added
+- Snap to grid for moving, resizing and adding nodes: the Snap button, Shift+Tab, or View > Snap to grid. Hold Ctrl while dragging for the opposite
+- Fire iris, an example with a million grains of smoke that catch fire under the mouse
+- gradient, an image operator with up to eight colours, a movable centre and several shapes
+- particle_life, which gives every particle of a picture of positions its own lifetime
+- Keep brightest on materials, so that overlapping grains do not blow out
+
 ## [0.8.0] - 2026-12-27
 
 ### Added

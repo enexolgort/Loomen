@@ -1,0 +1,1626 @@
+{
+  "format": 1,
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "play",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        -440.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "bgb": 0.0,
+        "bgg": 0.0,
+        "bgr": 0.0,
+        "h": 720.0,
+        "radius": 0.0,
+        "w": 1040.0
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "flow",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 34.0,
+        "label": "Drift",
+        "max": 6.0,
+        "value": 2.0,
+        "w": 250.0,
+        "x": 24.0,
+        "y": 24.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "trail",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 34.0,
+        "label": "Smoke stays",
+        "max": 0.999,
+        "min": 0.8,
+        "value": 0.98,
+        "w": 250.0,
+        "x": 24.0,
+        "y": 66.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "swirl",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        200.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 34.0,
+        "label": "Swirl",
+        "max": 2.0,
+        "min": -2.0,
+        "value": -0.4,
+        "w": 250.0,
+        "x": 24.0,
+        "y": 108.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "fire",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 34.0,
+        "label": "Fire size",
+        "min": 0.05,
+        "value": 0.3,
+        "w": 250.0,
+        "x": 24.0,
+        "y": 150.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "heat",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        400.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 34.0,
+        "label": "Fire heat",
+        "max": 3.0,
+        "value": 1.2,
+        "w": 250.0,
+        "x": 24.0,
+        "y": 192.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "gust",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        500.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 34.0,
+        "label": "Fire wind",
+        "max": 10.0,
+        "value": 3.0,
+        "w": 250.0,
+        "x": 24.0,
+        "y": 234.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "glow",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        600.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 34.0,
+        "label": "Glow",
+        "max": 2.0,
+        "value": 0.5,
+        "w": 250.0,
+        "x": 24.0,
+        "y": 276.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "ghost",
+      "type": "button",
+      "parent": 1,
+      "pos": [
+        0.0,
+        700.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 34.0,
+        "label": "Play by itself",
+        "mode": "toggle",
+        "w": 250.0,
+        "x": 24.0,
+        "y": 318.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "eye",
+      "type": "panel",
+      "parent": 1,
+      "pos": [
+        300.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 720.0,
+        "image": "/fire_iris",
+        "radius": 0.0,
+        "w": 720.0,
+        "x": 310.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "touch",
+      "type": "xypad",
+      "parent": 10,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.0,
+        "fga": 0.0,
+        "h": 720.0,
+        "radius": 0.0,
+        "w": 720.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "finger",
+      "type": "constant_signal",
+      "parent": 0,
+      "pos": [
+        -440.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "name0": "u",
+        "name1": "v",
+        "name2": "on"
+      },
+      "exprs": {
+        "value0": "0.5 + 0.27 * math.sin(absTime.seconds * 0.9) if op('/play/ghost')['value'] > 0.5 else op('/play/eye/touch')['u']",
+        "value1": "0.5 + 0.2 * math.sin(absTime.seconds * 1.7) if op('/play/ghost')['value'] > 0.5 else op('/play/eye/touch')['v']",
+        "value2": "(1 if absTime.seconds % 4 < 2.8 else 0) if op('/play/ghost')['value'] > 0.5 else op('/play/eye/touch')['state']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "burn",
+      "type": "lag",
+      "parent": 0,
+      "pos": [
+        -220.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "down": 0.35,
+        "up": 0.05
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "keys",
+      "type": "keyboard_in",
+      "parent": 0,
+      "pos": [
+        -440.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "keys": "1"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "across",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ab": 0.0,
+        "ag": 0.0,
+        "ar": 0.0,
+        "cb": 1.0,
+        "cg": 1.0,
+        "format": "32-bit",
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0,
+        "three": 0.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "up",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        0.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ab": 0.0,
+        "ag": 0.0,
+        "ar": 0.0,
+        "cb": 1.0,
+        "cg": 1.0,
+        "format": "32-bit",
+        "kind": "vertical",
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0,
+        "three": 0.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "grid",
+      "type": "channel_mix",
+      "parent": 0,
+      "pos": [
+        200.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "blue": "zero",
+        "format": "32-bit",
+        "green": "r2"
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "shake",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        200.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amp": 0.01,
+        "format": "32-bit",
+        "kind": "white",
+        "mono": 0.0,
+        "offset": 0.0,
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0,
+        "speed": 0.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "start",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        400.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "operation": "add"
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        },
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "speeds",
+      "type": "constant_signal",
+      "parent": 0,
+      "pos": [
+        0.0,
+        600.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "name0": "wind",
+        "name1": "smoke",
+        "value0": 0.03,
+        "value1": 0.05
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "clock",
+      "type": "speed",
+      "parent": 0,
+      "pos": [
+        200.0,
+        600.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 20,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "wind",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        400.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amp": 1.0,
+        "format": "32-bit",
+        "mono": 0.0,
+        "offset": 0.0,
+        "period": 0.22,
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0,
+        "speed": 0.0
+      },
+      "exprs": {
+        "tz": "op('/clock')['wind']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "gust_area",
+      "type": "gradient",
+      "parent": 0,
+      "pos": [
+        0.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "at2": 1.0,
+        "extend": "empty",
+        "format": "32-bit",
+        "kind": "radial",
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0,
+        "stops": 2.0
+      },
+      "exprs": {
+        "bright": "op('/burn')['on'] * op('/play/gust')['value']",
+        "cx": "op('/finger')['u']",
+        "cy": "op('/finger')['v']",
+        "size": "op('/play/fire')['value'] * 1.3"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "gust_noise",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        0.0,
+        450.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amp": 1.0,
+        "format": "32-bit",
+        "mono": 0.0,
+        "offset": 0.0,
+        "period": 0.08,
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0,
+        "seed": 7.0,
+        "speed": 0.3
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "gust",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        200.0,
+        450.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 23,
+          "out": 0
+        },
+        {
+          "node": 24,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "winds",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        600.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "operation": "add"
+      },
+      "inputs": [
+        {
+          "node": 25,
+          "out": 0
+        },
+        {
+          "node": 22,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "last_places",
+      "type": "feedback",
+      "parent": 0,
+      "pos": [
+        600.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "target": "places"
+      },
+      "exprs": {
+        "bypass": "op('/keys')['k_1']"
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "wind_here",
+      "type": "remap",
+      "parent": 0,
+      "pos": [
+        800.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "extend": "hold",
+        "format": "32-bit"
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 0
+        },
+        {
+          "node": 27,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "step",
+      "type": "math_image",
+      "parent": 0,
+      "pos": [
+        1000.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit"
+      },
+      "exprs": {
+        "mul": "0.001 * op('/play/flow')['value']"
+      },
+      "inputs": [
+        {
+          "node": 28,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "moved",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        800.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "operation": "add"
+      },
+      "inputs": [
+        {
+          "node": 29,
+          "out": 0
+        },
+        {
+          "node": 27,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "life",
+      "type": "particle_life",
+      "parent": 0,
+      "pos": [
+        1000.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "longest": 10.0,
+        "shortest": 2.0
+      },
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        },
+        {
+          "node": 19,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "places",
+      "type": "null_image",
+      "parent": 0,
+      "pos": [
+        1200.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 31,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "smoke",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        0.0,
+        800.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amp": 0.75,
+        "format": "32-bit",
+        "octaves": 6.0,
+        "offset": 0.42,
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0,
+        "seed": 3.0,
+        "speed": 0.0
+      },
+      "exprs": {
+        "tz": "op('/clock')['smoke']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "iris_ring",
+      "type": "gradient",
+      "parent": 0,
+      "pos": [
+        0.0,
+        950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "at1": 0.4,
+        "at2": 0.68,
+        "at3": 0.95,
+        "blend": "smooth",
+        "c1b": 0.02,
+        "c1g": 0.02,
+        "c1r": 0.02,
+        "c2b": 0.8,
+        "c2g": 0.8,
+        "c2r": 0.8,
+        "c3b": 1.0,
+        "c3g": 1.0,
+        "c3r": 1.0,
+        "c4b": 0.8,
+        "c4g": 0.8,
+        "c4r": 0.8,
+        "format": "32-bit",
+        "kind": "radial",
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "ring",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        200.0,
+        800.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 33,
+          "out": 0
+        },
+        {
+          "node": 34,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "flame",
+      "type": "gradient",
+      "parent": 0,
+      "pos": [
+        200.0,
+        950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "at2": 0.12,
+        "at3": 0.4,
+        "c2b": 0.6,
+        "c2g": 0.6,
+        "c2r": 0.6,
+        "c3b": 0.2,
+        "c3g": 0.2,
+        "c3r": 0.2,
+        "extend": "empty",
+        "format": "32-bit",
+        "kind": "radial",
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0
+      },
+      "exprs": {
+        "bright": "op('/burn')['on'] * op('/play/heat')['value']",
+        "cx": "op('/finger')['u']",
+        "cy": "op('/finger')['v']",
+        "size": "op('/play/fire')['value']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "lit",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        400.0,
+        800.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "operation": "add"
+      },
+      "inputs": [
+        {
+          "node": 36,
+          "out": 0
+        },
+        {
+          "node": 35,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "grain_light",
+      "type": "channel_mix",
+      "parent": 0,
+      "pos": [
+        600.0,
+        800.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "alpha": "luma",
+        "format": "32-bit"
+      },
+      "inputs": [
+        {
+          "node": 37,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "dust",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        1200.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "speck"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "pick",
+      "type": "select_image",
+      "parent": 39,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "/places"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "grains",
+      "type": "image_to_points",
+      "parent": 39,
+      "pos": [
+        200.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "color": 0.0,
+        "cols": 1024.0,
+        "takes": 1.0
+      },
+      "inputs": [
+        {
+          "node": 40,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "shade",
+      "type": "lookup_points",
+      "parent": 39,
+      "pos": [
+        400.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "image": "/grain_light",
+        "unmultiply": 0.0
+      },
+      "inputs": [
+        {
+          "node": 41,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "speck",
+      "type": "point_sprite",
+      "parent": 0,
+      "pos": [
+        1200.0,
+        450.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "brightest": 1.0,
+        "size": 0.0034
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        1200.0,
+        600.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ortho": 1.0,
+        "tx": 0.5,
+        "ty": 0.5,
+        "tz": 2.0,
+        "width": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "draw",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        1400.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "aa": 0.0,
+        "format": "32-bit",
+        "geometry": "dust",
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "last_picture",
+      "type": "feedback",
+      "parent": 0,
+      "pos": [
+        1400.0,
+        450.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "target": "smoke_trails"
+      },
+      "exprs": {
+        "bypass": "op('/keys')['k_1']"
+      },
+      "inputs": [
+        {
+          "node": 45,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "fade",
+      "type": "level",
+      "parent": 0,
+      "pos": [
+        1600.0,
+        450.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "black": 0.001,
+        "format": "32-bit"
+      },
+      "exprs": {
+        "bright": "op('/play/trail')['value']"
+      },
+      "inputs": [
+        {
+          "node": 46,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "edges",
+      "type": "slope_image",
+      "parent": 0,
+      "pos": [
+        1600.0,
+        600.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "step_": 2.0,
+        "strength": 2.0
+      },
+      "inputs": [
+        {
+          "node": 46,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "push",
+      "type": "displace",
+      "parent": 0,
+      "pos": [
+        1800.0,
+        450.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "extend": "hold",
+        "format": "32-bit"
+      },
+      "exprs": {
+        "wx": "0.001 * op('/play/swirl')['value']",
+        "wy": "0.001 * op('/play/swirl')['value']"
+      },
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        },
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 50,
+      "name": "smoke_trails",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        1800.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit"
+      },
+      "inputs": [
+        {
+          "node": 45,
+          "out": 0
+        },
+        {
+          "node": 49,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "colours",
+      "type": "gradient",
+      "parent": 0,
+      "pos": [
+        1800.0,
+        750.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "at2": 0.2,
+        "at3": 0.42,
+        "at4": 0.6,
+        "at5": 0.72,
+        "at6": 0.86,
+        "c1b": 0.0,
+        "c1g": 0.0,
+        "c1r": 0.0,
+        "c2b": 0.14,
+        "c2g": 0.12,
+        "c2r": 0.02,
+        "c3b": 0.4,
+        "c3g": 0.4,
+        "c3r": 0.1,
+        "c4b": 0.5,
+        "c4g": 0.68,
+        "c4r": 0.45,
+        "c5b": 0.15,
+        "c5g": 0.6,
+        "c5r": 0.85,
+        "c6b": 0.25,
+        "c6g": 0.72,
+        "c6r": 1.0,
+        "c7b": 0.75,
+        "c7g": 0.96,
+        "c7r": 1.0,
+        "format": "32-bit",
+        "res": "custom",
+        "resh": 8.0,
+        "resw": 512.0,
+        "stops": 7.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "at_most_1",
+      "type": "limit_image",
+      "parent": 0,
+      "pos": [
+        2000.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "hi": 0.999
+      },
+      "inputs": [
+        {
+          "node": 50,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "paint",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        2000.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "channel": "red",
+        "format": "32-bit",
+        "keepalpha": 0.0
+      },
+      "inputs": [
+        {
+          "node": 52,
+          "out": 0
+        },
+        {
+          "node": 51,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "eyelid",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        2000.0,
+        450.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "format": "32-bit",
+        "radx": 0.47,
+        "rady": 0.47,
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0,
+        "soft": 0.008
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "round",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        2200.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 53,
+          "out": 0
+        },
+        {
+          "node": 54,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "fire_iris",
+      "type": "bloom",
+      "parent": 0,
+      "pos": [
+        2400.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit"
+      },
+      "exprs": {
+        "strength": "op('/play/glow')['value']"
+      },
+      "inputs": [
+        {
+          "node": 55,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    }
+  ]
+}

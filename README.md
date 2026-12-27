@@ -32,6 +32,8 @@ Turn sound into a landscape: open `examples/spectrogram.petd`. For your own musi
 
 Watch sand draw sound: open `examples/chladni_cube.petd`, where 262,000 grains gather in the quiet places of a box of sound, or `examples/chladni.petd` for the classic flat plate. Press F1 for the picture with its sliders. **Listen** in the cube follows the melody your computer plays.
 
+Set an eye on fire: open `examples/fire_iris.petd`, press F1 and hold the mouse on the eye. A million grains of smoke, after the TouchDesigner tutorial [Fire Iris](https://www.youtube.com/watch?v=yCDIOIFbWm0) by supermarket sallad.
+
 More demo scenes are in the Examples menu: ink, clockwork, avalanche, night drive, a million particles and a poster. The title font in `examples/fonts` is Oxanium, under the SIL Open Font License.
 
 Known gaps:
@@ -76,6 +78,7 @@ The GPU in use is shown at the top right, in red if it is a software renderer.
 | Zoom | Pinch, Ctrl + swipe, mouse wheel, or + and - |
 | Show everything | F |
 | Wire | Drag from one connector to another; click a wire to remove it |
+| Snap nodes to the grid | Shift + Tab, or **Snap** at the bottom left. Hold Ctrl while dragging for the opposite |
 | Edit a script, shader or animation curves | E |
 | Use a slider, knob or button | drag it right on its node, or in the viewer (P) |
 | Go into or out of a component | Enter / U |

@@ -119,6 +119,7 @@ mod tests {
         fn id(&self, path: &str) -> NodeId { self.app.e.g.resolve(ROOT, path).unwrap() }
         fn rect(&self, panel: &str, item: &str, n: usize) -> Rect { self.ctx.read_response(Id::new(("pi", self.id(panel), self.id(item), n))).expect("the control is not on screen").rect }
         fn btn(&mut self, p: Pos2, pressed: bool) { self.go(vec![Event::PointerMoved(p), Event::PointerButton { pos: p, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE }]); }
+        fn held(&mut self, p: Pos2, m: Modifiers) { self.go(vec![Event::ModifiersChanged(m), Event::PointerMoved(p)]); }
         fn drag(&mut self, a: Pos2, b: Pos2) { self.go(vec![Event::PointerMoved(a)]); self.btn(a, true); for i in 1..=4 { self.go(vec![Event::PointerMoved(a.lerp(b, i as f32 / 4.0))]); } self.btn(b, false); self.go(vec![]); }
         fn val(&mut self, path: &str) -> f32 { let id = self.id(path); let Out::Signal(s) = self.app.e.output(id, 0) else { panic!("{path} has no signal") }; s.val("value").unwrap() }
         fn pos(&self, path: &str) -> [f32; 2] { self.app.e.g.nodes[&self.id(path)].pos }
@@ -130,6 +131,19 @@ mod tests {
         let q = r.rect("solo", "solo", 0); r.drag(q.center(), q.center() - vec2(0.0, 75.0)); assert!((r.val("solo") - 0.5).abs() < 0.05, "{}", r.val("solo"));
         let q = r.rect("bar", "bar", 0); r.drag(q.left_center() + vec2(2.0, 0.0), q.center()); assert!((r.val("bar") - 0.5).abs() < 0.03);
         assert_eq!((r.pos("controls"), r.pos("solo"), r.pos("bar")), ([0.0, 0.0], [300.0, 0.0], [300.0, 200.0]));
+    }
+    #[test] fn snapping_to_the_grid() {
+        let mut r = Rig::new("r = op('/')\nr.create('blur', 'a', x=3, y=7)\nr.create('blur', 'b', x=214, y=31)\n");
+        // Grab the title of a node and pull it, with Ctrl held or not.
+        fn pull(r: &mut Rig, n: &str, by: Vec2, ctrl: bool) { let id = r.id(n); let q = r.ctx.read_response(Id::new(("n", id))).unwrap().rect; let a = q.left_top() + vec2(20.0, 8.0); let m = if ctrl { Modifiers::COMMAND | Modifiers::CTRL } else { Modifiers::NONE };
+            r.go(vec![Event::PointerMoved(a)]); r.btn(a, true); for i in 1..=8 { r.held(a + by * i as f32 / 8.0, m); } r.held(a + by, m); r.btn(a + by, false); r.go(vec![Event::ModifiersChanged(Modifiers::NONE)]); }
+        let on = |p: [f32; 2]| p.iter().all(|v| (v / 20.0).fract().abs() < 1e-4); let start = r.pos("a");
+        pull(&mut r, "a", vec2(33.0, 21.0), false); let free = r.pos("a"); assert!(!on(free) && free != start, "{free:?}");
+        r.go(vec![Event::ModifiersChanged(Modifiers::SHIFT), Event::Key { key: Key::Tab, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::SHIFT }]); r.go(vec![Event::ModifiersChanged(Modifiers::NONE)]); assert!(r.app.snap && r.app.creator.is_none());
+        pull(&mut r, "a", vec2(50.0, 40.0), false); assert!(on(r.pos("a")) && r.pos("a") != start, "{:?}", r.pos("a"));
+        pull(&mut r, "a", vec2(33.0, 27.0), true); assert!(!on(r.pos("a")), "Ctrl lets go of the grid: {:?}", r.pos("a"));
+        // Several nodes keep their places relative to each other.
+        let (a, b) = (r.pos("a"), r.pos("b")); r.app.sel = vec![r.id("a"), r.id("b")]; pull(&mut r, "a", vec2(60.0, 30.0), false); let (c, d) = (r.pos("a"), r.pos("b")); assert!(on(c)); for k in 0..2 { assert!((b[k] - a[k] - d[k] + c[k]).abs() < 1e-3); }
     }
     #[test] fn controls_work_in_full_screen() {
         let mut r = Rig::new(include_str!("../../examples/chladni_cube.py")); r.app.perform = true; for _ in 0..4 { r.go(vec![]); }

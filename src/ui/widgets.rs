@@ -144,9 +144,9 @@ impl App {
             let s = ui.interact(head.intersect(area), Id::new(("note", id)), Sense::click_and_drag());
             if s.drag_started_by(PointerButton::Primary) || s.clicked() { let add = ui.input(|i| i.modifiers.shift || i.modifiers.command); if !add && !sel { self.sel.clear(); } self.sel.retain(|x| *x != id); self.sel.push(id); }
             if s.drag_started_by(PointerButton::Primary) { self.carried = if self.e.pnum(id, "carry") > 0.5 { self.on_note(id) } else { vec![] }; }
-            if s.dragged_by(PointerButton::Primary) { let d = s.drag_delta() / z; let mut all = self.sel.clone(); for k in &self.carried { if !all.contains(k) { all.push(*k); } } for k in all { if let Some(n) = self.e.g.nodes.get_mut(&k) { n.pos[0] += d.x; n.pos[1] += d.y; } } self.dirty = true; } if s.drag_stopped() { self.carried.clear(); }
+            if s.dragged_by(PointerButton::Primary) { let mut all = self.sel.clone(); for k in &self.carried { if !all.contains(k) { all.push(*k); } } self.carry(ui, id, &all, s.drag_delta() / z); } if s.drag_stopped() { self.carried.clear(); }
             s.context_menu(|ui| self.node_menu(ui, id));
-            let g = ui.interact(Rect::from_center_size(r.right_bottom() - vec2(5.0, 5.0), Vec2::splat(16.0)), Id::new(("noteg", id)), Sense::drag()).on_hover_cursor(CursorIcon::ResizeNwSe); if g.dragged() { let d = g.drag_delta() / z; let n = self.e.g.nodes.get_mut(&id).unwrap(); n.size = [(n.size[0] + d.x).clamp(80.0, 8000.0), (n.size[1] + d.y).clamp(40.0, 8000.0)]; self.dirty = true; } p.line_segment([r.right_bottom() - vec2(12.0, 4.0), r.right_bottom() - vec2(4.0, 12.0)], Stroke::new(1.5, solid));
+            let g = ui.interact(Rect::from_center_size(r.right_bottom() - vec2(5.0, 5.0), Vec2::splat(16.0)), Id::new(("noteg", id)), Sense::drag()).on_hover_cursor(CursorIcon::ResizeNwSe); if g.dragged() { self.stretch(ui, id, g.drag_delta() / z, [80.0, 40.0], [8000.0; 2]); } p.line_segment([r.right_bottom() - vec2(12.0, 4.0), r.right_bottom() - vec2(4.0, 12.0)], Stroke::new(1.5, solid));
         }
     }
     fn on_note(&self, id: NodeId) -> Vec<NodeId> { covered(&self.e.g, id) }

@@ -100,6 +100,9 @@ fn config_dir(xdg: Option<OsString>, home: Option<OsString>) -> PathBuf {
         .unwrap_or_else(|| home.map(PathBuf::from).unwrap_or_else(|| ".".into()).join(".config"))
         .join("petdesigner")
 }
+/// Whether nodes snap to the grid, remembered between sessions.
+pub fn load_snap() -> bool { fs::read_to_string(root().join("snap.txt")).is_ok_and(|s| s.trim() == "on") }
+pub fn save_snap(on: bool) -> Result<(), String> { write_atomic(&root().join("snap.txt"), if on { "on\n" } else { "off\n" }) }
 fn root() -> PathBuf { config_dir(std::env::var_os("XDG_CONFIG_HOME"), std::env::var_os("HOME")) }
 
 fn write_atomic(path: &Path, text: &str) -> Result<(), String> {

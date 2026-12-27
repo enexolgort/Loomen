@@ -131,8 +131,9 @@ pub struct Tex { pub tex: wgpu::Texture, pub view: wgpu::TextureView, pub w: u32
 pub enum MatKind { Flat, Phong, Pbr, Wire, Toon, Normals, Custom }
 #[derive(Clone, Debug)]
 pub struct Material { pub kind: MatKind, pub color: Vec4, pub specular: Vec3, pub emit: Vec3, pub rough: f32, pub metal: f32, pub shininess: f32, pub rim: f32,
-    pub map: Option<Arc<Tex>>, pub env: Option<Arc<Tex>>, pub code: String, pub user: Vec4, pub additive: bool, pub two_sided: bool, pub wire_width: f32 }
-impl Default for Material { fn default() -> Self { Material { kind: MatKind::Phong, color: Vec4::new(0.8, 0.8, 0.8, 1.0), specular: Vec3::splat(0.3), emit: Vec3::ZERO, rough: 0.5, metal: 0.0, shininess: 32.0, rim: 0.0, map: None, env: None, code: String::new(), user: Vec4::ZERO, additive: false, two_sided: true, wire_width: 1.0 } } }
+    pub map: Option<Arc<Tex>>, pub env: Option<Arc<Tex>>, pub code: String, pub user: Vec4, pub additive: bool, /// Overlaps keep the brightest colour. Goes with `additive`.
+    pub brightest: bool, pub two_sided: bool, pub wire_width: f32 }
+impl Default for Material { fn default() -> Self { Material { kind: MatKind::Phong, color: Vec4::new(0.8, 0.8, 0.8, 1.0), specular: Vec3::splat(0.3), emit: Vec3::ZERO, rough: 0.5, metal: 0.0, shininess: 32.0, rim: 0.0, map: None, env: None, code: String::new(), user: Vec4::ZERO, additive: false, brightest: false, two_sided: true, wire_width: 1.0 } } }
 
 #[derive(Clone, Default, Debug)]
 pub enum Out { #[default] None, Image(Arc<Tex>), Signal(Arc<Signal>), Mesh(Arc<Mesh>), Data(Arc<Table>), Material(Arc<Material>), Points(Arc<crate::points::Points>) }

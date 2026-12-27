@@ -277,6 +277,24 @@ mod tests {
     const SM: [(&str, f64); 2] = [("resw", 32.0), ("resh", 32.0)];
     fn flat(e: &mut Engine, r: f64, g: f64, b: f64, a: f64) -> NodeId { add(e, "constant_image", &[("colorr", r), ("colorg", g), ("colorb", b), ("colora", a), SM[0], SM[1]], &[]) }
     fn ramp(e: &mut Engine) -> NodeId { let i = add(e, "expression_image", &SM, &[]); for (k, v) in [("red", "x"), ("green", "y"), ("blue", "0")] { text(e, i, k, v); } i }
+    #[test] fn gradient_colours() {
+        let mut e = eng(); let g = add(&mut e, "gradient", &[SM[0], SM[1], ("stops", 2.0), ("at1", 0.75), ("at2", 0.25), ("c1r", 0.0), ("c1g", 0.0), ("c1b", 1.0), ("c2r", 1.0), ("c2g", 0.0), ("c2b", 0.0)], &[]);
+        let p = pixels(&mut e, g); near(p[0], [1.0, 0.0, 0.0, 1.0], 0.01); near(p[31], [0.0, 0.0, 1.0, 1.0], 0.01); near(p[16], [0.5, 0.0, 0.5, 1.0], 0.05);
+        // The centre moves, and nothing is drawn outside when asked.
+        text(&mut e, g, "kind", "radial"); text(&mut e, g, "extend", "empty"); for (k, v) in [("cx", 0.25), ("cy", 0.75), ("size", 0.4)] { e.g.nodes.get_mut(&g).unwrap().set(k, Value::Num(v)); }
+        let p = pixels(&mut e, g); assert!(p[8 * 32 + 8][0] > 0.9); assert_eq!(p[24 * 32 + 24], [0.0; 4]);
+    }
+    #[test] fn particle_lives() {
+        let mut e = eng(); let (a, b) = (flat(&mut e, 1.0, 0.0, 0.0, 1.0), flat(&mut e, 0.0, 1.0, 0.0, 1.0)); let l = add(&mut e, "particle_life", &[("shortest", 0.5), ("longest", 0.5)], &[a, b]);
+        // Half a second at 60 frames: about one in thirty starts again in each frame, and all of them once in that time.
+        let mut born = vec![0; 32 * 32]; for _ in 0..30 { let p = pixels(&mut e, l); let n = p.iter().filter(|c| c[1] > 0.5).count(); assert!(n > 5 && n < 90, "{n}"); for (b, c) in born.iter_mut().zip(&p) { *b += (c[1] > 0.5) as i32; } }
+        assert!(born.iter().filter(|b| **b == 1).count() > 1000, "{:?}", born.iter().max());
+    }
+    #[test] fn brightest_grains_win() {
+        let mut e = eng(); e.run(ROOT, "r = op('/')\ng = r.create('geometry', 'geometry1', material='dots')\np = g.create('grid_points', 'p', cols=20, rows=20, sizex=0.01, sizey=0.01)\nc = g.create('color_points', 'c', mode='constant', ar=0.4, ag=0.4, ab=0.4)\nc.connect(p)\np.display = 0\nc.display = 1\nr.create('point_sprite', 'dots', size=1, brightest=1)\nr.create('camera', 'camera1', tz=3)\nr.create('render', 'out', resw=32, resh=32)\n").unwrap();
+        let o = e.g.resolve(ROOT, "/out").unwrap(); let c = pixels(&mut e, o)[16 * 32 + 16]; assert!((c[0] - 0.4).abs() < 0.03, "400 grains on one spot keep their colour: {c:?}");
+        let m = e.g.resolve(ROOT, "/dots").unwrap(); for (k, v) in [("brightest", 0.0), ("additive", 1.0)] { e.g.nodes.get_mut(&m).unwrap().set(k, Value::Num(v)); } assert!(pixels(&mut e, o)[16 * 32 + 16][0] > 20.0);
+    }
     fn near(a: [f32; 4], b: [f32; 4], t: f32) { assert!(a.iter().zip(&b).all(|(a, b)| (a - b).abs() <= t), "{a:?} is not {b:?}"); }
 
     #[test] fn all_new_operators_survive() {

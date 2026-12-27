@@ -264,7 +264,7 @@ fn material(cx: &mut Cx) -> Res {
         kind, color: if has(cx, "colorr") { cx.color("color") } else { Vec4::ONE }, specular: if has(cx, "specr") { cx.color("spec").truncate() } else { d.specular }, emit: if has(cx, "emitr") { cx.color("emit").truncate() } else { Vec3::ZERO },
         rough: num(cx, "rough", 0.5), metal: num(cx, "metal", 0.0), shininess: num(cx, "shine", 32.0), rim: num(cx, "rim", 0.0), map, env, code,
         user: if kind == MatKind::Custom { Vec4::new(cx.f("value0"), cx.f("value1"), cx.f("value2"), 0.0) } else { Vec4::new(0.0, 0.0, 0.0, num(cx, "size", 0.0)) },
-        additive: num(cx, "additive", 0.0) > 0.5, two_sided: num(cx, "twosided", 1.0) > 0.5, wire_width: num(cx, "width", 1.5),
+        additive: num(cx, "additive", 0.0) > 0.5 || num(cx, "brightest", 0.0) > 0.5, brightest: num(cx, "brightest", 0.0) > 0.5, two_sided: num(cx, "twosided", 1.0) > 0.5, wire_width: num(cx, "width", 1.5),
     })))
 }
 /// Compile here, so mistakes show on the material itself with the user's own line numbers.
@@ -431,7 +431,7 @@ impl OpDef {
     }
     pub(super) fn instancing(self) -> Self { self.page("Instances").op("instances", "Instance from").str("i_tx", "Translate X", "tx").str("i_ty", "Translate Y", "ty").str("i_tz", "Translate Z", "tz").str("i_rx", "Rotate X", "rx").str("i_ry", "Rotate Y", "ry").str("i_rz", "Rotate Z", "rz").str("i_sx", "Scale X", "sx").str("i_sy", "Scale Y", "sy").str("i_sz", "Scale Z", "sz").str("i_r", "Red", "r").str("i_g", "Green", "g").str("i_b", "Blue", "b").str("i_a", "Alpha", "a").op("i_lookat", "Look at") }
     fn maps(self) -> Self { self.page("Maps").op("map", "Color map").op("env", "Environment map") }
-    fn surface(self) -> Self { self.page("Options").tog("additive", "Additive", false).tog("twosided", "Two sided", true) }
+    fn surface(self) -> Self { self.page("Options").tog("additive", "Additive", false).tog("brightest", "Keep brightest", false).tog("twosided", "Two sided", true) }
 }
 
 pub fn register(v: &mut Vec<OpDef>) {
