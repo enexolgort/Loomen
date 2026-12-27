@@ -170,7 +170,7 @@ fn artnet_packet(universe: u16, seq: u8, d: &[u8]) -> Vec<u8> {
 fn sacn_packet(universe: u16, seq: u8, id: &[u8; 16], priority: u8, end: bool, d: &[u8]) -> Vec<u8> {
     let n = d.len().min(512); let len = |k: usize| ((0x7000 | (k + n)) as u16).to_be_bytes();
     let mut p = vec![0, 0x10, 0, 0]; p.extend(b"ASC-E1.17\0\0\0"); p.extend(len(110)); p.extend([0, 0, 0, 4]); p.extend(id);
-    p.extend(len(88)); p.extend([0, 0, 0, 2]); let mut name = b"LoomenDesigner".to_vec(); name.resize(64, 0); p.extend(name);
+    p.extend(len(88)); p.extend([0, 0, 0, 2]); let mut name = b"Loomen".to_vec(); name.resize(64, 0); p.extend(name);
     p.extend([priority.min(200), 0, 0, seq, if end { 0x40 } else { 0 }]); p.extend(universe.to_be_bytes());
     p.extend(len(11)); p.extend([2, 0xa1, 0, 0, 0, 1]); p.extend((n as u16 + 1).to_be_bytes()); p.push(0); p.extend(&d[..n]); p
 }
@@ -271,7 +271,7 @@ pub fn register(v: &mut Vec<OpDef>) {
         def(S, "midi_map", d, "Gives MIDI controllers names, ranges and starting values, listed in its text.", midi_map).ins(0, 1).text(MAP),
         def(S, "dmx_out", d, "Drives lights: each channel becomes a DMX slot, sent over the network by Art-Net or sACN. The address may be 'broadcast', or 'multicast' for sACN.", dmx_out).ins(1, 1).active().tog("on", "Active", false).menu("protocol", "Protocol", "art-net sacn").str("host", "Send to", "127.0.0.1").int("port", "Port (0 = standard)", 0, 0, 65535).int("universe", "Universe", 1, 0, 255).int("first", "First slot", 1, 1, 512).menu("range", "Input range", "0-1 0-255").f("rate", "Sends per second", 40.0, 1.0, 44.0).int("priority", "sACN priority", 100, 0, 200),
         def(S, "dmx_in", d, "Receives DMX slots from Art-Net or sACN.", dmx_in).always().tog("on", "Active", false).menu("protocol", "Protocol", "art-net sacn").listen().int("port", "Port (0 = standard)", 0, 0, 65535).int("universe", "Universe", 1, 0, 255).int("first", "First slot", 1, 1, 512).int("count", "Slots", 16, 1, 512).menu("range", "Output range", "0-1 0-255"),
-        def(S, "pipe_out", d, "Sends a whole signal to a pipe input, in another copy of LoomenDesigner or on another machine.", pipe_out).ins(1, 1).active().tog("on", "Active", false).str("host", "Host", "127.0.0.1").int("port", "Port", 7100, 1, 65535),
+        def(S, "pipe_out", d, "Sends a whole signal to a pipe input, in another copy of Loomen or on another machine.", pipe_out).ins(1, 1).active().tog("on", "Active", false).str("host", "Host", "127.0.0.1").int("port", "Port", 7100, 1, 65535),
         def(S, "pipe_in", d, "Receives signals sent by a pipe output, sound included.", pipe_in).active().tog("on", "Active", false).listen().int("port", "Port", 7100, 1, 65535),
     ]);
     audio_more::register(v); net_more::register(v); table_more::register(v);

@@ -1,4 +1,4 @@
-//! PetGrid: a modular synthesizer inside one component. The component runs all its modules together, one sample at a
+//! LoomenGrid: a modular synthesizer inside one component. The component runs all its modules together, one sample at a
 //! time, so wires may go round in circles. Modules only hand out what the component worked out for them.
 use super::*;
 use crate::data::*;
@@ -10,7 +10,7 @@ mod dsp;
 use dsp::*;
 
 const G: Family = Family::Grid;
-/// What a new PetGrid contains, so that it plays right away.
+/// What a new LoomenGrid contains, so that it plays right away.
 pub const STARTER: &str = include_str!("starter.py");
 /// Computer keys from C upwards, laid out like a piano.
 pub const KEYS: [&str; 16] = ["a", "w", "s", "e", "d", "f", "t", "g", "y", "h", "u", "j", "k", "o", "l", "p"];
@@ -105,7 +105,7 @@ impl Grid {
     }
 }
 
-fn petgrid(cx: &mut Cx) -> Res {
+fn loomengrid(cx: &mut Cx) -> Res {
     let me = cx.id; let mut st: Box<Grid> = cx.take(); let voices = cx.i("voices").clamp(1, 16) as usize; st.build(cx.e, me, voices);
     for k in 0..st.mods.len() {
         let id = st.mods[k].id; let ty = cx.e.g.nodes[&id].ty; let mut v = Vec::with_capacity(ty.params.len());
@@ -130,7 +130,7 @@ fn petgrid(cx: &mut Cx) -> Res {
 }
 /// A module shows what the grid it sits in worked out.
 fn module(cx: &mut Cx) -> Res {
-    let (id, up) = (cx.id, cx.node().parent); if cx.e.g.nodes[&up].ty.ty != "petgrid" { return Err("this module only works inside a PetGrid".into()); }
+    let (id, up) = (cx.id, cx.node().parent); if cx.e.g.nodes[&up].ty.ty != "loomengrid" { return Err("this module only works inside a LoomenGrid".into()); }
     cx.e.output(up, 0); let names = cx.ty.outs; let prev = cx.e.rt.get(&id).map(|r| r.out.clone()).unwrap_or_default();
     let Some(st) = cx.e.rt.get(&up).and_then(|r| r.state.as_ref()).and_then(|s| s.downcast_ref::<Grid>()) else { return Ok(prev) }; let Some(m) = st.mods.iter().find(|m| m.id == id) else { return Ok(prev) };
     let side = |b: &Vec<St>, k: usize| b.iter().map(|x| x[k]).collect::<Vec<f32>>();
@@ -139,8 +139,9 @@ fn module(cx: &mut Cx) -> Res {
 }
 
 pub fn register(v: &mut Vec<OpDef>) {
-    v.push(def(Family::Component, "petgrid", "Sound", "A modular synthesizer. Go inside with Enter, wire modules, and play with the keys A to P or a MIDI keyboard.", petgrid).gives(Family::Signal).active()
-        .tog("speaker", "Play out loud", true).f("level", "Level", 0.7, 0.0, 1.0).int("voices", "Voices", 1, 1, 16).tog("legato", "Glide between keys", false).int("octave", "Octave", 0, -4, 4).tog("keys", "Computer keys play", true).tog("midi", "MIDI keyboard", false).str("device", "Device contains", ""));
+    let mut d = def(Family::Component, "loomengrid", "Sound", "A modular synthesizer. Go inside with Enter, wire modules, and play with the keys A to P or a MIDI keyboard.", loomengrid).gives(Family::Signal).active()
+        .tog("speaker", "Play out loud", true).f("level", "Level", 0.7, 0.0, 1.0).int("voices", "Voices", 1, 1, 16).tog("legato", "Glide between keys", false).int("octave", "Octave", 0, -4, 4).tog("keys", "Computer keys play", true).tog("midi", "MIDI keyboard", false).str("device", "Device contains", "");
+    d.label = "LoomenGrid".into(); v.push(d);
     let m = |ty, group, help, ins: &'static [&'static str], outs: &'static [&'static str]| { let mut d = def(G, ty, group, help, module).ins(0, ins.len()).always(); d.pins = ins; d.outs = outs; d };
     let out: &[&str] = &["out"]; let sync = |d: OpDef| d.menu("sync", "Sync to tempo", SYNC);
     let rate: &str = &SYNC[5..];

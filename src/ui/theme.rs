@@ -98,15 +98,15 @@ fn config_dir(xdg: Option<OsString>, home: Option<OsString>) -> PathBuf {
     // The XDG specification says relative paths are to be ignored.
     xdg.map(PathBuf::from).filter(|p| p.is_absolute())
         .unwrap_or_else(|| home.map(PathBuf::from).unwrap_or_else(|| ".".into()).join(".config"))
-        .join("loomendesigner")
+        .join("loomen")
 }
 /// Whether nodes snap to the grid, remembered between sessions.
 pub fn load_snap() -> bool { fs::read_to_string(root().join("snap.txt")).is_ok_and(|s| s.trim() == "on") }
 pub fn save_snap(on: bool) -> Result<(), String> { write_atomic(&root().join("snap.txt"), if on { "on\n" } else { "off\n" }) }
 fn root() -> PathBuf {
     let new = config_dir(std::env::var_os("XDG_CONFIG_HOME"), std::env::var_os("HOME"));
-    // The app was called PetDesigner once. Its settings and themes come along the first time.
-    static MOVED: std::sync::Once = std::sync::Once::new(); MOVED.call_once(|| if !cfg!(test) { bring_along(&new.with_file_name("petdesigner"), &new); });
+    // The app was called PetDesigner and LoomenDesigner before. Its settings and themes come along the first time.
+    static MOVED: std::sync::Once = std::sync::Once::new(); MOVED.call_once(|| if !cfg!(test) { for old in ["loomendesigner", "petdesigner"] { bring_along(&new.with_file_name(old), &new); } });
     new
 }
 /// Copies a settings folder, unless there is one already. The old folder stays as it is.
@@ -119,7 +119,7 @@ fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
     let err = |e: std::io::Error| format!("cannot write {}: {e}", path.display());
     let dir = path.parent().ok_or("no parent directory")?;
     fs::create_dir_all(dir).map_err(err)?;
-    let tmp = dir.join(format!(".loomendesigner-{}.tmp", std::process::id()));
+    let tmp = dir.join(format!(".loomen-{}.tmp", std::process::id()));
     let done = fs::File::create(&tmp).and_then(|mut f| { f.write_all(text.as_bytes())?; f.sync_all() }).and_then(|()| fs::rename(&tmp, path));
     if done.is_err() { let _ = fs::remove_file(&tmp); }
     done.map_err(err)
@@ -436,7 +436,7 @@ pub fn backdrop(p: &Painter, rect: Rect, t: &Theme, time: f64) {
 mod tests {
     use super::*;
     fn scratch(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("loomendesigner-theme-{}-{name}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("loomen-theme-{}-{name}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         d
     }
@@ -504,8 +504,8 @@ mod tests {
     }
     #[test]
     fn config_location() {
-        assert_eq!(config_dir(Some("/x".into()), Some("/h".into())), Path::new("/x/loomendesigner"));
-        for xdg in [None, Some("".into()), Some("rel".into())] { assert_eq!(config_dir(xdg, Some("/h".into())), Path::new("/h/.config/loomendesigner")); }
+        assert_eq!(config_dir(Some("/x".into()), Some("/h".into())), Path::new("/x/loomen"));
+        for xdg in [None, Some("".into()), Some("rel".into())] { assert_eq!(config_dir(xdg, Some("/h".into())), Path::new("/h/.config/loomen")); }
     }
     #[test]
     fn old_settings_come_along() {

@@ -127,8 +127,8 @@ struct ProjectFile { format: u32, #[serde(default)] kit: Option<Kit>, timeline: 
 pub enum Kit { Designer, Grid, #[default] Both }
 impl Kit {
     pub const ALL: [(Kit, &str, &str); 3] = [(Kit::Designer, "Designer", "Visuals: images, 3D, points, signals and data."), (Kit::Grid, "Grid", "Sound: a modular synthesizer, ready to play."), (Kit::Both, "Both", "Everything together, so that sound and picture can drive each other.")];
-    /// Whether the add menu shows an operator, inside or outside a PetGrid. Grid modules only live inside one.
-    pub fn offers(self, d: &crate::ops::OpDef, inside: bool) -> bool { let module = d.family == Family::Grid; if module && !inside || d.ty == "petgrid" && inside { return false; } match self { Kit::Designer => !module && d.ty != "petgrid", Kit::Grid => module || d.ty == "petgrid", Kit::Both => true } }
+    /// Whether the add menu shows an operator, inside or outside a LoomenGrid. Grid modules only live inside one.
+    pub fn offers(self, d: &crate::ops::OpDef, inside: bool) -> bool { let module = d.family == Family::Grid; if module && !inside || d.ty == "loomengrid" && inside { return false; } match self { Kit::Designer => !module && d.ty != "loomengrid", Kit::Grid => module || d.ty == "loomengrid", Kit::Both => true } }
 }
 pub struct Graph { pub kit: Kit, pub nodes: BTreeMap<NodeId, Node>, next: NodeId, pub timeline: Timeline }
 
@@ -174,7 +174,7 @@ impl Graph {
     pub fn create(&mut self, parent: NodeId, ty: &str, name: Option<&str>, pos: [f32; 2]) -> Result<NodeId, String> {
         let def = crate::ops::find(ty).ok_or_else(|| format!("unknown operator type '{ty}'"))?;
         if !self.nodes.get(&parent).is_some_and(|p| p.is_comp()) { return Err("parent is not a component".into()); }
-        if def.family == Family::Grid && self.nodes[&parent].ty.ty != "petgrid" { return Err(format!("{} only works inside a PetGrid", def.label)); }
+        if def.family == Family::Grid && self.nodes[&parent].ty.ty != "loomengrid" { return Err(format!("{} only works inside a LoomenGrid", def.label)); }
         let id = self.next;
         self.next += 1;
         let mut n = self.blank(id, def);
@@ -249,7 +249,7 @@ impl Graph {
         let (fa, fb) = (self.out_family(from, out), self.input_family(to, slot));
         if fa.is_none() { return Err(format!("{} has no output {out}", a.name)); }
         if fa != fb { return Err(format!("cannot wire {} into {}", fa.unwrap().name(), fb.map_or("nothing", |f| f.name()))); }
-        // Modules of a PetGrid run together, so their wires may go round.
+        // Modules of a LoomenGrid run together, so their wires may go round.
         if fb != Some(Family::Grid) && self.reaches(from, to) { return Err("that would create a loop (use a Feedback operator)".into()); }
         let n = self.nodes.get_mut(&to).unwrap();
         while n.inputs.len() <= slot { n.inputs.push(None); }
@@ -330,7 +330,7 @@ impl Graph {
         serde_json::to_string_pretty(&ProjectFile { format: 1, kit: Some(self.kit), timeline: self.timeline.clone(), nodes: self.nodes.values().map(|n| self.to_file(n)).collect() }).unwrap()
     }
     /// The kind of project that fits what is in it, for files that do not say.
-    pub fn guess_kit(&self) -> Kit { let (mut grid, mut other) = (false, false); for n in self.nodes.values().filter(|n| n.id != ROOT && n.parent == ROOT) { if n.ty.ty == "petgrid" { grid = true; } else { other = true; } } match (grid, other) { (true, false) => Kit::Grid, (true, true) => Kit::Both, _ => Kit::Designer } }
+    pub fn guess_kit(&self) -> Kit { let (mut grid, mut other) = (false, false); for n in self.nodes.values().filter(|n| n.id != ROOT && n.parent == ROOT) { if n.ty.ty == "loomengrid" { grid = true; } else { other = true; } } match (grid, other) { (true, false) => Kit::Grid, (true, true) => Kit::Both, _ => Kit::Designer } }
     pub fn load(s: &str) -> Result<(Graph, Vec<String>), String> {
         let f: ProjectFile = serde_json::from_str(s).map_err(|e| format!("not a valid project: {e}"))?;
         if f.format > 1 { return Err(format!("project format {} is newer than this version understands", f.format)); }

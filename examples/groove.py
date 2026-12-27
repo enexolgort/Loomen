@@ -1,7 +1,7 @@
-# A small groove made in a PetGrid: drums, bass and a melody that never quite repeats.
+# A small groove made in a LoomenGrid: drums, bass and a melody that never quite repeats.
 # Go inside 'groove' (select it, press Enter). Every module shows its own signal. Play over it with the keys A to P.
 r = op('/')
-g = r.create('petgrid', 'groove', x=0, y=0, level=0.75)
+g = r.create('loomengrid', 'groove', x=0, y=0, level=0.75)
 def new(type_, name, x, y, **k):
     return g.create(type_ + '_grid', name, x=x * 170, y=y * 130, **k)
 # --- kick: a tone that falls from high to low in an instant

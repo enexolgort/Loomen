@@ -1,5 +1,5 @@
 {
-  description = "LoomenDesigner - real-time node-based visual programming";
+  description = "Loomen - real-time node-based visual programming";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/ac588ef1c914865dad517b337ea0eb9694a4021c";
   outputs = { self, nixpkgs }:
     let
@@ -16,7 +16,7 @@
       });
       packages = each (pkgs: {
         default = pkgs.rustPlatform.buildRustPackage {
-          pname = "loomendesigner";
+          pname = "loomen";
           version = pkgs.lib.fileContents ./VERSION;
           src = self;
           cargoLock.lockFile = ./Cargo.lock;
@@ -24,10 +24,10 @@
           buildInputs = libs pkgs;
           doCheck = false; # the tests need a GPU
           postInstall = ''
-            install -Dm644 assets/loomendesigner.desktop -t $out/share/applications
-            install -Dm644 assets/icon-loomen.png $out/share/icons/hicolor/256x256/apps/loomendesigner.png
-            install -Dm644 assets/icon-loomen.svg $out/share/icons/hicolor/scalable/apps/loomendesigner.svg
-            wrapProgram $out/bin/loomendesigner \
+            install -Dm644 assets/loomen.desktop -t $out/share/applications
+            install -Dm644 assets/icon-loomen.png $out/share/icons/hicolor/256x256/apps/loomen.png
+            install -Dm644 assets/icon-loomen.svg $out/share/icons/hicolor/scalable/apps/loomen.svg
+            wrapProgram $out/bin/loomen \
               --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath (libs pkgs)} \
               --prefix PATH : ${pkgs.ffmpeg}/bin
           '';

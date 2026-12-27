@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="LoomenDesigner">
+  <title>LoomenDesigner</title>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f0f0f5"/><stop offset="1" stop-color="#b2b1bc"/></linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+    <clipPath id="tile"><rect width="256" height="256" rx="34"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#050507"/>
+    <path d="M43 0V256M86 0V256M129 0V256M172 0V256M215 0V256M0 43H256M0 86H256M0 129H256M0 172H256M0 215H256" stroke="#14141b" fill="none"/>
+    <g stroke="#565660" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M-4 104H22"/><path d="M190 190H206C230 190 236 168 260 166"/></g>
+    <path fill="url(#body)" d="M22 30H50V226H22Z"/>
+    <path fill="url(#body)" d="M60 162A64 64 0 1 0 188 162A64 64 0 1 0 60 162ZM89 162A35 35 0 1 1 159 162A35 35 0 1 1 89 162Z"/>
+    <path fill="url(#body)" d="M160 30H188V226H160Z"/>
+    <circle cx="124" cy="162" r="17" fill="#b9e03f" filter="url(#glow)" opacity=".85"/><circle cx="124" cy="162" r="16" fill="#b9e03f"/>
+    <g fill="#b9e03f" filter="url(#glow)" opacity=".5"><rect x="198" y="30" width="16" height="16"/><rect x="222" y="52" width="18" height="18"/><rect x="198" y="76" width="20" height="20"/><rect x="228" y="84" width="12" height="12" opacity="0.55"/><rect x="224" y="28" width="10" height="10" opacity="0.55"/><rect x="222" y="108" width="14" height="14" opacity="0.5"/><rect x="198" y="112" width="18" height="18" opacity="0.9"/></g>
+    <g fill="#b9e03f"><rect x="198" y="30" width="16" height="16"/><rect x="222" y="52" width="18" height="18"/><rect x="198" y="76" width="20" height="20"/><rect x="228" y="84" width="12" height="12" opacity="0.55"/><rect x="224" y="28" width="10" height="10" opacity="0.55"/><rect x="222" y="108" width="14" height="14" opacity="0.5"/><rect x="198" y="112" width="18" height="18" opacity="0.9"/></g>
+  </g>
+</svg>

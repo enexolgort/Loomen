@@ -272,7 +272,7 @@ fn parse_stl(b: &[u8]) -> R<Mesh> {
     if m.prims.is_empty() { Err("no triangles found in this file".into()) } else { Ok(m) }
 }
 fn to_obj(m: &Mesh) -> String {
-    use std::fmt::Write; let mut s = String::from("# LoomenDesigner\n");
+    use std::fmt::Write; let mut s = String::from("# Loomen\n");
     for p in &m.pts { let _ = writeln!(s, "v {} {} {} {} {} {}", p.p.x, p.p.y, p.p.z, p.c.x, p.c.y, p.c.z); } for p in &m.pts { let _ = writeln!(s, "vt {} {}", p.uv.x, p.uv.y); } for p in &m.pts { let _ = writeln!(s, "vn {} {} {}", p.n.x, p.n.y, p.n.z); }
     for p in &m.prims { let f = p.closed && p.v.len() > 2; s.push(if f { 'f' } else { 'l' }); for i in &p.v { let i = i + 1; let _ = if f { write!(s, " {i}/{i}/{i}") } else { write!(s, " {i}") }; } s.push('\n'); } s
 }

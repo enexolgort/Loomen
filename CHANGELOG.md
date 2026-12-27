@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-27
+
+### Changed
+- The whole app is now called Loomen. LoomenDesigner is its picture half and LoomenGrid, formerly PetGrid, its sound half. The command is loomen
+- New logos for all three, and a new banner
+- The README explains the two halves separately
+- Older projects, settings and themes keep working: PetGrid nodes open as LoomenGrid, and settings are copied on the first start
+- OSC output starts its addresses with /loomen unless another prefix is set
+
 ## [0.12.0] - 2026-12-27
 
 ### Added

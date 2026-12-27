@@ -31,7 +31,7 @@ fn choose(p: &[Playing], want: &str) -> Result<u64, String> {
 fn record(source: &str, target: Option<u64>) -> std::io::Result<Child> {
     let mut c = Command::new("pw-record"); c.args(["--raw", "--format", "f32", "--rate", "48000", "--channels", "2", "--latency", "10ms"]);
     // Without dont-fallback, a missing app would silently become the microphone.
-    let mut props = String::from("{ node.name=loomendesigner-listen node.dont-fallback=true"); if source == "system" { props += " stream.capture.sink=true"; } props += " }";
+    let mut props = String::from("{ node.name=loomen-listen node.dont-fallback=true"); if source == "system" { props += " stream.capture.sink=true"; } props += " }";
     if let Some(t) = target { c.args(["--target", &t.to_string()]); } c.args(["-P", &props, "-"]).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn()
 }
 /// A background recorder. Dropping it stops the recording.

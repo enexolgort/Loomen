@@ -1585,7 +1585,7 @@
       "bypass": false,
       "display": false,
       "viewer": true,
-      "text": "# Answers web browsers. Return text for a page, a list or dictionary for JSON,\n# or (status, type, text), for example (404, 'text/plain', 'nothing here').\n# query is a dictionary: /size?x=2 gives {'x': '2'}. All its values are text.\n\ndef request(method, path, query, body):\n    if path == '/':\n        return '<h1>Hello from LoomenDesigner</h1>'\n    return None\n"
+      "text": "# Answers web browsers. Return text for a page, a list or dictionary for JSON,\n# or (status, type, text), for example (404, 'text/plain', 'nothing here').\n# query is a dictionary: /size?x=2 gives {'x': '2'}. All its values are text.\n\ndef request(method, path, query, body):\n    if path == '/':\n        return '<h1>Hello from Loomen</h1>'\n    return None\n"
     },
     {
       "id": 77,

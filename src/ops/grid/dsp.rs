@@ -1,4 +1,4 @@
-//! The sound of every PetGrid module, one sample at a time. Left and right run together.
+//! The sound of every LoomenGrid module, one sample at a time. Left and right run together.
 //! Pitch counts in octaves from middle C, gates are on above 0.5, envelopes go from 0 to 1 and sound from -1 to 1.
 use std::f32::consts::{PI, TAU};
 

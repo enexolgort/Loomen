@@ -406,7 +406,7 @@ const PAGE: &str = "# Answers web browsers. Return text for a page, a list or di
 
 def request(method, path, query, body):
     if path == '/':
-        return '<h1>Hello from LoomenDesigner</h1>'
+        return '<h1>Hello from Loomen</h1>'
     return None
 ";
 pub fn register(v: &mut Vec<OpDef>) {

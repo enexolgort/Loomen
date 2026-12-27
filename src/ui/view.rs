@@ -91,7 +91,7 @@ impl App {
         for w in ws {
             if self.e.pnum(w, "open") == 0.0 { continue; }
             let base = self.e.g.nodes[&w].parent; let path = self.e.pstr(w, "op"); let target = self.e.g.resolve(base, &path);
-            let vb = ViewportBuilder::default().with_title(self.e.pstr(w, "title")).with_app_id("loomendesigner-output").with_inner_size([self.e.pnum(w, "width").max(64.0), self.e.pnum(w, "height").max(64.0)]).with_decorations(self.e.pnum(w, "borderless") == 0.0).with_fullscreen(self.e.pnum(w, "fullscreen") != 0.0);
+            let vb = ViewportBuilder::default().with_title(self.e.pstr(w, "title")).with_app_id("loomen-output").with_inner_size([self.e.pnum(w, "width").max(64.0), self.e.pnum(w, "height").max(64.0)]).with_decorations(self.e.pnum(w, "borderless") == 0.0).with_fullscreen(self.e.pnum(w, "fullscreen") != 0.0);
             ctx.show_viewport_immediate(ViewportId::from_hash_of(("out", w)), vb, |ui, _| {
                 let r = ui.max_rect(); ui.painter().rect_filled(r, 0.0, Color32::BLACK); self.big_view(ui, r, target, true);
                 if ui.input(|i| i.viewport().close_requested() || i.key_pressed(Key::Escape)) { self.e.g.nodes.get_mut(&w).unwrap().set("open", Value::Num(0.0)); self.dirty = true; }
@@ -135,7 +135,7 @@ mod tests {
     #[test] fn a_new_grid_is_ready_to_play() {
         let key = |k: Key, on: bool| Event::Key { key: k, physical_key: None, pressed: on, repeat: false, modifiers: Modifiers::NONE };
         let mut r = Rig::new(""); r.app.choosing = true; r.go(vec![]); r.go(vec![key(Key::Escape, true), key(Key::Escape, false)]); assert!(!r.app.choosing);
-        r.app.ask(Pending::New(Kit::Grid)); r.go(vec![]); let g = r.id("petgrid1"); assert_eq!((r.app.cur, r.app.e.g.kit), (g, Kit::Grid)); assert!(r.app.e.g.nodes[&g].children.len() > 5);
+        r.app.ask(Pending::New(Kit::Grid)); r.go(vec![]); let g = r.id("loomengrid1"); assert_eq!((r.app.cur, r.app.e.g.kit), (g, Kit::Grid)); assert!(r.app.e.g.nodes[&g].children.len() > 5);
         // U would leave the component, but here it is a note.
         r.go(vec![key(Key::U, true)]); r.go(vec![]); assert_eq!(r.app.cur, g); assert_eq!(r.app.e.input.playing, Some(g)); assert!(r.app.e.rt[&g].info.contains("1 of 1"), "{}", r.app.e.rt[&g].info);
         r.go(vec![key(Key::U, false)]); r.app.e.g.nodes.get_mut(&g).unwrap().set("keys", Value::Num(0.0)); r.go(vec![key(Key::U, true)]); assert_eq!(r.app.cur, ROOT);

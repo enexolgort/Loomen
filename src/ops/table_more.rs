@@ -16,7 +16,7 @@ fn midi_event(m: &[u8]) -> Option<(&'static str, u8, u8, f32)> {
 }
 struct MidiTap { _c: midir::MidiInputConnection<()>, q: Arc<Mutex<VecDeque<Vec<u8>>>>, name: String }
 fn open_midi(pat: &str) -> Result<MidiTap, String> {
-    let m = midir::MidiInput::new("loomendesigner").map_err(|e| format!("MIDI: {e}"))?; let ps = m.ports(); let names: Vec<String> = ps.iter().map(|p| m.port_name(p).unwrap_or_default()).collect(); let i = crate::io::pick(&names, pat)?;
+    let m = midir::MidiInput::new("loomen").map_err(|e| format!("MIDI: {e}"))?; let ps = m.ports(); let names: Vec<String> = ps.iter().map(|p| m.port_name(p).unwrap_or_default()).collect(); let i = crate::io::pick(&names, pat)?;
     let q: Arc<Mutex<VecDeque<Vec<u8>>>> = Default::default(); let k = q.clone(); let c = m.connect(&ps[i], "events", move |_, b, _| if b.len() <= 3 && let Ok(mut k) = k.lock() && k.len() < 10_000 { k.push_back(b.to_vec()); }, ()).map_err(|e| format!("MIDI: {e}"))?;
     Ok(MidiTap { _c: c, q, name: names[i].clone() })
 }
@@ -221,8 +221,8 @@ fn list_devices(kind: &str) -> Result<Rows, String> {
         "joysticks" => for n in list_dir("/dev/input").into_iter().filter(|n| n.strip_prefix("js").is_some_and(|d| d.parse::<u32>().is_ok())) { add(joystick_name(&n), format!("/dev/input/{n}"), String::new()); },
         // Built-in ports are always listed by the system, wired or not; those that plug in are named differently.
         "serial" => for n in list_dir("/dev").into_iter().filter(|n| ["ttyUSB", "ttyACM", "ttyAMA", "rfcomm"].iter().any(|p| n.starts_with(p))) { let who = list_dir("/dev/serial/by-id").into_iter().find(|l| std::fs::read_link(format!("/dev/serial/by-id/{l}")).is_ok_and(|t| t.file_name().is_some_and(|f| f.to_string_lossy() == n))).unwrap_or_default(); add(if who.is_empty() { n.clone() } else { who }, format!("/dev/{n}"), String::new()); },
-        "midi-inputs" => { let m = midir::MidiInput::new("loomendesigner").map_err(|e| format!("MIDI: {e}"))?; for p in m.ports() { add(m.port_name(&p).unwrap_or_default(), p.id(), String::new()); } }
-        "midi-outputs" => { let m = midir::MidiOutput::new("loomendesigner").map_err(|e| format!("MIDI: {e}"))?; for p in m.ports() { add(m.port_name(&p).unwrap_or_default(), p.id(), String::new()); } }
+        "midi-inputs" => { let m = midir::MidiInput::new("loomen").map_err(|e| format!("MIDI: {e}"))?; for p in m.ports() { add(m.port_name(&p).unwrap_or_default(), p.id(), String::new()); } }
+        "midi-outputs" => { let m = midir::MidiOutput::new("loomen").map_err(|e| format!("MIDI: {e}"))?; for p in m.ports() { add(m.port_name(&p).unwrap_or_default(), p.id(), String::new()); } }
         k => { let h = cpal::default_host(); let input = k == "audio-inputs"; let main = if input { h.default_input_device() } else { h.default_output_device() }.map(|d| label(&d)); let all: Vec<cpal::Device> = if input { h.input_devices().map_err(|e| e.to_string())?.collect() } else { h.output_devices().map_err(|e| e.to_string())?.collect() }; for d in all { let n = label(&d); let x = if Some(&n) == main.as_ref() { "default" } else { "" }; add(n, String::new(), x.into()); } }
     }
     Ok(r)

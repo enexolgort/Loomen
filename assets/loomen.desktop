@@ -1,12 +1,12 @@
 #!/usr/bin/env xdg-open
 [Desktop Entry]
 Type=Application
-Name=LoomenDesigner
+Name=Loomen
 GenericName=Visual programming
 Comment=Real-time node-based visuals, sound and 3D
-Exec=loomendesigner %f
-Icon=loomendesigner
+Exec=loomen %f
+Icon=loomen
 Terminal=false
 Categories=Graphics;AudioVideo;Development;
 Keywords=nodes;shader;visuals;vj;generative;
-StartupWMClass=loomendesigner
+StartupWMClass=loomen

@@ -1,8 +1,8 @@
 use super::*;
 use crate::{engine::Engine, graph::*};
 fn eng() -> Engine { let mut e = Engine::new(crate::gpu::Gpu::headless().expect("GPU")); e.offline = true; e }
-/// A PetGrid called 'g' with the modules a script puts in it.
-fn grid(src: &str) -> (Engine, NodeId) { let mut e = eng(); let g = e.g.create(ROOT, "petgrid", Some("g"), [0.0; 2]).unwrap(); e.g.nodes.get_mut(&g).unwrap().set("level", Value::Num(1.0)); e.run(g, src).unwrap(); (e, g) }
+/// A LoomenGrid called 'g' with the modules a script puts in it.
+fn grid(src: &str) -> (Engine, NodeId) { let mut e = eng(); let g = e.g.create(ROOT, "loomengrid", Some("g"), [0.0; 2]).unwrap(); e.g.nodes.get_mut(&g).unwrap().set("level", Value::Num(1.0)); e.run(g, src).unwrap(); (e, g) }
 fn keys(e: &mut Engine, g: NodeId, k: &str) { e.input.playing = Some(g); e.input.keys = k.chars().map(|c| c.to_string()).collect(); }
 fn hear(e: &mut Engine, id: NodeId, sec: f32) -> Vec<f32> { let mut v = vec![]; for _ in 0..(sec * 60.0) as usize { e.step(1.0 / 60.0); let Out::Signal(s) = e.output(id, 0) else { panic!("{:?}", e.error(id)) }; assert_eq!(e.error(id), None); v.extend_from_slice(&s.ch[0].v); e.finish(); } v }
 fn loud(v: &[f32]) -> f32 { (v.iter().map(|x| x * x).sum::<f32>() / v.len().max(1) as f32).sqrt() }
@@ -32,7 +32,7 @@ const OUT: &str = "o = me.create('output_grid', 'out', level=1)\n";
     let (mut e, g) = grid(&format!("{OUT}v = me.create('value_grid', 'v', value=1)\na = me.create('add_grid', 'a')\ns = me.create('scale_grid', 's', mul=0.5)\na.connect(v, 0)\ns.connect(a)\na.connect(s, 1)\no.connect(a)"));
     let v = hear(&mut e, g, 0.2); assert!((v.last().unwrap() - 2.0).abs() < 0.02, "1 + 1/2 + 1/4 ... is 2: {:?}", v.last()); let s = e.g.resolve(g, "s").unwrap(); assert!((loud(&hear(&mut e, s, 0.1)) - 1.0).abs() < 0.01, "a module shows its own output");
     e.run(g, "op('s').par.mul = 3").unwrap(); let v = hear(&mut e, g, 0.5); assert!(v.iter().all(|x| x.is_finite()), "a runaway loop starts again");
-    assert!(e.run(ROOT, "op('/').create('oscillator_grid')").unwrap_err().contains("PetGrid")); assert!(e.run(ROOT, "a = op('/').create('blur', 'a')\nb = op('/').create('blur', 'b')\na.connect(b)\nb.connect(a)").unwrap_err().contains("loop"));
+    assert!(e.run(ROOT, "op('/').create('oscillator_grid')").unwrap_err().contains("LoomenGrid")); assert!(e.run(ROOT, "a = op('/').create('blur', 'a')\nb = op('/').create('blur', 'b')\na.connect(b)\nb.connect(a)").unwrap_err().contains("loop"));
 }
 #[test] fn every_module_makes_sense() {
     for d in crate::ops::all().iter().filter(|d| d.family == G) {
@@ -64,12 +64,12 @@ fn gates(v: &[f32]) -> usize { v.windows(2).filter(|w| w[0] < 0.5 && w[1] > 0.5)
     let (mut e, g) = grid(&format!("{OUT}k = me.create('constant_signal', 'k', value0=0.25)\ni = me.create('outside_grid', 'i', scale=2)\ni.connect(k)\no.connect(i)")); assert!((hear(&mut e, g, 0.1).last().unwrap() - 0.5).abs() < 0.01);
     e.run(g, "s = me.create('steps_grid', 's')\nx = me.create('oscillator_grid', 'x')\nx.connect(s, 2, 1)").unwrap(); e.g.kit = Kit::Grid; let (h, w) = Graph::load(&e.g.save()).unwrap(); assert!(w.is_empty(), "{w:?}"); assert_eq!(h.kit, Kit::Grid);
     let x = h.resolve(ROOT, "/g/x").unwrap(); assert_eq!(h.nodes[&x].inputs[2].unwrap().out, 1); assert_eq!(h.save(), e.g.save());
-    let old = r#"{"format": 1, "timeline": {"fps": 60.0, "start": 1, "end": 600, "looping": true, "bpm": 120.0}, "nodes": []}"#; assert_eq!(Graph::load(old).unwrap().0.kit, Kit::Designer, "older projects are visual"); let n = e.g.save().replace("  \"kit\": \"grid\",\n", ""); assert!(!n.contains("kit")); assert_eq!(Graph::load(&n).unwrap().0.kit, Kit::Grid, "or whatever is in them");
+    let old = r#"{"format": 1, "timeline": {"fps": 60.0, "start": 1, "end": 600, "looping": true, "bpm": 120.0}, "nodes": []}"#; assert_eq!(Graph::load(old).unwrap().0.kit, Kit::Designer, "older projects are visual"); let n = e.g.save().replace("  \"kit\": \"grid\",\n", ""); assert!(!n.contains("kit")); assert_eq!(Graph::load(&n).unwrap().0.kit, Kit::Grid, "or whatever is in them"); let p = e.g.save().replace("loomengrid", "petgrid"); let (h, w) = Graph::load(&p).unwrap(); assert!(w.is_empty()); assert_eq!(h.nodes[&g].ty.ty, "loomengrid", "the old name still opens");
 }
 #[test] fn eight_voices_leave_time_to_spare() {
     let (mut e, g) = grid(STARTER); e.g.nodes.get_mut(&g).unwrap().set("voices", Value::Num(8.0)); keys(&mut e, g, "adghkl"); hear(&mut e, g, 0.2); let t = std::time::Instant::now(); hear(&mut e, g, 2.0); let s = t.elapsed().as_secs_f32() / 2.0; println!("load {:.1}%", s * 100.0); assert!(s < 0.6, "{s}");
 }
 #[test] fn the_add_menu_follows_the_project() {
     let d = |t: &str| crate::ops::find(t).unwrap(); let o = |k: Kit, t: &str, i: bool| k.offers(d(t), i);
-    assert!(o(Kit::Designer, "blur", false) && !o(Kit::Designer, "petgrid", false)); assert!(!o(Kit::Grid, "blur", false) && o(Kit::Grid, "petgrid", false) && o(Kit::Grid, "adsr_grid", true)); assert!(o(Kit::Both, "blur", false) && o(Kit::Both, "petgrid", false) && !o(Kit::Both, "adsr_grid", false) && o(Kit::Both, "adsr_grid", true) && o(Kit::Both, "lfo", true));
+    assert!(o(Kit::Designer, "blur", false) && !o(Kit::Designer, "loomengrid", false)); assert!(!o(Kit::Grid, "blur", false) && o(Kit::Grid, "loomengrid", false) && o(Kit::Grid, "adsr_grid", true)); assert!(o(Kit::Both, "blur", false) && o(Kit::Both, "loomengrid", false) && !o(Kit::Both, "adsr_grid", false) && o(Kit::Both, "adsr_grid", true) && o(Kit::Both, "lfo", true));
 }

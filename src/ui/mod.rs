@@ -18,7 +18,7 @@ use theme::{Backdrop, Theme};
 pub type Rend = Arc<egui::mutex::RwLock<egui_wgpu::Renderer>>;
 pub const ICON: &[u8] = include_bytes!("../../assets/icon-loomen.png");
 /// Name in two parts, and logo, for each kind of project.
-fn brand(k: Kit) -> (&'static str, &'static str, &'static [u8]) { match k { Kit::Designer => ("LoomenDesigner", "", ICON), Kit::Grid => ("", "PetGrid", include_bytes!("../../assets/icon-grid.png")), Kit::Both => ("LoomenDesigner", "+ Grid", include_bytes!("../../assets/icon-both.png")) } }
+fn brand(k: Kit) -> (&'static str, &'static str, &'static [u8]) { match k { Kit::Designer => ("LoomenDesigner", "", include_bytes!("../../assets/icon-designer.png")), Kit::Grid => ("", "LoomenGrid", include_bytes!("../../assets/icon-grid.png")), Kit::Both => ("Loomen", "", ICON) } }
 pub const EXAMPLES: &[(&str, &str)] = &[
     ("Welcome", include_str!("../../examples/welcome.py")),
     ("Feedback tunnel", include_str!("../../examples/feedback_tunnel.py")),
@@ -95,7 +95,7 @@ impl App {
     }
     pub fn save(&mut self, ask: bool) -> bool {
         if self.dirty { self.commit(); }
-        let p = match &self.path { Some(p) if !ask => p.clone(), _ => match rfd::FileDialog::new().add_filter("LoomenDesigner project", &["petd"]).set_file_name("project.petd").save_file() { Some(mut p) => { if p.extension().is_none() { p.set_extension("petd"); } p } None => return false } };
+        let p = match &self.path { Some(p) if !ask => p.clone(), _ => match rfd::FileDialog::new().add_filter("Loomen project", &["petd"]).set_file_name("project.petd").save_file() { Some(mut p) => { if p.extension().is_none() { p.set_extension("petd"); } p } None => return false } };
         let s = self.e.g.save(); let tmp = p.with_extension("petd.tmp");
         match std::fs::write(&tmp, &s).and_then(|_| std::fs::rename(&tmp, &p)) {
             Ok(_) => { self.saved = s; self.toast(format!("saved {}", p.display())); if let Some(d) = p.parent().filter(|d| !d.as_os_str().is_empty()) { self.e.project_dir = d.into(); } self.path = Some(p); true }
@@ -108,7 +108,7 @@ impl App {
     pub fn ask(&mut self, p: Pending) { if self.dirty { self.commit(); } if self.unsaved() { self.pending = Some(p); } else { self.go(p); } }
     /// An empty project of one kind. A grid opens inside its synthesizer.
     fn start(&mut self, kit: Kit) {
-        let mut g = Graph::new(); g.kit = kit; self.e.replace_graph(g); self.path = None; let grid = (kit == Kit::Grid).then(|| self.e.g.create(ROOT, "petgrid", None, [0.0; 2]).ok()).flatten();
+        let mut g = Graph::new(); g.kit = kit; self.e.replace_graph(g); self.path = None; let grid = (kit == Kit::Grid).then(|| self.e.g.create(ROOT, "loomengrid", None, [0.0; 2]).ok()).flatten();
         if let Some(i) = grid && let Err(x) = self.e.run(i, crate::ops::grid::STARTER) { self.toast(x); } self.reset(); if let Some(i) = grid { self.enter(i); }
     }
     fn go(&mut self, p: Pending) { match p { Pending::New(k) => self.start(k), Pending::Open(f) => self.open(f), Pending::Example(i) => self.example(i), Pending::Quit => { self.saved = self.last.clone(); self.close = true; } } }
@@ -120,7 +120,7 @@ impl App {
         let g = &self.e.g; self.sel.retain(|i| g.get(*i).is_some()); if g.get(self.cur).is_none() { self.cur = ROOT; }
     }
     /// A grid project opens inside its synthesizer.
-    fn enter_grid(&mut self) { if self.e.g.kit == Kit::Grid && let Some(i) = self.e.g.nodes[&ROOT].children.iter().copied().find(|i| self.e.g.nodes[i].ty.ty == "petgrid") { self.enter(i); } }
+    fn enter_grid(&mut self) { if self.e.g.kit == Kit::Grid && let Some(i) = self.e.g.nodes[&ROOT].children.iter().copied().find(|i| self.e.g.nodes[i].ty.ty == "loomengrid") { self.enter(i); } }
     pub fn enter(&mut self, id: NodeId) { if self.e.g.get(id).is_some_and(|n| n.is_comp()) { self.cur = id; self.sel.clear(); self.wire = None; if !self.views.contains_key(&id) { self.want_frame = true; } } }
     pub fn delete_sel(&mut self) { for i in std::mem::take(&mut self.sel) { self.e.g.delete(i); } self.dirty = true; }
     pub fn copy(&mut self, ctx: &Context) { if !self.sel.is_empty() { self.clip = self.e.g.copy(&self.sel); ctx.copy_text(self.clip.clone()); } }
@@ -164,7 +164,7 @@ impl App {
         if self.touchpad { (s, z) } else { (Vec2::ZERO, z * (s.y * 0.003).exp()) }
     }
     /// The open grid takes the letters of the computer keyboard as notes.
-    pub fn plays_keys(&mut self) -> bool { self.e.g.get(self.cur).is_some_and(|n| n.ty.ty == "petgrid") && self.e.pnum(self.cur, "keys") > 0.5 }
+    pub fn plays_keys(&mut self) -> bool { self.e.g.get(self.cur).is_some_and(|n| n.ty.ty == "loomengrid") && self.e.pnum(self.cur, "keys") > 0.5 }
     fn read_input(&mut self, ctx: &Context) {
         let free = !ctx.text_edit_focused() && !code::focused(ctx) && self.creator.is_none() && !ctx.input(|i| i.modifiers.any()); self.e.input.playing = (free && self.plays_keys()).then_some(self.cur);
         self.zoomed = self.pinch.as_mut().map_or(1.0, |p| p.take());
@@ -238,14 +238,14 @@ impl App {
         if on && f == Some(Family::Image) { for c in self.e.g.nodes[&p].children.clone() { if self.e.g.out_family(c, 0) == f { self.e.g.nodes.get_mut(&c).unwrap().display = false; } } }
         self.e.g.nodes.get_mut(&i).unwrap().display = on; self.dirty = true;
     }
-    fn open_dialog(&mut self) { if let Some(p) = rfd::FileDialog::new().add_filter("LoomenDesigner project", &["petd"]).pick_file() { self.ask(Pending::Open(p)); } }
+    fn open_dialog(&mut self) { if let Some(p) = rfd::FileDialog::new().add_filter("Loomen project", &["petd"]).pick_file() { self.ask(Pending::Open(p)); } }
     pub fn glass(&self, ui: &Ui, r: Rect, radius: f32) { theme::glass(ui.painter(), r, &self.theme, self.back, radius); }
 
     fn menu(&mut self, ui: &mut Ui) {
         Panel::top("menu").exact_size(38.0).frame(Frame::NONE.inner_margin(Margin::symmetric(14, 5))).show_separator_line(false).show(ui, |ui| {
             self.glass(ui, ui.max_rect().expand2(vec2(8.0, 1.0)), self.theme.radius);
             ui.horizontal_centered(|ui| {
-                let (first, second, png) = brand(self.e.g.kit); let slot = Id::new(("logo", second));
+                let (first, second, png) = brand(self.e.g.kit); let slot = Id::new(("logo", first, second));
                 let logo = ui.data(|d| d.get_temp::<TextureHandle>(slot)).or_else(|| { let i = eframe::icon_data::from_png_bytes(png).ok()?; let t = ui.ctx().load_texture("logo", ColorImage::from_rgba_unmultiplied([i.width as usize, i.height as usize], &i.rgba), TextureOptions::LINEAR.with_mipmap_mode(Some(TextureFilter::Linear))); ui.data_mut(|d| d.insert_temp(slot, t.clone())); Some(t) });
                 if let Some(t) = logo { ui.add(Image::new((t.id(), vec2(24.0, 24.0)))); }
                 if !first.is_empty() { ui.label(RichText::new(first).strong().color(self.theme.accent.c())); } if !second.is_empty() { ui.label(RichText::new(second).strong().color(self.theme.warning.c())); } ui.add_space(6.0);

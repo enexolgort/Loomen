@@ -260,7 +260,7 @@ pub fn midi_message(name: &str, x: f32) -> Option<Vec<u8>> {
 pub struct MidiIn { _c: midir::MidiInputConnection<()>, vals: Arc<Mutex<BTreeMap<String, f32>>>, pub name: String }
 impl MidiIn {
     pub fn open(pat: &str) -> Result<MidiIn, String> {
-        let m = midir::MidiInput::new("loomendesigner").map_err(|e| format!("MIDI: {e}"))?;
+        let m = midir::MidiInput::new("loomen").map_err(|e| format!("MIDI: {e}"))?;
         let ps = m.ports(); let names: Vec<String> = ps.iter().map(|p| m.port_name(p).unwrap_or_default()).collect();
         let i = pick(&names, pat)?; let vals: Arc<Mutex<BTreeMap<String, f32>>> = Default::default(); let k = vals.clone();
         let c = m.connect(&ps[i], "in", move |_, b, _| if let Ok(mut k) = k.lock() { midi_apply(b, &mut k); }, ()).map_err(|e| format!("MIDI: {e}"))?;
@@ -276,7 +276,7 @@ pub fn pick(names: &[String], pat: &str) -> Result<usize, String> {
 pub struct MidiOut { c: midir::MidiOutputConnection, pub name: String }
 impl MidiOut {
     pub fn open(pat: &str) -> Result<MidiOut, String> {
-        let m = midir::MidiOutput::new("loomendesigner").map_err(|e| format!("MIDI: {e}"))?;
+        let m = midir::MidiOutput::new("loomen").map_err(|e| format!("MIDI: {e}"))?;
         let ps = m.ports(); let names: Vec<String> = ps.iter().map(|p| m.port_name(p).unwrap_or_default()).collect(); let i = pick(&names, pat)?;
         Ok(MidiOut { c: m.connect(&ps[i], "out").map_err(|e| format!("MIDI: {e}"))?, name: names[i].clone() })
     }

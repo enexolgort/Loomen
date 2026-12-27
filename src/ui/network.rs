@@ -137,7 +137,7 @@ impl App {
     }
     fn creator_ui(&mut self, ui: &mut Ui) {
         let Some(mut c) = self.creator.take() else { return };
-        let (kit, inside) = (self.e.g.kit, self.e.g.nodes[&self.cur].ty.ty == "petgrid"); let offers = move |d: &crate::ops::OpDef| kit.offers(d, inside);
+        let (kit, inside) = (self.e.g.kit, self.e.g.nodes[&self.cur].ty.ty == "loomengrid"); let offers = move |d: &crate::ops::OpDef| kit.offers(d, inside);
         let mut pick = None; let mut close = false; let scr = ui.ctx().content_rect(); let size = vec2(600.0, 400.0); let at = pos2(c.screen.x.min(scr.right() - size.x - 24.0).max(12.0), c.screen.y.min(scr.bottom() - size.y - 24.0).max(12.0));
         let area = Area::new(Id::new("creator")).order(Order::Foreground).fixed_pos(at).show(ui.ctx(), |ui| {
             let r = Rect::from_min_size(at, size); ui.allocate_rect(r, Sense::click()); self.glass(ui, r, self.theme.radius + 2.0);
@@ -157,6 +157,6 @@ impl App {
             if let Some(d) = hint { ui.add(Label::new(RichText::new(format!("{} ({}): {}", d.label, d.family.name(), d.help)).small().color(self.theme.text.c())).wrap()); }
         }).response;
         if ui.input(|i| i.pointer.any_pressed()) && !area.rect.contains(ui.input(|i| i.pointer.interact_pos()).unwrap_or(at)) { close = true; }
-        if let Some(t) = pick { let g = if self.snap { GRID } else { 10.0 }; let at = c.at.map(|v| (v / g).round() * g); match self.e.g.create(self.cur, t, None, at) { Ok(id) => { if t == "petgrid" && let Err(x) = self.e.run(id, crate::ops::grid::STARTER) { self.toast(x); } if let Some((n, k)) = c.from { if let Err(x) = self.e.g.connect(n, k, id, 0) { self.toast(x); } } self.sel = vec![id]; self.dirty = true; } Err(x) => self.toast(x) } } else if !close { self.creator = Some(c); }
+        if let Some(t) = pick { let g = if self.snap { GRID } else { 10.0 }; let at = c.at.map(|v| (v / g).round() * g); match self.e.g.create(self.cur, t, None, at) { Ok(id) => { if t == "loomengrid" && let Err(x) = self.e.run(id, crate::ops::grid::STARTER) { self.toast(x); } if let Some((n, k)) = c.from { if let Err(x) = self.e.g.connect(n, k, id, 0) { self.toast(x); } } self.sel = vec![id]; self.dirty = true; } Err(x) => self.toast(x) } } else if !close { self.creator = Some(c); }
     }
 }

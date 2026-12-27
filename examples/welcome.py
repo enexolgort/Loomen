@@ -9,7 +9,7 @@ l = r.create('lookup', 'colour', x=400, y=60)
 l.connect(d, 0); l.connect(g, 1)
 b = r.create('bloom', 'glow', x=600, y=60, threshold=0.55, strength=0.7)
 b.connect(l)
-t = r.create('text_image', 'title', x=600, y=210, text='LoomenDesigner', size=130)
+t = r.create('text_image', 'title', x=600, y=210, text='Loomen', size=130)
 c = r.create('composite', 'final', x=800, y=110, operation='over')
 c.connect(t, 0); c.connect(b, 1)
 c.display = 1

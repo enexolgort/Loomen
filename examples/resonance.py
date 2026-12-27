@@ -21,7 +21,7 @@ slide('cut', 'Cut open', 5, 0, 0, 1)
 slide('orbit', 'Turn', 6, 0.35, 0, 1)
 slide('tilt', 'Look down', 7, 1.5, -3, 3)
 # --- the synthesizer
-g = r.create('petgrid', 'synth', x=-440, y=150, level=0.75, legato=1)
+g = r.create('loomengrid', 'synth', x=-440, y=150, level=0.75, legato=1)
 def new(type_, name, x, y, **k):
     return g.create(type_ + '_grid', name, x=x * 170, y=y * 130, **k)
 def shaped(name, sound, shape, x, y, **k):

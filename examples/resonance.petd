@@ -263,7 +263,7 @@
     {
       "id": 10,
       "name": "synth",
-      "type": "petgrid",
+      "type": "loomengrid",
       "parent": 0,
       "pos": [
         -440.0,

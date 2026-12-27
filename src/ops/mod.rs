@@ -42,6 +42,7 @@ pub fn all() -> &'static [OpDef] {
         image_more::register(&mut v); signal_more::register(&mut v); device_more::register(&mut v); mesh_more::register(&mut v); points::register(&mut v); comp_more::register(&mut v); grid::register(&mut v); v })
 }
 pub fn find(ty: &str) -> Option<&'static OpDef> {
+    let ty = if ty == "petgrid" { "loomengrid" } else { ty }; // its name in projects from before 0.13
     static M: OnceLock<std::collections::HashMap<&'static str, usize>> = OnceLock::new();
     M.get_or_init(|| all().iter().enumerate().map(|(i, d)| (d.ty, i)).collect()).get(ty).map(|i| &all()[*i])
 }
