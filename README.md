@@ -8,7 +8,7 @@ The workflow is inspired by tools like TouchDesigner. PetDesigner is an independ
 
 ## Status
 
-Early (0.10), but usable: 553 operators in eight families.
+Early (0.11), but usable: 553 operators in eight families.
 
 | Family | What it carries |
 |---|---|
@@ -29,7 +29,7 @@ See every operator at work: open a page of the atlas, such as `examples/atlas/im
 
 Cut yourself out of the background: wire **Camera in** to **Person cutout**. It finds people by itself, on your computer. **Remove background** compares with the empty room instead, so it also keeps things you hold. Try `examples/cutout.petd`. The person models are Google's MediaPipe Selfie Segmentation, Apache License 2.0; see [assets/models](assets/models/README.md).
 
-Make sound: **File > New > Grid** opens PetGrid, a modular synthesizer that plays from the keys A to P or a MIDI keyboard. Every module shows its own wave, wires may go round in circles, and **Voices** sets how many notes sound at once. Open `examples/groove.petd` for drums, bass and a melody that never quite repeats. In a project of the kind **Both**, a PetGrid can drive pictures like any other signal, and **Outside** brings signals into it.
+Make sound: **File > New > Grid** opens PetGrid, a modular synthesizer that plays from the keys A to P or a MIDI keyboard. Every module shows its own wave, wires may go round in circles, and **Voices** sets how many notes sound at once. Open `examples/groove.petd` for drums, bass and a melody that never quite repeats. For sound and picture as one instrument, open `examples/resonance.petd`: the note in the air shapes a cube of grains. In a project of the kind **Both**, a PetGrid can drive pictures like any other signal, and **Outside** brings signals into it.
 
 Turn sound into a landscape: open `examples/spectrogram.petd`. For your own music, turn on **Listen** in `live` and set **Index** in `choose` to 1.
 

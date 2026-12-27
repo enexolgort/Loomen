@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-27
+
+### Added
+- Resonance, an example where a synthesizer shapes a cube of grains: every note has its own form
+- The name and logo in the top bar follow the open project: PetDesigner, PetGrid or both
+
+### Changed
+- Projects from before 0.10 count as Designer, Grid or Both depending on what is in them
+
 ## [0.10.0] - 2026-12-27
 
 ### Added

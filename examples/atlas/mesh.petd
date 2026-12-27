@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "kit": "both",
+  "kit": "designer",
   "timeline": {
     "fps": 60.0,
     "start": 1,

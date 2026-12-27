@@ -120,7 +120,7 @@ pub struct Timeline { pub fps: f64, pub start: i64, pub end: i64, pub looping: b
 impl Default for Timeline { fn default() -> Self { Timeline { fps: 60.0, start: 1, end: 600, looping: true, bpm: 120.0 } } }
 
 #[derive(Serialize, Deserialize)]
-struct ProjectFile { format: u32, #[serde(default)] kit: Kit, timeline: Timeline, nodes: Vec<NodeFile> }
+struct ProjectFile { format: u32, #[serde(default)] kit: Option<Kit>, timeline: Timeline, nodes: Vec<NodeFile> }
 
 /// What a project is for. It decides which operators the add menu offers.
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Default)] #[serde(rename_all = "lowercase")]
@@ -327,18 +327,21 @@ impl Graph {
         Some(n)
     }
     pub fn save(&self) -> String {
-        serde_json::to_string_pretty(&ProjectFile { format: 1, kit: self.kit, timeline: self.timeline.clone(), nodes: self.nodes.values().map(|n| self.to_file(n)).collect() }).unwrap()
+        serde_json::to_string_pretty(&ProjectFile { format: 1, kit: Some(self.kit), timeline: self.timeline.clone(), nodes: self.nodes.values().map(|n| self.to_file(n)).collect() }).unwrap()
     }
+    /// The kind of project that fits what is in it, for files that do not say.
+    pub fn guess_kit(&self) -> Kit { let (mut grid, mut other) = (false, false); for n in self.nodes.values().filter(|n| n.id != ROOT && n.parent == ROOT) { if n.ty.ty == "petgrid" { grid = true; } else { other = true; } } match (grid, other) { (true, false) => Kit::Grid, (true, true) => Kit::Both, _ => Kit::Designer } }
     pub fn load(s: &str) -> Result<(Graph, Vec<String>), String> {
         let f: ProjectFile = serde_json::from_str(s).map_err(|e| format!("not a valid project: {e}"))?;
         if f.format > 1 { return Err(format!("project format {} is newer than this version understands", f.format)); }
         let mut g = Graph::new();
-        g.timeline = f.timeline; g.kit = f.kit;
+        g.timeline = f.timeline;
         g.timeline.fps = g.timeline.fps.clamp(1.0, 1000.0);
         let mut warn = vec![];
         for n in f.nodes { if let Some(n) = g.from_file(n, &mut warn) { g.nodes.insert(n.id, n); } }
-        g.next = g.nodes.keys().max().unwrap() + 1;
+        g.next = g.nodes.keys().max().unwrap() + 1; let known = f.kit;
         g.relink();
+        g.kit = known.unwrap_or_else(|| g.guess_kit());
         Ok((g, warn))
     }
     /// Rebuild child lists; drop orphans, parent cycles and dangling wires.

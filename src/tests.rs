@@ -113,13 +113,13 @@ fn ev(e: &mut Engine, s: &str) -> String { match e.eval(ROOT, s) { Ok(v) => Host
         }
         for _ in 0..40 { e.step(1.0 / 60.0); for i in &made { e.output(*i, 0); } e.finish(); }
         for i in &made { if let Some(x) = e.error(*i) { bad += &format!("{:<10} {:<20} {}\n", f.name(), e.g.nodes[i].ty.ty, x.lines().next().unwrap_or("")); } }
-        std::fs::write(format!("examples/atlas/{name}.petd"), e.g.save()).unwrap();
+        e.g.kit = e.g.guess_kit(); std::fs::write(format!("examples/atlas/{name}.petd"), e.g.save()).unwrap();
     }
     // The modules of a PetGrid live inside one.
     let mut e = eng(); let g = e.g.create(ROOT, "petgrid", None, [0.0; 2]).unwrap(); let mods: Vec<_> = ops::all().iter().filter(|d| d.family == Family::Grid).collect(); let mut groups: Vec<&str> = vec![]; for d in &mods { if !groups.contains(&d.group) { groups.push(d.group); } }
     let mut y = 0.0; for n in groups { let of: Vec<_> = mods.iter().filter(|d| d.group == n).collect(); let rows = of.len().div_ceil(6); let a = e.g.create(g, "annotation", None, [0.0, y]).unwrap(); let k = e.g.nodes.get_mut(&a).unwrap(); k.size = [1040.0, rows as f32 * 130.0 + 50.0]; k.set("title", Value::Str(n.into())); k.set("size", Value::Num(22.0));
         for (i, d) in of.iter().enumerate() { e.g.create(g, d.ty, None, [20.0 + (i % 6) as f32 * 170.0, y + 48.0 + (i / 6) as f32 * 130.0]).unwrap(); total += 1; } y += rows as f32 * 130.0 + 100.0; }
-    std::fs::write("examples/atlas/grid.petd", e.g.save()).unwrap();
+    e.g.kit = crate::graph::Kit::Grid; std::fs::write("examples/atlas/grid.petd", e.g.save()).unwrap();
     println!("{total} operators\n{bad}");
 }
 /// The atlas has to keep up with the catalogue.

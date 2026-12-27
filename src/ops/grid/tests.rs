@@ -64,7 +64,7 @@ fn gates(v: &[f32]) -> usize { v.windows(2).filter(|w| w[0] < 0.5 && w[1] > 0.5)
     let (mut e, g) = grid(&format!("{OUT}k = me.create('constant_signal', 'k', value0=0.25)\ni = me.create('outside_grid', 'i', scale=2)\ni.connect(k)\no.connect(i)")); assert!((hear(&mut e, g, 0.1).last().unwrap() - 0.5).abs() < 0.01);
     e.run(g, "s = me.create('steps_grid', 's')\nx = me.create('oscillator_grid', 'x')\nx.connect(s, 2, 1)").unwrap(); e.g.kit = Kit::Grid; let (h, w) = Graph::load(&e.g.save()).unwrap(); assert!(w.is_empty(), "{w:?}"); assert_eq!(h.kit, Kit::Grid);
     let x = h.resolve(ROOT, "/g/x").unwrap(); assert_eq!(h.nodes[&x].inputs[2].unwrap().out, 1); assert_eq!(h.save(), e.g.save());
-    let old = r#"{"format": 1, "timeline": {"fps": 60.0, "start": 1, "end": 600, "looping": true, "bpm": 120.0}, "nodes": []}"#; assert_eq!(Graph::load(old).unwrap().0.kit, Kit::Both, "older projects show everything");
+    let old = r#"{"format": 1, "timeline": {"fps": 60.0, "start": 1, "end": 600, "looping": true, "bpm": 120.0}, "nodes": []}"#; assert_eq!(Graph::load(old).unwrap().0.kit, Kit::Designer, "older projects are visual"); let n = e.g.save().replace("  \"kit\": \"grid\",\n", ""); assert!(!n.contains("kit")); assert_eq!(Graph::load(&n).unwrap().0.kit, Kit::Grid, "or whatever is in them");
 }
 #[test] fn eight_voices_leave_time_to_spare() {
     let (mut e, g) = grid(STARTER); e.g.nodes.get_mut(&g).unwrap().set("voices", Value::Num(8.0)); keys(&mut e, g, "adghkl"); hear(&mut e, g, 0.2); let t = std::time::Instant::now(); hear(&mut e, g, 2.0); let s = t.elapsed().as_secs_f32() / 2.0; println!("load {:.1}%", s * 100.0); assert!(s < 0.6, "{s}");

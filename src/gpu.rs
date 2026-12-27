@@ -27,6 +27,8 @@ impl Gpu {
         // Tests open many devices on several threads. The Vulkan loader can crash while instances come and go or debug names are set,
         // so everyone shares one Vulkan instance without debug names. Other drivers get their own.
         static VK: std::sync::OnceLock<Instance> = std::sync::OnceLock::new();
+        // Drivers can also crash when several threads look for graphics cards or open one at the same moment.
+        static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(()); let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
         let vk = VK.get_or_init(|| Instance::new(InstanceDescriptor { flags: InstanceFlags::empty(), backends: Backends::VULKAN, ..InstanceDescriptor::new_without_display_handle() }));
         let ask = |i: &Instance| pollster::block_on(i.request_adapter(&RequestAdapterOptions { power_preference, force_fallback_adapter: false, compatible_surface: None, apply_limit_buckets: false }));
         let ad = ask(vk).or_else(|_| ask(&Instance::new(InstanceDescriptor::new_without_display_handle()))).map_err(|e| format!("no usable GPU: {e}"))?;

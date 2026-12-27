@@ -17,6 +17,8 @@ use theme::{Backdrop, Theme};
 
 pub type Rend = Arc<egui::mutex::RwLock<egui_wgpu::Renderer>>;
 pub const ICON: &[u8] = include_bytes!("../../assets/icon.png");
+/// Name in two parts, and logo, for each kind of project.
+fn brand(k: Kit) -> (&'static str, &'static str, &'static [u8]) { match k { Kit::Designer => ("PetDesigner", "", ICON), Kit::Grid => ("", "PetGrid", include_bytes!("../../assets/icon-grid.png")), Kit::Both => ("PetDesigner", "+ Grid", include_bytes!("../../assets/icon-both.png")) } }
 pub const EXAMPLES: &[(&str, &str)] = &[
     ("Welcome", include_str!("../../examples/welcome.py")),
     ("Feedback tunnel", include_str!("../../examples/feedback_tunnel.py")),
@@ -35,6 +37,7 @@ pub const EXAMPLES: &[(&str, &str)] = &[
     ("Chladni plate", include_str!("../../examples/chladni.py")),
     ("Chladni cube", include_str!("../../examples/chladni_cube.py")),
     ("Fire iris", include_str!("../../examples/fire_iris.py")),
+    ("Resonance (sound and picture)", include_str!("../../examples/resonance.py")),
     ("Groove (sound)", include_str!("../../examples/groove.py")),
 ];
 /// What is being dragged: the node under the mouse, how far the mouse went, and where everything was before.
@@ -82,7 +85,7 @@ impl App {
     pub fn example(&mut self, i: usize) {
         self.e.replace_graph(Graph::new()); self.path = None;
         if let Err(x) = self.e.run(ROOT, EXAMPLES[i].1) { self.e.say(Level::Error, format!("example: {x}")); self.toast(x); }
-        self.reset();
+        self.e.g.kit = self.e.g.guess_kit(); self.reset(); self.enter_grid();
     }
     pub fn open(&mut self, p: PathBuf) {
         match std::fs::read_to_string(&p).map_err(|e| e.to_string()).and_then(|s| Graph::load(&s)) {
@@ -242,9 +245,12 @@ impl App {
         Panel::top("menu").exact_size(38.0).frame(Frame::NONE.inner_margin(Margin::symmetric(14, 5))).show_separator_line(false).show(ui, |ui| {
             self.glass(ui, ui.max_rect().expand2(vec2(8.0, 1.0)), self.theme.radius);
             ui.horizontal_centered(|ui| {
-                let logo = ui.data(|d| d.get_temp::<TextureHandle>(Id::new("logo"))).or_else(|| { let i = eframe::icon_data::from_png_bytes(ICON).ok()?; let t = ui.ctx().load_texture("logo", ColorImage::from_rgba_unmultiplied([i.width as usize, i.height as usize], &i.rgba), TextureOptions::LINEAR.with_mipmap_mode(Some(TextureFilter::Linear))); ui.data_mut(|d| d.insert_temp(Id::new("logo"), t.clone())); Some(t) });
+                let (first, second, png) = brand(self.e.g.kit); let slot = Id::new(("logo", second));
+                let logo = ui.data(|d| d.get_temp::<TextureHandle>(slot)).or_else(|| { let i = eframe::icon_data::from_png_bytes(png).ok()?; let t = ui.ctx().load_texture("logo", ColorImage::from_rgba_unmultiplied([i.width as usize, i.height as usize], &i.rgba), TextureOptions::LINEAR.with_mipmap_mode(Some(TextureFilter::Linear))); ui.data_mut(|d| d.insert_temp(slot, t.clone())); Some(t) });
                 if let Some(t) = logo { ui.add(Image::new((t.id(), vec2(24.0, 24.0)))); }
-                ui.label(RichText::new("PetDesigner").strong().color(self.theme.accent.c())); ui.add_space(6.0);
+                if !first.is_empty() { ui.label(RichText::new(first).strong().color(self.theme.accent.c())); } if !second.is_empty() { ui.label(RichText::new(second).strong().color(self.theme.warning.c())); } ui.add_space(6.0);
+                // The window is called the same.
+                let title = format!("{first} {second}").trim().to_string(); let said = Id::new("window title"); if ui.data(|d| d.get_temp::<String>(said)).as_ref() != Some(&title) { ui.ctx().send_viewport_cmd(ViewportCommand::Title(title.clone())); ui.data_mut(|d| d.insert_temp(said, title)); }
                 ui.menu_button("File", |ui| {
                     if ui.button("New...").clicked() { self.choosing = true; } if ui.button("Open...").clicked() { self.open_dialog(); } if ui.button("Save").clicked() { self.save(false); } if ui.button("Save as...").clicked() { self.save(true); }
                     ui.menu_button("Examples", |ui| for (i, (n, _)) in EXAMPLES.iter().enumerate() { if ui.button(*n).clicked() { self.ask(Pending::Example(i)); } });
