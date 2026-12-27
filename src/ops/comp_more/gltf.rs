@@ -306,7 +306,7 @@ fn write(objs: &[Obj], shots: &Shots, binary: bool) -> R<Vec<u8>> {
         }
     }
     if nodes.is_empty() { return Err("there is nothing to save".into()); }
-    let mut j = json!({"asset": {"version": "2.0", "generator": "PetDesigner"}, "scene": 0, "scenes": [{"nodes": (0..nodes.len()).collect::<Vec<_>>()}], "nodes": nodes, "meshes": meshes, "materials": mats, "accessors": k.accs, "bufferViews": k.views, "buffers": [{"byteLength": k.bin.len()}]});
+    let mut j = json!({"asset": {"version": "2.0", "generator": "LoomenDesigner"}, "scene": 0, "scenes": [{"nodes": (0..nodes.len()).collect::<Vec<_>>()}], "nodes": nodes, "meshes": meshes, "materials": mats, "accessors": k.accs, "bufferViews": k.views, "buffers": [{"byteLength": k.bin.len()}]});
     if !images.is_empty() { j["textures"] = (0..images.len()).map(|i| json!({"source": i})).collect(); j["images"] = J::Array(images); } if unlit { j["extensionsUsed"] = json!(["KHR_materials_unlit"]); }
     if !binary { j["buffers"][0]["uri"] = json!(format!("data:application/octet-stream;base64,{}", to_base64(&k.bin))); return serde_json::to_vec(&j).map_err(|e| e.to_string()); }
     let mut t = serde_json::to_vec(&j).map_err(|e| e.to_string())?; while t.len() % 4 != 0 { t.push(b' '); } while k.bin.len() % 4 != 0 { k.bin.push(0); } let total = 28 + t.len() + k.bin.len(); if total > u32::MAX as usize { return Err("the model is too big for one file".into()); }

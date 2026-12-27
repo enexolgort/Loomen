@@ -91,7 +91,7 @@ impl App {
         for w in ws {
             if self.e.pnum(w, "open") == 0.0 { continue; }
             let base = self.e.g.nodes[&w].parent; let path = self.e.pstr(w, "op"); let target = self.e.g.resolve(base, &path);
-            let vb = ViewportBuilder::default().with_title(self.e.pstr(w, "title")).with_app_id("petdesigner-output").with_inner_size([self.e.pnum(w, "width").max(64.0), self.e.pnum(w, "height").max(64.0)]).with_decorations(self.e.pnum(w, "borderless") == 0.0).with_fullscreen(self.e.pnum(w, "fullscreen") != 0.0);
+            let vb = ViewportBuilder::default().with_title(self.e.pstr(w, "title")).with_app_id("loomendesigner-output").with_inner_size([self.e.pnum(w, "width").max(64.0), self.e.pnum(w, "height").max(64.0)]).with_decorations(self.e.pnum(w, "borderless") == 0.0).with_fullscreen(self.e.pnum(w, "fullscreen") != 0.0);
             ctx.show_viewport_immediate(ViewportId::from_hash_of(("out", w)), vb, |ui, _| {
                 let r = ui.max_rect(); ui.painter().rect_filled(r, 0.0, Color32::BLACK); self.big_view(ui, r, target, true);
                 if ui.input(|i| i.viewport().close_requested() || i.key_pressed(Key::Escape)) { self.e.g.nodes.get_mut(&w).unwrap().set("open", Value::Num(0.0)); self.dirty = true; }

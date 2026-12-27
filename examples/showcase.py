@@ -99,7 +99,7 @@ u.par.index.expr = "op('controls/mirror')['value']"
 x = r.create('hsv_adjust', 'tint', x=1980, y=300)
 x.connect(u)
 x.par.hue.expr = "op('controls/colour')['value'] - 0.5"
-i = r.create('text_image', 'title', x=1980, y=120, text='PetDesigner', size=64, valign='bottom', offy=0.05, tracking=12)
+i = r.create('text_image', 'title', x=1980, y=120, text='LoomenDesigner', size=64, valign='bottom', offy=0.05, tracking=12)
 o = r.create('composite', 'titled', x=2200, y=240, operation='over')
 o.connect(i, 0); o.connect(x, 1)
 last = r.create('grain', 'final', x=2420, y=240, amount=0.05, lines=0, vignette=0.4)

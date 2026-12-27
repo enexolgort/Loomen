@@ -1,5 +1,5 @@
 # Fire Iris: a million grains of smoke in an eye that catches fire where you touch it.
-# Rebuilt in PetDesigner after the TouchDesigner tutorial 'Fire Iris' by supermarket sallad:
+# Rebuilt in LoomenDesigner after the TouchDesigner tutorial 'Fire Iris' by supermarket sallad:
 # https://www.youtube.com/watch?v=yCDIOIFbWm0
 # Press F1, then hold the mouse on the eye. Key 1 starts over.
 r = op('/')

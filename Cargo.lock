@@ -1487,6 +1487,36 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "loomendesigner"
+version = "0.12.0"
+dependencies = [
+ "ab_glyph",
+ "bytemuck",
+ "cpal",
+ "eframe",
+ "egui-wgpu",
+ "egui-winit",
+ "epaint_default_fonts",
+ "glam",
+ "image",
+ "libc",
+ "midir",
+ "pollster",
+ "raw-window-handle",
+ "rfd",
+ "rosc",
+ "rustfft",
+ "serde",
+ "serde_json",
+ "unicode-segmentation",
+ "ureq",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "wgpu",
+]
+
+[[package]]
 name = "mach2"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2183,36 +2213,6 @@ name = "percent-encoding"
 version = "2.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
-
-[[package]]
-name = "petdesigner"
-version = "0.11.0"
-dependencies = [
- "ab_glyph",
- "bytemuck",
- "cpal",
- "eframe",
- "egui-wgpu",
- "egui-winit",
- "epaint_default_fonts",
- "glam",
- "image",
- "libc",
- "midir",
- "pollster",
- "raw-window-handle",
- "rfd",
- "rosc",
- "rustfft",
- "serde",
- "serde_json",
- "unicode-segmentation",
- "ureq",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
- "wgpu",
-]
 
 [[package]]
 name = "petgraph"

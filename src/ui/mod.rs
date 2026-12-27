@@ -16,9 +16,9 @@ use std::sync::Arc;
 use theme::{Backdrop, Theme};
 
 pub type Rend = Arc<egui::mutex::RwLock<egui_wgpu::Renderer>>;
-pub const ICON: &[u8] = include_bytes!("../../assets/icon.png");
+pub const ICON: &[u8] = include_bytes!("../../assets/icon-loomen.png");
 /// Name in two parts, and logo, for each kind of project.
-fn brand(k: Kit) -> (&'static str, &'static str, &'static [u8]) { match k { Kit::Designer => ("PetDesigner", "", ICON), Kit::Grid => ("", "PetGrid", include_bytes!("../../assets/icon-grid.png")), Kit::Both => ("PetDesigner", "+ Grid", include_bytes!("../../assets/icon-both.png")) } }
+fn brand(k: Kit) -> (&'static str, &'static str, &'static [u8]) { match k { Kit::Designer => ("LoomenDesigner", "", ICON), Kit::Grid => ("", "PetGrid", include_bytes!("../../assets/icon-grid.png")), Kit::Both => ("LoomenDesigner", "+ Grid", include_bytes!("../../assets/icon-both.png")) } }
 pub const EXAMPLES: &[(&str, &str)] = &[
     ("Welcome", include_str!("../../examples/welcome.py")),
     ("Feedback tunnel", include_str!("../../examples/feedback_tunnel.py")),
@@ -95,7 +95,7 @@ impl App {
     }
     pub fn save(&mut self, ask: bool) -> bool {
         if self.dirty { self.commit(); }
-        let p = match &self.path { Some(p) if !ask => p.clone(), _ => match rfd::FileDialog::new().add_filter("PetDesigner project", &["petd"]).set_file_name("project.petd").save_file() { Some(mut p) => { if p.extension().is_none() { p.set_extension("petd"); } p } None => return false } };
+        let p = match &self.path { Some(p) if !ask => p.clone(), _ => match rfd::FileDialog::new().add_filter("LoomenDesigner project", &["petd"]).set_file_name("project.petd").save_file() { Some(mut p) => { if p.extension().is_none() { p.set_extension("petd"); } p } None => return false } };
         let s = self.e.g.save(); let tmp = p.with_extension("petd.tmp");
         match std::fs::write(&tmp, &s).and_then(|_| std::fs::rename(&tmp, &p)) {
             Ok(_) => { self.saved = s; self.toast(format!("saved {}", p.display())); if let Some(d) = p.parent().filter(|d| !d.as_os_str().is_empty()) { self.e.project_dir = d.into(); } self.path = Some(p); true }
@@ -238,7 +238,7 @@ impl App {
         if on && f == Some(Family::Image) { for c in self.e.g.nodes[&p].children.clone() { if self.e.g.out_family(c, 0) == f { self.e.g.nodes.get_mut(&c).unwrap().display = false; } } }
         self.e.g.nodes.get_mut(&i).unwrap().display = on; self.dirty = true;
     }
-    fn open_dialog(&mut self) { if let Some(p) = rfd::FileDialog::new().add_filter("PetDesigner project", &["petd"]).pick_file() { self.ask(Pending::Open(p)); } }
+    fn open_dialog(&mut self) { if let Some(p) = rfd::FileDialog::new().add_filter("LoomenDesigner project", &["petd"]).pick_file() { self.ask(Pending::Open(p)); } }
     pub fn glass(&self, ui: &Ui, r: Rect, radius: f32) { theme::glass(ui.painter(), r, &self.theme, self.back, radius); }
 
     fn menu(&mut self, ui: &mut Ui) {

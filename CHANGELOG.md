@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-27
+
+### Added
+- The three logos as vector files in assets: icon-loomen.svg, icon-grid.svg and icon-both.svg
+
+### Changed
+- PetDesigner is now called LoomenDesigner, and the command is loomendesigner. Projects are still .petd files and open as before
+- Settings and themes move along: the first start copies ~/.config/petdesigner to ~/.config/loomendesigner
+- OSC output starts its addresses with /loomendesigner unless another prefix is set. Receivers that listen for /petdesigner need the new address, or the old prefix in the operator
+
 ## [0.11.0] - 2026-12-27
 
 ### Added

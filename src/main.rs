@@ -4,9 +4,9 @@ use eframe::egui;
 use graph::{Graph, ROOT};
 use std::sync::Arc;
 
-const USAGE: &str = "PetDesigner - real-time node-based visual programming
+const USAGE: &str = "LoomenDesigner - real-time node-based visual programming
 
-usage: petdesigner [project.petd] [options]
+usage: loomendesigner [project.petd] [options]
   --gpu high|low|NAME     which graphics card to use (default: high)
   --example N             start with example N instead of the welcome project
   --edit OP               open the text or curve editor of operator OP
@@ -27,7 +27,7 @@ struct Args { file: Option<String>, gpu: String, example: usize, render: Option<
 fn args() -> Result<Args, String> {
     let mut a = Args { file: None, gpu: "high".into(), example: 0, render: None, shot: None, frames: 60, script: None, edit: None, view: None, scale: 1.0, size: None, skip: 0, fps: 0.0, save: None, full: false }; let mut it = std::env::args().skip(1);
     while let Some(x) = it.next() { let mut nx = |w: &str| it.next().ok_or(format!("{x} needs {w}")); match x.as_str() {
-        "--help" | "-h" => { println!("{USAGE}"); std::process::exit(0) } "--version" => { println!("petdesigner {}", env!("CARGO_PKG_VERSION")); std::process::exit(0) }
+        "--help" | "-h" => { println!("{USAGE}"); std::process::exit(0) } "--version" => { println!("loomendesigner {}", env!("CARGO_PKG_VERSION")); std::process::exit(0) }
         "--list" => { for d in ops::all() { println!("{:<10} {:<18} {}", d.family.name(), d.ty, d.help); } std::process::exit(0) }
         "--about" => { let o = nx("an operator type, or all")?; for d in ops::all().iter().filter(|d| o == "all" || d.ty == o) { println!("{} ({}, inputs {}-{}): {}", d.ty, d.family.name(), d.min_in, d.max_in, d.help); for p in &d.params { println!("    {:<14} {:<24} {} [{}]", p.name, p.label, match &p.kind { graph::Kind::Menu(m) => m.join("|"), graph::Kind::Float { min, max } => format!("{min}..{max}"), graph::Kind::Int { min, max } => format!("{min}..{max}"), k => format!("{k:?}").to_lowercase() }, p.default.text()); } } std::process::exit(0) }
         "--size" => { let s = nx("a size such as 1080x1920")?; a.size = Some(s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))).ok_or("size must look like 1080x1920")?); }
@@ -38,17 +38,17 @@ fn args() -> Result<Args, String> {
         f if f.starts_with('-') => return Err(format!("unknown option {f}\n\n{USAGE}")), f => a.file = Some(f.into()) } }
     Ok(a)
 }
-fn main() { if let Err(e) = run() { eprintln!("petdesigner: {e}"); std::process::exit(1); } }
+fn main() { if let Err(e) = run() { eprintln!("loomendesigner: {e}"); std::process::exit(1); } }
 fn run() -> Result<(), String> {
     let a = args()?;
     if a.render.is_some() || a.shot.is_some() || a.save.is_some() { return headless(a); }
     let want = a.gpu.to_lowercase();
     let mut setup = egui_wgpu::WgpuSetupCreateNew::without_display_handle();
     setup.power_preference = if want == "low" { wgpu::PowerPreference::LowPower } else { wgpu::PowerPreference::HighPerformance };
-    setup.device_descriptor = Arc::new(|ad| wgpu::DeviceDescriptor { label: Some("petdesigner"), required_features: gpu::wanted_features(ad), required_limits: ad.limits(), ..Default::default() });
+    setup.device_descriptor = Arc::new(|ad| wgpu::DeviceDescriptor { label: Some("loomendesigner"), required_features: gpu::wanted_features(ad), required_limits: ad.limits(), ..Default::default() });
     if want != "low" && want != "high" { let w = want.clone(); setup.native_adapter_selector = Some(Arc::new(move |ads: &[wgpu::Adapter], surf: Option<&wgpu::Surface<'_>>| ads.iter().find(|a| a.get_info().name.to_lowercase().contains(&w) && surf.is_none_or(|s| a.is_surface_supported(s))).cloned().ok_or_else(|| format!("no usable GPU matches '{w}'. Available: {}", ads.iter().map(|a| a.get_info().name).collect::<Vec<_>>().join(", "))))); }
-    let opt = eframe::NativeOptions { viewport: egui::ViewportBuilder::default().with_title("PetDesigner").with_app_id("petdesigner").with_icon(eframe::icon_data::from_png_bytes(ui::ICON).unwrap_or_default()).with_inner_size([1500.0, 900.0]).with_min_inner_size([800.0, 500.0]), renderer: eframe::Renderer::Wgpu, wgpu_options: egui_wgpu::WgpuConfiguration { wgpu_setup: egui_wgpu::WgpuSetup::CreateNew(setup), ..Default::default() }, ..Default::default() };
-    eframe::run_native("petdesigner", opt, Box::new(move |cc| {
+    let opt = eframe::NativeOptions { viewport: egui::ViewportBuilder::default().with_title("LoomenDesigner").with_app_id("loomendesigner").with_icon(eframe::icon_data::from_png_bytes(ui::ICON).unwrap_or_default()).with_inner_size([1500.0, 900.0]).with_min_inner_size([800.0, 500.0]), renderer: eframe::Renderer::Wgpu, wgpu_options: egui_wgpu::WgpuConfiguration { wgpu_setup: egui_wgpu::WgpuSetup::CreateNew(setup), ..Default::default() }, ..Default::default() };
+    eframe::run_native("loomendesigner", opt, Box::new(move |cc| {
         let rs = cc.wgpu_render_state.clone().ok_or("no GPU renderer")?; let info = rs.adapter.get_info(); let soft = info.device_type == wgpu::DeviceType::Cpu;
         eprintln!("GPU: {} ({:?}, {:?})", info.name, info.backend, info.device_type);
         let mut app = ui::App::new(engine::Engine::new(gpu::Gpu::new(rs.device.clone(), rs.queue.clone())), rs.renderer.clone(), info.name.clone(), soft);

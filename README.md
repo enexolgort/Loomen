@@ -1,14 +1,14 @@
-# PetDesigner
+# LoomenDesigner
 
-![petDesigner logo](assets/banner.png)
+![LoomenDesigner logo](assets/banner.png)
 
 A real-time, node-based visual programming app written in Rust. You wire small operators together and watch every step update live. Images and 3D run on the GPU.
 
-The workflow is inspired by tools like TouchDesigner. PetDesigner is an independent project with its own code, design and file format, and it can't open `.toe` files.
+The workflow is inspired by tools like TouchDesigner. LoomenDesigner, called PetDesigner until version 0.11, is an independent project with its own code, design and file format, and it can't open `.toe` files.
 
 ## Status
 
-Early (0.11), but usable: 553 operators in eight families.
+Early (0.12), but usable: 553 operators in eight families.
 
 | Family | What it carries |
 |---|---|
@@ -55,20 +55,20 @@ nix develop
 cargo run --release
 ```
 
-`nix build` makes a complete package with the `petdesigner` command, menu entry and icon. The menu entry (`assets/petdesigner.desktop`) only works once `petdesigner` is on your PATH.
+`nix build` makes a complete package with the `loomendesigner` command, menu entry and icon. The menu entry (`assets/loomendesigner.desktop`) only works once `loomendesigner` is on your PATH.
 
 Elsewhere you need Rust 1.95 or newer, `pkg-config`, the ALSA development files, a Vulkan driver, and `ffmpeg` on your PATH for video and audio files.
 
 ```sh
-petdesigner project.petd              # open a project
-petdesigner --gpu low                 # integrated GPU (or high, or part of a name)
-petdesigner --list                    # every operator with a description
-petdesigner examples/showcase.petd                          # a 45-node demo that reacts to music
-petdesigner show.petd --render final out.png --frames 120   # render without a window
-petdesigner show.petd --render final out.mp4 --frames 600   # the same as a video
-petdesigner show.petd --shot ui.mp4 1920x1080 --frames 300  # film the editor
-petdesigner show.petd --render final out.mp4 --fps 30 --skip 60 --frames 300   # 30 fps, starting 60 frames in
-petdesigner --about noise_image                             # settings of one operator
+loomendesigner project.petd              # open a project
+loomendesigner --gpu low                 # integrated GPU (or high, or part of a name)
+loomendesigner --list                    # every operator with a description
+loomendesigner examples/showcase.petd                          # a 45-node demo that reacts to music
+loomendesigner show.petd --render final out.png --frames 120   # render without a window
+loomendesigner show.petd --render final out.mp4 --frames 600   # the same as a video
+loomendesigner show.petd --shot ui.mp4 1920x1080 --frames 300  # film the editor
+loomendesigner show.petd --render final out.mp4 --fps 30 --skip 60 --frames 300   # 30 fps, starting 60 frames in
+loomendesigner --about noise_image                             # settings of one operator
 ```
 
 The GPU in use is shown at the top right, in red if it is a software renderer.

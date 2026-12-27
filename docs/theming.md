@@ -1,6 +1,6 @@
 # Theming
 
-PetDesigner draws its panels and nodes as frosted glass over whatever is behind them. A theme decides the colours, the glass and the sizes. It is one JSON file.
+LoomenDesigner draws its panels and nodes as frosted glass over whatever is behind them. A theme decides the colours, the glass and the sizes. It is one JSON file.
 
 ## Changing the look
 
@@ -18,7 +18,7 @@ Tokyo Night (default), Lagoon Night, Ember Room, Orchid Dusk, Moss Terrarium, Ra
 
 ## Where themes live
 
-`$XDG_CONFIG_HOME/petdesigner/themes/`, or `~/.config/petdesigner/themes/` when that variable is not set. The editor shows the exact path. The name of the active theme is in `active-theme.txt`, one folder up.
+`$XDG_CONFIG_HOME/loomendesigner/themes/`, or `~/.config/loomendesigner/themes/` when that variable is not set. The editor shows the exact path. The name of the active theme is in `active-theme.txt`, one folder up.
 
 Your theme replaces a bundled one with the same name. Delete your file to get the bundled one back. A file with an error is skipped, and the reason is printed in the terminal.
 

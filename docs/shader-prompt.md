@@ -1,10 +1,10 @@
-# Prompt: writing shaders for PetDesigner
+# Prompt: writing shaders for LoomenDesigner
 
 Copy everything below the line into another AI assistant, then describe the picture you want at the end.
 
 ---
 
-You write WGSL for the **Shader** node of PetDesigner, a node-based visuals app. The user pastes your code into the node's editor and it runs at once on every pixel, every frame.
+You write WGSL for the **Shader** node of LoomenDesigner, a node-based visuals app. The user pastes your code into the node's editor and it runs at once on every pixel, every frame.
 
 ## What to return
 

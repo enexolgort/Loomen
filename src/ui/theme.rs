@@ -98,18 +98,28 @@ fn config_dir(xdg: Option<OsString>, home: Option<OsString>) -> PathBuf {
     // The XDG specification says relative paths are to be ignored.
     xdg.map(PathBuf::from).filter(|p| p.is_absolute())
         .unwrap_or_else(|| home.map(PathBuf::from).unwrap_or_else(|| ".".into()).join(".config"))
-        .join("petdesigner")
+        .join("loomendesigner")
 }
 /// Whether nodes snap to the grid, remembered between sessions.
 pub fn load_snap() -> bool { fs::read_to_string(root().join("snap.txt")).is_ok_and(|s| s.trim() == "on") }
 pub fn save_snap(on: bool) -> Result<(), String> { write_atomic(&root().join("snap.txt"), if on { "on\n" } else { "off\n" }) }
-fn root() -> PathBuf { config_dir(std::env::var_os("XDG_CONFIG_HOME"), std::env::var_os("HOME")) }
+fn root() -> PathBuf {
+    let new = config_dir(std::env::var_os("XDG_CONFIG_HOME"), std::env::var_os("HOME"));
+    // The app was called PetDesigner once. Its settings and themes come along the first time.
+    static MOVED: std::sync::Once = std::sync::Once::new(); MOVED.call_once(|| if !cfg!(test) { bring_along(&new.with_file_name("petdesigner"), &new); });
+    new
+}
+/// Copies a settings folder, unless there is one already. The old folder stays as it is.
+fn bring_along(old: &Path, new: &Path) {
+    if new.exists() || !old.is_dir() { return; } let mut todo = vec![(old.to_path_buf(), new.to_path_buf())];
+    while let Some((a, b)) = todo.pop() { if fs::create_dir_all(&b).is_err() { return; } for f in fs::read_dir(&a).into_iter().flatten().flatten() { let to = b.join(f.file_name()); if f.path().is_dir() { todo.push((f.path(), to)); } else { let _ = fs::copy(f.path(), to); } } }
+}
 
 fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
     let err = |e: std::io::Error| format!("cannot write {}: {e}", path.display());
     let dir = path.parent().ok_or("no parent directory")?;
     fs::create_dir_all(dir).map_err(err)?;
-    let tmp = dir.join(format!(".petdesigner-{}.tmp", std::process::id()));
+    let tmp = dir.join(format!(".loomendesigner-{}.tmp", std::process::id()));
     let done = fs::File::create(&tmp).and_then(|mut f| { f.write_all(text.as_bytes())?; f.sync_all() }).and_then(|()| fs::rename(&tmp, path));
     if done.is_err() { let _ = fs::remove_file(&tmp); }
     done.map_err(err)
@@ -426,7 +436,7 @@ pub fn backdrop(p: &Painter, rect: Rect, t: &Theme, time: f64) {
 mod tests {
     use super::*;
     fn scratch(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("petdesigner-theme-{}-{name}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("loomendesigner-theme-{}-{name}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         d
     }
@@ -494,8 +504,14 @@ mod tests {
     }
     #[test]
     fn config_location() {
-        assert_eq!(config_dir(Some("/x".into()), Some("/h".into())), Path::new("/x/petdesigner"));
-        for xdg in [None, Some("".into()), Some("rel".into())] { assert_eq!(config_dir(xdg, Some("/h".into())), Path::new("/h/.config/petdesigner")); }
+        assert_eq!(config_dir(Some("/x".into()), Some("/h".into())), Path::new("/x/loomendesigner"));
+        for xdg in [None, Some("".into()), Some("rel".into())] { assert_eq!(config_dir(xdg, Some("/h".into())), Path::new("/h/.config/loomendesigner")); }
+    }
+    #[test]
+    fn old_settings_come_along() {
+        let d = scratch("moved"); let (a, b) = (d.join("old"), d.join("new")); fs::create_dir_all(a.join("themes")).unwrap(); fs::write(a.join("snap.txt"), "on\n").unwrap(); fs::write(a.join("themes/mine.json"), "{}").unwrap();
+        bring_along(&a, &b); assert_eq!(fs::read_to_string(b.join("snap.txt")).unwrap(), "on\n"); assert!(b.join("themes/mine.json").exists() && a.join("snap.txt").exists());
+        fs::write(b.join("snap.txt"), "off\n").unwrap(); bring_along(&a, &b); assert_eq!(fs::read_to_string(b.join("snap.txt")).unwrap(), "off\n", "newer settings win"); let _ = fs::remove_dir_all(d);
     }
     #[test]
     fn contrast_range() {
