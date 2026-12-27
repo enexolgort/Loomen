@@ -10,31 +10,37 @@ pub type St = [f32; 2];
 
 /// A module input: what arrives, and whether anything is connected.
 #[derive(Clone, Copy, Default)] pub struct In { pub on: bool, pub v: St }
-impl In { fn or(self, d: f32) -> St { if self.on { self.v } else { [d; 2] } } fn mono(self, d: f32) -> f32 { if self.on { (self.v[0] + self.v[1]) * 0.5 } else { d } } }
+impl In { pub fn or(self, d: f32) -> St { if self.on { self.v } else { [d; 2] } } pub fn mono(self, d: f32) -> f32 { if self.on { (self.v[0] + self.v[1]) * 0.5 } else { d } } }
 /// What a voice is playing.
 #[derive(Clone, Copy, Default, Debug)] pub struct Note { pub pitch: f32, pub gate: f32, pub vel: f32 }
 /// Things every module may look at. `beat` counts quarter notes; `ext` is a signal from outside the grid.
 #[derive(Clone, Copy, Default)] pub struct Now { pub note: Note, pub beat: f64, pub beats: f64, pub ext: St, pub seed: u32 }
-pub trait Dsp { fn tick(&mut self, n: &Now, p: &[f32], i: &[In; INS], o: &mut [St; OUTS]); }
+pub trait Dsp {
+    /// One sample. `p` holds the parameters in the order of the definition; menus and toggles arrive as numbers, texts as 0.
+    fn tick(&mut self, n: &Now, p: &[f32], i: &[In; INS], o: &mut [St; OUTS]);
+    /// Text or file parameter number `k`, sent before the first sample and whenever it changes. File paths are complete.
+    /// An error shows on the module. It runs outside the sample loop, but keep it quick: share loaded files between voices.
+    fn text(&mut self, _k: usize, _s: &str) -> Result<(), String> { Ok(()) }
+}
 
 pub fn hz(pitch: f32) -> f32 { 261.625_57 * pitch.clamp(-9.0, 7.0).exp2() }
-fn both(f: impl Fn(usize) -> f32) -> St { [f(0), f(1)] }
-fn hash(x: u32) -> f32 { let mut h = x.wrapping_mul(0x9E37_79B1) ^ 0x5bd1_e995; h ^= h >> 15; h = h.wrapping_mul(0x85EB_CA77); h ^= h >> 13; h = h.wrapping_mul(0xC2B2_AE3D); h ^= h >> 16; (h >> 8) as f32 / 16_777_216.0 }
+pub fn both(f: impl Fn(usize) -> f32) -> St { [f(0), f(1)] }
+pub fn hash(x: u32) -> f32 { let mut h = x.wrapping_mul(0x9E37_79B1) ^ 0x5bd1_e995; h ^= h >> 15; h = h.wrapping_mul(0x85EB_CA77); h ^= h >> 13; h = h.wrapping_mul(0xC2B2_AE3D); h ^= h >> 16; (h >> 8) as f32 / 16_777_216.0 }
 /// Rounds off a jump at the start of a cycle, which would otherwise ring like broken glass.
-fn blep(t: f32, d: f32) -> f32 { if d <= 0.0 { 0.0 } else if t < d { let x = t / d; x + x - x * x - 1.0 } else if t > 1.0 - d { let x = (t - 1.0) / d; x * x + x + x + 1.0 } else { 0.0 } }
-fn saw(t: f32, d: f32) -> f32 { 2.0 * t - 1.0 - blep(t, d) }
-fn ease(sec: f32) -> f32 { if sec < 1e-4 { 1.0 } else { 1.0 - (-DT * 4.6 / sec).exp() } }
+pub fn blep(t: f32, d: f32) -> f32 { if d <= 0.0 { 0.0 } else if t < d { let x = t / d; x + x - x * x - 1.0 } else if t > 1.0 - d { let x = (t - 1.0) / d; x * x + x + x + 1.0 } else { 0.0 } }
+pub fn saw(t: f32, d: f32) -> f32 { 2.0 * t - 1.0 - blep(t, d) }
+pub fn ease(sec: f32) -> f32 { if sec < 1e-4 { 1.0 } else { 1.0 - (-DT * 4.6 / sec).exp() } }
 /// True on the sample where a gate opens.
-#[derive(Default)] struct Edge(bool);
-impl Edge { fn up(&mut self, g: f32) -> bool { let on = g > 0.5; let r = on && !self.0; self.0 = on; r } }
-struct Rand(u32); impl Default for Rand { fn default() -> Self { Rand(0) } }
-impl Rand { fn next(&mut self, seed: u32) -> f32 { self.0 = self.0.wrapping_add(1); hash(self.0 ^ seed.wrapping_mul(7919)) } }
+#[derive(Default)] pub struct Edge(bool);
+impl Edge { pub fn up(&mut self, g: f32) -> bool { let on = g > 0.5; let r = on && !self.0; self.0 = on; r } }
+pub struct Rand(u32); impl Default for Rand { fn default() -> Self { Rand(0) } }
+impl Rand { pub fn next(&mut self, seed: u32) -> f32 { self.0 = self.0.wrapping_add(1); hash(self.0 ^ seed.wrapping_mul(7919)) } }
 /// A delay line that can be read between samples.
-#[derive(Default)] struct Line { b: Vec<f32>, w: usize }
+#[derive(Default)] pub struct Line { b: Vec<f32>, w: usize }
 impl Line {
-    fn fit(&mut self, n: usize) { if self.b.len() < n { self.b = vec![0.0; n]; self.w = 0; } }
-    fn read(&self, back: f32) -> f32 { let n = self.b.len(); let back = back.clamp(1.0, n as f32 - 2.0); let k = back as usize; let f = back - k as f32; let a = self.b[(self.w + n - k) % n]; a + (self.b[(self.w + n - k - 1) % n] - a) * f }
-    fn write(&mut self, x: f32) { self.b[self.w] = x; self.w += 1; if self.w == self.b.len() { self.w = 0; } }
+    pub fn fit(&mut self, n: usize) { if self.b.len() < n { self.b = vec![0.0; n]; self.w = 0; } }
+    pub fn read(&self, back: f32) -> f32 { let n = self.b.len(); let back = back.clamp(1.0, n as f32 - 2.0); let k = back as usize; let f = back - k as f32; let a = self.b[(self.w + n - k) % n]; a + (self.b[(self.w + n - k - 1) % n] - a) * f }
+    pub fn write(&mut self, x: f32) { self.b[self.w] = x; self.w += 1; if self.w == self.b.len() { self.w = 0; } }
 }
 
 macro_rules! dsp { ($t:ident, |$s:ident, $n:ident, $p:ident, $i:ident, $o:ident| $b:block) => { impl Dsp for $t { #[allow(unused_variables)] fn tick(&mut self, $n: &Now, $p: &[f32], $i: &[In; INS], $o: &mut [St; OUTS]) { let $s = self; $b } } }; }
@@ -152,12 +158,12 @@ dsp!(Quantize, |s, n, p, i, o| {
 #[derive(Default)] pub struct Clock;
 dsp!(Clock, |s, n, p, i, o| { let l = beats(p[0] as i32 + 1); let t = n.beat / l; let k = t.floor(); let mut f = (t - k) as f32; if k as i64 % 2 != 0 { let w = p[2].clamp(0.0, 0.9) * 0.67; f = if f < w { 1.0 } else { f - w }; } o[0] = [(f < p[1].clamp(0.01, 0.99)) as u8 as f32; 2]; });
 /// Walks through steps on each clock, starting at the first one.
-#[derive(Default)] struct Walk { k: i64, on: bool, c: Edge, r: Edge }
-impl Walk { fn go(&mut self, clock: f32, reset: f32, n: usize) -> usize { if self.r.up(reset) { self.on = false; } if self.c.up(clock) { self.k = if self.on { self.k + 1 } else { 0 }; self.on = true; } self.k.rem_euclid(n.max(1) as i64) as usize } }
+#[derive(Default)] pub struct Walk { k: i64, on: bool, c: Edge, r: Edge }
+impl Walk { pub fn go(&mut self, clock: f32, reset: f32, n: usize) -> usize { if self.r.up(reset) { self.on = false; } if self.c.up(clock) { self.k = if self.on { self.k + 1 } else { 0 }; self.on = true; } self.k.rem_euclid(n.max(1) as i64) as usize } }
 #[derive(Default)] pub struct Steps { w: Walk }
 dsp!(Steps, |s, n, p, i, o| { let c = i[0].mono(auto_clock(n)); let k = s.w.go(c, i[1].mono(0.0), p[0].clamp(1.0, 8.0) as usize); let on = p[9 + k] > 0.5; o[0] = [p[1 + k] / 12.0; 2]; o[1] = [if on && s.w.on { c } else { 0.0 }; 2]; });
 /// Sixteenth notes, for sequencers without a clock.
-fn auto_clock(n: &Now) -> f32 { ((n.beat * 4.0).fract() < 0.5) as u8 as f32 }
+pub fn auto_clock(n: &Now) -> f32 { ((n.beat * 4.0).fract() < 0.5) as u8 as f32 }
 #[derive(Default)] pub struct Euclid { w: Walk }
 dsp!(Euclid, |s, n, p, i, o| { let c = i[0].mono(auto_clock(n)); let steps = p[1].clamp(1.0, 32.0) as i64; let k = s.w.go(c, i[1].mono(0.0), steps as usize) as i64; let hit = ((k + p[2] as i64).rem_euclid(steps) * (p[0] as i64).clamp(0, steps)).rem_euclid(steps) < (p[0] as i64).clamp(0, steps); o[0] = [if hit && s.w.on { c } else { 0.0 }; 2]; });
 #[derive(Default)] pub struct Chance { e: Edge, r: Rand, pass: bool }

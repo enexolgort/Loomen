@@ -1,0 +1,67 @@
+# Cathedral: a choir that never breathes in, a deep organ note, and a bell from the tower.
+# Go inside 'choir' to change it. 'harmony' holds the chords, 'nave' is the size of the room.
+r = op('/')
+g = r.create('loomengrid', 'choir', x=0, y=0, level=0.85)
+def new(type_, name, x, y, **k):
+    return g.create(type_ + '_grid', name, x=x * 170, y=y * 130, **k)
+def shaped(name, sound, shape, x, y, **k):
+    v = new('multiply', name, x, y, **k)
+    v.connect(sound, 0)
+    v.connect(shape, 1)
+    return v
+def end(sound, x, y):
+    c = new('limiter', 'ceiling', x, y)
+    c.connect(sound)
+    o = new('output', 'out', x + 1, y, level=0.9)
+    o.connect(c)
+q = new('clock', 'slow', 0, 0, rate='4-bars', length=0.98)
+h = new('long_steps', 'harmony', 1, 0, notes='-5 -8 -10 -3 -5 -12 -10 -7')
+h.connect(q)
+g1 = new('slew', 'glide', 2, 0, rise=0.9, fall=0.9)
+g1.connect(h)
+ch = new('chord', 'parts', 3, 0, kind='sus2')
+ch.connect(g1)
+# --- four parts, each with its own slow vowel and its own trembling
+m = new('stereo_mixer', 'choir_mix', 9, 1, g1=0.55, pan1=-0.5, g2=0.45, pan2=0.45, g3=0.4, pan3=-0.15, g4=0.5, pan4=0.1)
+for i, (semis, size, speed) in enumerate([(0, 0.8, 0.05), (0, 1.0, 0.07), (0, 1.15, 0.06), (12, 1.3, 0.04)]):
+    n = str(i + 1)
+    t = new('smooth_noise', 'tremble' + n, 4, 3 + i * 3, speed=5.2 + 0.4 * i, character=0.1, depth=0.012)
+    a = new('add', 'sung' + n, 4, 2 + i * 3)
+    a.connect(ch, 0, i % 3)
+    a.connect(t, 1)
+    v = new('smooth_noise', 'mouth' + n, 5, 3 + i * 3, speed=speed, character=0.1, depth=1)
+    o = new('formant_osc', 'voice' + n, 6, 2 + i * 3, semis=semis, vowel=1.8, depth=1.8, size=size, focus=0.35)
+    o.connect(a, 0)
+    o.connect(v, 1)
+    b = new('chorus', 'many' + n, 7, 2 + i * 3, speed=0.3 + 0.1 * i, depth=0.8, mix=0.6)
+    b.connect(o)
+    s = new('smooth_noise', 'swell' + n, 6, 3 + i * 3, speed=0.09 + 0.02 * i, character=0.1, both=0)
+    s2 = new('scale', 'never_gone' + n, 7, 3 + i * 3, mul=0.7, add=0.35)
+    s2.connect(s)
+    m.connect(shaped('part' + n, b, s2, 8, 2 + i * 3), i)
+# Air between the voices.
+n = new('noise', 'breath', 6, 15, kind='pink')
+f = new('vowel', 'whisper', 7, 15, vowel=0.5, sharp=0.4)
+f.connect(n)
+air = new('scale', 'softly', 8, 15, mul=0.05)
+air.connect(f)
+# --- organ: only the longest pipes
+t = new('transpose', 'pedal', 4, 17, octaves=-1)
+t.connect(g1)
+o = new('organ', 'organ', 5, 17, d1=8, d2=0, d3=4, d4=1, d5=0, d6=0, d7=0, d8=0, d9=0, click=0)
+o.connect(t)
+f = new('onepole', 'behind_stone', 6, 17, cutoff=420)
+f.connect(o)
+# --- the tower bell, seldom
+u = new('random_gates', 'hour', 0, 19, rate=0.045, length=0.2, even=0.5)
+t = new('transpose', 'tower', 4, 19, octaves=-1)
+t.connect(h)
+b = new('bell', 'bell', 5, 19, kind='church', ring=11, bright=0.35)
+b.connect(t, 0)
+b.connect(u, 1)
+m2 = new('mixer', 'nave_mix', 10, 6, g1=0.34, g2=0.5, g3=0.12, g4=0.09)
+for i, part in enumerate([m, air, f, b]):
+    m2.connect(part, i)
+a = new('reverb', 'nave', 11, 6, seconds=9, size=1.7, damp=0.45, mix=0.55)
+a.connect(m2)
+end(a, 12, 6)

@@ -90,9 +90,9 @@ fn headless(a: Args) -> Result<(), String> {
                 let data::Out::Image(t) = o else { return Err(format!("{op} is not an image")) }; let px = e.gpu.read_rgba8(&t)?; e.finish();
                 if enc.is_none() { enc = Some(io::Encoder::start(std::path::Path::new(out), t.w, t.h, (1.0 / dt) as f32, "high")?); } enc.as_mut().unwrap().write(&px, t.w, t.h)?;
             }
-            failing(&e); return enc.map_or(Ok(()), |e| e.finish());
+            failing(&e); let Some(enc) = enc else { return Ok(()) }; if enc.path != std::path::Path::new(out) { println!("{out} exists already, so this one is {}", enc.path.display()); } return enc.finish();
         }
-        for _ in 0..a.frames.max(1) - 1 { e.step(dt); e.output(id, 0); e.finish(); }
+        for _ in 0..a.frames.max(1) - 1 { e.step(dt); e.output(id, 0); e.finish(); let _ = e.gpu.device.poll(wgpu::PollType::wait_indefinitely()); } // heavy pictures would pile up in memory
         e.step(dt); let o = e.output(id, 0); if let Some(x) = e.error(id) { return Err(format!("{op}: {x}")); }
         let data::Out::Image(t) = o else { return Err(format!("{op} is not an image")) }; let px = e.gpu.read_rgba8(&t)?; failing(&e);
         return image::save_buffer(out, &px, t.w, t.h, image::ColorType::Rgba8).map_err(|x| x.to_string());

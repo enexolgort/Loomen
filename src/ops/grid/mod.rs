@@ -6,8 +6,12 @@ use crate::engine::Engine;
 use crate::graph::NodeId;
 use crate::io;
 use std::collections::HashMap;
-mod dsp;
+#[macro_use] mod dsp;
 use dsp::*;
+/// Links module types to their sound: type, struct, and whether it hears all voices together.
+macro_rules! table { ($($ty:literal $t:ident $once:literal),* $(,)?) => { pub const TABLE: &[Kind_] = &[$(Kind_ { ty: $ty, make: || Box::new($t::default()), once: $once }),*]; } }
+/// Further modules, one file for each area.
+mod more { use super::*; pub mod effects; pub mod envelopes; pub mod logic; pub mod phase; pub mod sources; }
 
 const G: Family = Family::Grid;
 /// What a new LoomenGrid contains, so that it plays right away.
@@ -20,19 +24,23 @@ impl Default for Voice { fn default() -> Self { Voice { note: Note::default(), k
 struct Module {
     id: NodeId, make: fn() -> Box<dyn Dsp>, once: bool, thru: bool, is_out: bool, dsp: Vec<Box<dyn Dsp>>,
     /// Where each input comes from: module and output.
-    from: [Option<(usize, usize)>; INS], old: Vec<f32>, new: Vec<f32>, glide: Vec<bool>, ext: Option<Arc<Signal>>, outs: usize, block: Vec<Vec<St>>,
+    from: [Option<(usize, usize)>; INS], old: Vec<f32>, new: Vec<f32>, glide: Vec<bool>, ext: Option<Arc<Signal>>, /// Text parameters by number, and what went wrong with them.
+    texts: Vec<(usize, String)>, told: usize, wrong: Option<String>, outs: usize, block: Vec<Vec<St>>,
 }
 #[derive(Default)] pub struct Grid { shape: u64, mods: Vec<Module>, voices: Vec<Voice>, held: Vec<(u32, f32, f32)>, wires: Vec<[St; OUTS]>, beat: f64, count: u64, slice: signal::Slice, midi: Option<io::MidiIn>, midi_key: Option<String>, midi_err: Option<String> }
 
 /// Everything the sound engine needs to know about a module type.
-struct Kind_ { ty: &'static str, make: fn() -> Box<dyn Dsp>, once: bool }
-macro_rules! table { ($($ty:literal $t:ident $once:literal),* $(,)?) => { const TABLE: &[Kind_] = &[$(Kind_ { ty: $ty, make: || Box::new($t::default()), once: $once }),*]; } }
+pub struct Kind_ { ty: &'static str, make: fn() -> Box<dyn Dsp>, once: bool }
 table! { "notes_grid" Notes false, "outside_grid" Outside false, "output_grid" Speaker false, "oscillator_grid" Osc false, "swarm_grid" Swarm false, "noise_grid" Noise false, "string_grid" Strings false, "lfo_grid" Lfo false,
     "adsr_grid" Adsr false, "pluck_grid" Pluck false, "follower_grid" Follow false, "filter_grid" Filter false, "ladder_grid" Ladder false, "comb_grid" Comb false, "drive_grid" Drive false, "crush_grid" Crush false,
     "mixer_grid" Mix false, "multiply_grid" Mul false, "add_grid" Add false, "scale_grid" Scale false, "value_grid" Fixed false, "pan_grid" Pan false, "blend_grid" Blend false, "slew_grid" Slew false, "hold_grid" Hold false,
     "transpose_grid" Transpose false, "quantize_grid" Quantize false, "compare_grid" Compare false, "logic_grid" Logic false, "clock_grid" Clock false, "steps_grid" Steps false, "euclid_grid" Euclid false, "chance_grid" Chance false,
     "divide_grid" Divide false, "dice_grid" Dice false, "delay_grid" Delay true, "reverb_grid" Reverb true, "chorus_grid" Chorus true, "voices_grid" Sum true }
 
+/// How a module type sounds. Every file of modules has its own table.
+fn kind(ty: &str) -> &'static Kind_ { [TABLE, more::phase::TABLE, more::sources::TABLE, more::envelopes::TABLE, more::effects::TABLE, more::logic::TABLE].into_iter().flatten().find(|k| k.ty == ty).unwrap_or_else(|| panic!("{ty} is in no table")) }
+/// Starts the definition of a module: type, group in the add menu, help, and names of its inputs and outputs.
+pub fn define(ty: &'static str, group: &'static str, help: &'static str, ins: &'static [&'static str], outs: &'static [&'static str]) -> OpDef { assert!(ins.len() <= INS && outs.len() <= OUTS && !outs.is_empty()); let mut d = def(G, ty, group, help, module).ins(0, ins.len()).always(); d.pins = ins; d.outs = outs; d }
 /// Input 1 of a module that listens outside carries an ordinary signal; every other wire stays inside the grid.
 fn sources(e: &Engine, id: NodeId, at: &HashMap<NodeId, usize>) -> [Option<(usize, usize)>; INS] { let mut f = [None; INS]; if let Some(n) = e.g.get(id) { for (k, w) in n.inputs.iter().take(INS).enumerate() { if let Some(w) = w { f[k] = at.get(&w.node).map(|m| (*m, w.out)); } } } f }
 /// Orders modules so that each comes after what feeds it. A wire that closes a circle arrives one sample late.
@@ -53,9 +61,9 @@ impl Grid {
         let mut old: HashMap<NodeId, Module> = std::mem::take(&mut self.mods).into_iter().map(|m| (m.id, m)).collect();
         let ids = order(e, &ids); let at: HashMap<NodeId, usize> = ids.iter().enumerate().map(|(k, i)| (*i, k)).collect();
         for id in &ids {
-            let n = &e.g.nodes[id]; let k = TABLE.iter().find(|k| k.ty == n.ty.ty).expect("every grid module is in the table");
-            let mut m = old.remove(id).unwrap_or_else(|| Module { id: *id, make: k.make, once: k.once, thru: false, is_out: n.ty.ty == "output_grid", dsp: vec![], from: [None; INS], old: vec![], new: vec![], glide: n.ty.params.iter().map(|p| matches!(p.kind, Kind::Float { .. })).collect(), ext: None, outs: n.ty.outs.len().max(1), block: vec![] });
-            m.thru = n.bypass; m.from = sources(e, *id, &at); m.dsp.resize_with(if k.once { 1 } else { voices }, k.make); self.mods.push(m);
+            let n = &e.g.nodes[id]; let k = kind(n.ty.ty);
+            let mut m = old.remove(id).unwrap_or_else(|| Module { id: *id, make: k.make, once: k.once, thru: false, is_out: n.ty.ty == "output_grid", dsp: vec![], from: [None; INS], old: vec![], new: vec![], glide: n.ty.params.iter().map(|p| matches!(p.kind, Kind::Float { .. })).collect(), ext: None, texts: vec![], told: 0, wrong: None, outs: n.ty.outs.len().max(1), block: vec![] });
+            m.thru = n.bypass; m.from = sources(e, *id, &at); m.dsp.resize_with(if k.once { 1 } else { voices }, k.make); m.told = m.told.min(m.dsp.len()); self.mods.push(m);
         }
         self.wires = vec![[[0.0; 2]; OUTS]; self.mods.len() * voices];
     }
@@ -93,7 +101,7 @@ impl Grid {
                     let now = Now { note, beat: self.beat, beats: 60.0 / bpm, ext, seed: m.id.wrapping_mul(64) + v as u32 };
                     let mut o = [[0.0; 2]; OUTS]; if m.thru { o[0] = i[0].v; } else { m.dsp[v].tick(&now, &p[..np], &i, &mut o); }
                     // A module that blows up starts again instead of silencing everything after it.
-                    if o.iter().flatten().any(|x| !x.is_finite() || x.abs() > 1e6) { o = [[0.0; 2]; OUTS]; m.dsp[v] = (m.make)(); }
+                    if o.iter().flatten().any(|x| !x.is_finite() || x.abs() > 1e6) { o = [[0.0; 2]; OUTS]; m.dsp[v] = (m.make)(); for (k, s) in &m.texts { let _ = m.dsp[v].text(*k, s); } }
                     self.wires[k * nv + v] = o; for c in 0..OUTS { sum[c][0] += o[c][0]; sum[c][1] += o[c][1]; }
                 }
                 if m.is_out && !m.thru { out[0][s] += sum[0][0]; out[1][s] += sum[0][1]; } for (b, x) in m.block.iter_mut().zip(sum) { b.push(x); }
@@ -110,6 +118,8 @@ fn loomengrid(cx: &mut Cx) -> Res {
     for k in 0..st.mods.len() {
         let id = st.mods[k].id; let ty = cx.e.g.nodes[&id].ty; let mut v = Vec::with_capacity(ty.params.len());
         for (i, d) in ty.params.iter().enumerate() { let x = cx.e.param(id, i).unwrap_or_else(|_| cx.e.g.nodes[&id].params[i].value.clone()); v.push(match (&d.kind, &x) { (Kind::Menu(o), Value::Str(s)) => o.iter().position(|q| q == s).unwrap_or(0) as f32, _ => x.num() as f32 }); }
+        let dir = cx.e.project_dir.clone(); let mut texts = vec![]; for (i, d) in ty.params.iter().enumerate() { if matches!(d.kind, Kind::Str | Kind::File) { let s = cx.e.param(id, i).map(|v| v.text()).unwrap_or_default(); texts.push((i, if d.kind == Kind::File && !s.is_empty() { dir.join(&s).to_string_lossy().into_owned() } else { s })); } }
+        let m = &mut st.mods[k]; if texts != m.texts { m.texts = texts; m.told = 0; m.wrong = None; } if !m.texts.is_empty() { for v in &mut m.dsp[m.told..] { for (k, s) in &m.texts { if let Err(x) = v.text(*k, s) { m.wrong = Some(x); } } } m.told = m.dsp.len(); }
         st.mods[k].new = v;
         if ty.in_family == Some(Family::Signal) { let w = cx.e.g.nodes[&id].inputs.first().copied().flatten(); st.mods[k].ext = w.and_then(|w| if let Out::Signal(s) = cx.e.output(w.node, w.out) { Some(s) } else { None }); }
     }
@@ -133,6 +143,7 @@ fn module(cx: &mut Cx) -> Res {
     let (id, up) = (cx.id, cx.node().parent); if cx.e.g.nodes[&up].ty.ty != "loomengrid" { return Err("this module only works inside a LoomenGrid".into()); }
     cx.e.output(up, 0); let names = cx.ty.outs; let prev = cx.e.rt.get(&id).map(|r| r.out.clone()).unwrap_or_default();
     let Some(st) = cx.e.rt.get(&up).and_then(|r| r.state.as_ref()).and_then(|s| s.downcast_ref::<Grid>()) else { return Ok(prev) }; let Some(m) = st.mods.iter().find(|m| m.id == id) else { return Ok(prev) };
+    if let Some(x) = &m.wrong { return Err(x.clone()); }
     let side = |b: &Vec<St>, k: usize| b.iter().map(|x| x[k]).collect::<Vec<f32>>();
     let ch = if names.len() > 1 { names.iter().zip(&m.block).map(|(n, b)| Chan { name: n.to_string(), v: side(b, 0) }).collect() } else { m.block.first().map(|b| vec![Chan { name: "left".into(), v: side(b, 0) }, Chan { name: "right".into(), v: side(b, 1) }]).unwrap_or_default() };
     Ok(Out::Signal(Arc::new(Signal { rate: RATE, sliced: true, ch })))
@@ -142,7 +153,7 @@ pub fn register(v: &mut Vec<OpDef>) {
     let mut d = def(Family::Component, "loomengrid", "Sound", "A modular synthesizer. Go inside with Enter, wire modules, and play with the keys A to P or a MIDI keyboard.", loomengrid).gives(Family::Signal).active()
         .tog("speaker", "Play out loud", true).f("level", "Level", 0.7, 0.0, 1.0).int("voices", "Voices", 1, 1, 16).tog("legato", "Glide between keys", false).int("octave", "Octave", 0, -4, 4).tog("keys", "Computer keys play", true).tog("midi", "MIDI keyboard", false).str("device", "Device contains", "");
     d.label = "LoomenGrid".into(); v.push(d);
-    let m = |ty, group, help, ins: &'static [&'static str], outs: &'static [&'static str]| { let mut d = def(G, ty, group, help, module).ins(0, ins.len()).always(); d.pins = ins; d.outs = outs; d };
+    let m = define;
     let out: &[&str] = &["out"]; let sync = |d: OpDef| d.menu("sync", "Sync to tempo", SYNC);
     let rate: &str = &SYNC[5..];
     let (io, os, mo, fi, sh, mi, rh, sp) = ("In and out", "Sound sources", "Modulation", "Filters", "Shaping", "Mixing and math", "Rhythm and notes", "Space");
@@ -187,5 +198,6 @@ pub fn register(v: &mut Vec<OpDef>) {
         m("chorus_grid", sp, "Thickens a sound with wavering copies. Hears all voices together.", &["in"], out).f("speed", "Speed (Hz)", 0.4, 0.01, 8.0).f("depth", "Depth", 0.5, 0.0, 1.0).f("mix", "Mix", 0.5, 0.0, 1.0),
         m("voices_grid", mi, "Adds all voices into one, for effects that should only run once.", &["in"], out).f("level", "Level", 1.0, 0.0, 2.0),
     ]);
+    for d in [more::phase::defs(), more::sources::defs(), more::envelopes::defs(), more::effects::defs(), more::logic::defs()] { v.extend(d); }
 }
 #[cfg(test)] mod tests;

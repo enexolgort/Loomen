@@ -13,7 +13,7 @@ Loomen is a node-based app for making pictures and sound that run live, written 
 
 Loomen is an independent project with its own code, design and file format. It can't open files from the tools above. Until version 0.11 it was called PetDesigner, and its synthesizer PetGrid.
 
-Early (0.13), but usable: 553 operators.
+Early (0.14), but usable: 698 operators, 184 of them LoomenGrid modules.
 
 ## LoomenDesigner
 
@@ -41,25 +41,28 @@ Writing shaders with an AI assistant? Give it [docs/shader-prompt.md](docs/shade
 
 ## LoomenGrid
 
-A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its 39 modules:
+A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its 184 modules. The most useful ones:
 
 | Group | Modules |
 |---|---|
-| Sound sources | oscillator, swarm of seven saws, noise, plucked string |
-| Filters and shaping | clean, ladder and comb filters, drive, crush |
-| Modulation | ADSR, pluck, LFO, follower, slew, hold |
-| Rhythm and notes | clock, steps, euclid, chance, divide, dice, transpose, quantize, logic |
-| Mixing and math | mixer, multiply, add, scale, value, pan, blend, compare, voices |
-| Space | delay, reverb, chorus |
+| Sound sources | oscillator, wavetable, sampler, grains, FM, sync, additive, organ, bells, blown pipe, drums, vowels, plucked string, noise |
+| Filters and shaping | clean, ladder, acid, vowel and comb filters, resonators, equalizer, drive, tube, fuzz, wave folder, drawn curves |
+| Modulation | ADSR, drawn and looping envelopes, LFOs, wobble, followers, random walk |
+| Phase | phasors, bend, pinch, skew, split, sync, and steps, notes or drawn shapes read by a phase |
+| Rhythm and notes | clock, melodies and drum patterns written as text, euclid, arpeggio, chords, ratchets, swing, chance, scales |
+| Logic | toggle, latch, counter, edges, comparisons |
+| Mixing and math | mixers, crossfade, mid/side, sidechain, ranges and curves, your own formulas |
+| Space | delay, tape echo, reverb, plate, shimmer, chorus, flanger, phaser, frequency and pitch shift, compressor, limiter, stutter |
 | In and out | notes, outside, output |
 
 - Play it with the keys A to P, or a MIDI keyboard. **Voices** sets how many notes sound at once.
 - Every module shows its own wave, and wires may go round in circles.
 - Open `examples/groove.petd` for drums, bass and a melody that never quite repeats.
+- Four quiet places to rest in: `rain.petd`, `choir.petd`, `deep_space.petd` and `night_forest.petd`, also in the Examples menu.
 
 ## Both together
 
-A LoomenGrid gives out an ordinary signal, so its sound and its modules can drive any picture setting, for example `op('/synth/kick_shape')['left']`. **Outside** brings signals the other way. Open `examples/resonance.petd`: the note in the air shapes a cube of grains, the kick throws them and the hats make them sparkle.
+A LoomenGrid gives out an ordinary signal, so its sound and its modules can drive any picture setting, for example `op('/synth/kick_shape')['left']`. **Outside** brings signals the other way. Open `examples/resonance.petd`: the note in the air shapes a cube of grains, the kick throws them and the hats make them sparkle. In `examples/ocean.petd` you hear a night sea and see it: 800,000 glowing drops, and every wave that crashes is the one that breaks.
 
 ## Examples and gaps
 

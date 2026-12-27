@@ -1,0 +1,1266 @@
+{
+  "format": 1,
+  "kit": "grid",
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "rain",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.85
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "hiss",
+      "type": "noise_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "pink"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "gusts",
+      "type": "smooth_noise_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "character": 0.15,
+        "speed": 0.07
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "roof",
+      "type": "filter_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 2600.0,
+        "depth": 0.9,
+        "kind": "bandpass",
+        "reso": 0.02
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        },
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "never_dry",
+      "type": "scale_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.45,
+        "mul": 0.7
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "drizzle",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 0.42
+      },
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        },
+        {
+          "node": 5,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "drops",
+      "type": "crackle_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "density": 26.0,
+        "hiss": 0.0,
+        "size": 0.35,
+        "tone": 0.75
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "glass",
+      "type": "resonators_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 1900.0,
+        "level": 1.2,
+        "ring": 0.05,
+        "soft": 0.4,
+        "spread": 0.9,
+        "track": 0.0,
+        "tuning": "odd"
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "gutter",
+      "type": "crackle_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "density": 5.0,
+        "hiss": 0.0,
+        "size": 1.5,
+        "tone": 0.4
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "pipe",
+      "type": "resonators_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 420.0,
+        "level": 1.6,
+        "ring": 0.09,
+        "spread": 0.4,
+        "track": 0.0,
+        "tuning": "fifths"
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "storm",
+      "type": "random_gates_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.4,
+        "rate": 0.025
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "roll",
+      "type": "ahd_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.25,
+        "decay": 6.0,
+        "hold": 0.5
+      },
+      "inputs": [
+        {
+          "node": 11,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "rumbling",
+      "type": "smooth_noise_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "character": 0.6,
+        "speed": 5.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "uneven",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 1.6
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        },
+        {
+          "node": 13,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "far_away",
+      "type": "ladder_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 70.0,
+        "depth": 2.0,
+        "drive": 1.5,
+        "reso": 0.1
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        },
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "thunder",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 2.4
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "slow",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.6,
+        "rate": "2-bars"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "chords",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "-3 -7 0 -5 -3 -7 -10 -5"
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "hand",
+      "type": "chord_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "inversion": 1.0,
+        "kind": "major7"
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "keys",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        1020.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.4,
+        "g2": 0.34,
+        "g3": 0.34
+      },
+      "inputs": [
+        {
+          "node": 24,
+          "out": 0
+        },
+        {
+          "node": 28,
+          "out": 0
+        },
+        {
+          "node": 32,
+          "out": 0
+        },
+        {
+          "node": 39,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "late1",
+      "type": "gate_delay_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "seconds": 0.02
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "string1",
+      "type": "phase_mod_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.7,
+        "kind": "pairs",
+        "l2": 0.22,
+        "l3": 0.25,
+        "l4": 0.05,
+        "r4": 5.0
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "felt1",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.006,
+        "decay": 3.4
+      },
+      "inputs": [
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "note1",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 22,
+          "out": 0
+        },
+        {
+          "node": 23,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "late2",
+      "type": "gate_delay_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "seconds": 0.18
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "string2",
+      "type": "phase_mod_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.7,
+        "kind": "pairs",
+        "l2": 0.22,
+        "l3": 0.25,
+        "l4": 0.05,
+        "r4": 5.0
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "felt2",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.006,
+        "decay": 3.4
+      },
+      "inputs": [
+        {
+          "node": 25,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "note2",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 26,
+          "out": 0
+        },
+        {
+          "node": 27,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "late3",
+      "type": "gate_delay_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "seconds": 0.34
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "string3",
+      "type": "phase_mod_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.7,
+        "kind": "pairs",
+        "l2": 0.22,
+        "l3": 0.25,
+        "l4": 0.05,
+        "r4": 5.0
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 2
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "felt3",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1690.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.006,
+        "decay": 3.4
+      },
+      "inputs": [
+        {
+          "node": 29,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "note3",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        },
+        {
+          "node": 31,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "answers",
+      "type": "random_gates_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "even": 0.4,
+        "length": 0.1,
+        "rate": 0.35
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "which",
+      "type": "dice_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 33,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "in_key",
+      "type": "quantize_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "root": 9.0,
+        "scale": "minor-pentatonic"
+      },
+      "inputs": [
+        {
+          "node": 34,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "up",
+      "type": "transpose_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "octaves": 1.0
+      },
+      "inputs": [
+        {
+          "node": 35,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "top",
+      "type": "phase_mod_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.6,
+        "kind": "pairs",
+        "l2": 0.12,
+        "l3": 0.14,
+        "r3": 3.0,
+        "r4": 1.0
+      },
+      "inputs": [
+        {
+          "node": 36,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "touch",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.004,
+        "decay": 2.2
+      },
+      "inputs": [
+        {
+          "node": 33,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "answer",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        850.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 0.3
+      },
+      "inputs": [
+        {
+          "node": 37,
+          "out": 0
+        },
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "warm",
+      "type": "onepole_grid",
+      "parent": 1,
+      "pos": [
+        1190.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 2400.0
+      },
+      "inputs": [
+        {
+          "node": 20,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "tape",
+      "type": "tape_echo_grid",
+      "parent": 1,
+      "pos": [
+        1360.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "feedback": 0.4,
+        "mix": 0.24,
+        "sync": "1/4",
+        "wow": 0.35
+      },
+      "inputs": [
+        {
+          "node": 40,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "room",
+      "type": "plate_grid",
+      "parent": 1,
+      "pos": [
+        1530.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "mix": 0.38,
+        "seconds": 4.5,
+        "soft": 0.5
+      },
+      "inputs": [
+        {
+          "node": 41,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "window",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        1700.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.42,
+        "g2": 0.2,
+        "g3": 0.22,
+        "g4": 0.2,
+        "g5": 0.5
+      },
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        },
+        {
+          "node": 8,
+          "out": 0
+        },
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        },
+        {
+          "node": 42,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "ceiling",
+      "type": "limiter_grid",
+      "parent": 1,
+      "pos": [
+        1870.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "out",
+      "type": "output_grid",
+      "parent": 1,
+      "pos": [
+        2040.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9
+      },
+      "inputs": [
+        {
+          "node": 44,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

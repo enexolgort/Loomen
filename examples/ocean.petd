@@ -1,0 +1,3936 @@
+{
+  "format": 1,
+  "kit": "both",
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "play",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        -440.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 720.0,
+        "image": "/ocean",
+        "radius": 0.0,
+        "w": 1280.0
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "storm",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Storm",
+        "max": 2.0,
+        "min": 0.2,
+        "value": 1.0,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 24.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "often",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Waves per minute",
+        "max": 15.0,
+        "min": 0.5,
+        "value": 3.0,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 66.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "glow",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        200.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Glowing plankton",
+        "max": 2.5,
+        "value": 1.0,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 108.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "waves",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Waves",
+        "max": 1.5,
+        "value": 1.0,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 150.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "music",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        400.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Music",
+        "max": 1.5,
+        "value": 1.0,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 192.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "look",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        500.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Look up",
+        "max": 0.3,
+        "min": -0.15,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 234.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "sea",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        -440.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.85
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "hiss",
+      "type": "noise_grid",
+      "parent": 8,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "pink"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "spray",
+      "type": "noise_grid",
+      "parent": 8,
+      "pos": [
+        0.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "one",
+      "type": "value_grid",
+      "parent": 8,
+      "pos": [
+        -1190.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "since_start",
+      "type": "integrate_grid",
+      "parent": 8,
+      "pos": [
+        -1020.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "speed": 0.05
+      },
+      "inputs": [
+        {
+          "node": 11,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "moment_a",
+      "type": "random_gates_grid",
+      "parent": 8,
+      "pos": [
+        -1190.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "rate": "op('/play/often')['value'] / 180"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "awake_a",
+      "type": "compare_grid",
+      "parent": 8,
+      "pos": [
+        -1020.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": -0.5
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "maybe_a",
+      "type": "logic_grid",
+      "parent": 8,
+      "pos": [
+        -850.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        },
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "resting_a",
+      "type": "logic_grid",
+      "parent": 8,
+      "pos": [
+        -680.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "not"
+      },
+      "inputs": [
+        {
+          "node": 20,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "go_a",
+      "type": "logic_grid",
+      "parent": 8,
+      "pos": [
+        -680.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "roll_a",
+      "type": "integrate_grid",
+      "parent": 8,
+      "pos": [
+        0.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 23,
+          "out": 0
+        },
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "landed_a",
+      "type": "compare_grid",
+      "parent": 8,
+      "pos": [
+        -340.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9999
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "rolling_a",
+      "type": "latch_grid",
+      "parent": 8,
+      "pos": [
+        -510.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        },
+        {
+          "node": 19,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "pace_a",
+      "type": "dice_grid",
+      "parent": 8,
+      "pos": [
+        -340.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "speed_a",
+      "type": "scale_grid",
+      "parent": 8,
+      "pos": [
+        -170.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.085,
+        "mul": 0.035
+      },
+      "inputs": [
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "step_a",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        -170.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 22,
+          "out": 0
+        },
+        {
+          "node": 20,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "dice_a",
+      "type": "dice_grid",
+      "parent": 8,
+      "pos": [
+        -340.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "depth": 0.75
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "size_a",
+      "type": "scale_grid",
+      "parent": 8,
+      "pos": [
+        -170.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.35,
+        "mul": 1.0
+      },
+      "inputs": [
+        {
+          "node": 24,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "swell_a",
+      "type": "phase_curve_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": "smooth",
+        "points": "0:0 0.2:0.12 0.4:0.5 0.49:0.9 0.56:1 0.7:0.3 0.85:0.05 1:0"
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "rumble_a",
+      "type": "ladder_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 110.0,
+        "depth": 2.2,
+        "drive": 1.4,
+        "reso": 0.15
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "far_a",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 2.2
+      },
+      "inputs": [
+        {
+          "node": 27,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "crash_a",
+      "type": "phase_curve_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": "smooth",
+        "points": "0:0 0.44:0 0.49:0.5 0.505:1 0.54:0.75 0.62:0.35 0.75:0.08 0.9:0 1:0"
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "break_a",
+      "type": "filter_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 420.0,
+        "depth": 4.2,
+        "reso": 0.1
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        },
+        {
+          "node": 29,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "crash_out_a",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 1.6
+      },
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        },
+        {
+          "node": 29,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "wash_a",
+      "type": "phase_curve_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": "smooth",
+        "points": "0:0.04 0.1:0 0.5:0 0.56:0.7 0.64:1 0.78:0.6 0.92:0.22 1:0.04"
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "foam_a",
+      "type": "filter_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 3400.0,
+        "depth": 1.1,
+        "kind": "bandpass",
+        "reso": 0.05
+      },
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 32,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "bubbles_a",
+      "type": "smooth_noise_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "character": 0.7,
+        "depth": 0.5,
+        "speed": 11.0,
+        "wide": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "fizz_a",
+      "type": "scale_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.55,
+        "mul": 1.0
+      },
+      "inputs": [
+        {
+          "node": 34,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "sparkle_a",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 33,
+          "out": 0
+        },
+        {
+          "node": 35,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "wash_out_a",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        680.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 0.55
+      },
+      "inputs": [
+        {
+          "node": 36,
+          "out": 0
+        },
+        {
+          "node": 32,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "wave_a",
+      "type": "mixer_grid",
+      "parent": 8,
+      "pos": [
+        850.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.85,
+        "g2": 0.9,
+        "g3": 0.5
+      },
+      "inputs": [
+        {
+          "node": 28,
+          "out": 0
+        },
+        {
+          "node": 31,
+          "out": 0
+        },
+        {
+          "node": 37,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "sized_a",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        1020.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 38,
+          "out": 0
+        },
+        {
+          "node": 25,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "place_a",
+      "type": "pan_grid",
+      "parent": 8,
+      "pos": [
+        1190.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "pan": -0.35
+      },
+      "inputs": [
+        {
+          "node": 39,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "moment_b",
+      "type": "random_gates_grid",
+      "parent": 8,
+      "pos": [
+        -1190.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "rate": "op('/play/often')['value'] / 180"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "awake_b",
+      "type": "compare_grid",
+      "parent": 8,
+      "pos": [
+        -1020.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.35
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "maybe_b",
+      "type": "logic_grid",
+      "parent": 8,
+      "pos": [
+        -850.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 41,
+          "out": 0
+        },
+        {
+          "node": 42,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "resting_b",
+      "type": "logic_grid",
+      "parent": 8,
+      "pos": [
+        -680.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "not"
+      },
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "go_b",
+      "type": "logic_grid",
+      "parent": 8,
+      "pos": [
+        -680.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        },
+        {
+          "node": 44,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "roll_b",
+      "type": "integrate_grid",
+      "parent": 8,
+      "pos": [
+        0.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 51,
+          "out": 0
+        },
+        {
+          "node": 45,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "landed_b",
+      "type": "compare_grid",
+      "parent": 8,
+      "pos": [
+        -340.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9999
+      },
+      "inputs": [
+        {
+          "node": 46,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "rolling_b",
+      "type": "latch_grid",
+      "parent": 8,
+      "pos": [
+        -510.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 45,
+          "out": 0
+        },
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "pace_b",
+      "type": "dice_grid",
+      "parent": 8,
+      "pos": [
+        -340.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 45,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 50,
+      "name": "speed_b",
+      "type": "scale_grid",
+      "parent": 8,
+      "pos": [
+        -170.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.085,
+        "mul": 0.035
+      },
+      "inputs": [
+        {
+          "node": 49,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "step_b",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        -170.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 50,
+          "out": 0
+        },
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "dice_b",
+      "type": "dice_grid",
+      "parent": 8,
+      "pos": [
+        -340.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "depth": 0.75
+      },
+      "inputs": [
+        {
+          "node": 45,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "size_b",
+      "type": "scale_grid",
+      "parent": 8,
+      "pos": [
+        -170.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.35,
+        "mul": 1.0
+      },
+      "inputs": [
+        {
+          "node": 52,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "swell_b",
+      "type": "phase_curve_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": "smooth",
+        "points": "0:0 0.2:0.12 0.4:0.5 0.49:0.9 0.56:1 0.7:0.3 0.85:0.05 1:0"
+      },
+      "inputs": [
+        {
+          "node": 46,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "rumble_b",
+      "type": "ladder_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 88.0,
+        "depth": 2.2,
+        "drive": 1.4,
+        "reso": 0.15
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        },
+        {
+          "node": 54,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "far_b",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 2.2
+      },
+      "inputs": [
+        {
+          "node": 55,
+          "out": 0
+        },
+        {
+          "node": 54,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 57,
+      "name": "crash_b",
+      "type": "phase_curve_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": "smooth",
+        "points": "0:0 0.44:0 0.49:0.5 0.505:1 0.54:0.75 0.62:0.35 0.75:0.08 0.9:0 1:0"
+      },
+      "inputs": [
+        {
+          "node": 46,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 58,
+      "name": "break_b",
+      "type": "filter_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 336.0,
+        "depth": 4.2,
+        "reso": 0.1
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        },
+        {
+          "node": 57,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 59,
+      "name": "crash_out_b",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 1.6
+      },
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        },
+        {
+          "node": 57,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 60,
+      "name": "wash_b",
+      "type": "phase_curve_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": "smooth",
+        "points": "0:0.04 0.1:0 0.5:0 0.56:0.7 0.64:1 0.78:0.6 0.92:0.22 1:0.04"
+      },
+      "inputs": [
+        {
+          "node": 46,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 61,
+      "name": "foam_b",
+      "type": "filter_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 3400.0,
+        "depth": 1.1,
+        "kind": "bandpass",
+        "reso": 0.05
+      },
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 60,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 62,
+      "name": "bubbles_b",
+      "type": "smooth_noise_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "character": 0.7,
+        "depth": 0.5,
+        "speed": 11.0,
+        "wide": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 63,
+      "name": "fizz_b",
+      "type": "scale_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.55,
+        "mul": 1.0
+      },
+      "inputs": [
+        {
+          "node": 62,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 64,
+      "name": "sparkle_b",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 61,
+          "out": 0
+        },
+        {
+          "node": 63,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 65,
+      "name": "wash_out_b",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        680.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 0.55
+      },
+      "inputs": [
+        {
+          "node": 64,
+          "out": 0
+        },
+        {
+          "node": 60,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "wave_b",
+      "type": "mixer_grid",
+      "parent": 8,
+      "pos": [
+        850.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.85,
+        "g2": 0.9,
+        "g3": 0.5
+      },
+      "inputs": [
+        {
+          "node": 56,
+          "out": 0
+        },
+        {
+          "node": 59,
+          "out": 0
+        },
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
+      "name": "sized_b",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        1020.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 66,
+          "out": 0
+        },
+        {
+          "node": 53,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 68,
+      "name": "place_b",
+      "type": "pan_grid",
+      "parent": 8,
+      "pos": [
+        1190.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "pan": 0.4
+      },
+      "inputs": [
+        {
+          "node": 67,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 69,
+      "name": "moment_c",
+      "type": "random_gates_grid",
+      "parent": 8,
+      "pos": [
+        -1190.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "rate": "op('/play/often')['value'] / 180"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 70,
+      "name": "awake_c",
+      "type": "compare_grid",
+      "parent": 8,
+      "pos": [
+        -1020.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.75
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 71,
+      "name": "maybe_c",
+      "type": "logic_grid",
+      "parent": 8,
+      "pos": [
+        -850.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 69,
+          "out": 0
+        },
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 72,
+      "name": "resting_c",
+      "type": "logic_grid",
+      "parent": 8,
+      "pos": [
+        -680.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "not"
+      },
+      "inputs": [
+        {
+          "node": 76,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 73,
+      "name": "go_c",
+      "type": "logic_grid",
+      "parent": 8,
+      "pos": [
+        -680.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 71,
+          "out": 0
+        },
+        {
+          "node": 72,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 74,
+      "name": "roll_c",
+      "type": "integrate_grid",
+      "parent": 8,
+      "pos": [
+        0.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 79,
+          "out": 0
+        },
+        {
+          "node": 73,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 75,
+      "name": "landed_c",
+      "type": "compare_grid",
+      "parent": 8,
+      "pos": [
+        -340.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9999
+      },
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 76,
+      "name": "rolling_c",
+      "type": "latch_grid",
+      "parent": 8,
+      "pos": [
+        -510.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 73,
+          "out": 0
+        },
+        {
+          "node": 75,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 77,
+      "name": "pace_c",
+      "type": "dice_grid",
+      "parent": 8,
+      "pos": [
+        -340.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 73,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 78,
+      "name": "speed_c",
+      "type": "scale_grid",
+      "parent": 8,
+      "pos": [
+        -170.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.085,
+        "mul": 0.035
+      },
+      "inputs": [
+        {
+          "node": 77,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 79,
+      "name": "step_c",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        -170.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 78,
+          "out": 0
+        },
+        {
+          "node": 76,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 80,
+      "name": "dice_c",
+      "type": "dice_grid",
+      "parent": 8,
+      "pos": [
+        -340.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "depth": 0.75
+      },
+      "inputs": [
+        {
+          "node": 73,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "size_c",
+      "type": "scale_grid",
+      "parent": 8,
+      "pos": [
+        -170.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.35,
+        "mul": 1.0
+      },
+      "inputs": [
+        {
+          "node": 80,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 82,
+      "name": "swell_c",
+      "type": "phase_curve_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": "smooth",
+        "points": "0:0 0.2:0.12 0.4:0.5 0.49:0.9 0.56:1 0.7:0.3 0.85:0.05 1:0"
+      },
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 83,
+      "name": "rumble_c",
+      "type": "ladder_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 143.0,
+        "depth": 2.2,
+        "drive": 1.4,
+        "reso": 0.15
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        },
+        {
+          "node": 82,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 84,
+      "name": "far_c",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        1820.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 2.2
+      },
+      "inputs": [
+        {
+          "node": 83,
+          "out": 0
+        },
+        {
+          "node": 82,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 85,
+      "name": "crash_c",
+      "type": "phase_curve_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": "smooth",
+        "points": "0:0 0.44:0 0.49:0.5 0.505:1 0.54:0.75 0.62:0.35 0.75:0.08 0.9:0 1:0"
+      },
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 86,
+      "name": "break_c",
+      "type": "filter_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 546.0,
+        "depth": 4.2,
+        "reso": 0.1
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        },
+        {
+          "node": 85,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 87,
+      "name": "crash_out_c",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 1.6
+      },
+      "inputs": [
+        {
+          "node": 86,
+          "out": 0
+        },
+        {
+          "node": 85,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 88,
+      "name": "wash_c",
+      "type": "phase_curve_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": "smooth",
+        "points": "0:0.04 0.1:0 0.5:0 0.56:0.7 0.64:1 0.78:0.6 0.92:0.22 1:0.04"
+      },
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 89,
+      "name": "foam_c",
+      "type": "filter_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 3400.0,
+        "depth": 1.1,
+        "kind": "bandpass",
+        "reso": 0.05
+      },
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 88,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 90,
+      "name": "bubbles_c",
+      "type": "smooth_noise_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        2210.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "character": 0.7,
+        "depth": 0.5,
+        "speed": 11.0,
+        "wide": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 91,
+      "name": "fizz_c",
+      "type": "scale_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        2210.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "add": 0.55,
+        "mul": 1.0
+      },
+      "inputs": [
+        {
+          "node": 90,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 92,
+      "name": "sparkle_c",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        2210.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 89,
+          "out": 0
+        },
+        {
+          "node": 91,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 93,
+      "name": "wash_out_c",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        680.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 0.55
+      },
+      "inputs": [
+        {
+          "node": 92,
+          "out": 0
+        },
+        {
+          "node": 88,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 94,
+      "name": "wave_c",
+      "type": "mixer_grid",
+      "parent": 8,
+      "pos": [
+        850.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.85,
+        "g2": 0.9,
+        "g3": 0.5
+      },
+      "inputs": [
+        {
+          "node": 84,
+          "out": 0
+        },
+        {
+          "node": 87,
+          "out": 0
+        },
+        {
+          "node": 93,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 95,
+      "name": "sized_c",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        1020.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 94,
+          "out": 0
+        },
+        {
+          "node": 81,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 96,
+      "name": "place_c",
+      "type": "pan_grid",
+      "parent": 8,
+      "pos": [
+        1190.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "pan": 0.05
+      },
+      "inputs": [
+        {
+          "node": 95,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 97,
+      "name": "wind",
+      "type": "filter_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        2730.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 420.0,
+        "depth": 1.3,
+        "kind": "bandpass",
+        "reso": 0.55
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        },
+        {
+          "node": 98,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 98,
+      "name": "gusts",
+      "type": "smooth_noise_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        2730.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "speed": 0.12
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 99,
+      "name": "wind_out",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        2730.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 0.35
+      },
+      "inputs": [
+        {
+          "node": 97,
+          "out": 0
+        },
+        {
+          "node": 98,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 100,
+      "name": "shore",
+      "type": "mixer_grid",
+      "parent": 8,
+      "pos": [
+        1360.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 1.0,
+        "g2": 0.85,
+        "g4": 0.6
+      },
+      "inputs": [
+        {
+          "node": 40,
+          "out": 0
+        },
+        {
+          "node": 68,
+          "out": 0
+        },
+        {
+          "node": 96,
+          "out": 0
+        },
+        {
+          "node": 99,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 101,
+      "name": "waves_level",
+      "type": "value_grid",
+      "parent": 8,
+      "pos": [
+        1360.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "value": "op('/play/waves')['value']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 102,
+      "name": "shore_out",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        1530.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 100,
+          "out": 0
+        },
+        {
+          "node": 101,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 103,
+      "name": "slow",
+      "type": "clock_grid",
+      "parent": 8,
+      "pos": [
+        0.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.97
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 104,
+      "name": "harmony",
+      "type": "long_steps_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "-3 1 -7 -5 -3 -8 -10 -5"
+      },
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 105,
+      "name": "chord",
+      "type": "chord_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "minor"
+      },
+      "inputs": [
+        {
+          "node": 104,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 106,
+      "name": "tones",
+      "type": "mixer_grid",
+      "parent": 8,
+      "pos": [
+        680.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.45,
+        "g2": 0.35,
+        "g3": 0.35
+      },
+      "inputs": [
+        {
+          "node": 107,
+          "out": 0
+        },
+        {
+          "node": 108,
+          "out": 0
+        },
+        {
+          "node": 109,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 107,
+      "name": "pad1",
+      "type": "swarm_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "detune": 0.14,
+        "semis": -12.0,
+        "spread": 0.9
+      },
+      "inputs": [
+        {
+          "node": 105,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 108,
+      "name": "pad2",
+      "type": "swarm_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        3120.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "detune": 0.14,
+        "spread": 0.9
+      },
+      "inputs": [
+        {
+          "node": 105,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 109,
+      "name": "pad3",
+      "type": "swarm_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        3250.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "detune": 0.14,
+        "spread": 0.9
+      },
+      "inputs": [
+        {
+          "node": 105,
+          "out": 2
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 110,
+      "name": "pad_shape",
+      "type": "adsr_grid",
+      "parent": 8,
+      "pos": [
+        680.0,
+        3120.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 2.5,
+        "decay": 2.0,
+        "release": 3.0,
+        "sustain": 0.8
+      },
+      "inputs": [
+        {
+          "node": 103,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 111,
+      "name": "breath",
+      "type": "lfo_grid",
+      "parent": 8,
+      "pos": [
+        680.0,
+        3250.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "sync": "4-bars"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 112,
+      "name": "soft",
+      "type": "filter_grid",
+      "parent": 8,
+      "pos": [
+        850.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 520.0,
+        "depth": 1.0,
+        "reso": 0.12
+      },
+      "inputs": [
+        {
+          "node": 106,
+          "out": 0
+        },
+        {
+          "node": 111,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 113,
+      "name": "pad_out",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        1020.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 0.6
+      },
+      "inputs": [
+        {
+          "node": 112,
+          "out": 0
+        },
+        {
+          "node": 110,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 114,
+      "name": "moments",
+      "type": "random_gates_grid",
+      "parent": 8,
+      "pos": [
+        0.0,
+        3510.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "even": 0.5,
+        "length": 0.2,
+        "rate": 0.3
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 115,
+      "name": "any",
+      "type": "dice_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        3510.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": 1.2
+      },
+      "inputs": [
+        {
+          "node": 114,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 116,
+      "name": "in_key",
+      "type": "quantize_grid",
+      "parent": 8,
+      "pos": [
+        340.0,
+        3510.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "root": 9.0,
+        "scale": "minor-pentatonic"
+      },
+      "inputs": [
+        {
+          "node": 115,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 117,
+      "name": "high",
+      "type": "transpose_grid",
+      "parent": 8,
+      "pos": [
+        510.0,
+        3510.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "octaves": 1.0
+      },
+      "inputs": [
+        {
+          "node": 116,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 118,
+      "name": "bell",
+      "type": "bell_grid",
+      "parent": 8,
+      "pos": [
+        680.0,
+        3510.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.35,
+        "kind": "glass",
+        "ring": 5.0
+      },
+      "inputs": [
+        {
+          "node": 117,
+          "out": 0
+        },
+        {
+          "node": 114,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 119,
+      "name": "twinkle",
+      "type": "pluck_grid",
+      "parent": 8,
+      "pos": [
+        170.0,
+        3640.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 2.2
+      },
+      "inputs": [
+        {
+          "node": 114,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 120,
+      "name": "music",
+      "type": "mixer_grid",
+      "parent": 8,
+      "pos": [
+        1190.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g2": 0.16
+      },
+      "inputs": [
+        {
+          "node": 113,
+          "out": 0
+        },
+        {
+          "node": 118,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 121,
+      "name": "sky",
+      "type": "shimmer_grid",
+      "parent": 8,
+      "pos": [
+        1360.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 120,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 122,
+      "name": "music_level",
+      "type": "value_grid",
+      "parent": 8,
+      "pos": [
+        1360.0,
+        3120.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "value": "op('/play/music')['value']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 123,
+      "name": "music_out",
+      "type": "multiply_grid",
+      "parent": 8,
+      "pos": [
+        1530.0,
+        2990.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 121,
+          "out": 0
+        },
+        {
+          "node": 122,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 124,
+      "name": "desk",
+      "type": "mixer_grid",
+      "parent": 8,
+      "pos": [
+        1700.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.75,
+        "g2": 0.55
+      },
+      "inputs": [
+        {
+          "node": 102,
+          "out": 0
+        },
+        {
+          "node": 123,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 125,
+      "name": "ceiling",
+      "type": "limiter_grid",
+      "parent": 8,
+      "pos": [
+        1870.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 124,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 126,
+      "name": "out",
+      "type": "output_grid",
+      "parent": 8,
+      "pos": [
+        2040.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9
+      },
+      "inputs": [
+        {
+          "node": 125,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 127,
+      "name": "night",
+      "type": "shader",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "bell": "op('/sea/twinkle')['left']",
+        "look": "op('/play/look')['value']",
+        "pad": "op('/sea/pad_shape')['left']"
+      },
+      "custom": [
+        {
+          "name": "look",
+          "label": "look",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "pad",
+          "label": "pad",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "bell",
+          "label": "bell",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "// Sky, moon and stars.\nfn dice(q: vec2f, k: f32) -> f32 { return fract(sin(dot(q, vec2f(127.1, 311.7)) + k * 74.7) * 43758.547); }\nfn stars(d: vec3f) -> f32 {\n  var sum = 0.0;\n  for (var layer = 0; layer < 2; layer++) {\n    let size = 26.0 + 30.0 * f32(layer); let q = (d.xy / max(d.z, 0.05) + f32(layer) * 3.7) * size; let c = floor(q); let r = dice(c, 1.0); if (r > 0.22) { continue; }\n    let at = c + 0.15 + 0.7 * vec2f(dice(c, 2.0), dice(c, 3.0)); let bright = 0.15 + 0.85 * pow(dice(c, 4.0), 4.0); let tw = 0.65 + 0.35 * sin(u.time * (1.0 + 4.0 * r) + r * 90.0);\n    sum += smoothstep(0.05 + 0.07 * bright + 0.05 * p.bell, 0.0, length(q - at)) * tw * bright * (1.0 + 5.0 * p.bell * step(0.5, dice(c, 5.0)));\n  }\n  return sum;\n}\nfn sky(d: vec3f) -> vec3f {\n  let h = clamp(d.y, 0.0, 1.0); var c = mix(vec3f(0.075, 0.07, 0.16), vec3f(0.008, 0.012, 0.035), smoothstep(0.0, 0.45, h));\n  // The pad breathes colour into the horizon.\n  c += (vec3f(0.55, 0.16, 0.32) * exp(-h * 13.0) + vec3f(0.1, 0.1, 0.35) * exp(-h * 5.0)) * (0.12 + 0.55 * p.pad);\n  let m = normalize(vec3f(0.30, 0.30, 1.0)); let a = acos(clamp(dot(d, m), -1.0, 1.0));\n  c += vec3f(1.25, 1.18, 1.0) * smoothstep(0.047, 0.043, a) * (0.85 + 0.15 * perlin(d * 30.0)); c += vec3f(0.35, 0.38, 0.5) * exp(-a * 9.0) * 0.5; return c;\n}\n// Lace: thin bright threads around holes, finer inside.\nfn image(uv: vec2f) -> vec4f {\n  let s = (uv - 0.5) * vec2f(aspect(), 1.0); let d = normalize(vec3f(s.x, s.y - 0.07 + p.look, 1.05)); if (d.y < -0.012) { return vec4f(0.004, 0.012, 0.028, 1.0); }\n  return vec4f(sky(d) + vec3f(0.8, 0.88, 1.0) * stars(d) * step(0.0, d.y), 1.0);\n}\n"
+    },
+    {
+      "id": 128,
+      "name": "water",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        0.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "drops"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 129,
+      "name": "sea",
+      "type": "shader_points",
+      "parent": 128,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 800000.0
+      },
+      "exprs": {
+        "glow": "op('/play/glow')['value']",
+        "ka": "op('/sea/crash_a')['left']",
+        "kb": "op('/sea/crash_b')['left']",
+        "kc": "op('/sea/crash_c')['left']",
+        "pad": "op('/sea/pad_shape')['left']",
+        "ra": "op('/sea/roll_a')['left']",
+        "rb": "op('/sea/roll_b')['left']",
+        "rc": "op('/sea/roll_c')['left']",
+        "sa": "op('/sea/size_a')['left']",
+        "sb": "op('/sea/size_b')['left']",
+        "sc": "op('/sea/size_c')['left']",
+        "storm": "op('/play/storm')['value']",
+        "wa": "op('/sea/wash_a')['left']",
+        "wb": "op('/sea/wash_b')['left']",
+        "wc": "op('/sea/wash_c')['left']"
+      },
+      "custom": [
+        {
+          "name": "ra",
+          "label": "ra",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "rb",
+          "label": "rb",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "rc",
+          "label": "rc",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "ka",
+          "label": "ka",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "kb",
+          "label": "kb",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "kc",
+          "label": "kc",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "wa",
+          "label": "wa",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "wb",
+          "label": "wb",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "wc",
+          "label": "wc",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "sa",
+          "label": "sa",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "sb",
+          "label": "sb",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "sc",
+          "label": "sc",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "storm",
+          "label": "storm",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "glow",
+          "label": "glow",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "pad",
+          "label": "pad",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true,
+      "text": "// Every particle is a drop of the sea. A wave has a phase: it rolls in from 0 to 0.5, breaks, runs up the sand and slides back.\n// r = phase, k = crash, w = wash, s = size of the waves a, b and c.\nfn dice(q: vec2f, k: f32) -> f32 { return fract(sin(dot(q, vec2f(127.1, 311.7)) + k * 74.7) * 43758.547); }\nfn ease3(t: f32) -> f32 { let x = clamp(t, 0.0, 1.0); return x * x * (3.0 - 2.0 * x); }\nfn sand(z: f32) -> f32 { return 0.085 * (9.0 - z); }\nfn place(t: f32) -> f32 { return mix(58.0, 11.0, pow(clamp(t / 0.5, 0.0, 1.0), 0.8)) - 4.0 * ease3((t - 0.5) / 0.12); }\nfn tall(t: f32, k: f32) -> f32 { return 2.1 * p.storm * vec3f(p.sa, p.sb, p.sc)[u32(k)] * ease3(t / 0.46) * (1.0 - ease3((t - 0.485) / 0.1)); }\nfn reach(t: f32) -> f32 { if (t < 0.5) { return 12.0; } return mix(12.0, 3.4, ease3((t - 0.5) / 0.17)) + 9.0 * ease3((t - 0.7) / 0.3); }\nfn bend(x: f32, k: f32) -> f32 { return sin(x * 0.061 + k * 2.1 + u.time * 0.05) * 1.7 + sin(x * 0.143 + k * 4.7 - u.time * 0.07) * 0.8 + sin(x * 0.37 + k) * 0.25; }\nfn roller(q: vec2f, t: f32, k: f32) -> f32 {\n  let d = q.y - place(t) - bend(q.x, k); if (abs(d) > 16.0) { return 0.0; } let along = 0.8 + 0.22 * sin(q.x * 0.09 + k * 3.0) + 0.1 * sin(q.x * 0.27 + k * 5.0);\n  let lean = mix(3.6, 1.3, ease3(t / 0.5)); let w = select(5.0, lean, d < 0.0); return tall(t, k) * along * exp(-d * d / (w * w));\n}\nfn swell(q: vec2f) -> f32 {\n  let t = u.time; let far = smoothstep(6.0, 26.0, q.y); var h = 0.0;\n  h += 0.16 * sin(q.y * 0.45 + t * 0.9 + sin(q.x * 0.11) * 1.4); h += 0.09 * sin(q.y * 0.9 + q.x * 0.35 + t * 1.3); h += 0.07 * sin(q.x * 0.8 - q.y * 0.5 + t * 1.1);\n  h += 0.05 * sin(q.x * 1.7 + q.y * 1.1 + t * 1.7 + sin(q.y * 0.6)); h += 0.04 * sin(q.y * 2.3 - q.x * 0.9 + t * 2.0); return h * far * (0.5 + 0.6 * p.storm);\n}\nfn sea(q: vec2f) -> f32 { return swell(q) + roller(q, p.ra, 0.0) + roller(q, p.rb, 1.0) + roller(q, p.rc, 2.0); }\nfn edge(q: vec2f, t: f32, k: f32) -> f32 { return reach(t) + bend(q.x, k + 4.0) * 0.35 + 0.25 * perlin(vec3f(q.x * 0.9, k, t * 2.0)); }\n// Lace: thin bright threads around holes, finer inside.\nfn thread(q: vec3f, w: f32) -> f32 { return pow(clamp(1.0 - abs(perlin(q)) * w, 0.0, 1.0), 3.0); }\nfn foam(q: vec2f) -> f32 { let t = u.time; let warp = vec2f(perlin(vec3f(q * 0.9, t * 0.2)), perlin(vec3f(q * 0.9 + 7.0, t * 0.2))) * 0.7; let a = q + warp; return thread(vec3f(a * vec2f(1.3, 1.9), t * 0.18), 4.5) * 0.75 + thread(vec3f(a * vec2f(3.4, 4.6), t * 0.3), 4.0) * 0.55 + thread(vec3f(a * vec2f(8.0, 11.0), t * 0.5), 3.0) * 0.22; }\nfn level(q: vec2f) -> f32 { return max(sea(q), sand(q.y)); }\nfn point(i: u32) {\n  let a = rnd3(i, 1u); let b = rnd3(i, 2u); let ph = vec3f(p.ra, p.rb, p.rc); let k = vec3f(p.ka, p.kb, p.kc) * vec3f(p.sa, p.sb, p.sc); let w = vec3f(p.wa, p.wb, p.wc) * vec3f(p.sa, p.sb, p.sc);\n  // As many drops near as far, seen from the beach. They circle a little, as water does.\n  var g = vec2f(0.0, 2.7 * pow(60.0, a.y)); g.x = (a.x - 0.5) * 2.0 * (g.y * 0.98 + 2.5); let turn = u.time * (0.7 + b.x) + b.y * TAU; g += vec2f(cos(turn), sin(turn)) * 0.05 * smoothstep(5.0, 12.0, g.y);\n  let e = 0.05 + g.y * 0.004; let y = level(g); let slope = vec2f(level(g + vec2f(e, 0.0)) - y, level(g + vec2f(0.0, e)) - y) / e; let n = normalize(vec3f(-slope.x, 1.0, -slope.y));\n  var crest = 0.0; var body = 0.0; var rim = 0.0; var run = 0.0;\n  for (var j = 0; j < 3; j++) {\n    let z = g.y - edge(g, ph[j], f32(j)); if (ph[j] > 0.5) { run = max(run, smoothstep(0.0, 0.25, z)); rim += exp(-abs(z) * 6.0) * w[j]; body += exp(-max(z, 0.0) * 0.28) * smoothstep(-0.05, 0.3, z) * w[j]; }\n    let f = g.y - place(ph[j]) - bend(g.x, f32(j)); crest += exp(-(f + 0.35) * (f + 0.35) / 0.9) * smoothstep(0.3, 0.49, ph[j]) * (1.0 - smoothstep(0.62, 0.72, ph[j])) * (0.2 + 2.2 * k[j]); body += exp(-max(f, 0.0) * 0.35) * smoothstep(-1.2, 0.2, f) * k[j] * 1.5;\n  }\n  let water = max(run, step(sand(g.y), sea(g))); let lace = foam(g); let grain = 0.55 + 0.9 * b.z;\n  // Dark water that mirrors the sky at a flat angle, and the moon where a drop faces it.\n  let away = normalize(vec3f(g.x, y - 2.7, g.y)); let back = reflect(away, n); let shine = pow(1.0 - max(dot(-away, n), 0.0), 4.0);\n  let moon = pow(max(dot(back, normalize(vec3f(0.30, 0.30, 1.0))), 0.0), 220.0) * (0.4 + 0.6 * a.z);\n  var c = vec3f(0.006, 0.035, 0.075) * grain + (vec3f(0.10, 0.06, 0.17) + vec3f(0.42, 0.14, 0.30) * p.pad) * shine * 0.5 * grain + vec3f(0.0, 0.05, 0.08) * clamp(y * 0.4, 0.0, 1.0) + vec3f(1.0, 0.95, 0.8) * moon;\n  c = mix(vec3f(0.035, 0.031, 0.040) * (0.4 + a.z), c, water);\n  let glow = p.glow * (crest * (0.22 + 1.9 * lace) + rim * (0.5 + 1.3 * lace) + body * (0.06 + 1.5 * lace)) * grain;\n  c += vec3f(0.0, 0.42, 1.0) * glow * 0.8 + vec3f(0.12, 0.75, 0.85) * glow * glow * 0.4 + vec3f(0.55, 0.6, 0.7) * lace * (crest * 0.16 + body * 0.1);\n  c += vec3f(0.0, 0.45, 1.0) * step(0.985, b.x) * pow(0.5 + 0.5 * sin(u.time * 1.7 + b.y * 60.0), 6.0) * water * p.glow * 0.9;\n  var at = vec3f(g.x, y + (b.x - 0.3) * 0.10 * min(crest + body, 2.0), g.y); var fat = 1.0 + 0.7 * min(glow, 1.5);\n  // One drop in eight becomes spray when its wave breaks: thrown up from the crest, blown to the shore, falling back.\n  if (a.z < 0.125) {\n    let j = i % 3u; let t = (ph[j] - 0.47 - 0.09 * b.x) * 9.0; let power = clamp(vec3f(p.sa, p.sb, p.sc)[j] * p.storm, 0.0, 1.6);\n    if (t > 0.0 && t < 2.2) {\n      let x = (a.x - 0.5) * 34.0; let z0 = place(0.49) + bend(x, f32(j)) + (rnd(i, 8u) - 0.5) * 1.6; let throw_ = dir3(i, 5u); let up = (0.8 + 5.2 * b.z * b.z * b.z) * power * (0.55 + 0.45 * sin(x * 0.31 + f32(j) * 2.0) + 0.3 * sin(x * 0.83));\n      let q = vec3f(x + throw_.x * t * 0.9, tall(0.47, f32(j)) * 0.95 + up * t - 4.0 * t * t, z0 - t * (1.6 + 1.7 * b.y) + throw_.z * t * 0.7);\n      if (q.y > level(q.xz) && q.z > 1.5) { at = q; let fade = 1.0 - t / 2.2; c = (vec3f(0.05, 0.5, 1.0) * p.glow + vec3f(0.25, 0.32, 0.4)) * (0.12 + 1.1 * b.x * b.x) * fade; fat = (0.45 + 0.7 * b.y) * sqrt(fade); }\n    }\n  }\n  let mist = 1.0 - exp(-at.z * at.z * 0.00016); c = mix(c, vec3f(0.075, 0.07, 0.16) + vec3f(0.30, 0.09, 0.2) * (0.12 + 0.55 * p.pad), mist);\n  pt.pos = vec3f(at.x, at.y, -at.z); pt.size = at.z * fat; pt.color = vec4f(max(c, vec3f(0.0)), 1.0);\n}\n"
+    },
+    {
+      "id": 130,
+      "name": "drops",
+      "type": "point_sprite",
+      "parent": 0,
+      "pos": [
+        0.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 0.0029
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 131,
+      "name": "eye",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        220.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fov": 50.9,
+        "near": 0.1,
+        "ty": 2.7,
+        "tz": 0.0
+      },
+      "exprs": {
+        "rx": "math.degrees(math.atan((op('/play/look')['value'] - 0.07) / 1.05))"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 132,
+      "name": "drawn",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        220.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "camera": "eye",
+        "geometry": "water"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 133,
+      "name": "both",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        440.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 132,
+          "out": 0
+        },
+        {
+          "node": 127,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 134,
+      "name": "glow",
+      "type": "bloom",
+      "parent": 0,
+      "pos": [
+        660.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 22.0,
+        "strength": 0.6,
+        "threshold": 0.5
+      },
+      "inputs": [
+        {
+          "node": 133,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 135,
+      "name": "ocean",
+      "type": "level",
+      "parent": 0,
+      "pos": [
+        880.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 1.12,
+        "gamma": 1.12
+      },
+      "inputs": [
+        {
+          "node": 134,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    }
+  ]
+}

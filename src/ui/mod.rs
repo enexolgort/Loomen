@@ -37,7 +37,12 @@ pub const EXAMPLES: &[(&str, &str)] = &[
     ("Chladni plate", include_str!("../../examples/chladni.py")),
     ("Chladni cube", include_str!("../../examples/chladni_cube.py")),
     ("Fire iris", include_str!("../../examples/fire_iris.py")),
+    ("Night sea (sound and picture)", include_str!("../../examples/ocean.py")),
     ("Resonance (sound and picture)", include_str!("../../examples/resonance.py")),
+    ("Rain on a window (sound)", include_str!("../../examples/rain.py")),
+    ("Cathedral choir (sound)", include_str!("../../examples/choir.py")),
+    ("Deep space (sound)", include_str!("../../examples/deep_space.py")),
+    ("Forest at night (sound)", include_str!("../../examples/night_forest.py")),
     ("Groove (sound)", include_str!("../../examples/groove.py")),
 ];
 /// What is being dragged: the node under the mouse, how far the mouse went, and where everything was before.

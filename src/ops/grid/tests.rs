@@ -1,14 +1,14 @@
 use super::*;
 use crate::{engine::Engine, graph::*};
-fn eng() -> Engine { let mut e = Engine::new(crate::gpu::Gpu::headless().expect("GPU")); e.offline = true; e }
+pub fn eng() -> Engine { let mut e = Engine::new(crate::gpu::Gpu::headless().expect("GPU")); e.offline = true; e }
 /// A LoomenGrid called 'g' with the modules a script puts in it.
-fn grid(src: &str) -> (Engine, NodeId) { let mut e = eng(); let g = e.g.create(ROOT, "loomengrid", Some("g"), [0.0; 2]).unwrap(); e.g.nodes.get_mut(&g).unwrap().set("level", Value::Num(1.0)); e.run(g, src).unwrap(); (e, g) }
-fn keys(e: &mut Engine, g: NodeId, k: &str) { e.input.playing = Some(g); e.input.keys = k.chars().map(|c| c.to_string()).collect(); }
-fn hear(e: &mut Engine, id: NodeId, sec: f32) -> Vec<f32> { let mut v = vec![]; for _ in 0..(sec * 60.0) as usize { e.step(1.0 / 60.0); let Out::Signal(s) = e.output(id, 0) else { panic!("{:?}", e.error(id)) }; assert_eq!(e.error(id), None); v.extend_from_slice(&s.ch[0].v); e.finish(); } v }
-fn loud(v: &[f32]) -> f32 { (v.iter().map(|x| x * x).sum::<f32>() / v.len().max(1) as f32).sqrt() }
+pub fn grid(src: &str) -> (Engine, NodeId) { let mut e = eng(); let g = e.g.create(ROOT, "loomengrid", Some("g"), [0.0; 2]).unwrap(); e.g.nodes.get_mut(&g).unwrap().set("level", Value::Num(1.0)); e.run(g, src).unwrap(); (e, g) }
+pub fn keys(e: &mut Engine, g: NodeId, k: &str) { e.input.playing = Some(g); e.input.keys = k.chars().map(|c| c.to_string()).collect(); }
+pub fn hear(e: &mut Engine, id: NodeId, sec: f32) -> Vec<f32> { let mut v = vec![]; for _ in 0..(sec * 60.0) as usize { e.step(1.0 / 60.0); let Out::Signal(s) = e.output(id, 0) else { panic!("{:?}", e.error(id)) }; assert_eq!(e.error(id), None); v.extend_from_slice(&s.ch[0].v); e.finish(); } v }
+pub fn loud(v: &[f32]) -> f32 { (v.iter().map(|x| x * x).sum::<f32>() / v.len().max(1) as f32).sqrt() }
 /// Strength of one frequency in a sound.
-fn tone(v: &[f32], hz: f32) -> f32 { let (mut a, mut b) = (0.0f64, 0.0f64); for (i, x) in v.iter().enumerate() { let w = (i as f64 * hz as f64 / RATE as f64) * std::f64::consts::TAU; let h = 0.5 - 0.5 * (i as f64 / v.len() as f64 * std::f64::consts::TAU).cos(); a += w.cos() * *x as f64 * h; b += w.sin() * *x as f64 * h; } ((a * a + b * b).sqrt() * 4.0 / v.len() as f64) as f32 }
-const OUT: &str = "o = me.create('output_grid', 'out', level=1)\n";
+pub fn tone(v: &[f32], hz: f32) -> f32 { let (mut a, mut b) = (0.0f64, 0.0f64); for (i, x) in v.iter().enumerate() { let w = (i as f64 * hz as f64 / RATE as f64) * std::f64::consts::TAU; let h = 0.5 - 0.5 * (i as f64 / v.len() as f64 * std::f64::consts::TAU).cos(); a += w.cos() * *x as f64 * h; b += w.sin() * *x as f64 * h; } ((a * a + b * b).sqrt() * 4.0 / v.len() as f64) as f32 }
+pub const OUT: &str = "o = me.create('output_grid', 'out', level=1)\n";
 
 #[test] fn waves_are_in_tune() {
     for (k, least) in [("sine", 0.9), ("triangle", 0.7), ("saw", 0.5), ("pulse", 1.0)] {
@@ -39,7 +39,9 @@ const OUT: &str = "o = me.create('output_grid', 'out', level=1)\n";
         let (mut e, g) = grid(&format!("{OUT}a = me.create('oscillator_grid', 'src', kind='saw')\nc = me.create('clock_grid', 'clk', rate='1/16')\nm = me.create('{}', 'm')\no.connect(m)", d.ty));
         for (k, p) in d.pins.iter().enumerate() { if d.ty == "compare_grid" && k > 0 { continue; } let from = if matches!(*p, "gate" | "clock" | "pluck") { "clk" } else if matches!(*p, "pitch" | "signal" | "cutoff" | "speed" | "restart") { continue } else { "src" }; e.run(g, &format!("op('m').connect(op('{from}'), {k})")).unwrap(); }
         keys(&mut e, g, "a"); let v = hear(&mut e, g, 0.6); assert!(v.iter().all(|x| x.is_finite() && x.abs() < 12.0), "{}", d.ty); let m = e.g.resolve(g, "m").unwrap(); let l = loud(&hear(&mut e, m, 0.5));
-        if !matches!(d.ty, "outside_grid" | "notes_grid" | "transpose_grid" | "quantize_grid") { assert!(l > 0.01, "{} is silent", d.ty); }
+        // Silence is right for some: the note is C, which is pitch 0; both inputs carry the same saw, so nothing is left between them;
+        // a steady tone has one hit only, long gone; and the sum of a fast wave stays near 0.
+        if !matches!(d.ty, "outside_grid" | "notes_grid" | "transpose_grid" | "quantize_grid" | "pitch_scale_grid" | "chord_grid" | "scale_custom_grid" | "delay_note_grid" | "detect_pitch_grid" | "subtract_grid" | "modulo_grid" | "transient_grid" | "integrate_grid") { assert!(l > 0.01, "{} is silent", d.ty); }
         let Out::Signal(s) = e.output(m, 0) else { panic!() }; assert_eq!(s.ch.len(), d.outs.len().max(2), "{}", d.ty); assert_eq!(e.g.out_count(m), d.outs.len());
     }
 }
@@ -51,7 +53,7 @@ const OUT: &str = "o = me.create('output_grid', 'out', level=1)\n";
     // At full resonance the ladder sings at its cutoff, and never runs away.
     let (mut e, g) = grid(&format!("{OUT}n = me.create('noise_grid', 'n')\nq = me.create('scale_grid', 'q', mul=0.02)\nq.connect(n)\nf = me.create('ladder_grid', 'f', cutoff=1000, reso=1.1)\nf.connect(q)\no.connect(f)")); hear(&mut e, g, 0.5); let v = hear(&mut e, g, 0.5); assert!(v.iter().all(|x| x.abs() < 2.0) && loud(&v) > 0.1, "{}", loud(&v)); assert!(tone(&v, 1000.0) + tone(&v, 990.0) + tone(&v, 980.0) + tone(&v, 1010.0) > 0.1);
 }
-fn gates(v: &[f32]) -> usize { v.windows(2).filter(|w| w[0] < 0.5 && w[1] > 0.5).count() + (v[0] > 0.5) as usize }
+pub fn gates(v: &[f32]) -> usize { v.windows(2).filter(|w| w[0] < 0.5 && w[1] > 0.5).count() + (v[0] > 0.5) as usize }
 #[test] fn rhythms_keep_time() {
     // At 120 beats a minute a bar lasts two seconds.
     for (m, n) in [("m = me.create('clock_grid', 'm', rate='1/8')", 8), ("m = me.create('euclid_grid', 'm', hits=5, steps=16)", 5), ("m = me.create('divide_grid', 'm', by=4)", 4), ("m = me.create('chance_grid', 'm', chance=1)\nm.connect(me.create('clock_grid', 'c', rate='1/4'))", 4), ("s = me.create('steps_grid', 's', g2=0, g4=0)\nm = me.create('add_grid', 'm')\nm.connect(s, 0, 1)", 12)] {

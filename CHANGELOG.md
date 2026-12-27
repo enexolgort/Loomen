@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-27
+
+### Added
+- 145 new LoomenGrid modules, 184 in all: phase signals, wavetables, a sampler, grains, FM, organ, bells and drums, drawn envelopes, sidechain, many filters and distortions, tape echo, shimmer and other effects, arpeggios, chords, text melodies and drum patterns, logic, and your own formulas
+- Night sea, an example with sound and 800,000 glowing particles, where waves come at random and break when you hear them
+- Four ambient patches: rain on a window, a cathedral choir, deep space and a forest at night
+- A message when a new video gets a number because the file name is taken
+
+### Fixed
+- Saving a picture of a heavy project no longer runs out of graphics memory
+
 ## [0.13.0] - 2026-12-27
 
 ### Changed
