@@ -32,6 +32,8 @@ pub const EXAMPLES: &[(&str, &str)] = &[
     ("Night drive", include_str!("../../examples/night_drive.py")),
     ("Million particles", include_str!("../../examples/million.py")),
     ("Poster", include_str!("../../examples/poster.py")),
+    ("Chladni plate", include_str!("../../examples/chladni.py")),
+    ("Chladni cube", include_str!("../../examples/chladni_cube.py")),
 ];
 #[derive(Clone)] pub enum Pending { New, Open(PathBuf), Example(usize), Quit }
 pub struct Creator { pub at: [f32; 2], pub screen: Pos2, pub search: String, pub family: Option<Family>, pub from: Option<(NodeId, usize)>, pub fresh: bool }
@@ -45,7 +47,7 @@ pub struct App {
     texs: HashMap<u64, (TextureId, wgpu::TextureView)>, pub previews: HashMap<NodeId, (u64, Arc<Tex>)>, pub orbits: HashMap<NodeId, Orbit>,
     undo: Vec<String>, redo: Vec<String>, last: String, saved: String, pub dirty: bool, path: Option<PathBuf>,
     pub creator: Option<Creator>, pub wire: Option<(NodeId, usize, bool)>, pub boxsel: Option<Pos2>, pub text_node: Option<NodeId>, pub viewer: Option<NodeId>,
-    console: bool, input: String, history: Vec<String>, hist: usize, perf: bool, perform: bool, help: bool, status: (String, f64), pending: Option<Pending>, clip: String, pub page: String,
+    console: bool, input: String, history: Vec<String>, hist: usize, perf: bool, pub perform: bool, help: bool, status: (String, f64), pending: Option<Pending>, clip: String, pub page: String,
     pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, autosave: f64, pub close: bool, touchpad: bool, pub pinch: Option<gesture::Pinch>, zoomed: f32, curves: curves::Curves, code: code::Editor,
     pub carried: Vec<NodeId>,
 }
@@ -122,7 +124,7 @@ impl App {
         self.keys(&ctx);
         let full = ui.max_rect();
         self.backdrop(ui, full);
-        if self.perform { let id = self.display_op(); self.big_view(ui, full, id, true); }
+        if self.perform { let id = self.display_panel().or_else(|| self.display_op()); self.big_view(ui, full, id, true); }
         else {
             self.menu(ui);
             self.timeline(ui);
@@ -159,6 +161,10 @@ impl App {
             self.e.input.keys = i.keys_down.iter().map(|k| k.name().to_lowercase()).collect();
             for (on, n) in [(i.modifiers.ctrl, "ctrl"), (i.modifiers.shift, "shift"), (i.modifiers.alt, "alt")] { if on { self.e.input.keys.insert(n.into()); } }
         });
+    }
+    /// A panel with its display flag on, so that full screen has working controls.
+    fn display_panel(&self) -> Option<NodeId> {
+        let mut c = self.cur; loop { if let Some(i) = self.e.g.get(c)?.children.iter().copied().find(|k| self.e.g.nodes[k].display && crate::ops::comp::is_panel(&self.e, *k)) { return Some(i); } if c == ROOT { return None; } c = self.e.g.nodes[&c].parent; }
     }
     fn display_op(&self) -> Option<NodeId> {
         let pick = |c: NodeId| self.e.g.get(c).and_then(|n| n.children.iter().copied().find(|k| { let n = &self.e.g.nodes[k]; n.display && self.e.g.out_family(*k, 0) == Some(Family::Image) }));

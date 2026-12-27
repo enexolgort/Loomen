@@ -30,13 +30,15 @@ Cut yourself out of the background: wire **Camera in** to **Person cutout**. It 
 
 Turn sound into a landscape: open `examples/spectrogram.petd`. For your own music, turn on **Listen** in `live` and set **Index** in `choose` to 1.
 
+Watch sand draw sound: open `examples/chladni_cube.petd`, where 262,000 grains gather in the quiet places of a box of sound, or `examples/chladni.petd` for the classic flat plate. Press F1 for the picture with its sliders. **Listen** in the cube follows the melody your computer plays.
+
 More demo scenes are in the Examples menu: ink, clockwork, avalanche, night drive, a million particles and a poster. The title font in `examples/fonts` is Oxanium, under the SIL Open Font License.
 
 Known gaps:
 
-- Not tried on real hardware yet: webcam, microphone, MIDI devices, sound output, joystick, DMX lights, serial devices.
+- Not tried on real hardware yet: webcam, microphone, MIDI instruments (messages through the system's own MIDI loop work), sound output, joystick, DMX lights, serial devices.
 - No NDI, Spout, Kinect, VST or multi-machine support.
-- The script language is not full Python and can't load Python packages.
+- The script language is not full Python: no classes, generators, `with` or `match`, and it can't load Python packages.
 
 ## Run it
 
@@ -77,13 +79,13 @@ The GPU in use is shown at the top right, in red if it is a software renderer.
 | Edit a script, shader or animation curves | E |
 | Use a slider, knob or button | drag it right on its node, or in the viewer (P) |
 | Go into or out of a component | Enter / U |
-| Full-screen output | F1 |
+| Full-screen output, with working controls if a panel's display flag is on | F1 |
 
 Help > Shortcuts lists the rest.
 
 ## Expressions and scripts
 
-Click a parameter's name to turn it into an expression. The language is a small Python dialect, not full Python: there are no classes or imports beyond `math` and `random`.
+Click a parameter's name to turn it into an expression. The language is a small Python dialect, not full Python: there are no classes, and the only modules are `math`, `random`, `json` and `time`.
 
 ```python
 0.5 + 0.5 * sin(absTime.seconds)

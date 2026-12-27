@@ -12,7 +12,7 @@ pub enum V {
     Obj(&'static str, u32, Rc<str>),
     Func(Rc<Func>), Native(Rc<str>), Bound(Box<V>, Rc<str>), Range(i64, i64, i64),
 }
-pub struct Func { name: String, params: Vec<(String, Option<V>)>, body: Rc<Vec<Stmt>>, expr: Option<Ex>, env: Option<Env> }
+pub struct Func { name: String, params: Vec<(String, Option<V>)>, body: Rc<Vec<Stmt>>, expr: Option<Ex>, env: Vec<Env> }
 type Env = Rc<RefCell<HashMap<String, V>>>;
 type R<T> = Result<T, String>;
 
@@ -63,10 +63,10 @@ fn lex(src: &str) -> R<Vec<(T, usize)>> {
         if ch == '\\' && c.get(i + 1) == Some(&'\n') { i += 2; line += 1; continue; }
         if ch.is_ascii_digit() || (ch == '.' && c.get(i + 1).is_some_and(|d| d.is_ascii_digit())) {
             let st = i;
-            if ch == '0' && matches!(c.get(i + 1), Some('x' | 'X')) {
-                i += 2; while i < c.len() && c[i].is_ascii_hexdigit() { i += 1; }
+            if ch == '0' && matches!(c.get(i + 1), Some('x' | 'X' | 'b' | 'B')) {
+                let base = if matches!(c[i + 1], 'x' | 'X') { 16 } else { 2 }; i += 2; while i < c.len() && c[i].is_ascii_hexdigit() { i += 1; }
                 let t: String = c[st + 2..i].iter().collect();
-                out.push((T::Int(i64::from_str_radix(&t, 16).map_err(|_| format!("line {line}: bad number"))?), line)); continue;
+                out.push((T::Int(i64::from_str_radix(&t, base).map_err(|_| format!("line {line}: bad number"))?), line)); continue;
             }
             let mut fl = false;
             while i < c.len() {
@@ -121,7 +121,7 @@ pub enum Ex {
     Un(&'static str, Box<Ex>), Bin(&'static str, Box<Ex>, Box<Ex>), Cmp(Box<Ex>, Vec<(&'static str, Ex)>),
     And(Box<Ex>, Box<Ex>), Or(Box<Ex>, Box<Ex>), If(Box<Ex>, Box<Ex>, Box<Ex>),
     Call(Box<Ex>, Vec<Ex>, Vec<(String, Ex)>), Attr(Box<Ex>, String), Index(Box<Ex>, Box<Ex>), Slice(Box<Ex>, [Option<Box<Ex>>; 3]),
-    Lambda(Vec<(String, Option<Ex>)>, Box<Ex>), Comp(Box<Ex>, Ex2, Vec<CompFor>), F(Vec<(String, Option<(Ex, String)>)>),
+    Lambda(Vec<(String, Option<Ex>)>, Box<Ex>), Comp(Box<Ex>, Ex2, Vec<CompFor>), Star(Box<Ex>), F(Vec<(String, Option<(Ex, String)>)>),
 }
 type Ex2 = Option<Box<Ex>>;
 #[derive(Clone)]
@@ -130,8 +130,14 @@ pub struct Stmt { line: usize, k: St }
 enum St {
     Expr(Ex), Assign(Vec<Ex>, Ex), Aug(&'static str, Ex, Ex), If(Vec<(Ex, Vec<Stmt>)>, Vec<Stmt>), While(Ex, Vec<Stmt>),
     For(Ex, Ex, Vec<Stmt>), Def(String, Vec<(String, Option<Ex>)>, Rc<Vec<Stmt>>), Return(Option<Ex>), Break, Continue, Pass,
-    Global(Vec<String>), Try(Vec<Stmt>, Option<String>, Vec<Stmt>), Raise(Ex), Del(Ex),
+    Global(Vec<String>), Nonlocal(Vec<String>), Try(Box<TryParts>), Raise(Ex), Del(Ex), Assert(Ex, Option<Ex>),
+    /// Module, its name here, and the names taken from it (name there, name here).
+    Import(Vec<(String, String)>), From(String, Vec<(String, String)>),
 }
+
+/// Body, name of the error, handler, else and finally.
+struct TryParts { body: Vec<Stmt>, name: Option<String>, handler: Option<Vec<Stmt>>, other: Vec<Stmt>, last: Vec<Stmt> }
+const MODULES: &[&str] = &["math", "random", "json", "time"];
 
 struct P { t: Vec<(T, usize)>, i: usize, depth: usize }
 impl P {
@@ -163,7 +169,9 @@ impl P {
     fn params(&mut self, end: &str) -> R<Vec<(String, Option<Ex>)>> {
         let mut v = vec![];
         while !self.eat(end) {
-            let n = self.id()?;
+            // Names of catch-all parameters keep their stars.
+            let star = if self.eat("**") { "**" } else if self.eat("*") { "*" } else { "" };
+            let n = format!("{star}{}", self.id()?); if v.iter().any(|(m, _): &(String, _)| m.starts_with("**")) { return self.err("nothing can follow **"); }
             if end == ")" && self.eat(":") { self.expr()?; }
             let d = if self.eat("=") { Some(self.expr()?) } else { None };
             v.push((n, d));
@@ -189,10 +197,14 @@ impl P {
             St::Def(n, p, Rc::new(self.block()?))
         } else if self.kw("try") {
             let b = self.block()?;
-            if !self.kw("except") { return self.err("expected 'except'"); }
-            let mut name = None;
-            if !self.is(":") { self.expr()?; if self.kw("as") { name = Some(self.id()?); } }
-            St::Try(b, name, self.block()?)
+            let (mut name, mut handler, mut other, mut last) = (None, None, vec![], vec![]);
+            if self.kw("except") {
+                if !self.is(":") { self.expr()?; if self.kw("as") { name = Some(self.id()?); } }
+                handler = Some(self.block()?); if self.isk("except") { return self.err("only one 'except' is possible: it catches every error"); }
+                if self.kw("else") { other = self.block()?; }
+            }
+            if self.kw("finally") { last = self.block()?; } else if handler.is_none() { return self.err("expected 'except' or 'finally'"); }
+            St::Try(Box::new(TryParts { body: b, name, handler, other, last }))
         } else { return self.simple(out); };
         out.push(Stmt { line, k });
         Ok(())
@@ -202,10 +214,16 @@ impl P {
             let line = self.line();
             let k = if self.kw("pass") { St::Pass } else if self.kw("break") { St::Break } else if self.kw("continue") { St::Continue }
             else if self.kw("return") { St::Return(if matches!(self.pk(), T::Nl | T::Eof) || self.is(";") { None } else { Some(self.exprs()?) }) }
-            else if self.kw("global") || self.kw("nonlocal") { let mut v = vec![self.id()?]; while self.eat(",") { v.push(self.id()?); } St::Global(v) }
+            else if self.isk("global") || self.isk("nonlocal") { let g = self.isk("global"); self.nx(); let mut v = vec![self.id()?]; while self.eat(",") { v.push(self.id()?); } if g { St::Global(v) } else { St::Nonlocal(v) } }
+            else if self.isk("assert") && !matches!(&self.t[self.i + 1].0, T::Op("=" | "." | "+=" | "-=")) { self.nx(); let e = self.expr()?; St::Assert(e, if self.eat(",") { Some(self.expr()?) } else { None }) }
             else if self.kw("raise") { St::Raise(self.expr()?) } else if self.kw("del") { St::Del(self.expr()?) }
-            else if self.kw("import") { let mut n = self.id()?; if self.kw("as") { n = self.id()?; }
-                if !matches!(n.as_str(), "math" | "random") { return Err(format!("line {line}: module '{n}' is not available")); } St::Pass }
+            else if self.kw("import") {
+                let mut v = vec![]; loop { let m = self.module()?; let n = if self.kw("as") { self.id()? } else { m.clone() }; v.push((m, n)); if !self.eat(",") { break; } } St::Import(v)
+            } else if self.isk("from") {
+                self.nx(); let m = self.module()?; if !self.kw("import") { return self.err("expected 'import'"); } let par = self.eat("("); let mut v = vec![];
+                loop { if self.is("*") { return self.err("name what to import"); } let a = self.id()?; let n = if self.kw("as") { self.id()? } else { a.clone() }; v.push((a, n)); if !self.eat(",") || par && self.is(")") { break; } }
+                if par { self.need(")")?; } St::From(m, v)
+            }
             else {
                 let e = self.exprs()?;
                 if let T::Op(o) = *self.pk() && o.ends_with('=') && o.len() > 1 && !matches!(o, "==" | "!=" | "<=" | ">=") {
@@ -228,6 +246,7 @@ impl P {
             return Ok(());
         }
     }
+    fn module(&mut self) -> R<String> { let line = self.line(); let m = self.id()?; if MODULES.contains(&m.as_str()) { Ok(m) } else { Err(format!("line {line}: module '{m}' is not available, only {}", MODULES.join(", "))) } }
     fn targets(&mut self) -> R<Ex> {
         let mut v = vec![self.postfix()?];
         let mut tup = false;
@@ -249,6 +268,7 @@ impl P {
         r
     }
     fn expr_(&mut self) -> R<Ex> {
+        if self.eat("*") { return Ok(Ex::Star(Box::new(self.or()?))); }
         if self.kw("lambda") { let p = self.params(":")?; return Ok(Ex::Lambda(p, Box::new(self.expr()?))); }
         let e = self.or()?;
         if self.kw("if") { let c = self.or()?; if !self.kw("else") { return self.err("expected 'else'"); } let b = self.expr()?; return Ok(Ex::If(Box::new(c), Box::new(e), Box::new(b))); }
@@ -299,7 +319,8 @@ impl P {
             else if self.eat("(") {
                 let (mut a, mut kw) = (vec![], vec![]);
                 while !self.eat(")") {
-                    if let (T::Id(n), T::Op("=")) = (self.pk().clone(), &self.t[self.i + 1].0) { self.nx(); self.nx(); kw.push((n, self.expr()?)); }
+                    if self.eat("**") { kw.push(("**".into(), self.expr()?)); }
+                    else if let (T::Id(n), T::Op("=")) = (self.pk().clone(), &self.t[self.i + 1].0) { self.nx(); self.nx(); kw.push((n, self.expr()?)); }
                     else { let x = self.expr()?; a.push(if self.isk("for") { Ex::Comp(Box::new(x), None, self.comp()?) } else { x }); }
                     if !self.eat(",") { self.need(")")?; break; }
                 }
@@ -390,7 +411,7 @@ fn fparts(x: &str, out: &mut Vec<(String, Option<(Ex, String)>)>) -> R<()> {
     out.push((lit, None));
     Ok(())
 }
-fn check_target(e: &Ex) -> R<()> { match e { Ex::Name(_) | Ex::Attr(..) | Ex::Index(..) => Ok(()), Ex::Tuple(v) | Ex::List(v) => v.iter().try_for_each(check_target), _ => Err("cannot assign to this expression".into()) } }
+fn check_target(e: &Ex) -> R<()> { match e { Ex::Name(_) | Ex::Attr(..) | Ex::Index(..) => Ok(()), Ex::Tuple(v) | Ex::List(v) => { if v.iter().filter(|x| matches!(x, Ex::Star(_))).count() > 1 { return Err("only one name can have a star".into()); } v.iter().try_for_each(|x| check_target(if let Ex::Star(x) = x { x } else { x })) } _ => Err("cannot assign to this expression".into()) } }
 
 pub fn parse_expr(src: &str) -> R<Ex> {
     let mut p = P { t: lex(src.trim())?, i: 0, depth: 0 };
@@ -409,12 +430,14 @@ pub fn parse(src: &str) -> R<Rc<Vec<Stmt>>> {
 // ---------- interpreter ----------
 enum Flow { Next, Break, Continue, Return(V) }
 pub struct Interp<'a> { pub host: &'a mut dyn Host, globals: Env, fuel: u64, depth: usize }
-struct Scope { local: Option<Env>, outer: Option<Env>, globals: Vec<String> }
+/// `outer` holds the variables of the functions around this one, nearest first.
+struct Scope { local: Option<Env>, outer: Vec<Env>, globals: Vec<String>, nonlocals: Vec<String> }
+impl Scope { fn top() -> Scope { Scope { local: None, outer: vec![], globals: vec![], nonlocals: vec![] } } fn chain(&self) -> Vec<Env> { self.local.iter().chain(&self.outer).cloned().collect() } }
 
 pub struct Module { env: Env }
 impl Module { pub fn has(&self, n: &str) -> bool { matches!(self.env.borrow().get(n), Some(V::Func(_))) } }
 
-pub const NATIVES: &[&str] = &["print", "len", "range", "int", "float", "str", "bool", "abs", "min", "max", "sum", "round", "sorted", "reversed", "enumerate", "zip", "list", "tuple", "dict", "map", "filter", "any", "all", "ord", "chr", "isinstance", "type", "repr", "pow", "divmod", "Exception"];
+pub const NATIVES: &[&str] = &["print", "len", "range", "int", "float", "str", "bool", "abs", "min", "max", "sum", "round", "sorted", "reversed", "enumerate", "zip", "list", "tuple", "dict", "map", "filter", "any", "all", "ord", "chr", "isinstance", "type", "repr", "pow", "divmod", "getattr", "setattr", "hasattr", "callable", "Exception", "ValueError", "TypeError", "KeyError", "IndexError", "RuntimeError", "ZeroDivisionError"];
 
 /// Maths helpers and host functions, so that a misspelt name is an error instead of a silent function value.
 pub const CALLABLE: &[&str] = &["sin", "cos", "tan", "asin", "acos", "atan", "atan2", "sqrt", "exp", "log", "log2", "log10", "floor", "ceil", "fmod", "hypot", "degrees", "radians", "fract", "sign", "clamp", "lerp", "mix", "smoothstep", "remap", "rand", "noise", "op", "ops", "parent", "key", "run"];
@@ -424,12 +447,12 @@ const FUEL: u64 = 3_000_000;
 
 pub fn eval(e: &Ex, host: &mut dyn Host) -> R<V> {
     let mut it = Interp { host, globals: Default::default(), fuel: FUEL, depth: 0 };
-    it.ev(e, &mut Scope { local: None, outer: None, globals: vec![] })
+    it.ev(e, &mut Scope::top())
 }
 pub fn exec(p: &Rc<Vec<Stmt>>, host: &mut dyn Host) -> R<Module> {
     let env: Env = Default::default();
     let mut it = Interp { host, globals: env.clone(), fuel: FUEL, depth: 0 };
-    it.run(p, &mut Scope { local: None, outer: None, globals: vec![] })?;
+    it.run(p, &mut Scope::top())?;
     Ok(Module { env })
 }
 pub fn call(m: &Module, f: &str, args: &[V], host: &mut dyn Host) -> R<V> {
@@ -438,7 +461,33 @@ pub fn call(m: &Module, f: &str, args: &[V], host: &mut dyn Host) -> R<V> {
     it.call(&f, args.to_vec(), vec![])
 }
 
+/// Gives each parameter its value.
+fn bind(f: &Func, args: Vec<V>, mut kw: Vec<(String, V)>, l: &mut HashMap<String, V>) -> R<()> {
+    let plain_ = f.params.iter().filter(|p| !p.0.starts_with('*')).count(); let (many, named) = (f.params.iter().any(|p| p.0.starts_with('*') && !p.0.starts_with("**")), f.params.iter().any(|p| p.0.starts_with("**")));
+    if args.len() > plain_ && !many { return Err(format!("{}() takes {plain_} arguments, got {}", f.name, args.len())); }
+    let mut args = args.into_iter();
+    for (n, d) in &f.params {
+        if let Some(n) = n.strip_prefix("**") { l.insert(n.into(), V::Dict(Rc::new(RefCell::new(std::mem::take(&mut kw).into_iter().map(|(k, v)| (s(k), v)).collect())))); continue; }
+        if let Some(n) = n.strip_prefix('*') { l.insert(n.into(), V::Tuple(Rc::new(args.by_ref().collect()))); continue; }
+        let given = kw.iter().position(|k| k.0 == *n).map(|i| kw.remove(i).1);
+        let v = match (args.next(), given) { (Some(_), Some(_)) => return Err(format!("{}() got '{n}' twice", f.name)), (a, b) => a.or(b).or_else(|| d.clone()).ok_or_else(|| format!("{}() is missing argument '{n}'", f.name))? }; l.insert(n.clone(), v);
+    }
+    match kw.first() { Some((k, _)) if !named => Err(format!("{}() has no argument '{k}'", f.name)), _ => Ok(()) }
+}
+fn module(n: &str) -> V { V::Obj(MODULES.iter().find(|m| **m == n).copied().unwrap_or("math"), 0, "".into()) }
+fn from_json(j: &serde_json::Value) -> V {
+    use serde_json::Value as J;
+    match j { J::Null => V::None, J::Bool(b) => V::Bool(*b), J::Number(n) => n.as_i64().map_or_else(|| V::Num(n.as_f64().unwrap_or(0.0)), V::Int), J::String(x) => s(x), J::Array(a) => list(a.iter().map(from_json).collect()), J::Object(o) => V::Dict(Rc::new(RefCell::new(o.iter().map(|(k, v)| (s(k), from_json(v))).collect()))) }
+}
+
 impl Interp<'_> {
+    fn to_json(&mut self, v: &V, deep: usize) -> R<serde_json::Value> {
+        use serde_json::Value as J; if deep > 60 { return Err("this is nested too deeply for JSON".into()); }
+        Ok(match v { V::None => J::Null, V::Bool(b) => J::Bool(*b), V::Int(i) => (*i).into(), V::Num(n) => serde_json::Number::from_f64(*n).map_or(J::Null, J::Number), V::Str(x) => J::String(x.to_string()),
+            V::Dict(d) => { let d = d.borrow().clone(); let mut o = serde_json::Map::new(); for (k, v) in &d { o.insert(plain(k), self.to_json(v, deep + 1)?); } J::Object(o) }
+            V::List(_) | V::Tuple(_) | V::Range(..) => { let mut o = vec![]; for x in self.iter(v)? { o.push(self.to_json(&x, deep + 1)?); } J::Array(o) }
+            V::Obj(..) => match self.host.number(v) { Some(n) => self.to_json(&V::Num(n), deep + 1)?, None => J::String(self.st(v)) }, _ => return Err("this value cannot be written as JSON".into()) })
+    }
     fn run(&mut self, b: &[Stmt], sc: &mut Scope) -> R<Flow> {
         for st in b {
             let r = self.step(st, sc).map_err(|e| if e.starts_with("line ") { e } else { format!("line {}: {e}", st.line) })?;
@@ -463,12 +512,24 @@ impl Interp<'_> {
             },
             St::For(t, e, b) => { let it = self.ev(e, sc)?; for v in self.iter(&it)? { self.burn()?; self.assign(t, v, sc)?; match self.run(b, sc)? { Flow::Break => break, r @ Flow::Return(_) => return Ok(r), _ => {} } } }
             St::Def(n, p, b) => { let mut ps = vec![]; for (n, d) in p { ps.push((n.clone(), match d { Some(d) => Some(self.ev(d, sc)?), None => None })); }
-                self.put(n, V::Func(Rc::new(Func { name: n.clone(), params: ps, body: b.clone(), expr: None, env: sc.local.clone() })), sc); }
+                self.put(n, V::Func(Rc::new(Func { name: n.clone(), params: ps, body: b.clone(), expr: None, env: sc.chain() })), sc); }
             St::Return(e) => return Ok(Flow::Return(match e { Some(e) => self.ev(e, sc)?, None => V::None })),
             St::Break => return Ok(Flow::Break), St::Continue => return Ok(Flow::Continue), St::Pass => {}
             St::Global(v) => sc.globals.extend(v.iter().cloned()),
-            St::Try(b, n, h) => match self.run(b, sc) {
-                Err(e) if self.fuel > 0 => { if let Some(n) = n { self.put(n, s(e), sc); } return self.run(h, sc); } r => return r },
+            St::Nonlocal(v) => { for n in v { if !sc.outer.iter().any(|e| e.borrow().contains_key(n)) { return Err(format!("no '{n}' in the functions around this one")); } sc.nonlocals.push(n.clone()); } }
+            St::Assert(e, m) => { let v = self.ev(e, sc)?; if !self.truth(&v) { return Err(match m { Some(m) => { let m = self.ev(m, sc)?; self.st(&m) } None => "assert failed".into() }); } }
+            St::Import(v) => for (m, n) in v { if m != n || sc.local.is_some() { self.put(n, module(m), sc); } }
+            St::From(m, v) => for (a, n) in v { let f = self.member(&module(m), a)?; self.put(n, f, sc); }
+            St::Try(p) => {
+                let mut r = self.run(&p.body, sc);
+                match (&r, &p.handler) {
+                    (Err(e), Some(h)) if self.fuel > 0 => { if let Some(n) = &p.name { let e = s(e); self.put(n, e, sc); } r = self.run(h, sc); }
+                    (Ok(Flow::Next), _) => r = self.run(&p.other, sc), _ => {}
+                }
+                self.burn()?;
+                { let l = self.run(&p.last, sc)?; if !matches!(l, Flow::Next) { return Ok(l); } }
+                return r;
+            }
             St::Raise(e) => { let v = self.ev(e, sc)?; return Err(self.st(&v)); }
             St::Del(Ex::Index(o, i)) => { let (o, i) = (self.ev(o, sc)?, self.ev(i, sc)?); match &o {
                 V::Dict(d) => { let k = self.st(&i); let mut d = d.borrow_mut(); d.retain(|(a, _)| plain(a) != k); }
@@ -478,10 +539,15 @@ impl Interp<'_> {
         Ok(Flow::Next)
     }
     fn burn(&mut self) -> R<()> { if self.fuel == 0 { return Err("script ran too long and was stopped".into()); } self.fuel -= 1; Ok(()) }
-    fn put(&mut self, n: &str, v: V, sc: &mut Scope) { let e = match &sc.local { Some(l) if !sc.globals.iter().any(|g| g == n) => l, _ => &self.globals }; e.borrow_mut().insert(n.into(), v); }
+    fn put(&mut self, n: &str, v: V, sc: &mut Scope) { if sc.nonlocals.iter().any(|x| x == n) && let Some(e) = sc.outer.iter().find(|e| e.borrow().contains_key(n)) { e.borrow_mut().insert(n.into(), v); return; } let e = match &sc.local { Some(l) if !sc.globals.iter().any(|g| g == n) => l, _ => &self.globals }; e.borrow_mut().insert(n.into(), v); }
     fn assign(&mut self, t: &Ex, v: V, sc: &mut Scope) -> R<()> {
         match t {
             Ex::Name(n) => self.put(n, v, sc),
+            Ex::Tuple(ts) | Ex::List(ts) if ts.iter().any(|t| matches!(t, Ex::Star(_))) => {
+                let mut vs = self.iter(&v)?; let at = ts.iter().position(|t| matches!(t, Ex::Star(_))).unwrap(); let after = ts.len() - at - 1; if vs.len() < at + after { return Err(format!("expected at least {} values, got {}", at + after, vs.len())); }
+                let tail = vs.split_off(vs.len() - after); let mid = vs.split_off(at);
+                for (t, v) in ts[..at].iter().zip(vs).chain(ts[at + 1..].iter().zip(tail)) { self.assign(t, v, sc)?; } if let Ex::Star(t) = &ts[at] { self.assign(t, list(mid), sc)?; }
+            }
             Ex::Tuple(ts) | Ex::List(ts) => { let vs = self.iter(&v)?; if vs.len() != ts.len() { return Err(format!("expected {} values, got {}", ts.len(), vs.len())); } for (t, v) in ts.iter().zip(vs) { self.assign(t, v, sc)?; } }
             Ex::Attr(o, n) => { let o = self.ev(o, sc)?; self.host.set_attr(&o, n, v)?; }
             Ex::Index(o, i) => { let o = self.ev(o, sc)?; let i = self.ev(i, sc)?; match &o {
@@ -524,13 +590,14 @@ impl Interp<'_> {
             Ex::Lit(v) => v.clone(),
             Ex::Name(n) => {
                 if let Some(v) = sc.local.as_ref().and_then(|l| l.borrow().get(n).cloned()) { return Ok(v); }
-                if let Some(v) = sc.outer.as_ref().and_then(|l| l.borrow().get(n).cloned()) { return Ok(v); }
+                if let Some(v) = sc.outer.iter().find_map(|l| l.borrow().get(n).cloned()) { return Ok(v); }
                 if let Some(v) = self.globals.borrow().get(n) { return Ok(v.clone()); }
                 if let Some(v) = self.host.global(n) { return Ok(v); }
-                match n.as_str() { "math" => V::Obj("math", 0, "".into()), "random" => V::Obj("random", 0, "".into()), "pi" => V::Num(std::f64::consts::PI), x if NATIVES.contains(&x) || CALLABLE.contains(&x) => V::Native(x.into()), _ => return Err(format!("'{n}' is not defined")) }
+                match n.as_str() { x if MODULES.contains(&x) => module(x), "pi" => V::Num(std::f64::consts::PI), x if NATIVES.contains(&x) || CALLABLE.contains(&x) => V::Native(x.into()), _ => return Err(format!("'{n}' is not defined")) }
             }
-            Ex::List(v) => { let mut o = Vec::with_capacity(v.len()); for x in v { o.push(self.ev(x, sc)?); } list(o) }
-            Ex::Tuple(v) => { let mut o = Vec::with_capacity(v.len()); for x in v { o.push(self.ev(x, sc)?); } V::Tuple(Rc::new(o)) }
+            Ex::List(v) => list(self.all(v, sc)?),
+            Ex::Tuple(v) => V::Tuple(Rc::new(self.all(v, sc)?)),
+            Ex::Star(_) => return Err("a star only works in a call, a list or an assignment".into()),
             Ex::Dict(v) => { let mut o = vec![]; for (k, x) in v { o.push((self.ev(k, sc)?, self.ev(x, sc)?)); } V::Dict(Rc::new(RefCell::new(o))) }
             Ex::Un(o, x) => { let v = self.ev(x, sc)?; match (*o, &v) { ("not", _) => V::Bool(!self.truth(&v)), ("-", V::Int(i)) => V::Int(i.wrapping_neg()), ("-", _) => V::Num(-self.num(&v)?), ("~", _) => V::Int(!(self.num(&v)? as i64)), (_, V::Int(_)) => v, _ => V::Num(self.num(&v)?) } }
             Ex::Bin(o, a, b) => { let a = self.ev(a, sc)?; let b = self.ev(b, sc)?; self.bin(o, &a, &b)? }
@@ -538,10 +605,7 @@ impl Interp<'_> {
             Ex::Or(a, b) => { let a = self.ev(a, sc)?; if self.truth(&a) { a } else { self.ev(b, sc)? } }
             Ex::If(c, a, b) => { let c = self.ev(c, sc)?; if self.truth(&c) { self.ev(a, sc)? } else { self.ev(b, sc)? } }
             Ex::Cmp(a, r) => { let mut a = self.ev(a, sc)?; for (o, b) in r { let b = self.ev(b, sc)?; if !self.cmp(o, &a, &b)? { return Ok(V::Bool(false)); } a = b; } V::Bool(true) }
-            Ex::Attr(o, n) => { let o = self.ev(o, sc)?; match (&o, n.as_str()) {
-                (V::Obj("math", ..), "pi") => V::Num(std::f64::consts::PI), (V::Obj("math", ..), "e") => V::Num(std::f64::consts::E), (V::Obj("math", ..), "tau") => V::Num(std::f64::consts::TAU), (V::Obj("math", ..), "inf") => V::Num(f64::INFINITY),
-                (V::Obj("math" | "random", ..), _) => V::Bound(Box::new(o), n.as_str().into()),
-                (V::Obj(..), _) => self.host.attr(&o, n)?, _ => V::Bound(Box::new(o), n.as_str().into()) } }
+            Ex::Attr(o, n) => { let o = self.ev(o, sc)?; self.member(&o, n)? }
             Ex::Index(o, i) => { let o = self.ev(o, sc)?; let i = self.ev(i, sc)?; match &o {
                 V::List(l) => { let k = self.ix(&i, l.borrow().len())?; let v = l.borrow()[k].clone(); v } V::Tuple(l) => { let k = self.ix(&i, l.len())?; l[k].clone() }
                 V::Str(x) => { let c: Vec<char> = x.chars().collect(); let k = self.ix(&i, c.len())?; s(c[k].to_string()) }
@@ -559,23 +623,29 @@ impl Interp<'_> {
                 match o { V::Str(_) => s(r.iter().map(plain).collect::<String>()), V::Tuple(_) => V::Tuple(Rc::new(r)), _ => list(r) }
             }
             Ex::Lambda(p, b) => { let mut ps = vec![]; for (n, d) in p { ps.push((n.clone(), match d { Some(d) => Some(self.ev(d, sc)?), None => None })); }
-                V::Func(Rc::new(Func { name: "lambda".into(), params: ps, body: Rc::new(vec![]), expr: Some((**b).clone()), env: sc.local.clone() })) }
+                V::Func(Rc::new(Func { name: "lambda".into(), params: ps, body: Rc::new(vec![]), expr: Some((**b).clone()), env: sc.chain() })) }
             Ex::Comp(x, k, fs) => {
                 // Comprehension variables live in their own scope, layered over the current one.
                 let env: Env = Rc::new(RefCell::new(sc.local.as_ref().map(|l| l.borrow().clone()).unwrap_or_default()));
-                let mut inner = Scope { local: Some(env), outer: sc.outer.clone(), globals: vec![] };
+                let mut inner = Scope { local: Some(env), outer: sc.outer.clone(), globals: vec![], nonlocals: vec![] };
                 let mut out = vec![]; self.comp(x, k, fs, &mut inner, &mut out)?;
                 if k.is_some() { V::Dict(Rc::new(RefCell::new(out.into_iter().map(|v| if let V::Tuple(t) = v { (t[0].clone(), t[1].clone()) } else { (V::None, V::None) }).collect()))) } else { list(out) }
             }
             Ex::F(ps) => { let mut o = String::new(); for (l, x) in ps { o.push_str(l); if let Some((x, f)) = x { let v = self.ev(x, sc)?; o.push_str(&self.fmt(&v, f)?); } } s(o) }
             Ex::Call(f, a, kw) => {
-                let mut av = Vec::with_capacity(a.len()); 
                 let f = self.ev(f, sc)?;
-                for x in a { av.push(self.ev(x, sc)?); }
-                let mut kv = vec![]; for (n, x) in kw { kv.push((n.clone(), self.ev(x, sc)?)); }
+                let av = self.all(a, sc)?;
+                let mut kv = vec![]; for (n, x) in kw { let v = self.ev(x, sc)?; if n != "**" { kv.push((n.clone(), v)); } else if let V::Dict(d) = &v { kv.extend(d.borrow().iter().map(|(k, v)| (plain(k), v.clone()))); } else { return Err("** needs a dict".into()); } }
                 self.call(&f, av, kv)?
             }
         })
+    }
+    /// Values of a list of expressions, with starred ones spread out.
+    fn all(&mut self, v: &[Ex], sc: &mut Scope) -> R<Vec<V>> { let mut o = Vec::with_capacity(v.len()); for x in v { if let Ex::Star(x) = x { let l = self.ev(x, sc)?; o.extend(self.iter(&l)?); } else { o.push(self.ev(x, sc)?); } } Ok(o) }
+    fn member(&mut self, o: &V, n: &str) -> R<V> {
+        Ok(match (o, n) {
+            (V::Obj("math", ..), "pi") => V::Num(std::f64::consts::PI), (V::Obj("math", ..), "e") => V::Num(std::f64::consts::E), (V::Obj("math", ..), "tau") => V::Num(std::f64::consts::TAU), (V::Obj("math", ..), "inf") => V::Num(f64::INFINITY),
+            (V::Obj(m, ..), _) if !MODULES.contains(m) => self.host.attr(o, n)?, _ => V::Bound(Box::new(o.clone()), n.into()) })
     }
     fn comp(&mut self, x: &Ex, k: &Ex2, fs: &[CompFor], sc: &mut Scope, out: &mut Vec<V>) -> R<()> {
         let Some(f) = fs.first() else { self.burn()?; let v = self.ev(x, sc)?; out.push(match k { Some(k) => V::Tuple(Rc::new(vec![self.ev(k, sc)?, v])), None => v }); return Ok(()) };
@@ -663,12 +733,8 @@ impl Interp<'_> {
                 self.depth += 1;
                 if self.depth > 80 { self.depth -= 1; return Err("too much recursion".into()); }
                 let mut l = HashMap::new();
-                if args.len() > f.params.len() { self.depth -= 1; return Err(format!("{}() takes {} arguments, got {}", f.name, f.params.len(), args.len())); }
-                for (i, (n, d)) in f.params.iter().enumerate() {
-                    let v = args.get(i).cloned().or_else(|| kw.iter().find(|k| k.0 == *n).map(|k| k.1.clone())).or_else(|| d.clone());
-                    match v { Some(v) => { l.insert(n.clone(), v); } None => { self.depth -= 1; return Err(format!("{}() is missing argument '{n}'", f.name)); } }
-                }
-                let mut sc = Scope { local: Some(Rc::new(RefCell::new(l))), outer: f.env.clone(), globals: vec![] };
+                let bound = bind(f, args, kw, &mut l); if let Err(e) = bound { self.depth -= 1; return Err(e); }
+                let mut sc = Scope { local: Some(Rc::new(RefCell::new(l))), outer: f.env.clone(), globals: vec![], nonlocals: vec![] };
                 let r = match &f.expr { Some(e) => self.ev(e, &mut sc), None => self.run(&f.body, &mut sc).map(|r| if let Flow::Return(v) = r { v } else { V::None }) };
                 self.depth -= 1;
                 r
@@ -690,11 +756,11 @@ impl Interp<'_> {
             "range" => { let mut v = vec![]; for x in &a { v.push(self.num(x)? as i64); } match v[..] { [b] => V::Range(0, b, 1), [a, b] => V::Range(a, b, 1), [a, b, c] if c != 0 => V::Range(a, b, c), _ => return Err("range() needs 1 to 3 whole numbers".into()) } }
             "int" => match one()? { V::Str(x) => V::Int(x.trim().parse::<f64>().map_err(|_| format!("'{x}' is not a number"))? as i64), v @ V::Int(_) => v, v => V::Int(match self.num(&v) { Ok(n) => n, Err(e) => self.st(&v).parse().map_err(|_| e)? } as i64) },
             "float" => match one()? { V::Str(x) => V::Num(x.trim().parse().map_err(|_| format!("'{x}' is not a number"))?), v => V::Num(self.num(&v)?) },
-            "str" | "Exception" => { let v = a0.unwrap_or(s("")); s(self.st(&v)) } "repr" => { let v = one()?; s(self.repr(&v)) } "bool" => { let v = one()?; V::Bool(self.truth(&v)) }
+            "str" | "Exception" | "ValueError" | "TypeError" | "KeyError" | "IndexError" | "RuntimeError" | "ZeroDivisionError" => { let v = a0.unwrap_or(s("")); s(self.st(&v)) } "repr" => { let v = one()?; s(self.repr(&v)) } "bool" => { let v = one()?; V::Bool(self.truth(&v)) }
             "abs" => match one()? { V::Int(i) => V::Int(i.wrapping_abs()), v => V::Num(self.num(&v)?.abs()) },
             "min" | "max" => { let v = if a.len() == 1 { self.iter(&a[0])? } else { a }; let key = kw.iter().find(|k| k.0 == "key").map(|k| k.1.clone()); let mut b: Option<(V, V)> = None;
                 for x in v { let k = match &key { Some(f) => self.call(f, vec![x.clone()], vec![])?, None => x.clone() }; let t = match &b { None => true, Some((bk, _)) => { let bk = bk.clone(); let o = self.ord(&k, &bk)?; if n == "min" { o.is_lt() } else { o.is_gt() } } }; if t { b = Some((k, x)); } } b.map(|x| x.1).ok_or(format!("{n}() of nothing"))? }
-            "sum" => { let v = one()?; let mut t = V::Int(0); for x in self.iter(&v)? { t = self.bin("+", &t, &x)?; } t }
+            "sum" => { let v = one()?; let mut t = a.get(1).cloned().unwrap_or(V::Int(0)); for x in self.iter(&v)? { t = self.bin("+", &t, &x)?; } t }
             "round" => { let v = one()?; let x = self.num(&v)?; match a.get(1) { Some(d) => { let p = 10f64.powf(self.num(d)?); V::Num((x * p).round_ties_even() / p) } None => V::Int(x.round_ties_even() as i64) } }
             "pow" => { let v = one()?; self.bin("**", &v, a.get(1).unwrap_or(&V::Int(1)))? } "divmod" => { let v = one()?; let b = a.get(1).cloned().unwrap_or(V::Int(1)); V::Tuple(Rc::new(vec![self.bin("//", &v, &b)?, self.bin("%", &v, &b)?])) }
             "sorted" => { let v = one()?; let mut v = self.iter(&v)?; self.sort(&mut v, &kw)?; list(v) }
@@ -706,6 +772,12 @@ impl Interp<'_> {
             "map" | "filter" => { let f = one()?; let mut o = vec![]; let src = a.get(1).cloned().ok_or("missing argument")?; for x in self.iter(&src)? { let r = self.call(&f, vec![x.clone()], vec![])?; if n == "map" { o.push(r); } else if self.truth(&r) { o.push(x); } } list(o) }
             "any" | "all" => { let v = one()?; let mut r = n == "all"; for x in self.iter(&v)? { if self.truth(&x) != (n == "all") { r = n == "any"; break; } } V::Bool(r) }
             "ord" => { let v = one()?; V::Int(self.st(&v).chars().next().map_or(0, |c| c as i64)) } "chr" => { let v = one()?; s(char::from_u32(self.num(&v)? as u32).unwrap_or('?').to_string()) }
+            "getattr" | "hasattr" | "setattr" => {
+                let o = one()?; let k = a.get(1).cloned().ok_or(format!("{n}() needs a name"))?; let k = self.st(&k);
+                let has = |t: &mut Self| match &o { V::Obj(..) => t.member(&o, &k).and_then(|v| if let V::Obj("par", ..) = v { t.host.attr(&v, "val") } else { Ok(v) }), _ => Err(format!("{} has no '{k}'", tyname(&o))) };
+                match n { "setattr" => { self.host.set_attr(&o, &k, a.get(2).cloned().ok_or("setattr() needs a value")?)?; V::None } "hasattr" => V::Bool(has(self).is_ok()), _ => match (has(self), a.get(2)) { (Ok(_), _) => self.member(&o, &k)?, (Err(_), Some(d)) => d.clone(), (Err(e), None) => return Err(e) } }
+            }
+            "callable" => V::Bool(matches!(one()?, V::Func(_) | V::Native(_) | V::Bound(..))),
             "type" => s(tyname(&one()?)),
             "isinstance" => { let v = one()?; let t = match a.get(1) { Some(V::Native(t)) => t.to_string(), Some(V::Tuple(t)) => t.iter().map(|x| if let V::Native(t) = x { t.to_string() } else { String::new() }).collect::<Vec<_>>().join(" "), _ => return Err("isinstance() needs a type".into()) }; V::Bool(t.split(' ').any(|t| t == tyname(&v))) }
             _ => return Err(format!("'{n}' is not defined")),
@@ -727,8 +799,15 @@ impl Interp<'_> {
         let bad = || Err(format!("{} has no method '{m}'", tyname(o)));
         Ok(match o {
             V::Obj("math", ..) => { let mut v = vec![]; for x in &a { v.push(self.num(x)?); } return math(m, &v).unwrap_or_else(|| Err(format!("math has no '{m}'"))); }
+            V::Obj("json", ..) => match m {
+                "loads" => { let t = arg(0)?; let t = self.st(&t); from_json(&serde_json::from_str(&t).map_err(|e| format!("not valid JSON: {e}"))?) }
+                "dumps" => { let j = self.to_json(&arg(0)?, 0)?; let nice = kw.iter().any(|k| k.0 == "indent" && !matches!(k.1, V::None)); s(if nice { serde_json::to_string_pretty(&j) } else { serde_json::to_string(&j) }.map_err(|e| e.to_string())?) }
+                _ => return Err(format!("json has no '{m}'")) },
+            V::Obj("time", ..) => match m { "time" | "perf_counter" | "monotonic" => V::Num(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64())), "sleep" => return Err("sleep() would freeze the picture; use a timer operator instead".into()), _ => return Err(format!("time has no '{m}'")) },
             V::Obj("random", ..) => { let r = rnd(); match m { "random" => V::Num(r), "uniform" => { let (x, y) = (self.num(&arg(0)?)?, self.num(&arg(1)?)?); V::Num(x + (y - x) * r) } "randint" => { let (x, y) = (self.num(&arg(0)?)?, self.num(&arg(1)?)?); V::Int((x + ((y - x + 1.0) * r).floor()) as i64) }
-                "choice" => { let v = self.iter(&arg(0)?)?; v.get((r * v.len() as f64) as usize).cloned().ok_or("choice() from nothing")? } _ => return Err(format!("random has no '{m}'")) } }
+                "choice" => { let v = self.iter(&arg(0)?)?; v.get((r * v.len() as f64) as usize).cloned().ok_or("choice() from nothing")? } "shuffle" => { let V::List(l) = arg(0)? else { return Err("shuffle() needs a list".into()) }; let mut l = l.borrow_mut(); for i in (1..l.len()).rev() { let j = (rnd() * (i + 1) as f64) as usize; l.swap(i, j); } V::None }
+                "sample" => { let mut v = self.iter(&arg(0)?)?; let n = self.num(&arg(1)?)? as usize; if n > v.len() { return Err("sample() is larger than the list".into()); } for i in 0..n { let j = i + (rnd() * (v.len() - i) as f64) as usize; v.swap(i, j); } v.truncate(n); list(v) }
+                _ => return Err(format!("random has no '{m}'")) } }
             V::Obj(..) => self.host.method(o, m, &a, &kw)?,
             V::Str(x) => { let sa = |t: &mut Self, i: usize| -> R<String> { let v = arg(i)?; Ok(t.st(&v)) }; match m {
                 "upper" => s(x.to_uppercase()), "lower" => s(x.to_lowercase()), "strip" => s(match a.first() { Some(c) => { let c = self.st(c); x.trim_matches(|k| c.contains(k)).to_string() } None => x.trim().to_string() }), "lstrip" => s(x.trim_start()), "rstrip" => s(x.trim_end()),
@@ -751,6 +830,7 @@ impl Interp<'_> {
                 "keys" => list(d.borrow().iter().map(|x| x.0.clone()).collect()), "values" => list(d.borrow().iter().map(|x| x.1.clone()).collect()), "items" => list(d.borrow().iter().map(|x| V::Tuple(Rc::new(vec![x.0.clone(), x.1.clone()]))).collect()),
                 "get" => { let k = plain(&arg(0)?); d.borrow().iter().find(|x| plain(&x.0) == k).map(|x| x.1.clone()).unwrap_or(a.get(1).cloned().unwrap_or(V::None)) }
                 "pop" => { let k = plain(&arg(0)?); let i = d.borrow().iter().position(|x| plain(&x.0) == k); match i { Some(i) => d.borrow_mut().remove(i).1, None => a.get(1).cloned().ok_or("no such key")? } }
+                "setdefault" => { let key = arg(0)?; let k = plain(&key); let old = d.borrow().iter().find(|x| plain(&x.0) == k).map(|x| x.1.clone()); old.unwrap_or_else(|| { let v = a.get(1).cloned().unwrap_or(V::None); d.borrow_mut().push((key, v.clone())); v }) } "copy" => V::Dict(Rc::new(RefCell::new(d.borrow().clone()))),
                 "update" => { if let V::Dict(o) = arg(0)? { for (k, v) in o.borrow().clone() { let n = plain(&k); let mut d = d.borrow_mut(); match d.iter_mut().find(|x| plain(&x.0) == n) { Some(e) => e.1 = v, None => d.push((k, v)) } } } V::None } "clear" => { d.borrow_mut().clear(); V::None }
                 _ => return bad() },
             _ => return bad(),
@@ -762,6 +842,28 @@ pub fn plain(v: &V) -> String {
     match v { V::None => "None".into(), V::Bool(b) => if *b { "True" } else { "False" }.into(), V::Int(i) => i.to_string(),
         V::Num(n) => if n.is_nan() { "nan".into() } else if n.is_infinite() { if *n > 0.0 { "inf".into() } else { "-inf".into() } } else if *n == n.trunc() && n.abs() < 1e16 { format!("{n:.1}") } else { format!("{n}") },
         V::Str(x) => x.to_string(), V::Obj(k, i, n) => format!("<{k} {i} {n}>"), V::Tuple(t) => t.iter().map(plain).collect::<Vec<_>>().join(","), V::Func(f) => format!("<function {}>", f.name), _ => format!("<{}>", tyname(v)) }
+}
+#[cfg(test)]
+mod tests {
+    struct Bare;
+    impl super::Host for Bare {
+        fn global(&mut self, _: &str) -> Option<super::V> { None } fn call(&mut self, _: &str, _: &[super::V], _: &[(String, super::V)]) -> Option<super::R<super::V>> { None } fn attr(&mut self, _: &super::V, n: &str) -> super::R<super::V> { Err(format!("no {n}")) }
+        fn set_attr(&mut self, _: &super::V, _: &str, _: super::V) -> super::R<()> { Err("no".into()) } fn index(&mut self, _: &super::V, _: &super::V) -> super::R<super::V> { Err("no".into()) } fn set_index(&mut self, _: &super::V, _: &super::V, _: super::V) -> super::R<()> { Err("no".into()) }
+        fn method(&mut self, _: &super::V, _: &str, _: &[super::V], _: &[(String, super::V)]) -> super::R<super::V> { Err("no".into()) } fn number(&mut self, _: &super::V) -> Option<f64> { None } fn string(&mut self, _: &super::V) -> String { String::new() } fn iter(&mut self, _: &super::V) -> super::R<Vec<super::V>> { Err("no".into()) } fn print(&mut self, _: &str) {}
+    }
+    fn go(src: &str) -> Result<(), String> { super::exec(&super::parse(src)?, &mut Bare).map(|_| ()) }
+    #[test] fn everyday_python() {
+        for src in ["def f(*a, **k):\n    return k['x'] + len(a)\nassert f(1, 2, x=3) == 5", "def f(a, b=2, *c):\n    return a + b + sum(c)\nassert f(1) == 3 and f(1, 1, 5, 5) == 12\nassert f(*[1, 2], *(3, 4)) == 10",
+            "def f(a, b):\n    return a - b\nk = {'b': 1, 'a': 5}\nassert f(**k) == 4", "a, *b = [1, 2, 3]\nassert b == [2, 3]\n*a, b = 'xyz'\nassert a == ['x', 'y'] and b == 'z'\nassert [0, *a] == [0, 'x', 'y']",
+            "def f():\n    n = 0\n    def g():\n        nonlocal n\n        n += 1\n        return n\n    g()\n    return g()\nassert f() == 2", "def f(a):\n    def g(b):\n        def h(c):\n            return a + b + c\n        return h\n    return g\nassert f(1)(2)(3) == 6",
+            "l = []\ntry:\n    1 / 0\nexcept ZeroDivisionError as e:\n    l.append(e)\nelse:\n    l.append('no')\nfinally:\n    l.append('end')\nassert l == ['line 3: division by zero', 'end']", "def f():\n    try:\n        return 1\n    finally:\n        q.append(2)\nq = []\nassert f() == 1 and q == [2]",
+            "import math, random as rr\nfrom math import sin, pi as p\nassert sin(0) == 0 and p > 3 and rr.random() < 1\nl = [1, 2, 3]\nrr.shuffle(l)\nassert sorted(l) == [1, 2, 3] and len(rr.sample(l, 2)) == 2",
+            "import json\nd = json.loads('{\"a\": [1, 2.5, null, true]}')\nassert d['a'][1] == 2.5 and d['a'][2] is None\nassert json.loads(json.dumps(d)) == d", "import time\nassert time.time() > 1e9", "assert sum([1, 2], 10) == 13 and 0b101 == 5 and hasattr(1, 'x') == False and getattr(1, 'x', 7) == 7",
+            "d = {}\nd.setdefault('a', []).append(1)\nassert d == {'a': [1]}", "assert [1, 2, 3, 4][::-1] == [4, 3, 2, 1]", "assert '{:03d} {}'.format(7, 'x') == '007 x' and f'{3.14159:.2f}' == '3.14'"] { if let Err(e) = go(src) { panic!("{src}\n-> {e}"); } }
+        for (src, e) in [("assert 1 == 2", "line 1: assert failed"), ("assert 0, 'why'", "line 1: why"), ("def f(a):\n    pass\nf(b=1, a=2)", "line 3: f() has no argument 'b'"), ("def f(a):\n    pass\nf(1, a=2)", "line 3: f() got 'a' twice"), ("def f(a):\n    pass\nf(1, 2)", "line 3: f() takes 1 arguments, got 2"), ("raise ValueError('boom')", "line 1: boom"),
+            ("import os", "line 1: module 'os' is not available, only math, random, json, time"), ("a, b, *c = [1]", "line 1: expected at least 2 values, got 1"), ("try:\n    x = 1", "line 2: expected 'except' or 'finally', found end of line"), ("try:\n    raise 'a'\nfinally:\n    y = 1", "line 2: a"), ("l = []\nl.append(l)\nimport json\njson.dumps(l)", "line 4: this is nested too deeply for JSON"), ("while True:\n    try:\n        1 / 0\n    finally:\n        continue", "script ran too long")] {
+            let got = go(src).unwrap_err(); assert!(got == e || got.contains(e), "{src}\n-> {got}"); }
+    }
 }
 fn rnd() -> f64 {
     thread_local!(static S: std::cell::Cell<u64> = std::cell::Cell::new(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(1, |d| d.as_nanos() as u64) | 1));

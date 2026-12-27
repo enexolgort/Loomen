@@ -45,7 +45,7 @@ impl App {
     pub fn big_view(&mut self, ui: &mut Ui, r: Rect, id: Option<NodeId>, bare: bool) {
         let Some(id) = id else { if bare { ui.painter().text(r.center(), Align2::CENTER_CENTER, "Turn on an image's display flag to see it here. F1 returns to the editor.", FontId::proportional(18.0), self.theme.text_dim.c()); } return };
         let p = ui.painter_at(r);
-        if comp::is_panel(&self.e, id) { self.panel(ui, &p, r, id, true); return; }
+        if comp::is_panel(&self.e, id) { if bare { p.rect_filled(r, 0.0, Color32::BLACK); } self.panel(ui, &p, r, id, true); return; }
         match self.e.output(id, 0) {
             Out::Image(t) => { if bare { p.rect_filled(r, 0.0, Color32::BLACK); } let q = fit(r, t.w as f32, t.h as f32); let k = self.tid(id as u64, &t); p.image(k, q, FULL, Color32::WHITE); if !bare && let Some(m) = ui.input(|i| i.pointer.hover_pos()).filter(|m| q.contains(*m)) { let u = (m - q.min) / q.size(); p.text(r.left_bottom() + vec2(4.0, -4.0), Align2::LEFT_BOTTOM, format!("{} x {}   u {:.3}  v {:.3}", t.w, t.h, u.x, 1.0 - u.y), FontId::monospace(11.0), self.theme.text.c()); } }
             Out::Signal(s) => self.plot(&p, r, &s, true),
@@ -130,6 +130,11 @@ mod tests {
         let q = r.rect("solo", "solo", 0); r.drag(q.center(), q.center() - vec2(0.0, 75.0)); assert!((r.val("solo") - 0.5).abs() < 0.05, "{}", r.val("solo"));
         let q = r.rect("bar", "bar", 0); r.drag(q.left_center() + vec2(2.0, 0.0), q.center()); assert!((r.val("bar") - 0.5).abs() < 0.03);
         assert_eq!((r.pos("controls"), r.pos("solo"), r.pos("bar")), ([0.0, 0.0], [300.0, 0.0], [300.0, 200.0]));
+    }
+    #[test] fn controls_work_in_full_screen() {
+        let mut r = Rig::new(include_str!("../../examples/chladni_cube.py")); r.app.perform = true; for _ in 0..4 { r.go(vec![]); }
+        let q = r.rect("play", "play/note", 1); r.drag(q.left_center() + vec2(3.0, 0.0), q.lerp_inside(vec2(0.75, 0.5))); let v = r.val("play/note"); assert!((v - 697.5).abs() < 15.0, "{v}");
+        let id = r.id("cube/drifting"); let hz = r.app.e.pnum(id, "hz"); assert!((hz - v).abs() < 0.01, "{hz}");
     }
     #[test] fn controls_work_in_the_viewer() {
         for (p, w, n) in [("controls", "controls/k", 2), ("solo", "solo", 0)] {

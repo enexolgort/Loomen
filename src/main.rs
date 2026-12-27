@@ -17,14 +17,15 @@ usage: petdesigner [project.petd] [options]
   --shot FILE.png WxH     draw the editor into an image without a window
   --view 'F X Y ZOOM; ..'  fly over the network during --shot: frame, middle of the view, zoom
   --scale N               size of the interface for --shot
+  --full                  --shot shows the full-screen output, as with F1
   --save FILE.petd        write the loaded project or example to a file, then exit
   --size WxH              picture size for --render, for projects that use the default size
   --list                  list every operator
   --about OP              settings of one operator
   --version, --help";
-struct Args { file: Option<String>, gpu: String, example: usize, render: Option<(String, String)>, shot: Option<(String, u32, u32)>, frames: u32, script: Option<String>, edit: Option<String>, view: Option<String>, scale: f32, size: Option<(u32, u32)>, skip: u32, fps: f64, save: Option<String> }
+struct Args { file: Option<String>, gpu: String, example: usize, render: Option<(String, String)>, shot: Option<(String, u32, u32)>, frames: u32, script: Option<String>, edit: Option<String>, view: Option<String>, scale: f32, size: Option<(u32, u32)>, skip: u32, fps: f64, save: Option<String>, full: bool }
 fn args() -> Result<Args, String> {
-    let mut a = Args { file: None, gpu: "high".into(), example: 0, render: None, shot: None, frames: 60, script: None, edit: None, view: None, scale: 1.0, size: None, skip: 0, fps: 0.0, save: None }; let mut it = std::env::args().skip(1);
+    let mut a = Args { file: None, gpu: "high".into(), example: 0, render: None, shot: None, frames: 60, script: None, edit: None, view: None, scale: 1.0, size: None, skip: 0, fps: 0.0, save: None, full: false }; let mut it = std::env::args().skip(1);
     while let Some(x) = it.next() { let mut nx = |w: &str| it.next().ok_or(format!("{x} needs {w}")); match x.as_str() {
         "--help" | "-h" => { println!("{USAGE}"); std::process::exit(0) } "--version" => { println!("petdesigner {}", env!("CARGO_PKG_VERSION")); std::process::exit(0) }
         "--list" => { for d in ops::all() { println!("{:<10} {:<18} {}", d.family.name(), d.ty, d.help); } std::process::exit(0) }
@@ -32,7 +33,7 @@ fn args() -> Result<Args, String> {
         "--size" => { let s = nx("a size such as 1080x1920")?; a.size = Some(s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))).ok_or("size must look like 1080x1920")?); }
         "--fps" => a.fps = nx("a number")?.parse::<f64>().ok().filter(|f| (1.0..=240.0).contains(f)).ok_or("--fps needs a number from 1 to 240")?,
         "--skip" => a.skip = nx("a number")?.parse().map_err(|_| "--skip needs a number")?,
-        "--save" => a.save = Some(nx("a file")?), "--edit" => a.edit = Some(nx("an operator path")?), "--gpu" => a.gpu = nx("a name")?, "--example" => { a.example = nx("a number")?.parse().map_err(|_| "--example needs a number")?; if a.example >= ui::EXAMPLES.len() { return Err(format!("examples are numbered 0 to {}", ui::EXAMPLES.len() - 1)); } } "--frames" => a.frames = nx("a number")?.parse().map_err(|_| "--frames needs a number")?, "--view" => a.view = Some(nx("camera positions")?), "--scale" => a.scale = nx("a number")?.parse::<f32>().ok().filter(|s| (0.25..=8.0).contains(s)).ok_or("--scale needs a number from 0.25 to 8")?, "--run" => a.script = Some(nx("a script")?),
+        "--full" => a.full = true, "--save" => a.save = Some(nx("a file")?), "--edit" => a.edit = Some(nx("an operator path")?), "--gpu" => a.gpu = nx("a name")?, "--example" => { a.example = nx("a number")?.parse().map_err(|_| "--example needs a number")?; if a.example >= ui::EXAMPLES.len() { return Err(format!("examples are numbered 0 to {}", ui::EXAMPLES.len() - 1)); } } "--frames" => a.frames = nx("a number")?.parse().map_err(|_| "--frames needs a number")?, "--view" => a.view = Some(nx("camera positions")?), "--scale" => a.scale = nx("a number")?.parse::<f32>().ok().filter(|s| (0.25..=8.0).contains(s)).ok_or("--scale needs a number from 0.25 to 8")?, "--run" => a.script = Some(nx("a script")?),
         "--render" => a.render = Some((nx("an operator path")?, nx("a file")?)), "--shot" => { let f = nx("a file")?; let s = nx("a size such as 1600x900")?; let (w, h) = s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))).ok_or("size must look like 1600x900")?; a.shot = Some((f, w, h)); }
         f if f.starts_with('-') => return Err(format!("unknown option {f}\n\n{USAGE}")), f => a.file = Some(f.into()) } }
     Ok(a)
@@ -98,7 +99,7 @@ fn headless(a: Args) -> Result<(), String> {
     }
     let (out, w, h) = a.shot.unwrap(); let fmt = wgpu::TextureFormat::Rgba8Unorm;
     let rend = Arc::new(egui::mutex::RwLock::new(egui_wgpu::Renderer::new(&e.gpu.device, fmt, Default::default())));
-    let mut app = ui::App::new(e, rend.clone(), "headless".into(), false); match &a.file { Some(f) => app.open(f.into()), None => app.example(a.example) } if let Some(s) = &a.script { app.e.run(ROOT, s)?; app.want_frame = true; } app.edit(a.edit.as_deref());
+    let mut app = ui::App::new(e, rend.clone(), "headless".into(), false); match &a.file { Some(f) => app.open(f.into()), None => app.example(a.example) } if let Some(s) = &a.script { app.e.run(ROOT, s)?; app.want_frame = true; } app.edit(a.edit.as_deref()); app.perform = a.full;
     if let Some(i) = app.e.g.nodes[&ROOT].children.last() { app.sel = vec![*i]; } app.want_frame = false;
     let ctx = egui::Context::default(); let target = app.e.gpu.texture(w, h, fmt); let sd = egui_wgpu::ScreenDescriptor { size_in_pixels: [w, h], pixels_per_point: a.scale };
     let fps = if a.fps > 0.0 { a.fps } else { 60.0 }; app.e.g.timeline.fps = fps;

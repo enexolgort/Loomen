@@ -554,5 +554,16 @@ mod tests {
         let mut total = 0; for _ in 0..60 { e.step(1.0 / 60.0); total += sig(&mut e, g).len(); sig(&mut e, s); sig(&mut e, n); } assert!((total as i32 - 48000).abs() <= 1, "{total}"); let f = sig(&mut e, s); let hz = stat("peak-index", &f.ch[0].v) * RATE / 2048.0; assert!((hz - 1000.0).abs() < 25.0, "{hz}"); assert!((sig(&mut e, n).last(0) - 0.3535).abs() < 0.02); assert!(e.error(out).is_none());
     }
     #[test] fn image_readback() { let mut e = eng(); let i = add(&mut e, "ramp", &[("three", 0.0), ("ar", 0.0), ("cr", 1.0)], &[]); let s = add(&mut e, "image_to_signal", &[("samples", 8.0)], &[i]); text(&mut e, s, "mode", "row"); e.step(0.016); let r = sig(&mut e, s); let v = &r.get("r").unwrap().v; assert_eq!(v.len(), 8); assert!(v.windows(2).all(|w| w[1] > w[0]) && v[0] < 0.1 && v[7] > 0.9, "{v:?}"); }
+    /// Sends through the system's own MIDI loop and reads it back. Does nothing where that loop is missing.
+    #[test] fn midi_loop() {
+        let mut e = eng(); e.offline = false; let c = add(&mut e, "constant_signal", &[("value0", 0.25)], &[]); e.g.nodes.get_mut(&c).unwrap().set("name0", Value::Str("ch3c91".into()));
+        let i = add(&mut e, "midi_in", &[], &[]); let o = add(&mut e, "midi_out", &[], &[]); for n in [i, o] { e.g.nodes.get_mut(&n).unwrap().set("device", Value::Str("through".into())); } e.g.connect(c, 0, o, 0).unwrap();
+        e.step(1.0 / 60.0); e.output(i, 0); if let Some(x) = e.error(i) { assert!(x.contains("MIDI"), "{x}"); return; }
+        // Only now, so that the input is listening before the first message.
+        e.g.nodes.get_mut(&o).unwrap().set("on", Value::Num(1.0));
+        let mut got = vec![]; for k in 0..200 { if k == 100 { e.g.nodes.get_mut(&c).unwrap().set("value0", Value::Num(0.75)); } e.step(1.0 / 60.0); e.output(o, 0); assert_eq!(e.error(o), None); std::thread::sleep(std::time::Duration::from_millis(2));
+            if let Out::Signal(s) = e.output(i, 0) && let Some(c) = s.ch.iter().find(|c| *c.name == *"ch3c91") { got.push(c.v[0]); } }
+        assert!(got.iter().any(|v| (v - 0.25).abs() < 0.01) && got.last().is_some_and(|v| (v - 0.75).abs() < 0.01), "{:?}", { got.dedup(); got });
+    }
     #[test] fn osc_nodes() { let mut e = eng(); e.offline = false; let port = 20000 + (std::process::id() % 20000) as i32; let c = add(&mut e, "constant_signal", &[("value0", 0.25)], &[]); let i = add(&mut e, "osc_in", &[("port", port as f32)], &[]); e.step(0.016); let _o = add(&mut e, "osc_out", &[("port", port as f32), ("on", 1.0)], &[c]); for _ in 0..5 { e.step(0.016); std::thread::sleep(std::time::Duration::from_millis(10)); } assert_eq!(sig(&mut e, i).val("petdesigner/chan1"), Some(0.25)); }
 }

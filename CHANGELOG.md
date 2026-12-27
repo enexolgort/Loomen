@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-27
+
+### Added
+- A Chladni cube, examples/chladni_cube.petd: grains in a box of sound gather where the air is still. With sliders, and it can follow the music your computer plays
+- A Chladni plate, examples/chladni.petd: the classic sand figures, flat or bending in 3D
+- Full screen (F1) shows a panel with working sliders and buttons when its display flag is on; --full does the same for --shot
+- Scripts understand assert, *args and **kwargs, starred unpacking, try with else and finally, nonlocal, from ... import, getattr, setattr and hasattr, and binary numbers
+- The json and time modules, and shuffle and sample in random
+- flake.lock, so that Nix builds always use the same packages
+
+### Fixed
+- Functions inside functions remember the variables of every function around them, not only the nearest
+- Calling a script function with an unknown or repeated argument gives a clear error
+
 ## [0.7.0] - 2026-12-26
 
 ### Added
