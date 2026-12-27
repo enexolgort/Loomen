@@ -17,7 +17,8 @@ pub struct Rt {
     pub panel: [f32; 3],
 }
 #[derive(Clone, Default)]
-pub struct Input { pub mouse: [f32; 2], pub buttons: [bool; 3], pub wheel: f32, pub keys: HashSet<String>, pub text: Vec<String> }
+pub struct Input { pub mouse: [f32; 2], pub buttons: [bool; 3], pub wheel: f32, pub keys: HashSet<String>, /// The PetGrid on screen, which the computer keys play.
+    pub playing: Option<NodeId>, pub text: Vec<String> }
 #[derive(Clone, Copy, PartialEq, Debug)] pub enum Level { Info, Error }
 
 pub struct Engine {

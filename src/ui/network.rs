@@ -23,7 +23,7 @@ impl App {
         let on = self.snap != ui.input(|i| i.modifiers.command); let Some(h) = &mut self.held else { return }; h.by += d; let s = h.from[0].1; let by = [h.by.x, h.by.y];
         for k in 0..2 { let mut v = s[k] + by[k]; if on { v = snapped(n.pos[k] + v) - n.pos[k]; if v < least[k] { v += GRID * ((least[k] - v) / GRID).ceil(); } } n.size[k] = v.clamp(least[k], most[k]); } self.dirty = true;
     }
-    pub fn fam(&self, f: Family) -> Color32 { let t = &self.theme; match f { Family::Image => t.family_image, Family::Signal => t.family_signal, Family::Mesh => t.family_mesh, Family::Data => t.family_data, Family::Material => t.family_material, Family::Component => t.family_component, Family::Points => t.family_points }.c() }
+    pub fn fam(&self, f: Family) -> Color32 { let t = &self.theme; match f { Family::Image => t.family_image, Family::Signal => t.family_signal, Family::Mesh => t.family_mesh, Family::Data => t.family_data, Family::Material => t.family_material, Family::Component => t.family_component, Family::Points => t.family_points, Family::Grid => t.warning }.c() }
     pub fn network(&mut self, ui: &mut Ui) {
         if !ui.input(|i| i.pointer.any_down()) { self.held = None; }
         if ui.input(|i| i.key_pressed(Key::Tab) && i.modifiers.shift) && !ui.ctx().text_edit_focused() && self.creator.is_none() { self.set_snap(!self.snap); ui.memory_mut(|m| m.stop_text_input()); }
@@ -93,7 +93,7 @@ impl App {
                 let cnt = port(&self.e, id, 0, out).1; let max = if out { cnt } else { self.e.g.max_inputs(id) };
                 for k in 0..cnt.min(max) {
                     let (q, _) = port(&self.e, id, k, out); let pf = if out { self.e.g.out_family(id, k) } else { self.e.g.input_family(id, k) }; let Some(pf) = pf else { continue };
-                    let hit = Rect::from_center_size(q, Vec2::splat((18.0 * z).clamp(12.0, 26.0))); let c = ui.interact(hit, Id::new(("c", id, k, out)), Sense::click_and_drag()); let over = hit.contains(mouse);
+                    let hit = Rect::from_center_size(q, Vec2::splat((18.0 * z).clamp(12.0, 26.0))); let c = ui.interact(hit, Id::new(("c", id, k, out)), Sense::click_and_drag()); let over = hit.contains(mouse); let ty = self.e.g.nodes[&id].ty; if let Some(n) = if out { ty.outs } else { ty.pins }.get(k) { if z > 0.75 { let (a, d) = if out { (Align2::RIGHT_CENTER, -8.0) } else { (Align2::LEFT_CENTER, 8.0) }; p.text(q + vec2(d * z, 0.0), a, n, FontId::proportional(9.0 * z), self.theme.text_dim.c()); } c.clone().on_hover_text(*n); }
                     p.circle(q, if over { 6.5 } else { 4.5 } * z.clamp(0.7, 1.4), self.fam(pf), Stroke::new(1.0, self.theme.node_border.c()));
                     if over { if let Some((n, o2, is_out)) = self.wire && is_out != out && released { dropped_on = Some(if out { (id, k, n, o2) } else { (n, o2, id, k) }); } }
                     if c.drag_started() || c.clicked() { match self.wire { Some((n, o2, is_out)) if is_out != out && c.clicked() => dropped_on = Some(if out { (id, k, n, o2) } else { (n, o2, id, k) }), _ => { // dragging an occupied input picks the wire up again
@@ -114,6 +114,7 @@ impl App {
         let at = area.left_bottom() + vec2(14.0, -44.0); let r = Rect::from_min_size(at, vec2(222.0, 32.0)); self.glass(ui, r, 10.0);
         let mut b = ui.new_child(UiBuilder::new().max_rect(r.shrink2(vec2(6.0, 4.0))).layout(Layout::left_to_right(Align::Center)));
         let mut by = 1.0; if b.button(" - ").on_hover_text("Zoom out (-)").clicked() { by = 0.8; } b.monospace(format!("{:>3.0}%", z * 100.0)); if b.button(" + ").on_hover_text("Zoom in (+)").clicked() { by = 1.25; } if b.button("Fit").on_hover_text("Show everything (F)").clicked() { self.sel.clear(); self.want_frame = true; } if b.selectable_label(self.snap, "Snap").on_hover_text("Snap to grid (Shift+Tab). Hold Ctrl while dragging for the opposite.").clicked() { self.set_snap(!self.snap); }
+        if self.plays_keys() { p.text(area.left_bottom() + vec2(254.0, -28.0), Align2::LEFT_CENTER, "Keys A to P play notes", FontId::proportional(12.0), self.theme.text_dim.c()); }
         if by != 1.0 { let nz = (z * by).clamp(0.1, 3.0); let m = area.size() * 0.5; self.views.insert(cur, (m - (m - pan) * (nz / z), nz)); }
         self.creator_ui(ui);
     }
@@ -136,14 +137,15 @@ impl App {
     }
     fn creator_ui(&mut self, ui: &mut Ui) {
         let Some(mut c) = self.creator.take() else { return };
+        let (kit, inside) = (self.e.g.kit, self.e.g.nodes[&self.cur].ty.ty == "petgrid"); let offers = move |d: &crate::ops::OpDef| kit.offers(d, inside);
         let mut pick = None; let mut close = false; let scr = ui.ctx().content_rect(); let size = vec2(600.0, 400.0); let at = pos2(c.screen.x.min(scr.right() - size.x - 24.0).max(12.0), c.screen.y.min(scr.bottom() - size.y - 24.0).max(12.0));
         let area = Area::new(Id::new("creator")).order(Order::Foreground).fixed_pos(at).show(ui.ctx(), |ui| {
             let r = Rect::from_min_size(at, size); ui.allocate_rect(r, Sense::click()); self.glass(ui, r, self.theme.radius + 2.0);
             let mut ui = ui.new_child(UiBuilder::new().max_rect(r.shrink(12.0)).layout(Layout::top_down(Align::Min))); let ui = &mut ui;
             let s = ui.add(TextEdit::singleline(&mut c.search).hint_text("Search operators").desired_width(f32::INFINITY)); if c.fresh { s.request_focus(); c.fresh = false; }
-            ui.horizontal(|ui| { if c.from.is_none() { if ui.selectable_label(c.family.is_none(), "All").clicked() { c.family = None; } for f in Family::ALL { if ui.selectable_label(c.family == Some(f), RichText::new(f.name()).color(self.fam(f))).clicked() { c.family = Some(f); } } } else { ui.weak(format!("Operators that accept {}", c.family.map_or("this", |f| f.name()))); } });
+            ui.horizontal(|ui| { if c.from.is_none() { if ui.selectable_label(c.family.is_none(), "All").clicked() { c.family = None; } for f in Family::ALL { if !crate::ops::all().iter().any(|d| d.family == f && offers(d)) { continue; } if ui.selectable_label(c.family == Some(f), RichText::new(f.name()).color(self.fam(f))).clicked() { c.family = Some(f); } } } else { ui.weak(format!("Operators that accept {}", c.family.map_or("this", |f| f.name()))); } });
             let q = c.search.to_lowercase(); let q = q.trim();
-            let mut v: Vec<(i32, &'static crate::ops::OpDef)> = crate::ops::all().iter().filter(|d| if c.from.is_some() { d.max_in > 0 && Some(d.in_family.unwrap_or(d.family)) == c.family } else { c.family.is_none_or(|f| d.family == f) }).filter_map(|d| { let (l, t) = (d.label.to_lowercase(), d.ty); let k = if q.is_empty() { 1 } else if l == q || t == q { 0 } else if l.starts_with(q) { 1 } else if l.contains(q) || t.contains(q) { 2 } else if q.split_whitespace().all(|w| d.help.to_lowercase().contains(w) || l.contains(w)) { 3 } else { return None }; Some((k, d)) }).collect();
+            let mut v: Vec<(i32, &'static crate::ops::OpDef)> = crate::ops::all().iter().filter(|d| offers(d)).filter(|d| if c.from.is_some() { d.max_in > 0 && Some(d.in_family.unwrap_or(d.family)) == c.family } else { c.family.is_none_or(|f| d.family == f) }).filter_map(|d| { let (l, t) = (d.label.to_lowercase(), d.ty); let k = if q.is_empty() { 1 } else if l == q || t == q { 0 } else if l.starts_with(q) { 1 } else if l.contains(q) || t.contains(q) { 2 } else if q.split_whitespace().all(|w| d.help.to_lowercase().contains(w) || l.contains(w)) { 3 } else { return None }; Some((k, d)) }).collect();
             if !q.is_empty() { v.sort_by_key(|x| x.0); }
             if s.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) { pick = v.first().map(|x| x.1.ty); } if ui.input(|i| i.key_pressed(Key::Escape)) { close = true; }
             let mut hint = v.first().map(|x| x.1); let h = ui.available_height() - 40.0;
@@ -155,6 +157,6 @@ impl App {
             if let Some(d) = hint { ui.add(Label::new(RichText::new(format!("{} ({}): {}", d.label, d.family.name(), d.help)).small().color(self.theme.text.c())).wrap()); }
         }).response;
         if ui.input(|i| i.pointer.any_pressed()) && !area.rect.contains(ui.input(|i| i.pointer.interact_pos()).unwrap_or(at)) { close = true; }
-        if let Some(t) = pick { let g = if self.snap { GRID } else { 10.0 }; let at = c.at.map(|v| (v / g).round() * g); match self.e.g.create(self.cur, t, None, at) { Ok(id) => { if let Some((n, k)) = c.from { if let Err(x) = self.e.g.connect(n, k, id, 0) { self.toast(x); } } self.sel = vec![id]; self.dirty = true; } Err(x) => self.toast(x) } } else if !close { self.creator = Some(c); }
+        if let Some(t) = pick { let g = if self.snap { GRID } else { 10.0 }; let at = c.at.map(|v| (v / g).round() * g); match self.e.g.create(self.cur, t, None, at) { Ok(id) => { if t == "petgrid" && let Err(x) = self.e.run(id, crate::ops::grid::STARTER) { self.toast(x); } if let Some((n, k)) = c.from { if let Err(x) = self.e.g.connect(n, k, id, 0) { self.toast(x); } } self.sel = vec![id]; self.dirty = true; } Err(x) => self.toast(x) } } else if !close { self.creator = Some(c); }
     }
 }

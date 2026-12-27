@@ -35,10 +35,11 @@ pub const EXAMPLES: &[(&str, &str)] = &[
     ("Chladni plate", include_str!("../../examples/chladni.py")),
     ("Chladni cube", include_str!("../../examples/chladni_cube.py")),
     ("Fire iris", include_str!("../../examples/fire_iris.py")),
+    ("Groove (sound)", include_str!("../../examples/groove.py")),
 ];
 /// What is being dragged: the node under the mouse, how far the mouse went, and where everything was before.
 pub struct Held { id: NodeId, by: Vec2, from: Vec<(NodeId, [f32; 2])> }
-#[derive(Clone)] pub enum Pending { New, Open(PathBuf), Example(usize), Quit }
+#[derive(Clone)] pub enum Pending { New(Kit), Open(PathBuf), Example(usize), Quit }
 pub struct Creator { pub at: [f32; 2], pub screen: Pos2, pub search: String, pub family: Option<Family>, pub from: Option<(NodeId, usize)>, pub fresh: bool }
 pub struct Orbit { pub yaw: f32, pub pitch: f32, pub zoom: f32 }
 impl Default for Orbit { fn default() -> Self { Orbit { yaw: 0.6, pitch: 0.35, zoom: 1.0 } } }
@@ -51,7 +52,7 @@ pub struct App {
     undo: Vec<String>, redo: Vec<String>, last: String, saved: String, pub dirty: bool, path: Option<PathBuf>,
     pub creator: Option<Creator>, pub wire: Option<(NodeId, usize, bool)>, pub boxsel: Option<Pos2>, pub text_node: Option<NodeId>, pub viewer: Option<NodeId>,
     console: bool, input: String, history: Vec<String>, hist: usize, perf: bool, pub perform: bool, help: bool, status: (String, f64), pending: Option<Pending>, clip: String, pub page: String,
-    pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, autosave: f64, pub close: bool, touchpad: bool, pub snap: bool, held: Option<Held>, pub pinch: Option<gesture::Pinch>, zoomed: f32, curves: curves::Curves, code: code::Editor,
+    pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, autosave: f64, pub close: bool, touchpad: bool, pub snap: bool, pub choosing: bool, held: Option<Held>, pub pinch: Option<gesture::Pinch>, zoomed: f32, curves: curves::Curves, code: code::Editor,
     pub carried: Vec<NodeId>,
 }
 
@@ -61,7 +62,7 @@ impl App {
     pub fn new(e: Engine, rend: Rend, adapter: String, software: bool) -> App {
         let last = e.g.save();
         App { e, rend, adapter, software, cur: ROOT, sel: vec![], views: HashMap::new(), want_frame: true, theme: Theme::load_active(), applied: None, editor: Default::default(), back: Backdrop { tex: None, screen: Rect::ZERO }, blur: None, texs: HashMap::new(), previews: HashMap::new(), orbits: HashMap::new(),
-            undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), autosave: 0.0, close: false, touchpad: false, snap: !cfg!(test) && theme::load_snap(), held: None, pinch: None, zoomed: 1.0, curves: Default::default(), code: Default::default(), carried: vec![] }
+            undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), autosave: 0.0, close: false, touchpad: false, snap: !cfg!(test) && theme::load_snap(), choosing: false, held: None, pinch: None, zoomed: 1.0, curves: Default::default(), code: Default::default(), carried: vec![] }
     }
     /// Nothing but the network and its bars, for filming.
     pub fn quiet(&mut self) { self.status.0.clear(); }
@@ -85,7 +86,7 @@ impl App {
     }
     pub fn open(&mut self, p: PathBuf) {
         match std::fs::read_to_string(&p).map_err(|e| e.to_string()).and_then(|s| Graph::load(&s)) {
-            Ok((g, warn)) => { self.e.project_dir = p.parent().filter(|d| !d.as_os_str().is_empty()).map(|d| d.to_path_buf()).unwrap_or_else(|| ".".into()); self.e.replace_graph(g); for w in &warn { self.e.say(Level::Error, w.clone()); } self.reset(); self.toast(if warn.is_empty() { format!("opened {}", p.display()) } else { format!("opened with {} warnings, see the console", warn.len()) }); self.path = Some(p); }
+            Ok((g, warn)) => { self.e.project_dir = p.parent().filter(|d| !d.as_os_str().is_empty()).map(|d| d.to_path_buf()).unwrap_or_else(|| ".".into()); self.e.replace_graph(g); for w in &warn { self.e.say(Level::Error, w.clone()); } self.reset(); self.enter_grid(); self.toast(if warn.is_empty() { format!("opened {}", p.display()) } else { format!("opened with {} warnings, see the console", warn.len()) }); self.path = Some(p); }
             Err(x) => { self.e.say(Level::Error, format!("{}: {x}", p.display())); self.toast(format!("could not open: {x}")); }
         }
     }
@@ -102,7 +103,12 @@ impl App {
     pub fn edit(&mut self, path: Option<&str>) { if let Some(p) = path { self.text_node = self.e.g.resolve(ROOT, p).filter(|i| self.text_target(*i)); if self.text_node.is_none() { eprintln!("nothing to edit at '{p}'"); } } }
     fn unsaved(&self) -> bool { self.last != self.saved }
     pub fn ask(&mut self, p: Pending) { if self.dirty { self.commit(); } if self.unsaved() { self.pending = Some(p); } else { self.go(p); } }
-    fn go(&mut self, p: Pending) { match p { Pending::New => { self.e.replace_graph(Graph::new()); self.path = None; self.reset(); } Pending::Open(f) => self.open(f), Pending::Example(i) => self.example(i), Pending::Quit => { self.saved = self.last.clone(); self.close = true; } } }
+    /// An empty project of one kind. A grid opens inside its synthesizer.
+    fn start(&mut self, kit: Kit) {
+        let mut g = Graph::new(); g.kit = kit; self.e.replace_graph(g); self.path = None; let grid = (kit == Kit::Grid).then(|| self.e.g.create(ROOT, "petgrid", None, [0.0; 2]).ok()).flatten();
+        if let Some(i) = grid && let Err(x) = self.e.run(i, crate::ops::grid::STARTER) { self.toast(x); } self.reset(); if let Some(i) = grid { self.enter(i); }
+    }
+    fn go(&mut self, p: Pending) { match p { Pending::New(k) => self.start(k), Pending::Open(f) => self.open(f), Pending::Example(i) => self.example(i), Pending::Quit => { self.saved = self.last.clone(); self.close = true; } } }
     fn commit(&mut self) { let s = self.e.g.save(); if s != self.last { self.undo.push(std::mem::replace(&mut self.last, s)); if self.undo.len() > 200 { self.undo.remove(0); } self.redo.clear(); } self.dirty = false; }
     fn travel(&mut self, back: bool) {
         self.commit();
@@ -110,6 +116,8 @@ impl App {
         if let Ok((g, _)) = Graph::load(&s) { self.e.restore_graph(g); let old = std::mem::replace(&mut self.last, s); if back { self.redo.push(old) } else { self.undo.push(old) } }
         let g = &self.e.g; self.sel.retain(|i| g.get(*i).is_some()); if g.get(self.cur).is_none() { self.cur = ROOT; }
     }
+    /// A grid project opens inside its synthesizer.
+    fn enter_grid(&mut self) { if self.e.g.kit == Kit::Grid && let Some(i) = self.e.g.nodes[&ROOT].children.iter().copied().find(|i| self.e.g.nodes[i].ty.ty == "petgrid") { self.enter(i); } }
     pub fn enter(&mut self, id: NodeId) { if self.e.g.get(id).is_some_and(|n| n.is_comp()) { self.cur = id; self.sel.clear(); self.wire = None; if !self.views.contains_key(&id) { self.want_frame = true; } } }
     pub fn delete_sel(&mut self) { for i in std::mem::take(&mut self.sel) { self.e.g.delete(i); } self.dirty = true; }
     pub fn copy(&mut self, ctx: &Context) { if !self.sel.is_empty() { self.clip = self.e.g.copy(&self.sel); ctx.copy_text(self.clip.clone()); } }
@@ -152,7 +160,10 @@ impl App {
         let (s, z) = ui.input(|i| (i.smooth_scroll_delta(), i.zoom_delta())); let z = z * self.zoomed;
         if self.touchpad { (s, z) } else { (Vec2::ZERO, z * (s.y * 0.003).exp()) }
     }
+    /// The open grid takes the letters of the computer keyboard as notes.
+    pub fn plays_keys(&mut self) -> bool { self.e.g.get(self.cur).is_some_and(|n| n.ty.ty == "petgrid") && self.e.pnum(self.cur, "keys") > 0.5 }
     fn read_input(&mut self, ctx: &Context) {
+        let free = !ctx.text_edit_focused() && !code::focused(ctx) && self.creator.is_none() && !ctx.input(|i| i.modifiers.any()); self.e.input.playing = (free && self.plays_keys()).then_some(self.cur);
         self.zoomed = self.pinch.as_mut().map_or(1.0, |p| p.take());
         // Trackpads report distances in points, wheels report lines.
         ctx.input(|i| for e in &i.events { if let Event::MouseWheel { unit, .. } = e { self.touchpad = *unit == MouseWheelUnit::Point; } });
@@ -191,13 +202,15 @@ impl App {
     }
     fn keys(&mut self, ctx: &Context) {
         let typing = ctx.text_edit_focused(); let code = code::focused(ctx);
-        let k = |key, m| ctx.input_mut(|i| i.consume_key(m, key));
+        let notes = self.plays_keys();
+        // While the computer keys play a grid, plain letters are notes and not shortcuts.
+        let k = |key: Key, m: Modifiers| !(notes && m == Modifiers::NONE && crate::ops::grid::KEYS.contains(&key.name().to_lowercase().as_str())) && ctx.input_mut(|i| i.consume_key(m, key));
         let (none, ctrl, cs) = (Modifiers::NONE, Modifiers::COMMAND, Modifiers::COMMAND | Modifiers::SHIFT);
         if k(Key::F1, none) { self.perform = !self.perform; ctx.send_viewport_cmd(ViewportCommand::Fullscreen(self.perform)); }
         if self.perform && k(Key::Escape, none) { self.perform = false; ctx.send_viewport_cmd(ViewportCommand::Fullscreen(false)); }
         if self.perform { return; }
         if code && ctx.input(|i| i.modifiers.alt) { return; } // AltGr can look like Ctrl+Alt: leave those keys to the text
-        if k(Key::S, cs) { self.save(true); } if k(Key::S, ctrl) { self.save(false); } if !code && k(Key::O, ctrl) { self.open_dialog(); } if !code && k(Key::N, ctrl) { self.ask(Pending::New); } if k(Key::Q, ctrl) { self.ask(Pending::Quit); }
+        if k(Key::S, cs) { self.save(true); } if k(Key::S, ctrl) { self.save(false); } if !code && k(Key::O, ctrl) { self.open_dialog(); } if !code && k(Key::N, ctrl) { self.choosing = true; } if k(Key::Q, ctrl) { self.ask(Pending::Quit); }
         if k(Key::F4, none) { self.console = !self.console; } if !code && k(Key::Space, ctrl) { self.e.playing = !self.e.playing; }
         if typing || self.creator.is_some() { return; }
         if k(Key::Z, cs) || k(Key::Y, ctrl) { self.travel(false); } if k(Key::Z, ctrl) { self.travel(true); }
@@ -233,11 +246,12 @@ impl App {
                 if let Some(t) = logo { ui.add(Image::new((t.id(), vec2(24.0, 24.0)))); }
                 ui.label(RichText::new("PetDesigner").strong().color(self.theme.accent.c())); ui.add_space(6.0);
                 ui.menu_button("File", |ui| {
-                    if ui.button("New").clicked() { self.ask(Pending::New); } if ui.button("Open...").clicked() { self.open_dialog(); } if ui.button("Save").clicked() { self.save(false); } if ui.button("Save as...").clicked() { self.save(true); }
+                    if ui.button("New...").clicked() { self.choosing = true; } if ui.button("Open...").clicked() { self.open_dialog(); } if ui.button("Save").clicked() { self.save(false); } if ui.button("Save as...").clicked() { self.save(true); }
                     ui.menu_button("Examples", |ui| for (i, (n, _)) in EXAMPLES.iter().enumerate() { if ui.button(*n).clicked() { self.ask(Pending::Example(i)); } });
                     ui.separator();
                     if ui.button("Import component...").clicked() && let Some(p) = rfd::FileDialog::new().add_filter("Component", &["petc"]).pick_file() { match std::fs::read_to_string(&p) { Ok(s) => self.paste(&s), Err(x) => self.toast(x.to_string()) } }
                     if ui.add_enabled(!self.sel.is_empty(), Button::new("Export selection...")).clicked() && let Some(p) = rfd::FileDialog::new().add_filter("Component", &["petc"]).set_file_name("component.petc").save_file() { let r = std::fs::write(&p, self.e.g.copy(&self.sel)); self.toast(match r { Ok(_) => format!("exported {}", p.display()), Err(x) => x.to_string() }); }
+                    ui.menu_button("Add menu shows", |ui| for (k, n, h) in Kit::ALL { if ui.radio(self.e.g.kit == k, n).on_hover_text(h).clicked() { self.e.g.kit = k; self.dirty = true; } });
                     ui.separator(); if ui.button("Quit").clicked() { self.ask(Pending::Quit); }
                 });
                 ui.menu_button("Edit", |ui| { if ui.button("Undo").clicked() { self.travel(true); } if ui.button("Redo").clicked() { self.travel(false); } ui.separator(); if ui.button("Select all").clicked() { self.sel = self.e.g.nodes[&self.cur].children.clone(); } if ui.button("Delete").clicked() { self.delete_sel(); } });
@@ -309,6 +323,10 @@ impl App {
         if self.perf { let mut v: Vec<(NodeId, f32, u64)> = self.e.rt.iter().map(|(k, r)| (*k, r.ms, r.cooks)).collect(); v.sort_by(|a, b| b.1.total_cmp(&a.1)); let total: f32 = v.iter().map(|x| x.1).sum();
             self.window("Performance").id(Id::new("perf")).title_bar(false).default_width(360.0).show(ctx, |ui| { self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius); ui.horizontal(|ui| { ui.strong(format!("Cook time (CPU, nested)   {:.0} fps", self.e.fps)); if ui.button("Close").clicked() { self.perf = false; } }); ui.weak(format!("{} operators cooked, {total:.2} ms summed", v.len())); Grid::new("pg").striped(true).show(ui, |ui| for (k, ms, c) in v.into_iter().take(16) { if ui.link(self.e.g.path(k)).clicked() { let p = self.e.g.nodes[&k].parent; self.enter(p); self.sel = vec![k]; } ui.monospace(format!("{ms:.2} ms")); ui.weak(format!("{c} cooks")); ui.end_row(); }); }); }
         if self.help { self.window("Shortcuts").id(Id::new("help")).title_bar(false).show(ctx, |ui| { self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius); ui.strong("Shortcuts"); ui.label(KEYS); if ui.button("Close").clicked() { self.help = false; } }); }
+        if self.choosing { let mut pick = None; let r = self.window("New project").id(Id::new("newproject")).title_bar(false).anchor(Align2::CENTER_CENTER, [0.0, 0.0]).show(ctx, |ui| { self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius); ui.strong("What do you want to make?"); ui.add_space(6.0);
+                for (k, n, h) in Kit::ALL { let b = ui.add(Button::new(RichText::new(n).size(17.0)).min_size(vec2(320.0, 34.0))); if b.clicked() { pick = Some(k); } ui.weak(h); ui.add_space(6.0); }
+                if ui.button("Cancel").clicked() { self.choosing = false; } }); let _ = r;
+            if ctx.input(|i| i.key_pressed(Key::Escape)) { self.choosing = false; } if let Some(k) = pick { self.choosing = false; self.ask(Pending::New(k)); } }
         if let Some(p) = self.pending.clone() { let mut act = 0; self.window("Unsaved").id(Id::new("unsaved")).title_bar(false).anchor(Align2::CENTER_CENTER, [0.0, 0.0]).show(ctx, |ui| { self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius); ui.strong("This project has unsaved changes."); ui.horizontal(|ui| { if ui.button("Save").clicked() { act = 1; } if ui.button("Discard").clicked() { act = 2; } if ui.button("Cancel").clicked() { act = 3; } }); }); match act { 1 => if self.save(false) { self.pending = None; self.go(p); }, 2 => { self.pending = None; self.go(p); } 3 => self.pending = None, _ => {} } }
         if let Some((id, mut n)) = self.rename.take() { let mut done = false; self.window("Rename").id(Id::new("rename")).title_bar(false).anchor(Align2::CENTER_CENTER, [0.0, 0.0]).show(ctx, |ui| { self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius); let r = ui.text_edit_singleline(&mut n); if r.lost_focus() { done = true; } else { r.request_focus(); } }); if done { if !ctx.input(|i| i.key_pressed(Key::Escape)) { self.e.g.rename(id, &n); self.dirty = true; } } else { self.rename = Some((id, n)); } }
     }

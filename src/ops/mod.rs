@@ -15,6 +15,7 @@ pub mod device_more;
 pub mod mesh_more;
 pub mod points;
 pub mod comp_more;
+pub mod grid;
 
 pub type Res = Result<Out, String>;
 pub type CookFn = fn(&mut Cx) -> Res;
@@ -28,6 +29,8 @@ pub struct OpDef {
     /// Path parameters count as dependencies.
     pub follow: bool,
     pub cook: CookFn, pub shader: &'static str, pub passes: u32, pub text: &'static str,
+    /// Names of the connectors, for operators whose inputs and outputs differ in meaning.
+    pub pins: &'static [&'static str], pub outs: &'static [&'static str],
     page: &'static str,
 }
 impl PartialEq for OpDef { fn eq(&self, o: &Self) -> bool { self.ty == o.ty } }
@@ -36,7 +39,7 @@ impl std::fmt::Debug for OpDef { fn fmt(&self, f: &mut std::fmt::Formatter) -> s
 pub fn all() -> &'static [OpDef] {
     static R: OnceLock<Vec<OpDef>> = OnceLock::new();
     R.get_or_init(|| { let mut v = vec![]; comp::register(&mut v); image::register(&mut v); signal::register(&mut v); sound_in::register(&mut v); mesh::register(&mut v); data::register(&mut v);
-        image_more::register(&mut v); signal_more::register(&mut v); device_more::register(&mut v); mesh_more::register(&mut v); points::register(&mut v); comp_more::register(&mut v); v })
+        image_more::register(&mut v); signal_more::register(&mut v); device_more::register(&mut v); mesh_more::register(&mut v); points::register(&mut v); comp_more::register(&mut v); grid::register(&mut v); v })
 }
 pub fn find(ty: &str) -> Option<&'static OpDef> {
     static M: OnceLock<std::collections::HashMap<&'static str, usize>> = OnceLock::new();
@@ -46,7 +49,7 @@ pub fn find(ty: &str) -> Option<&'static OpDef> {
 pub fn def(family: Family, ty: &'static str, group: &'static str, help: &'static str, cook: CookFn) -> OpDef {
     let base = ty.strip_suffix(&format!("_{}", family.name().to_lowercase())).unwrap_or(ty);
     let mut label = base.replace('_', " "); if let Some(c) = label.get_mut(0..1) { c.make_ascii_uppercase(); }
-    OpDef { ty, label, family, group, help, params: vec![], min_in: 0, max_in: 0, in_family: None, out_family: None, always: false, active: false, follow: true, cook, shader: "", passes: 1, text: "", page: "Main" }
+    OpDef { ty, label, family, group, help, params: vec![], min_in: 0, max_in: 0, in_family: None, out_family: None, always: false, active: false, follow: true, cook, shader: "", passes: 1, text: "", pins: &[], outs: &[], page: "Main" }
 }
 impl OpDef {
     fn p(mut self, name: String, label: String, kind: Kind, default: Value, group: &str, color: bool) -> Self {

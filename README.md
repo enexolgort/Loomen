@@ -8,7 +8,7 @@ The workflow is inspired by tools like TouchDesigner. PetDesigner is an independ
 
 ## Status
 
-Early (0.7), but usable: 511 operators in seven families.
+Early (0.10), but usable: 553 operators in eight families.
 
 | Family | What it carries |
 |---|---|
@@ -19,6 +19,7 @@ Early (0.7), but usable: 511 operators in seven families.
 | Data | Tables, text, JSON, files, web requests, UDP and event scripts |
 | Material | Phong, physically based, toon, wireframe, custom shaders |
 | Component | Containers, 3D objects, glTF files, physics, cameras, lights, on-screen controls, output windows |
+| Grid | Modules of PetGrid, the modular synthesizer: oscillators, filters, envelopes, sequencers, echo and reverb |
 
 React to music: add **Sound in**, turn on **Listen**, and wire it to **Music levels**. It hears everything the computer plays, one app (type part of its name, such as `spotify`), or the microphone. This needs PipeWire (`pw-record` and `pw-dump`). Sound is only measured live; nothing is recorded or sent.
 
@@ -27,6 +28,8 @@ Writing shaders with an AI assistant? Give it [docs/shader-prompt.md](docs/shade
 See every operator at work: open a page of the atlas, such as `examples/atlas/image.petd`. There is one page per family.
 
 Cut yourself out of the background: wire **Camera in** to **Person cutout**. It finds people by itself, on your computer. **Remove background** compares with the empty room instead, so it also keeps things you hold. Try `examples/cutout.petd`. The person models are Google's MediaPipe Selfie Segmentation, Apache License 2.0; see [assets/models](assets/models/README.md).
+
+Make sound: **File > New > Grid** opens PetGrid, a modular synthesizer that plays from the keys A to P or a MIDI keyboard. Every module shows its own wave, wires may go round in circles, and **Voices** sets how many notes sound at once. Open `examples/groove.petd` for drums, bass and a melody that never quite repeats. In a project of the kind **Both**, a PetGrid can drive pictures like any other signal, and **Outside** brings signals into it.
 
 Turn sound into a landscape: open `examples/spectrogram.petd`. For your own music, turn on **Listen** in `live` and set **Index** in `choose` to 1.
 
@@ -40,6 +43,7 @@ Known gaps:
 
 - Not tried on real hardware yet: webcam, microphone, MIDI instruments (messages through the system's own MIDI loop work), sound output, joystick, DMX lights, serial devices.
 - No NDI, Spout, Kinect, VST or multi-machine support.
+- PetGrid makes its sound once per picture frame, so a played note can start up to a frame late, and more when the picture is slow.
 - The script language is not full Python: no classes, generators, `with` or `match`, and it can't load Python packages.
 
 ## Run it

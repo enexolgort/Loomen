@@ -132,6 +132,15 @@ mod tests {
         let q = r.rect("bar", "bar", 0); r.drag(q.left_center() + vec2(2.0, 0.0), q.center()); assert!((r.val("bar") - 0.5).abs() < 0.03);
         assert_eq!((r.pos("controls"), r.pos("solo"), r.pos("bar")), ([0.0, 0.0], [300.0, 0.0], [300.0, 200.0]));
     }
+    #[test] fn a_new_grid_is_ready_to_play() {
+        let key = |k: Key, on: bool| Event::Key { key: k, physical_key: None, pressed: on, repeat: false, modifiers: Modifiers::NONE };
+        let mut r = Rig::new(""); r.app.choosing = true; r.go(vec![]); r.go(vec![key(Key::Escape, true), key(Key::Escape, false)]); assert!(!r.app.choosing);
+        r.app.ask(Pending::New(Kit::Grid)); r.go(vec![]); let g = r.id("petgrid1"); assert_eq!((r.app.cur, r.app.e.g.kit), (g, Kit::Grid)); assert!(r.app.e.g.nodes[&g].children.len() > 5);
+        // U would leave the component, but here it is a note.
+        r.go(vec![key(Key::U, true)]); r.go(vec![]); assert_eq!(r.app.cur, g); assert_eq!(r.app.e.input.playing, Some(g)); assert!(r.app.e.rt[&g].info.contains("1 of 1"), "{}", r.app.e.rt[&g].info);
+        r.go(vec![key(Key::U, false)]); r.app.e.g.nodes.get_mut(&g).unwrap().set("keys", Value::Num(0.0)); r.go(vec![key(Key::U, true)]); assert_eq!(r.app.cur, ROOT);
+        r.app.dirty = false; r.app.go(Pending::New(Kit::Designer)); assert_eq!((r.app.cur, r.app.e.g.nodes.len(), r.app.e.g.kit), (ROOT, 1, Kit::Designer));
+    }
     #[test] fn snapping_to_the_grid() {
         let mut r = Rig::new("r = op('/')\nr.create('blur', 'a', x=3, y=7)\nr.create('blur', 'b', x=214, y=31)\n");
         // Grab the title of a node and pull it, with Ctrl held or not.

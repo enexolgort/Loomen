@@ -1,0 +1,878 @@
+{
+  "format": 1,
+  "kit": "both",
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 600,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "petgrid1",
+      "type": "petgrid",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "annotation1",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "In and out"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "notes1",
+      "type": "notes_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "outside1",
+      "type": "outside_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "output1",
+      "type": "output_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "annotation2",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        0.0,
+        230.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Sound sources"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "oscillator1",
+      "type": "oscillator_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "swarm1",
+      "type": "swarm_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "noise1",
+      "type": "noise_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "string1",
+      "type": "string_grid",
+      "parent": 1,
+      "pos": [
+        530.0,
+        278.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "annotation3",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        0.0,
+        460.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Modulation"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "lfo1",
+      "type": "lfo_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "adsr1",
+      "type": "adsr_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "pluck1",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "follower1",
+      "type": "follower_grid",
+      "parent": 1,
+      "pos": [
+        530.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "slew1",
+      "type": "slew_grid",
+      "parent": 1,
+      "pos": [
+        700.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "hold1",
+      "type": "hold_grid",
+      "parent": 1,
+      "pos": [
+        870.0,
+        508.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "annotation4",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        0.0,
+        690.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Filters"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "filter1",
+      "type": "filter_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        738.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "ladder1",
+      "type": "ladder_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        738.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "comb1",
+      "type": "comb_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        738.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "annotation5",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        0.0,
+        920.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Shaping"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "drive1",
+      "type": "drive_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        968.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "crush1",
+      "type": "crush_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        968.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "annotation6",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        0.0,
+        1150.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Mixing and math"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "mixer1",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        1198.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "multiply1",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        1198.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "add1",
+      "type": "add_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        1198.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "scale1",
+      "type": "scale_grid",
+      "parent": 1,
+      "pos": [
+        530.0,
+        1198.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "value1",
+      "type": "value_grid",
+      "parent": 1,
+      "pos": [
+        700.0,
+        1198.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "pan1",
+      "type": "pan_grid",
+      "parent": 1,
+      "pos": [
+        870.0,
+        1198.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "blend1",
+      "type": "blend_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        1328.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "compare1",
+      "type": "compare_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        1328.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "voices1",
+      "type": "voices_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        1328.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "annotation7",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        0.0,
+        1510.0
+      ],
+      "size": [
+        1040.0,
+        310.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Rhythm and notes"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "transpose1",
+      "type": "transpose_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        1558.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "quantize1",
+      "type": "quantize_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        1558.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "logic1",
+      "type": "logic_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        1558.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "clock1",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        530.0,
+        1558.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "steps1",
+      "type": "steps_grid",
+      "parent": 1,
+      "pos": [
+        700.0,
+        1558.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "euclid1",
+      "type": "euclid_grid",
+      "parent": 1,
+      "pos": [
+        870.0,
+        1558.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "chance1",
+      "type": "chance_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        1688.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "divide1",
+      "type": "divide_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        1688.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "dice1",
+      "type": "dice_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        1688.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "annotation8",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        0.0,
+        1870.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Space"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "delay1",
+      "type": "delay_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        1918.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "reverb1",
+      "type": "reverb_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        1918.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "chorus1",
+      "type": "chorus_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        1918.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

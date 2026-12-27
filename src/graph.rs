@@ -7,17 +7,17 @@ pub type NodeId = u32;
 pub const ROOT: NodeId = 0;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash, Serialize, Deserialize)]
-pub enum Family { Image, Signal, Mesh, Data, Material, Component, Points }
+pub enum Family { Image, Signal, Mesh, Data, Material, Component, Points, Grid }
 
 impl Family {
-    pub const ALL: [Family; 7] = [Family::Component, Family::Image, Family::Signal, Family::Mesh, Family::Points, Family::Material, Family::Data];
+    pub const ALL: [Family; 8] = [Family::Component, Family::Image, Family::Signal, Family::Mesh, Family::Points, Family::Material, Family::Data, Family::Grid];
     pub fn name(self) -> &'static str {
-        match self { Family::Image => "Image", Family::Signal => "Signal", Family::Mesh => "Mesh", Family::Data => "Data", Family::Material => "Material", Family::Component => "Component", Family::Points => "Points" }
+        match self { Family::Image => "Image", Family::Signal => "Signal", Family::Mesh => "Mesh", Family::Data => "Data", Family::Material => "Material", Family::Component => "Component", Family::Points => "Points", Family::Grid => "Grid" }
     }
     pub fn color(self) -> [u8; 3] {
         match self {
             Family::Image => [240, 113, 103], Family::Signal => [94, 196, 182], Family::Mesh => [246, 189, 96],
-            Family::Data => [160, 160, 214], Family::Material => [214, 140, 190], Family::Component => [140, 170, 190], Family::Points => [115, 218, 202],
+            Family::Data => [160, 160, 214], Family::Material => [214, 140, 190], Family::Component => [140, 170, 190], Family::Points => [115, 218, 202], Family::Grid => [255, 158, 100],
         }
     }
 }
@@ -120,15 +120,23 @@ pub struct Timeline { pub fps: f64, pub start: i64, pub end: i64, pub looping: b
 impl Default for Timeline { fn default() -> Self { Timeline { fps: 60.0, start: 1, end: 600, looping: true, bpm: 120.0 } } }
 
 #[derive(Serialize, Deserialize)]
-struct ProjectFile { format: u32, timeline: Timeline, nodes: Vec<NodeFile> }
+struct ProjectFile { format: u32, #[serde(default)] kit: Kit, timeline: Timeline, nodes: Vec<NodeFile> }
 
-pub struct Graph { pub nodes: BTreeMap<NodeId, Node>, next: NodeId, pub timeline: Timeline }
+/// What a project is for. It decides which operators the add menu offers.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Default)] #[serde(rename_all = "lowercase")]
+pub enum Kit { Designer, Grid, #[default] Both }
+impl Kit {
+    pub const ALL: [(Kit, &str, &str); 3] = [(Kit::Designer, "Designer", "Visuals: images, 3D, points, signals and data."), (Kit::Grid, "Grid", "Sound: a modular synthesizer, ready to play."), (Kit::Both, "Both", "Everything together, so that sound and picture can drive each other.")];
+    /// Whether the add menu shows an operator, inside or outside a PetGrid. Grid modules only live inside one.
+    pub fn offers(self, d: &crate::ops::OpDef, inside: bool) -> bool { let module = d.family == Family::Grid; if module && !inside || d.ty == "petgrid" && inside { return false; } match self { Kit::Designer => !module && d.ty != "petgrid", Kit::Grid => module || d.ty == "petgrid", Kit::Both => true } }
+}
+pub struct Graph { pub kit: Kit, pub nodes: BTreeMap<NodeId, Node>, next: NodeId, pub timeline: Timeline }
 
 impl Default for Graph { fn default() -> Self { Self::new() } }
 
 impl Graph {
     pub fn new() -> Self {
-        let mut g = Graph { nodes: BTreeMap::new(), next: 1, timeline: Timeline::default() };
+        let mut g = Graph { kit: Kit::default(), nodes: BTreeMap::new(), next: 1, timeline: Timeline::default() };
         let mut root = g.blank(ROOT, crate::ops::find("container").unwrap());
         root.name = String::new();
         g.nodes.insert(ROOT, root);
@@ -166,6 +174,7 @@ impl Graph {
     pub fn create(&mut self, parent: NodeId, ty: &str, name: Option<&str>, pos: [f32; 2]) -> Result<NodeId, String> {
         let def = crate::ops::find(ty).ok_or_else(|| format!("unknown operator type '{ty}'"))?;
         if !self.nodes.get(&parent).is_some_and(|p| p.is_comp()) { return Err("parent is not a component".into()); }
+        if def.family == Family::Grid && self.nodes[&parent].ty.ty != "petgrid" { return Err(format!("{} only works inside a PetGrid", def.label)); }
         let id = self.next;
         self.next += 1;
         let mut n = self.blank(id, def);
@@ -175,7 +184,7 @@ impl Graph {
         n.name = match explicit {
             Some(e) if !self.nodes[&parent].children.iter().any(|c| self.nodes[c].name == e) => e,
             Some(e) => self.unique_name(parent, &e, None),
-            None => self.unique_name(parent, &format!("{ty}1"), None),
+            None => self.unique_name(parent, &format!("{}1", ty.trim_end_matches("_grid")), None),
         };
         // The first mesh of a geometry is the one that gets drawn.
         if matches!(def.family, Family::Mesh | Family::Points) && !self.nodes[&parent].children.iter().any(|c| self.nodes[c].display) { n.display = true; }
@@ -218,7 +227,7 @@ impl Graph {
     }
     pub fn out_count(&self, id: NodeId) -> usize {
         let n = &self.nodes[&id];
-        if n.is_comp() { self.ports(id, "out").len().max(n.ty.out_family.is_some() as usize) } else { 1 }
+        if n.is_comp() { self.ports(id, "out").len().max(n.ty.out_family.is_some() as usize) } else { n.ty.outs.len().max(1) }
     }
     pub fn input_family(&self, id: NodeId, slot: usize) -> Option<Family> {
         let n = self.get(id)?;
@@ -240,7 +249,8 @@ impl Graph {
         let (fa, fb) = (self.out_family(from, out), self.input_family(to, slot));
         if fa.is_none() { return Err(format!("{} has no output {out}", a.name)); }
         if fa != fb { return Err(format!("cannot wire {} into {}", fa.unwrap().name(), fb.map_or("nothing", |f| f.name()))); }
-        if self.reaches(from, to) { return Err("that would create a loop (use a Feedback operator)".into()); }
+        // Modules of a PetGrid run together, so their wires may go round.
+        if fb != Some(Family::Grid) && self.reaches(from, to) { return Err("that would create a loop (use a Feedback operator)".into()); }
         let n = self.nodes.get_mut(&to).unwrap();
         while n.inputs.len() <= slot { n.inputs.push(None); }
         n.inputs[slot] = Some(Wire { node: from, out });
@@ -317,13 +327,13 @@ impl Graph {
         Some(n)
     }
     pub fn save(&self) -> String {
-        serde_json::to_string_pretty(&ProjectFile { format: 1, timeline: self.timeline.clone(), nodes: self.nodes.values().map(|n| self.to_file(n)).collect() }).unwrap()
+        serde_json::to_string_pretty(&ProjectFile { format: 1, kit: self.kit, timeline: self.timeline.clone(), nodes: self.nodes.values().map(|n| self.to_file(n)).collect() }).unwrap()
     }
     pub fn load(s: &str) -> Result<(Graph, Vec<String>), String> {
         let f: ProjectFile = serde_json::from_str(s).map_err(|e| format!("not a valid project: {e}"))?;
         if f.format > 1 { return Err(format!("project format {} is newer than this version understands", f.format)); }
         let mut g = Graph::new();
-        g.timeline = f.timeline;
+        g.timeline = f.timeline; g.kit = f.kit;
         g.timeline.fps = g.timeline.fps.clamp(1.0, 1000.0);
         let mut warn = vec![];
         for n in f.nodes { if let Some(n) = g.from_file(n, &mut warn) { g.nodes.insert(n.id, n); } }
@@ -384,6 +394,7 @@ impl Graph {
     /// Move operators into a fresh container, turning crossing wires into In/Out operators.
     pub fn collapse(&mut self, ids: &[NodeId]) -> Result<NodeId, String> {
         let first = *ids.first().ok_or("nothing selected")?;
+        if ids.iter().any(|i| self.nodes[i].family() == Family::Grid) { return Err("grid modules cannot be moved into a container".into()); }
         let parent = self.nodes[&first].parent;
         let (mut x, mut y) = (0.0, 0.0);
         for i in ids { x += self.nodes[i].pos[0]; y += self.nodes[i].pos[1]; }

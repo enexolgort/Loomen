@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-27
+
+### Added
+- PetGrid, a modular synthesizer inside one node: 39 modules, up to 16 voices, played from the computer keys or a MIDI keyboard
+- New asks whether to make a Designer, a Grid or Both, and the add menu then shows only the matching nodes. File > Add menu shows changes it later
+- Groove, a sound demo with drums, bass and a melody that changes by itself
+- Names on the connectors of modules with several inputs or outputs
+
 ## [0.9.0] - 2026-12-27
 
 ### Added

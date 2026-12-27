@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "kit": "both",
   "timeline": {
     "fps": 60.0,
     "start": 1,
@@ -1494,49 +1495,49 @@
     },
     {
       "id": 80,
+      "name": "annotation7",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1110.0,
+        590.0
+      ],
+      "size": [
+        1040.0,
+        180.0
+      ],
+      "values": {
+        "size": 22.0,
+        "title": "Component: Sound"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "petgrid",
+      "type": "petgrid",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        638.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 82,
       "name": "item1",
       "type": "geometry",
       "parent": 31,
       "pos": [
         -240.0,
-        140.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "values": {
-        "material": "paint"
-      },
-      "bypass": false,
-      "display": false,
-      "viewer": true,
-      "comment": "copy made by replicator"
-    },
-    {
-      "id": 81,
-      "name": "ring",
-      "type": "torus",
-      "parent": 80,
-      "pos": [
-        0.0,
-        0.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": true,
-      "viewer": true
-    },
-    {
-      "id": 82,
-      "name": "item2",
-      "type": "geometry",
-      "parent": 31,
-      "pos": [
-        -60.0,
         140.0
       ],
       "size": [
@@ -1570,6 +1571,44 @@
     },
     {
       "id": 84,
+      "name": "item2",
+      "type": "geometry",
+      "parent": 31,
+      "pos": [
+        -60.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "paint"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "comment": "copy made by replicator"
+    },
+    {
+      "id": 85,
+      "name": "ring",
+      "type": "torus",
+      "parent": 84,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 86,
       "name": "item3",
       "type": "geometry",
       "parent": 31,
@@ -1590,10 +1629,10 @@
       "comment": "copy made by replicator"
     },
     {
-      "id": 85,
+      "id": 87,
       "name": "ring",
       "type": "torus",
-      "parent": 84,
+      "parent": 86,
       "pos": [
         0.0,
         0.0
