@@ -1,0 +1,2614 @@
+{
+  "format": 1,
+  "kit": "both",
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 54.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "play",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        -440.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 720.0,
+        "image": "/cathedral",
+        "radius": 0.0,
+        "w": 1280.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "march",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "March",
+        "value": 0.45,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 24.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "sun",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Black sun",
+        "max": 2.0,
+        "value": 1.0,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 66.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "fog",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        200.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Fog",
+        "max": 2.0,
+        "min": 0.3,
+        "value": 1.0,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 108.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "ash",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Ash and embers",
+        "max": 2.0,
+        "value": 1.0,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 150.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "dread",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        400.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Dread",
+        "value": 0.5,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 192.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "drums",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        500.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "War drums",
+        "value": 0.8,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 234.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "choir",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        600.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Choir",
+        "value": 0.8,
+        "w": 230.0,
+        "x": 24.0,
+        "y": 276.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "dirge",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        -440.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.85
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "dread_slider",
+      "type": "value_grid",
+      "parent": 9,
+      "pos": [
+        0.0,
+        -260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "value": "op('/play/dread')['value']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "march_slider",
+      "type": "value_grid",
+      "parent": 9,
+      "pos": [
+        0.0,
+        -130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "value": "op('/play/march')['value']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "steps_taken",
+      "type": "integrate_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        -130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "limit": 1000.0
+      },
+      "inputs": [
+        {
+          "node": 11,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "bars",
+      "type": "clock_grid",
+      "parent": 9,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.9,
+        "rate": "2-bars"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "doom",
+      "type": "long_steps_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "-34 -34 -33 -34 -34 -28 -33 -34"
+      },
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "root",
+      "type": "slew_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fall": 1.5,
+        "rise": 1.5
+      },
+      "inputs": [
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "drone",
+      "type": "swarm_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "detune": 0.22,
+        "spread": 0.8
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "wrong_drone",
+      "type": "swarm_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "detune": 0.3,
+        "semis": 12.35,
+        "spread": 1.0
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "abyss",
+      "type": "sub_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.7
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "drones",
+      "type": "mixer_grid",
+      "parent": 9,
+      "pos": [
+        680.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g2": 0.25
+      },
+      "inputs": [
+        {
+          "node": 16,
+          "out": 0
+        },
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "growl",
+      "type": "smooth_noise_grid",
+      "parent": 9,
+      "pos": [
+        680.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "character": 0.3,
+        "speed": 0.13
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "how_dark",
+      "type": "add_grid",
+      "parent": 9,
+      "pos": [
+        850.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 20,
+          "out": 0
+        },
+        {
+          "node": 10,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "throat",
+      "type": "ladder_grid",
+      "parent": 9,
+      "pos": [
+        850.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 95.0,
+        "depth": 2.2,
+        "drive": 3.0,
+        "reso": 0.35
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 0
+        },
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "rust",
+      "type": "drive_grid",
+      "parent": 9,
+      "pos": [
+        1020.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 1.6,
+        "kind": "fold",
+        "level": 0.5
+      },
+      "inputs": [
+        {
+          "node": 22,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "ground",
+      "type": "mixer_grid",
+      "parent": 9,
+      "pos": [
+        1190.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.8,
+        "g2": 0.45
+      },
+      "inputs": [
+        {
+          "node": 23,
+          "out": 0
+        },
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "sixteenths",
+      "type": "clock_grid",
+      "parent": 9,
+      "pos": [
+        0.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.4,
+        "rate": "1/16"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "march_pattern",
+      "type": "drum_steps_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "a": "x.....x.x.......x.....x.x...x.x.",
+        "b": "........x...............x.......",
+        "c": "............x.x.............xxxx"
+      },
+      "inputs": [
+        {
+          "node": 25,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "war_drum",
+      "type": "drum_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 1.3,
+        "snap": 0.45,
+        "tone": 0.5,
+        "tune": -7.0
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "war_tom",
+      "type": "drum_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 0.8,
+        "kind": "tom",
+        "tone": 0.6,
+        "tune": -9.0
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 2
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "iron_plate",
+      "type": "drum_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 0.9,
+        "kind": "snare",
+        "snap": 0.35,
+        "tone": 0.25,
+        "tune": -12.0
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "anvil",
+      "type": "bell_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.8,
+        "kind": "gong",
+        "ring": 1.6,
+        "semis": -5.0,
+        "stretch": 0.2
+      },
+      "inputs": [
+        null,
+        {
+          "node": 26,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "war_mix",
+      "type": "mixer_grid",
+      "parent": 9,
+      "pos": [
+        680.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.95,
+        "g2": 0.5,
+        "g3": 0.35,
+        "g4": 0.22
+      },
+      "inputs": [
+        {
+          "node": 27,
+          "out": 0
+        },
+        {
+          "node": 28,
+          "out": 0
+        },
+        {
+          "node": 29,
+          "out": 0
+        },
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "war_skin",
+      "type": "drive_grid",
+      "parent": 9,
+      "pos": [
+        850.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 2.2,
+        "level": 0.6
+      },
+      "inputs": [
+        {
+          "node": 31,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "drums_slider",
+      "type": "value_grid",
+      "parent": 9,
+      "pos": [
+        850.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "value": "op('/play/drums')['value']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "war",
+      "type": "multiply_grid",
+      "parent": 9,
+      "pos": [
+        1020.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 32,
+          "out": 0
+        },
+        {
+          "node": 33,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "drum_hit",
+      "type": "pluck_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.004,
+        "decay": 0.7
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "iron_hit",
+      "type": "pluck_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.002,
+        "decay": 0.5
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "swell",
+      "type": "smooth_noise_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "character": 0.1,
+        "speed": 0.09
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "choir_swell",
+      "type": "range_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "inhigh": 0.75,
+        "inlow": 0.35
+      },
+      "inputs": [
+        {
+          "node": 37,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "choir_mix",
+      "type": "stereo_mixer_grid",
+      "parent": 9,
+      "pos": [
+        1020.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.55,
+        "g2": 0.5,
+        "g3": 0.45,
+        "g4": 0.3,
+        "pan1": -0.6,
+        "pan2": 0.6,
+        "pan3": 0.1,
+        "pan4": -0.2
+      },
+      "inputs": [
+        {
+          "node": 42,
+          "out": 0
+        },
+        {
+          "node": 45,
+          "out": 0
+        },
+        {
+          "node": 48,
+          "out": 0
+        },
+        {
+          "node": 51,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "tremble1",
+      "type": "smooth_noise_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "character": 0.15,
+        "depth": 0.014,
+        "speed": 4.3
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "monk_pitch1",
+      "type": "add_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 40,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "monk1",
+      "type": "formant_osc_grid",
+      "parent": 9,
+      "pos": [
+        680.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": -1.2,
+        "focus": 0.35,
+        "semis": 12.0,
+        "size": 0.7,
+        "vowel": 3.2
+      },
+      "inputs": [
+        {
+          "node": 41,
+          "out": 0
+        },
+        {
+          "node": 37,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "tremble2",
+      "type": "smooth_noise_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "character": 0.15,
+        "depth": 0.014,
+        "speed": 4.8
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "monk_pitch2",
+      "type": "add_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "monk2",
+      "type": "formant_osc_grid",
+      "parent": 9,
+      "pos": [
+        680.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": -1.2,
+        "focus": 0.35,
+        "semis": 13.0,
+        "size": 0.75,
+        "vowel": 3.5
+      },
+      "inputs": [
+        {
+          "node": 44,
+          "out": 0
+        },
+        {
+          "node": 37,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "tremble3",
+      "type": "smooth_noise_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "character": 0.15,
+        "depth": 0.014,
+        "speed": 5.3
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "monk_pitch3",
+      "type": "add_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 46,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "monk3",
+      "type": "formant_osc_grid",
+      "parent": 9,
+      "pos": [
+        680.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": -1.2,
+        "focus": 0.35,
+        "semis": 19.0,
+        "size": 0.85,
+        "vowel": 2.8
+      },
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        },
+        {
+          "node": 37,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "tremble4",
+      "type": "smooth_noise_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        1690.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "character": 0.15,
+        "depth": 0.014,
+        "speed": 5.8
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 50,
+      "name": "monk_pitch4",
+      "type": "add_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        1690.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 49,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "monk4",
+      "type": "formant_osc_grid",
+      "parent": 9,
+      "pos": [
+        680.0,
+        1690.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": -1.2,
+        "focus": 0.35,
+        "semis": 24.0,
+        "vowel": 3.0
+      },
+      "inputs": [
+        {
+          "node": 50,
+          "out": 0
+        },
+        {
+          "node": 37,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "choir_sings",
+      "type": "multiply_grid",
+      "parent": 9,
+      "pos": [
+        1190.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 39,
+          "out": 0
+        },
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "choir_slider",
+      "type": "value_grid",
+      "parent": 9,
+      "pos": [
+        1190.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "value": "op('/play/choir')['value']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "choir",
+      "type": "multiply_grid",
+      "parent": 9,
+      "pos": [
+        1360.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 52,
+          "out": 0
+        },
+        {
+          "node": 53,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "horn_moment",
+      "type": "random_gates_grid",
+      "parent": 9,
+      "pos": [
+        0.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "even": 0.7,
+        "length": 1.0,
+        "rate": 0.06
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "horn_breath",
+      "type": "segments_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "points": "0:0 0.5:0.6 1.6:1 3.6:0.85 6:0"
+      },
+      "inputs": [
+        {
+          "node": 55,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 57,
+      "name": "horn_bend",
+      "type": "segments_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "points": "0:-0.08 0.6:0 3.4:0 6:-0.17"
+      },
+      "inputs": [
+        {
+          "node": 55,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 58,
+      "name": "horn_pitch",
+      "type": "add_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 57,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 59,
+      "name": "horn_low",
+      "type": "swarm_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "detune": 0.12,
+        "semis": 12.0,
+        "spread": 0.5
+      },
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 60,
+      "name": "horn_high",
+      "type": "swarm_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "detune": 0.16,
+        "semis": 19.0,
+        "spread": 0.9
+      },
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 61,
+      "name": "horns",
+      "type": "mixer_grid",
+      "parent": 9,
+      "pos": [
+        680.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g2": 0.4
+      },
+      "inputs": [
+        {
+          "node": 59,
+          "out": 0
+        },
+        {
+          "node": 60,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 62,
+      "name": "horn_mouth",
+      "type": "ladder_grid",
+      "parent": 9,
+      "pos": [
+        850.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 110.0,
+        "depth": 3.4,
+        "drive": 2.5,
+        "reso": 0.2
+      },
+      "inputs": [
+        {
+          "node": 61,
+          "out": 0
+        },
+        {
+          "node": 56,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 63,
+      "name": "horn",
+      "type": "multiply_grid",
+      "parent": 9,
+      "pos": [
+        1020.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 62,
+          "out": 0
+        },
+        {
+          "node": 56,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 64,
+      "name": "toll_moment",
+      "type": "random_gates_grid",
+      "parent": 9,
+      "pos": [
+        0.0,
+        2340.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "even": 0.6,
+        "length": 0.2,
+        "rate": 0.085
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 65,
+      "name": "toll_pitch",
+      "type": "transpose_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        2340.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "octaves": 1.0,
+        "semis": 1.0
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "toll",
+      "type": "bell_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        2340.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.35,
+        "ring": 10.0,
+        "stretch": 0.03
+      },
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        },
+        {
+          "node": 64,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
+      "name": "toll_light",
+      "type": "pluck_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        2470.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.02,
+        "decay": 4.0
+      },
+      "inputs": [
+        {
+          "node": 64,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 68,
+      "name": "dead_air",
+      "type": "noise_grid",
+      "parent": 9,
+      "pos": [
+        0.0,
+        2730.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "pink"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 69,
+      "name": "mutter",
+      "type": "smooth_noise_grid",
+      "parent": 9,
+      "pos": [
+        0.0,
+        2860.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "character": 0.7,
+        "speed": 3.5
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 70,
+      "name": "whisper",
+      "type": "vowel_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        2730.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": 1.5,
+        "sharp": 0.7,
+        "vowel": 2.0
+      },
+      "inputs": [
+        {
+          "node": 68,
+          "out": 0
+        },
+        {
+          "node": 69,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 71,
+      "name": "they_come_near",
+      "type": "smooth_noise_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        2860.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "character": 0.3,
+        "speed": 0.17
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 72,
+      "name": "mostly_silent",
+      "type": "power_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        2860.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "power": 3.0
+      },
+      "inputs": [
+        {
+          "node": 71,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 73,
+      "name": "whispers",
+      "type": "multiply_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        2730.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        },
+        {
+          "node": 72,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 74,
+      "name": "scrape_moment",
+      "type": "random_gates_grid",
+      "parent": 9,
+      "pos": [
+        0.0,
+        3120.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "even": 0.5,
+        "length": 1.0,
+        "rate": 0.05
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 75,
+      "name": "scrape_breath",
+      "type": "segments_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        3120.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "points": "0:0 3.5:1 4:0.2 5:0"
+      },
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 76,
+      "name": "scrape_rise",
+      "type": "segments_grid",
+      "parent": 9,
+      "pos": [
+        170.0,
+        3250.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "points": "0:0 3.6:0.5 5:0.45"
+      },
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 77,
+      "name": "scrape_pitch",
+      "type": "add_grid",
+      "parent": 9,
+      "pos": [
+        340.0,
+        3250.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 76,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 78,
+      "name": "scrape",
+      "type": "fm_grid",
+      "parent": 9,
+      "pos": [
+        510.0,
+        3120.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": 3.5,
+        "feedback": 0.5,
+        "index": 1.0,
+        "ratio": 1.414,
+        "semis": 36.0
+      },
+      "inputs": [
+        {
+          "node": 77,
+          "out": 0
+        },
+        {
+          "node": 75,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 79,
+      "name": "scrapes",
+      "type": "multiply_grid",
+      "parent": 9,
+      "pos": [
+        680.0,
+        3120.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 78,
+          "out": 0
+        },
+        {
+          "node": 75,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 80,
+      "name": "before_the_altar",
+      "type": "mixer_grid",
+      "parent": 9,
+      "pos": [
+        1530.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.62,
+        "g2": 1.15
+      },
+      "inputs": [
+        {
+          "node": 24,
+          "out": 0
+        },
+        {
+          "node": 34,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "echoing",
+      "type": "mixer_grid",
+      "parent": 9,
+      "pos": [
+        1530.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.52,
+        "g2": 0.42,
+        "g3": 0.5,
+        "g4": 0.75,
+        "g5": 0.06,
+        "g6": 0.4
+      },
+      "inputs": [
+        {
+          "node": 54,
+          "out": 0
+        },
+        {
+          "node": 63,
+          "out": 0
+        },
+        {
+          "node": 66,
+          "out": 0
+        },
+        {
+          "node": 73,
+          "out": 0
+        },
+        {
+          "node": 79,
+          "out": 0
+        },
+        {
+          "node": 34,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 82,
+      "name": "nave",
+      "type": "reverb_grid",
+      "parent": 9,
+      "pos": [
+        1700.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "damp": 0.6,
+        "mix": 0.6,
+        "seconds": 8.0,
+        "size": 1.8
+      },
+      "inputs": [
+        {
+          "node": 81,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 83,
+      "name": "cathedral_mix",
+      "type": "mixer_grid",
+      "parent": 9,
+      "pos": [
+        1870.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.8,
+        "g2": 0.9
+      },
+      "inputs": [
+        {
+          "node": 80,
+          "out": 0
+        },
+        {
+          "node": 82,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 84,
+      "name": "clean",
+      "type": "dc_block_grid",
+      "parent": 9,
+      "pos": [
+        2040.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 22.0
+      },
+      "inputs": [
+        {
+          "node": 83,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 85,
+      "name": "ceiling",
+      "type": "limiter_grid",
+      "parent": 9,
+      "pos": [
+        2210.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 84,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 86,
+      "name": "out",
+      "type": "output_grid",
+      "parent": 9,
+      "pos": [
+        2380.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9
+      },
+      "inputs": [
+        {
+          "node": 85,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 87,
+      "name": "nave",
+      "type": "shader",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "res": "custom"
+      },
+      "exprs": {
+        "ash": "op('/play/ash')['value']",
+        "choir": "op('/dirge/choir_swell')['left'] * op('/play/choir')['value']",
+        "fog": "op('/play/fog')['value']",
+        "growl": "op('/dirge/growl')['left']",
+        "hit": "op('/dirge/drum_hit')['left'] * op('/play/drums')['value']",
+        "horn": "op('/dirge/horn_breath')[0]",
+        "iron": "op('/dirge/iron_hit')['left'] * op('/play/drums')['value']",
+        "sun": "op('/play/sun')['value']",
+        "toll": "op('/dirge/toll_light')['left']",
+        "walk": "op('/dirge/steps_taken')['left'] * 3"
+      },
+      "custom": [
+        {
+          "name": "walk",
+          "label": "walk",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "sun",
+          "label": "sun",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "fog",
+          "label": "fog",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "ash",
+          "label": "ash",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "hit",
+          "label": "hit",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "iron",
+          "label": "iron",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "choir",
+          "label": "choir",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "horn",
+          "label": "horn",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "toll",
+          "label": "toll",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        },
+        {
+          "name": "growl",
+          "label": "growl",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "// A cathedral without end, drawn by walking along each ray until it meets stone.\n// x: sideways, y: up, z: the way we march. The stone repeats every STEP.\nconst STEP = 6.0;\nconst FAR = 22.0;\nconst EMBER = vec3f(1.0, 0.24, 0.05);\nconst COLD = vec3f(0.45, 0.62, 0.85);\nfn smin(a: f32, b: f32, k: f32) -> f32 { let h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }\nfn box(q: vec3f, b: vec3f) -> f32 { let d = abs(q) - b; return length(max(d, vec3f(0.0))) + min(max(d.x, max(d.y, d.z)), 0.0); }\n// How far a point is outside a pointed arch: half as wide as w, straight up to h.\nfn arch(x: f32, y: f32, w: f32, h: f32, c: f32) -> f32 { return select(length(vec2f(x + c, y - h)) - w - c, x - w, y < h); }\nfn cell(z: f32) -> f32 { return z - STEP * round(z / STEP); }\n// A hooded figure that leans on its sword. It looks at whoever comes.\nfn statue(q: vec3f) -> f32 {\n  let r = length(q.xz); let a = atan2(q.z, q.x);\n  let w = mix(0.62, 0.27, smoothstep(0.0, 2.5, q.y)) + 0.025 * sin(a * 11.0 + sin(q.y * 2.0)) * smoothstep(2.4, 1.0, q.y);\n  var d = max((r - w) * 0.8, max(q.y - 2.55, -q.y));\n  let h = q - vec3f(0.0, 2.72, -0.05);\n  d = smin(d, length(h * vec3f(1.0, 0.8, 0.95)) - 0.31, 0.22);\n  d = smin(d, length(q - vec3f(0.0, 3.05, 0.06)) - 0.06, 0.25);\n  d = max(d, 0.23 - length((h - vec3f(0.0, -0.06, -0.28)) * vec3f(1.35, 0.72, 0.9)));\n  d = smin(d, length((q - vec3f(0.0, 1.75, -0.38)) * vec3f(0.6, 1.0, 1.0)) - 0.10, 0.2);\n  let blade = box(q - vec3f(0.0, 0.8, -0.6), vec3f(0.075, 0.9, 0.02));\n  let guard = box(q - vec3f(0.0, 1.62, -0.6), vec3f(0.34, 0.045, 0.04));\n  return min(d, min(blade, guard));\n}\nfn map(q: vec3f, end: f32) -> f32 {\n  let sx = abs(q.x); let z = cell(q.z); let y = q.y;\n  var d = y;\n  // Bundled pillars with a foot and a head.\n  let a = atan2(z, sx - 4.0); let r = length(vec2f(sx - 4.0, z));\n  let wide = 0.42 + 0.07 * abs(cos(a * 4.0)) + 0.22 * smoothstep(0.7, 0.2, y) + 0.2 * smoothstep(0.45, 0.0, abs(y - 5.0));\n  d = min(d, (r - wide) * 0.75);\n  // The wall between nave and aisle, open in pointed arches.\n  let gap = arch(STEP * 0.5 - abs(z), y, 2.35, 5.0, 1.4);\n  d = min(d, max(abs(sx - 4.05) - 0.3, -gap));\n  // The vault, with a rib over every pillar.\n  let rib = 0.3 * smoothstep(0.32, 0.18, abs(z)) + 0.12 * smoothstep(0.16, 0.08, sx);\n  d = min(d, max((6.2 - length(vec2f(sx + 2.3, max(y - 9.2, 0.0))) - rib) * 0.8, 7.6 - y));\n  d = min(d, min(max(8.2 - y, 4.0 - sx), 8.6 - sx));\n  if (sx < 4.2 && y < 3.6) { d = min(d, statue(vec3f(sx - 2.95, y, z))); } else { d = min(d, max(sx - 3.9, max(y - 3.2, 0.3) ) + 0.3); }\n  return max(d, q.z - end);\n}\nfn stone(q: vec3f) -> f32 { return perlin(q * 2.1) * 0.5 + perlin(q * 6.3) * 0.3 + perlin(q * 17.0) * 0.2; }\n// The black sun: a dark disc, a ring of fire, and flames that lean outwards.\nfn sun(d: vec3f) -> vec3f {\n  let q = vec2f(d.x, d.y - 0.155) / d.z; let r = length(q); let a = atan2(q.y, q.x); let t = u.time;\n  let size = 0.115 + 0.006 * p.hit; let e = r - size;\n  let way = vec2f(cos(a), sin(a));\n  let n = perlin(vec3f(way * 2.6, r * 7.0 - t * 0.55)) + 0.55 * perlin(vec3f(way * 7.0, r * 16.0 - t * 1.1)) + 0.3 * perlin(vec3f(way * 17.0, r * 30.0 - t * 1.9));\n  let power = p.sun * (0.55 + 0.9 * p.horn + 0.35 * p.hit);\n  let ring = exp(-abs(e) * 95.0) * 2.6;\n  let flames = smoothstep(0.0, 0.012, e) * exp(-max(e, 0.0) * (15.0 - 8.0 * min(p.horn, 1.0))) * max(0.5 + 1.25 * n, 0.0);\n  // Thin black spikes, like a crown.\n  let spikes = pow(abs(cos(a * 8.0)), 60.0) * smoothstep(0.27, 0.115, r) * step(0.0, e);\n  let sky = exp(-r * 3.4) * 0.34;\n  let hot = ring + flames * 1.5;\n  let fire = mix(EMBER, vec3f(1.0, 0.72, 0.4), clamp(hot * 0.35, 0.0, 1.0)) * hot + vec3f(0.75, 0.10, 0.035) * sky;\n  return fire * power * smoothstep(-0.012, 0.0, e) * (1.0 - 0.75 * spikes);\n}\nfn light(q: vec3f, n: vec3f, rd: vec3f, ro: vec3f, end: f32) -> vec3f {\n  let s = stone(q); let occ = clamp(map(q + n * 0.35, end) / 0.35, 0.0, 1.0) * 0.7 + 0.3;\n  let rough = 0.45 + 0.75 * clamp(s + 0.4, 0.0, 1.0);\n  let to = normalize(vec3f(0.0, 5.0, end + 6.0) - q); let back = max(dot(n, to), 0.0);\n  let shine = pow(max(dot(reflect(rd, n), to), 0.0), 18.0);\n  let far = exp(-(end - q.z) * 0.07);\n  var c = vec3f(0.85, 0.16, 0.05) * (back * 0.9 + shine * 1.7) * far * p.sun * (0.8 + 1.1 * p.horn + 0.9 * p.hit);\n  // Fire bowls hang in the arches. Every drum makes them flare.\n  for (var k = -1; k <= 1; k++) {\n    let z = (floor(q.z / STEP) + 0.5 + f32(k)) * STEP; let l = vec3f(sign(q.x) * 4.05, 3.3, z) - q; let r2 = dot(l, l);\n    let flick = 0.75 + 0.35 * perlin(vec3f(z * 1.7, sign(q.x) * 5.0, u.time * 5.0));\n    c += EMBER * max(dot(n, l / sqrt(r2)) * 0.8 + 0.2, 0.0) / (0.6 + r2) * flick * (3.6 + 13.0 * p.hit);\n  }\n  // The bell: a cold ring of light that runs down the nave.\n  let front = (1.0 - p.toll) * 46.0; let wave = exp(-abs(q.z - ro.z - front) * 0.45) * smoothstep(0.02, 0.4, p.toll);\n  c += COLD * wave * (0.25 + 0.75 * max(-dot(n, rd), 0.0)) * 1.1;\n  // A breath of moonlight from above, so that black is not flat.\n  c += COLD * 0.075 * (0.5 + 0.5 * n.y);\n  c += vec3f(0.9, 0.85, 0.8) * p.iron * 0.3 * max(-dot(n, rd), 0.0);\n  return c * rough * occ * mix(0.55, 0.17, smoothstep(4.3, 6.5, abs(q.x)));\n}\nfn dice(q: vec2f) -> vec2f { return fract(sin(vec2f(dot(q, vec2f(127.1, 311.7)), dot(q, vec2f(269.5, 183.3)))) * 43758.547); }\nfn image(uv: vec2f) -> vec4f {\n  var q = (uv - 0.5) * vec2f(aspect(), 1.0) * 2.0; let t = u.time;\n  // Footsteps, and a shudder with each drum.\n  let shake = p.hit * p.hit * 0.010 * vec2f(sin(t * 61.0), cos(t * 53.0)); q += shake;\n  let ro = vec3f(0.18 * sin(p.walk * 0.55), 1.75 + 0.05 * sin(p.walk * 2.2), p.walk); let end = ro.z + FAR;\n  let rd = normalize(vec3f(q.x + 0.02 * sin(t * 0.21), q.y + 0.20, 1.45));\n  var d = 0.05; var hit = false; var eyes = 0.0; var bowls = 0.0;\n  for (var i = 0; i < 170; i++) {\n    let w = ro + rd * d; let m = map(w, end);\n    let z = cell(w.z); let sx = abs(w.x); let ey = vec3f(sx - 2.95, w.y - 2.70, z + 0.20);\n    let near = length(vec3f(abs(ey.x) - 0.075, ey.y, ey.z));\n    let b = vec3f(sx - 4.05, (w.y - 3.35) * 0.62, STEP * 0.5 - abs(z)); let br = dot(b, b);\n    // Small steps near a flame or an eye, so that none is stepped over.\n    let step_ = clamp(min(m * 0.85, 0.02 + 0.45 * min(near, sqrt(br))), 0.012, 1.1);\n    eyes += step_ * 0.00035 / (near * near * near + 0.00025);\n    bowls += step_ * 0.006 / (br + 0.012) * exp(-d * 0.05);\n    if (m < 0.0012 * d + 0.001) { hit = true; break; }\n    d += step_; if (d > FAR + 14.0) { break; }\n  }\n  let glow = sun(rd); var c = glow; let w = ro + rd * d;\n  if (hit) {\n    let e = vec2f(0.0015 * d + 0.002, 0.0); var n = normalize(vec3f(map(w + e.xyy, end) - map(w - e.xyy, end), map(w + e.yxy, end) - map(w - e.yxy, end), map(w + e.yyx, end) - map(w - e.yyx, end)));\n    let k = 0.10; n = normalize(n + k * vec3f(perlin(w * 5.0), perlin(w * 5.0 + 9.0), perlin(w * 5.0 + 21.0)));\n    c = light(w, n, rd, ro, end);\n    if (w.y < 0.03) {\n      // Wet flagstones hold the light of the sun.\n      let tile = min(abs(fract(w.x * 0.8) - 0.5), abs(fract(w.z * 0.8) - 0.5)); let wet = smoothstep(-0.25, 0.35, perlin(w * vec3f(0.9, 1.0, 0.5)));\n      let ripple = vec2f(perlin(vec3f(w.xz * 2.6, t * 0.25)), perlin(vec3f(w.xz * 2.6 + 7.0, t * 0.25))) * 0.035;\n      let up = normalize(vec3f(rd.x + ripple.x, abs(rd.y) + ripple.y * 0.5, rd.z));\n      let open = smoothstep(4.0, 2.4, abs(w.x + up.x / up.z * (end - w.z)));\n      c = c * mix(0.5, 1.0, smoothstep(0.012, 0.03, tile)) + (sun(up) * 0.75 + vec3f(0.35, 0.05, 0.02) * p.hit * 0.25) * open * (0.25 + 0.75 * wet) * pow(1.0 - abs(rd.y), 4.0);\n    }\n  } else { d = FAR + 10.0; }\n  // Fog: red from the sun, thicker near the floor, drifting.\n  let toward = pow(max(dot(rd, normalize(vec3f(0.0, 0.155, 1.0))), 0.0), 7.0);\n  let drift = 0.75 + 0.5 * perlin(vec3f(w.xy * 0.35, w.z * 0.25 - t * 0.12)) + 0.3 * perlin(vec3f(q * 1.8, t * 0.1));\n  let thick = 1.0 - exp(-d * 0.036 * p.fog * drift * (1.0 + 0.7 * exp(-max(w.y, 0.0) * 0.8)));\n  let haze = (vec3f(0.36, 0.055, 0.022) * toward * p.sun * (0.55 + 0.7 * p.horn + 0.5 * p.hit) + vec3f(0.016, 0.017, 0.024)) + COLD * 0.07 * p.toll * p.toll;\n  let disc = smoothstep(0.125, 0.105, length(vec2f(rd.x, rd.y - 0.155) / rd.z));\n  c = mix(c, haze * (1.0 - 0.93 * disc * select(1.0, 0.0, hit)), thick * select(0.45, 1.0, hit));\n  c += EMBER * bowls * (1.9 + 3.2 * p.hit) + vec3f(1.0, 0.03, 0.015) * eyes * (0.5 + 9.0 * p.choir);\n  // Ash sinks, embers climb.\n  for (var k = 0; k < 5; k++) {\n    let f = f32(k); let z = 3.0 + f * 2.3; let up = select(-0.16, 0.3, k > 2);\n    var g = q * z + vec2f(sin(t * 0.3 + f * 2.0) * 0.4 + f * 7.3, -t * up * (1.0 + 0.2 * f)); g.x += 0.22 * sin(g.y * 1.7 + t * 0.6);\n    let id = floor(g); let o = dice(id + f * 31.0); let l = length((fract(g) - 0.2 - 0.6 * o) * vec2f(1.0, 1.0 + 0.6 * sin(t * 2.0 + o.x * 40.0)));\n    let dot_ = smoothstep(0.045 + 0.02 * o.x, 0.0, l) * step(0.62, o.y) * p.ash;\n    if (k > 2) { c += EMBER * dot_ * (1.0 + 2.5 * p.hit) * (0.6 + 0.5 * sin(t * 6.0 + o.x * 60.0)); } else { c += vec3f(0.17, 0.13, 0.12) * dot_ * (0.5 + 2.0 * toward); }\n  }\n  return vec4f(max(c, vec3f(0.0)), 1.0);\n}\n"
+    },
+    {
+      "id": 88,
+      "name": "burning",
+      "type": "bloom",
+      "parent": 0,
+      "pos": [
+        220.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 26.0,
+        "strength": 0.7,
+        "threshold": 0.45
+      },
+      "inputs": [
+        {
+          "node": 87,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 89,
+      "name": "cathedral",
+      "type": "shader",
+      "parent": 0,
+      "pos": [
+        440.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "hit": "op('/dirge/drum_hit')['left']"
+      },
+      "custom": [
+        {
+          "name": "hit",
+          "label": "hit",
+          "page": "Custom",
+          "kind": {
+            "Float": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "default": 0.0,
+          "group": "",
+          "color": false
+        }
+      ],
+      "inputs": [
+        {
+          "node": 88,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true,
+      "text": "// Old film: crushed blacks, a dark rim, grain, and colours that part a little with every drum.\nfn image(uv: vec2f) -> vec4f {\n  let q = uv - 0.5; let k = q * dot(q, q) * (0.006 + 0.022 * p.hit);\n  var c = vec3f(t0(uv + k).r, t0(uv).g, t0(uv - k).b);\n  c = c * 1.25; c = c * (2.51 * c + 0.03) / (c * (2.43 * c + 0.59) + 0.14);\n  c = mix(vec3f(luma(c)), c, 0.86) * (1.0 - 1.25 * dot(q, q));\n  let g = hash3(vec3f(floor(uv * u.res * 0.7), u.frame)).x - 0.5;\n  return vec4f(max(c + g * 0.035, vec3f(0.0)), 1.0);\n}\n"
+    }
+  ]
+}

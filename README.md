@@ -13,7 +13,7 @@ Loomen is a node-based app for making pictures and sound that run live, written 
 
 Loomen is an independent project with its own code, design and file format. It can't open files from the tools above. Until version 0.11 it was called PetDesigner, and its synthesizer PetGrid.
 
-Early (0.14), but usable: 698 operators, 184 of them LoomenGrid modules.
+Early (0.15), but usable: 698 operators, 184 of them LoomenGrid modules.
 
 ## LoomenDesigner
 
@@ -56,13 +56,17 @@ A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its
 | In and out | notes, outside, output |
 
 - Play it with the keys A to P, or a MIDI keyboard. **Voices** sets how many notes sound at once.
+- Large patches are shared between processor cores: up to 8, or half of what the computer has.
 - Every module shows its own wave, and wires may go round in circles.
 - Open `examples/groove.petd` for drums, bass and a melody that never quite repeats.
 - Four quiet places to rest in: `rain.petd`, `choir.petd`, `deep_space.petd` and `night_forest.petd`, also in the Examples menu.
+- `giant_ambient.petd` shows how far it goes: 217 modules in one patch. `swing_band.petd` is a small jazz band.
 
 ## Both together
 
 A LoomenGrid gives out an ordinary signal, so its sound and its modules can drive any picture setting, for example `op('/synth/kick_shape')['left']`. **Outside** brings signals the other way. Open `examples/resonance.petd`: the note in the air shapes a cube of grains, the kick throws them and the hats make them sparkle. In `examples/ocean.petd` you hear a night sea and see it: 800,000 glowing drops, and every wave that crashes is the one that breaks.
+
+To learn how such a piece is made, open `examples/black_sun.petd`: numbered frames lead from the sound to the finished picture, with ordinary operators only. `examples/black_cathedral.petd` is its bigger sister, drawn by shaders. Press F1 in either for the picture with its sliders.
 
 ## Examples and gaps
 

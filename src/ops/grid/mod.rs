@@ -1,5 +1,5 @@
-//! LoomenGrid: a modular synthesizer inside one component. The component runs all its modules together, one sample at a
-//! time, so wires may go round in circles. Modules only hand out what the component worked out for them.
+//! LoomenGrid: a modular synthesizer inside one component. The component runs all its modules together, on several cores
+//! when there is enough to do, and wires may go round in circles. Modules only hand out what the component worked out for them.
 use super::*;
 use crate::data::*;
 use crate::engine::Engine;
@@ -7,6 +7,7 @@ use crate::graph::NodeId;
 use crate::io;
 use std::collections::HashMap;
 #[macro_use] mod dsp;
+mod crew;
 use dsp::*;
 /// Links module types to their sound: type, struct, and whether it hears all voices together.
 macro_rules! table { ($($ty:literal $t:ident $once:literal),* $(,)?) => { pub const TABLE: &[Kind_] = &[$(Kind_ { ty: $ty, make: || Box::new($t::default()), once: $once }),*]; } }
@@ -25,9 +26,10 @@ struct Module {
     id: NodeId, make: fn() -> Box<dyn Dsp>, once: bool, thru: bool, is_out: bool, dsp: Vec<Box<dyn Dsp>>,
     /// Where each input comes from: module and output.
     from: [Option<(usize, usize)>; INS], old: Vec<f32>, new: Vec<f32>, glide: Vec<bool>, ext: Option<Arc<Signal>>, /// Text parameters by number, and what went wrong with them.
-    texts: Vec<(usize, String)>, told: usize, wrong: Option<String>, outs: usize, block: Vec<Vec<St>>,
+    texts: Vec<(usize, String)>, told: usize, wrong: Option<String>, outs: usize, block: Vec<Vec<St>>, /// The last sample of each voice, for wires that go round.
+    last: Vec<[St; OUTS]>,
 }
-#[derive(Default)] pub struct Grid { shape: u64, mods: Vec<Module>, voices: Vec<Voice>, held: Vec<(u32, f32, f32)>, wires: Vec<[St; OUTS]>, beat: f64, count: u64, slice: signal::Slice, midi: Option<io::MidiIn>, midi_key: Option<String>, midi_err: Option<String> }
+#[derive(Default)] pub struct Grid { shape: u64, mods: Vec<Module>, voices: Vec<Voice>, held: Vec<(u32, f32, f32)>, waves: Vec<std::sync::RwLock<Vec<St>>>, plan: crew::Plan, beat: f64, count: u64, slice: signal::Slice, midi: Option<io::MidiIn>, midi_key: Option<String>, midi_err: Option<String> }
 
 /// Everything the sound engine needs to know about a module type.
 pub struct Kind_ { ty: &'static str, make: fn() -> Box<dyn Dsp>, once: bool }
@@ -62,10 +64,11 @@ impl Grid {
         let ids = order(e, &ids); let at: HashMap<NodeId, usize> = ids.iter().enumerate().map(|(k, i)| (*i, k)).collect();
         for id in &ids {
             let n = &e.g.nodes[id]; let k = kind(n.ty.ty);
-            let mut m = old.remove(id).unwrap_or_else(|| Module { id: *id, make: k.make, once: k.once, thru: false, is_out: n.ty.ty == "output_grid", dsp: vec![], from: [None; INS], old: vec![], new: vec![], glide: n.ty.params.iter().map(|p| matches!(p.kind, Kind::Float { .. })).collect(), ext: None, texts: vec![], told: 0, wrong: None, outs: n.ty.outs.len().max(1), block: vec![] });
+            let mut m = old.remove(id).unwrap_or_else(|| Module { id: *id, make: k.make, once: k.once, thru: false, is_out: n.ty.ty == "output_grid", dsp: vec![], from: [None; INS], old: vec![], new: vec![], glide: n.ty.params.iter().map(|p| matches!(p.kind, Kind::Float { .. })).collect(), ext: None, texts: vec![], told: 0, wrong: None, outs: n.ty.outs.len().max(1), block: vec![], last: vec![] });
             m.thru = n.bypass; m.from = sources(e, *id, &at); m.dsp.resize_with(if k.once { 1 } else { voices }, k.make); m.told = m.told.min(m.dsp.len()); self.mods.push(m);
         }
-        self.wires = vec![[[0.0; 2]; OUTS]; self.mods.len() * voices];
+        for m in &mut self.mods { m.last = vec![[[0.0; 2]; OUTS]; voices]; } self.waves = self.mods.iter().map(|_| Default::default()).collect();
+        let from: Vec<Vec<usize>> = self.mods.iter().map(|m| m.from.iter().flatten().map(|f| f.0).collect()).collect(); self.plan = crew::Plan::new(&from, self.plan.crew);
     }
     /// Turns the keys that are down now into voices that start and stop. The newest key comes last.
     fn play(&mut self, now: Vec<(u32, f32, f32)>, legato: bool) {
@@ -78,38 +81,6 @@ impl Grid {
             self.count += 1; let i = (0..self.voices.len()).min_by_key(|i| { let v = &self.voices[*i]; (v.key.is_some(), v.born) }).unwrap_or(0); let v = &mut self.voices[i];
             v.dip = v.note.gate > 0.5 && !(one && legato); v.note = Note { pitch, gate: 1.0, vel }; v.key = Some(k); v.born = self.count; v.quiet = 0.0;
         }
-    }
-    fn run(&mut self, n: usize, bpm: f64) -> [Vec<f32>; 2] {
-        let nv = self.voices.len(); let mut out = [vec![0.0; n], vec![0.0; n]]; let per = bpm / 60.0 * DT as f64;
-        for m in &mut self.mods { m.block = vec![Vec::with_capacity(n); m.outs]; if m.old.len() != m.new.len() { m.old = m.new.clone(); } }
-        let mut p = [0.0f32; 32];
-        for s in 0..n {
-            let t = (s + 1) as f32 / n as f32;
-            for v in &mut self.voices { if v.note.gate < 0.5 { v.quiet += DT; } }
-            for k in 0..self.mods.len() {
-                let m = &mut self.mods[k]; let np = m.new.len().min(32);
-                for i in 0..np { p[i] = if m.glide[i] { m.old[i] + (m.new[i] - m.old[i]) * t } else { m.new[i] }; }
-                let ext = m.ext.as_ref().map_or([0.0; 2], |x| [0usize, 1].map(|c| x.ch.get(c).or(x.ch.first()).and_then(|c| if x.sliced { c.v.get(s) } else { c.v.last() }).copied().unwrap_or(0.0)));
-                let mut sum = [[0.0f32; 2]; OUTS];
-                for v in 0..nv {
-                    // Voices nobody plays rest, except the first, which sequencers use.
-                    if v > 0 && self.voices[v].quiet > 12.0 { for o in &mut self.wires[k * nv + v] { *o = [0.0; 2]; } continue; }
-                    if m.once && v > 0 { continue; }
-                    let mut i = [In::default(); INS];
-                    for (i, f) in i.iter_mut().zip(&m.from) { if let Some((a, b)) = f { i.on = true; i.v = if m.once { let mut x = [0.0; 2]; for w in 0..nv { let y = self.wires[a * nv + w][*b]; x[0] += y[0]; x[1] += y[1]; } x } else { self.wires[a * nv + v][*b] }; } }
-                    let vo = &self.voices[v]; let mut note = vo.note; if vo.dip && s == 0 { note.gate = 0.0; }
-                    let now = Now { note, beat: self.beat, beats: 60.0 / bpm, ext, seed: m.id.wrapping_mul(64) + v as u32 };
-                    let mut o = [[0.0; 2]; OUTS]; if m.thru { o[0] = i[0].v; } else { m.dsp[v].tick(&now, &p[..np], &i, &mut o); }
-                    // A module that blows up starts again instead of silencing everything after it.
-                    if o.iter().flatten().any(|x| !x.is_finite() || x.abs() > 1e6) { o = [[0.0; 2]; OUTS]; m.dsp[v] = (m.make)(); for (k, s) in &m.texts { let _ = m.dsp[v].text(*k, s); } }
-                    self.wires[k * nv + v] = o; for c in 0..OUTS { sum[c][0] += o[c][0]; sum[c][1] += o[c][1]; }
-                }
-                if m.is_out && !m.thru { out[0][s] += sum[0][0]; out[1][s] += sum[0][1]; } for (b, x) in m.block.iter_mut().zip(sum) { b.push(x); }
-            }
-            self.beat += per;
-        }
-        for v in &mut self.voices { v.dip = false; } for m in &mut self.mods { m.old = m.new.clone(); }
-        out
     }
 }
 

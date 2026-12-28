@@ -15,7 +15,7 @@ impl In { pub fn or(self, d: f32) -> St { if self.on { self.v } else { [d; 2] } 
 #[derive(Clone, Copy, Default, Debug)] pub struct Note { pub pitch: f32, pub gate: f32, pub vel: f32 }
 /// Things every module may look at. `beat` counts quarter notes; `ext` is a signal from outside the grid.
 #[derive(Clone, Copy, Default)] pub struct Now { pub note: Note, pub beat: f64, pub beats: f64, pub ext: St, pub seed: u32 }
-pub trait Dsp {
+pub trait Dsp: Send {
     /// One sample. `p` holds the parameters in the order of the definition; menus and toggles arrive as numbers, texts as 0.
     fn tick(&mut self, n: &Now, p: &[f32], i: &[In; INS], o: &mut [St; OUTS]);
     /// Text or file parameter number `k`, sent before the first sample and whenever it changes. File paths are complete.

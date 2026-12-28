@@ -75,3 +75,12 @@ pub fn gates(v: &[f32]) -> usize { v.windows(2).filter(|w| w[0] < 0.5 && w[1] > 
     let d = |t: &str| crate::ops::find(t).unwrap(); let o = |k: Kit, t: &str, i: bool| k.offers(d(t), i);
     assert!(o(Kit::Designer, "blur", false) && !o(Kit::Designer, "loomengrid", false)); assert!(!o(Kit::Grid, "blur", false) && o(Kit::Grid, "loomengrid", false) && o(Kit::Grid, "adsr_grid", true)); assert!(o(Kit::Both, "blur", false) && o(Kit::Both, "loomengrid", false) && !o(Kit::Both, "adsr_grid", false) && o(Kit::Both, "adsr_grid", true) && o(Kit::Both, "lfo", true));
 }
+/// Any number of cores gives the same sound to the last bit: with chords, circles of wires, and modules that hear all voices.
+#[test] fn many_cores_sound_like_one() {
+    let mut s = format!("{OUT}c = me.create('clock_grid', 'clk', rate='1/16')\nm = me.create('mixer_grid', 'm')\no.connect(m)\n");
+    for k in 0..6 { s += &format!("a = me.create('oscillator_grid', 'a{k}', kind='saw', semis={k})\nf = me.create('filter_grid', 'f{k}', cutoff=900)\nx = me.create('add_grid', 'x{k}')\ny = me.create('freq_shift_grid', 'y{k}', hertz=3)\nz = me.create('scale_grid', 'z{k}', mul=0.4)\nd = me.create('delay_grid', 'd{k}', seconds=0.03)\nn = me.create('dice_grid', 'n{k}')\nn.connect(c)\nx.connect(a, 0)\nx.connect(z, 1)\nf.connect(x, 0)\nf.connect(n, 1)\ny.connect(f)\nz.connect(y)\nd.connect(f)\nm.connect(d, {k})\n"); }
+    let play = |crew: usize| { let (mut e, g) = grid(&s); e.g.nodes.get_mut(&g).unwrap().set("voices", Value::Num(3.0)); e.step(1.0 / 60.0); let _ = e.output(g, 0);
+        e.rt.get_mut(&g).unwrap().state.as_mut().unwrap().downcast_mut::<Grid>().unwrap().plan.crew = Some(crew);
+        keys(&mut e, g, "adg"); let mut v = hear(&mut e, g, 0.7); keys(&mut e, g, "f"); v.extend(hear(&mut e, g, 0.7)); v };
+    let one = play(1); assert!(loud(&one) > 0.01); for crew in [2, 8] { let many = play(crew); assert!(one.iter().zip(&many).all(|(a, b)| a.to_bits() == b.to_bits()) && one.len() == many.len(), "{crew} cores"); }
+}

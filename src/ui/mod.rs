@@ -43,6 +43,10 @@ pub const EXAMPLES: &[(&str, &str)] = &[
     ("Cathedral choir (sound)", include_str!("../../examples/choir.py")),
     ("Deep space (sound)", include_str!("../../examples/deep_space.py")),
     ("Forest at night (sound)", include_str!("../../examples/night_forest.py")),
+    ("Giant ambient (sound)", include_str!("../../examples/giant_ambient.py")),
+    ("Swing band (sound)", include_str!("../../examples/swing_band.py")),
+    ("Black cathedral", include_str!("../../examples/black_cathedral.py")),
+    ("Black sun", include_str!("../../examples/black_sun.py")),
     ("Groove (sound)", include_str!("../../examples/groove.py")),
 ];
 /// What is being dragged: the node under the mouse, how far the mouse went, and where everything was before.

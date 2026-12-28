@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-28
+
+### Added
+- Black sun, an example with sound and picture: a dark star throws out particles on every beat of a war drum. Numbered frames show how it is built, from ordinary operators only
+- Black cathedral, an example with sound and picture: a march through a dark nave, with sliders for the sound and the light
+- Giant ambient, a LoomenGrid patch of 217 modules, and Swing band, a small jazz band
+- All four are in the Examples menu
+
+### Changed
+- LoomenGrid now shares its work between processor cores, so very large patches play without falling behind. Patches sound exactly the same as before
+
 ## [0.14.0] - 2026-12-27
 
 ### Added
