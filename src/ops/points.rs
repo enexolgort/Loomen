@@ -8,6 +8,7 @@ use crate::points::{Attr, BUILTIN, Head, Job, MAX, NEAR, Points, check_name};
 use bytemuck::cast_slice;
 use glam::{Mat4, Vec3};
 use std::collections::VecDeque;
+mod ideas;
 
 const F: Family = Family::Points;
 type R<T> = Result<T, String>;
@@ -464,7 +465,7 @@ impl OpDef {
     fn mode(self) -> Self { self.menu("mode", "Combine", "set add multiply") }
     fn near(self, r: f32) -> Self { self.f("radius", "Radius", r, 0.001, 2.0).int("most", "Checks per cell", 32, 1, 256) }
 }
-pub fn register(v: &mut Vec<OpDef>) {
+pub fn register(v: &mut Vec<OpDef>) { ideas::register(v);
     let (g, k, m, t, s, n) = ("Generate", "Convert", "Attributes", "Filter", "Simulate", "Neighbors"); let d = |ty, group, help, cook| def(F, ty, group, help, cook); let one = |ty, group, help, cook| def(F, ty, group, help, cook).ins(1, 1);
     let gen_ = |ty, help, cook, n: i32| def(F, ty, "Generate", help, cook).int("count", "Points", n, 0, 1_000_000);
     v.extend([

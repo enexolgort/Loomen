@@ -729,7 +729,7 @@
       ],
       "size": [
         1040.0,
-        180.0
+        310.0
       ],
       "values": {
         "size": 22.0,
@@ -828,6 +828,91 @@
     },
     {
       "id": 42,
+      "name": "cells_1_0",
+      "type": "select_data",
+      "parent": 0,
+      "pos": [
+        1980.0,
+        48.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "cells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "typewriter",
+      "type": "typewriter",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 42,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "Hello.\nThis text is writing itself."
+    },
+    {
+      "id": 44,
+      "name": "word_mixer",
+      "type": "word_mixer",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 42,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "Altair\nAldebaran\nAlgol\nAlphard\nAntares\nArcturus\nBellatrix\nBetelgeuse\nCanopus\nCapella\nCastor\nDeneb\nDenebola\nDubhe\nElnath\nEltanin\nFomalhaut\nHadar\nHamal\nIzar\nKochab\nMarkab\nMenkar\nMerak\nMintaka\nMirach\nMirfak\nNunki\nPolaris\nPollux\nProcyon\nRasalhague\nRegulus\nRigel\nSadr\nSaiph\nScheat\nSchedar\nShaula\nSirius\nSpica\nSuhail\nTarazed\nThuban\nVega\nZosma"
+    },
+    {
+      "id": 45,
+      "name": "palette",
+      "type": "palette",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        178.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
       "name": "annotation3",
       "type": "annotation",
       "parent": 0,
@@ -837,7 +922,7 @@
       ],
       "size": [
         1040.0,
-        440.0
+        570.0
       ],
       "values": {
         "size": 22.0,
@@ -848,7 +933,7 @@
       "viewer": true
     },
     {
-      "id": 43,
+      "id": 47,
       "name": "cells_2_0",
       "type": "select_data",
       "parent": 0,
@@ -868,7 +953,7 @@
       "viewer": true
     },
     {
-      "id": 44,
+      "id": 48,
       "name": "merge_data",
       "type": "merge_data",
       "parent": 0,
@@ -882,7 +967,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -891,7 +976,7 @@
       "viewer": true
     },
     {
-      "id": 45,
+      "id": 49,
       "name": "transpose",
       "type": "transpose",
       "parent": 0,
@@ -905,7 +990,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -914,7 +999,7 @@
       "viewer": true
     },
     {
-      "id": 46,
+      "id": 50,
       "name": "insert",
       "type": "insert",
       "parent": 0,
@@ -928,7 +1013,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -937,7 +1022,7 @@
       "viewer": true
     },
     {
-      "id": 47,
+      "id": 51,
       "name": "reorder_data",
       "type": "reorder_data",
       "parent": 0,
@@ -951,7 +1036,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -960,7 +1045,7 @@
       "viewer": true
     },
     {
-      "id": 48,
+      "id": 52,
       "name": "sort_data",
       "type": "sort_data",
       "parent": 0,
@@ -974,7 +1059,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -983,7 +1068,7 @@
       "viewer": true
     },
     {
-      "id": 49,
+      "id": 53,
       "name": "filter_data",
       "type": "filter_data",
       "parent": 0,
@@ -997,7 +1082,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -1006,7 +1091,7 @@
       "viewer": true
     },
     {
-      "id": 50,
+      "id": 54,
       "name": "substitute",
       "type": "substitute",
       "parent": 0,
@@ -1020,7 +1105,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -1029,7 +1114,7 @@
       "viewer": true
     },
     {
-      "id": 51,
+      "id": 55,
       "name": "convert_data",
       "type": "convert_data",
       "parent": 0,
@@ -1043,7 +1128,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -1052,7 +1137,7 @@
       "viewer": true
     },
     {
-      "id": 52,
+      "id": 56,
       "name": "evaluate",
       "type": "evaluate",
       "parent": 0,
@@ -1066,7 +1151,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -1075,7 +1160,7 @@
       "viewer": true
     },
     {
-      "id": 53,
+      "id": 57,
       "name": "json_2_0",
       "type": "select_data",
       "parent": 0,
@@ -1095,7 +1180,7 @@
       "viewer": true
     },
     {
-      "id": 54,
+      "id": 58,
       "name": "json_to_data",
       "type": "json_to_data",
       "parent": 0,
@@ -1109,7 +1194,7 @@
       ],
       "inputs": [
         {
-          "node": 53,
+          "node": 57,
           "out": 0
         }
       ],
@@ -1118,7 +1203,7 @@
       "viewer": true
     },
     {
-      "id": 55,
+      "id": 59,
       "name": "fifo",
       "type": "fifo",
       "parent": 0,
@@ -1132,7 +1217,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -1141,7 +1226,7 @@
       "viewer": true
     },
     {
-      "id": 56,
+      "id": 60,
       "name": "words_2_0",
       "type": "select_data",
       "parent": 0,
@@ -1161,7 +1246,7 @@
       "viewer": true
     },
     {
-      "id": 57,
+      "id": 61,
       "name": "lookup_data",
       "type": "lookup_data",
       "parent": 0,
@@ -1175,11 +1260,11 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         },
         {
-          "node": 56,
+          "node": 60,
           "out": 0
         }
       ],
@@ -1188,7 +1273,7 @@
       "viewer": true
     },
     {
-      "id": 58,
+      "id": 62,
       "name": "xml_2_0",
       "type": "select_data",
       "parent": 0,
@@ -1208,7 +1293,7 @@
       "viewer": true
     },
     {
-      "id": 59,
+      "id": 63,
       "name": "xml_to_data",
       "type": "xml_to_data",
       "parent": 0,
@@ -1222,7 +1307,7 @@
       ],
       "inputs": [
         {
-          "node": 58,
+          "node": 62,
           "out": 0
         }
       ],
@@ -1231,7 +1316,7 @@
       "viewer": true
     },
     {
-      "id": 60,
+      "id": 64,
       "name": "ini_to_data",
       "type": "ini_to_data",
       "parent": 0,
@@ -1245,7 +1330,7 @@
       ],
       "inputs": [
         {
-          "node": 43,
+          "node": 47,
           "out": 0
         }
       ],
@@ -1254,7 +1339,53 @@
       "viewer": true
     },
     {
-      "id": 61,
+      "id": 65,
+      "name": "group_data",
+      "type": "group_data",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "find_text",
+      "type": "find_text",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        438.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
       "name": "annotation4",
       "type": "annotation",
       "parent": 0,
@@ -1275,7 +1406,7 @@
       "viewer": true
     },
     {
-      "id": 62,
+      "id": 68,
       "name": "file_in",
       "type": "file_in",
       "parent": 0,
@@ -1295,7 +1426,7 @@
       "viewer": true
     },
     {
-      "id": 63,
+      "id": 69,
       "name": "cells_0_230",
       "type": "select_data",
       "parent": 0,
@@ -1315,7 +1446,7 @@
       "viewer": true
     },
     {
-      "id": 64,
+      "id": 70,
       "name": "file_out",
       "type": "file_out",
       "parent": 0,
@@ -1329,7 +1460,7 @@
       ],
       "inputs": [
         {
-          "node": 63,
+          "node": 69,
           "out": 0
         }
       ],
@@ -1338,7 +1469,7 @@
       "viewer": true
     },
     {
-      "id": 65,
+      "id": 71,
       "name": "folder",
       "type": "folder",
       "parent": 0,
@@ -1355,7 +1486,7 @@
       "viewer": true
     },
     {
-      "id": 66,
+      "id": 72,
       "name": "media_info",
       "type": "media_info",
       "parent": 0,
@@ -1375,13 +1506,13 @@
       "viewer": true
     },
     {
-      "id": 67,
+      "id": 73,
       "name": "annotation5",
       "type": "annotation",
       "parent": 0,
       "pos": [
         1110.0,
-        230.0
+        360.0
       ],
       "size": [
         1040.0,
@@ -1396,13 +1527,13 @@
       "viewer": true
     },
     {
-      "id": 68,
+      "id": 74,
       "name": "web",
       "type": "web",
       "parent": 0,
       "pos": [
         1130.0,
-        278.0
+        408.0
       ],
       "size": [
         130.0,
@@ -1413,13 +1544,13 @@
       "viewer": true
     },
     {
-      "id": 69,
+      "id": 75,
       "name": "udp_in",
       "type": "udp_in",
       "parent": 0,
       "pos": [
         1300.0,
-        278.0
+        408.0
       ],
       "size": [
         130.0,
@@ -1431,13 +1562,13 @@
       "text": "# Optional: runs for every message received.\n\ndef received(text, address):\n    pass\n"
     },
     {
-      "id": 70,
-      "name": "cells_1_230",
+      "id": 76,
+      "name": "cells_1_360",
       "type": "select_data",
       "parent": 0,
       "pos": [
         1470.0,
-        278.0
+        408.0
       ],
       "size": [
         130.0,
@@ -1451,13 +1582,13 @@
       "viewer": true
     },
     {
-      "id": 71,
+      "id": 77,
       "name": "udp_out",
       "type": "udp_out",
       "parent": 0,
       "pos": [
         1640.0,
-        278.0
+        408.0
       ],
       "size": [
         130.0,
@@ -1465,7 +1596,7 @@
       ],
       "inputs": [
         {
-          "node": 70,
+          "node": 76,
           "out": 0
         }
       ],
@@ -1474,13 +1605,13 @@
       "viewer": true
     },
     {
-      "id": 72,
+      "id": 78,
       "name": "tcp_server",
       "type": "tcp_server",
       "parent": 0,
       "pos": [
         1810.0,
-        278.0
+        408.0
       ],
       "size": [
         130.0,
@@ -1488,7 +1619,7 @@
       ],
       "inputs": [
         {
-          "node": 70,
+          "node": 76,
           "out": 0
         }
       ],
@@ -1498,13 +1629,13 @@
       "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text, client):\n    pass\n\ndef connected(client, address):\n    pass\n\ndef disconnected(client):\n    pass\n"
     },
     {
-      "id": 73,
+      "id": 79,
       "name": "tcp_client",
       "type": "tcp_client",
       "parent": 0,
       "pos": [
         1980.0,
-        278.0
+        408.0
       ],
       "size": [
         130.0,
@@ -1512,7 +1643,7 @@
       ],
       "inputs": [
         {
-          "node": 70,
+          "node": 76,
           "out": 0
         }
       ],
@@ -1522,13 +1653,13 @@
       "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text, client):\n    pass\n\ndef connected(client, address):\n    pass\n\ndef disconnected(client):\n    pass\n"
     },
     {
-      "id": 74,
+      "id": 80,
       "name": "websocket_server",
       "type": "websocket_server",
       "parent": 0,
       "pos": [
         1130.0,
-        408.0
+        538.0
       ],
       "size": [
         130.0,
@@ -1536,7 +1667,7 @@
       ],
       "inputs": [
         {
-          "node": 70,
+          "node": 76,
           "out": 0
         }
       ],
@@ -1546,13 +1677,13 @@
       "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text, client):\n    pass\n\ndef connected(client, address):\n    pass\n\ndef disconnected(client):\n    pass\n"
     },
     {
-      "id": 75,
+      "id": 81,
       "name": "websocket_client",
       "type": "websocket_client",
       "parent": 0,
       "pos": [
         1300.0,
-        408.0
+        538.0
       ],
       "size": [
         130.0,
@@ -1560,7 +1691,7 @@
       ],
       "inputs": [
         {
-          "node": 70,
+          "node": 76,
           "out": 0
         }
       ],
@@ -1570,13 +1701,13 @@
       "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text, client):\n    pass\n\ndef connected(client, address):\n    pass\n\ndef disconnected(client):\n    pass\n"
     },
     {
-      "id": 76,
+      "id": 82,
       "name": "web_server",
       "type": "web_server",
       "parent": 0,
       "pos": [
         1470.0,
-        408.0
+        538.0
       ],
       "size": [
         130.0,
@@ -1588,13 +1719,13 @@
       "text": "# Answers web browsers. Return text for a page, a list or dictionary for JSON,\n# or (status, type, text), for example (404, 'text/plain', 'nothing here').\n# query is a dictionary: /size?x=2 gives {'x': '2'}. All its values are text.\n\ndef request(method, path, query, body):\n    if path == '/':\n        return '<h1>Hello from Loomen</h1>'\n    return None\n"
     },
     {
-      "id": 77,
+      "id": 83,
       "name": "mqtt",
       "type": "mqtt",
       "parent": 0,
       "pos": [
         1640.0,
-        408.0
+        538.0
       ],
       "size": [
         130.0,
@@ -1602,7 +1733,7 @@
       ],
       "inputs": [
         {
-          "node": 70,
+          "node": 76,
           "out": 0
         }
       ],
@@ -1612,13 +1743,13 @@
       "text": "# Optional: runs for every message received.\n\ndef received(topic, text):\n    pass\n"
     },
     {
-      "id": 78,
+      "id": 84,
       "name": "osc_in_data",
       "type": "osc_in_data",
       "parent": 0,
       "pos": [
         1810.0,
-        408.0
+        538.0
       ],
       "size": [
         130.0,
@@ -1630,13 +1761,13 @@
       "text": "# Optional: runs for every message received.\n\ndef received(address, values, sender):\n    pass\n"
     },
     {
-      "id": 79,
+      "id": 85,
       "name": "osc_out_data",
       "type": "osc_out_data",
       "parent": 0,
       "pos": [
         1980.0,
-        408.0
+        538.0
       ],
       "size": [
         130.0,
@@ -1644,7 +1775,7 @@
       ],
       "inputs": [
         {
-          "node": 70,
+          "node": 76,
           "out": 0
         }
       ],
@@ -1653,13 +1784,13 @@
       "viewer": true
     },
     {
-      "id": 80,
+      "id": 86,
       "name": "tuio_in",
       "type": "tuio_in",
       "parent": 0,
       "pos": [
         1130.0,
-        538.0
+        668.0
       ],
       "size": [
         130.0,
@@ -1670,13 +1801,13 @@
       "viewer": true
     },
     {
-      "id": 81,
+      "id": 87,
       "name": "serial",
       "type": "serial",
       "parent": 0,
       "pos": [
         1300.0,
-        538.0
+        668.0
       ],
       "size": [
         130.0,
@@ -1684,7 +1815,7 @@
       ],
       "inputs": [
         {
-          "node": 70,
+          "node": 76,
           "out": 0
         }
       ],
@@ -1694,7 +1825,7 @@
       "text": "# Optional: runs for every message. Whatever it returns is sent back.\n\ndef received(text):\n    pass\n"
     },
     {
-      "id": 82,
+      "id": 88,
       "name": "annotation6",
       "type": "annotation",
       "parent": 0,
@@ -1715,7 +1846,7 @@
       "viewer": true
     },
     {
-      "id": 83,
+      "id": 89,
       "name": "waves_0_460",
       "type": "select_signal",
       "parent": 0,
@@ -1735,7 +1866,7 @@
       "viewer": true
     },
     {
-      "id": 84,
+      "id": 90,
       "name": "signal_to_data",
       "type": "signal_to_data",
       "parent": 0,
@@ -1749,7 +1880,7 @@
       ],
       "inputs": [
         {
-          "node": 83,
+          "node": 89,
           "out": 0
         }
       ],
@@ -1758,7 +1889,7 @@
       "viewer": true
     },
     {
-      "id": 85,
+      "id": 91,
       "name": "solid_0_460",
       "type": "select_mesh",
       "parent": 0,
@@ -1778,7 +1909,7 @@
       "viewer": true
     },
     {
-      "id": 86,
+      "id": 92,
       "name": "mesh_to_data",
       "type": "mesh_to_data",
       "parent": 0,
@@ -1792,7 +1923,7 @@
       ],
       "inputs": [
         {
-          "node": 85,
+          "node": 91,
           "out": 0
         }
       ],
@@ -1801,7 +1932,7 @@
       "viewer": true
     },
     {
-      "id": 87,
+      "id": 93,
       "name": "info_data",
       "type": "info_data",
       "parent": 0,
@@ -1821,7 +1952,7 @@
       "viewer": true
     },
     {
-      "id": 88,
+      "id": 94,
       "name": "operators",
       "type": "operators",
       "parent": 0,
@@ -1838,7 +1969,7 @@
       "viewer": true
     },
     {
-      "id": 89,
+      "id": 95,
       "name": "log_data",
       "type": "log_data",
       "parent": 0,
@@ -1855,7 +1986,7 @@
       "viewer": true
     },
     {
-      "id": 90,
+      "id": 96,
       "name": "storage_data",
       "type": "storage_data",
       "parent": 0,
@@ -1875,7 +2006,7 @@
       "viewer": true
     },
     {
-      "id": 91,
+      "id": 97,
       "name": "parameters",
       "type": "parameters",
       "parent": 0,
@@ -1895,7 +2026,7 @@
       "viewer": true
     },
     {
-      "id": 92,
+      "id": 98,
       "name": "performance",
       "type": "performance",
       "parent": 0,
@@ -1912,7 +2043,7 @@
       "viewer": true
     },
     {
-      "id": 93,
+      "id": 99,
       "name": "devices",
       "type": "devices",
       "parent": 0,
@@ -1929,13 +2060,13 @@
       "viewer": true
     },
     {
-      "id": 94,
+      "id": 100,
       "name": "annotation7",
       "type": "annotation",
       "parent": 0,
       "pos": [
         2220.0,
-        490.0
+        620.0
       ],
       "size": [
         1040.0,
@@ -1950,13 +2081,13 @@
       "viewer": true
     },
     {
-      "id": 95,
-      "name": "cells_2_490",
+      "id": 101,
+      "name": "cells_2_620",
       "type": "select_data",
       "parent": 0,
       "pos": [
         2240.0,
-        538.0
+        668.0
       ],
       "size": [
         130.0,
@@ -1970,13 +2101,13 @@
       "viewer": true
     },
     {
-      "id": 96,
+      "id": 102,
       "name": "script_data",
       "type": "script_data",
       "parent": 0,
       "pos": [
         2410.0,
-        538.0
+        668.0
       ],
       "size": [
         130.0,
@@ -1984,7 +2115,7 @@
       ],
       "inputs": [
         {
-          "node": 95,
+          "node": 101,
           "out": 0
         }
       ],
@@ -1994,13 +2125,13 @@
       "text": "# Builds a table or text. Return a list of rows, a dictionary, or a string.\n# inputs is the list of connected operators.\n\ndef cook(inputs):\n    rows = [['n', 'square']]\n    for i in range(5):\n        rows.append([i, i * i])\n    return rows\n"
     },
     {
-      "id": 97,
+      "id": 103,
       "name": "on_frame",
       "type": "on_frame",
       "parent": 0,
       "pos": [
         2580.0,
-        538.0
+        668.0
       ],
       "size": [
         130.0,
@@ -2012,13 +2143,13 @@
       "text": "# Runs along with the timeline. Delete the functions you do not need.\n\ndef start():\n    # the timeline began or looped\n    pass\n\ndef frame(n):\n    # every frame\n    # op('circle1').par.radx = 0.2 + 0.1 * sin(n * 0.05)\n    pass\n\ndef beat(n):\n    # every beat, following the tempo of the timeline\n    pass\n"
     },
     {
-      "id": 98,
+      "id": 104,
       "name": "on_signal",
       "type": "on_signal",
       "parent": 0,
       "pos": [
         2750.0,
-        538.0
+        668.0
       ],
       "size": [
         130.0,
@@ -2033,13 +2164,13 @@
       "text": "# Reacts to channels of the watched signal.\n\ndef changed(channel, value, prev):\n    pass\n\ndef turned_on(channel):\n    # the value rose above the threshold\n    print(channel, 'on')\n\ndef turned_off(channel):\n    print(channel, 'off')\n\ndef while_on(channel, value):\n    # every frame while above the threshold\n    pass\n"
     },
     {
-      "id": 99,
+      "id": 105,
       "name": "on_data",
       "type": "on_data",
       "parent": 0,
       "pos": [
         2920.0,
-        538.0
+        668.0
       ],
       "size": [
         130.0,
@@ -2054,13 +2185,13 @@
       "text": "# Runs when the watched data changes.\n\ndef changed(data):\n    # data[0, 1] is a cell, data.numRows the row count, data.text everything\n    print(data.name, 'changed')\n"
     },
     {
-      "id": 100,
+      "id": 106,
       "name": "on_parameter",
       "type": "on_parameter",
       "parent": 0,
       "pos": [
         3090.0,
-        538.0
+        668.0
       ],
       "size": [
         130.0,
@@ -2075,13 +2206,13 @@
       "text": "# Runs when a parameter of the watched operator changes.\n\ndef changed(par, prev):\n    print(par.name, prev, '->', par.eval())\n"
     },
     {
-      "id": 101,
+      "id": 107,
       "name": "on_panel",
       "type": "on_panel",
       "parent": 0,
       "pos": [
         2240.0,
-        668.0
+        798.0
       ],
       "size": [
         130.0,
@@ -2096,13 +2227,13 @@
       "text": "# Reacts to buttons, sliders and pads.\n\ndef pressed(panel):\n    print(panel.name, 'pressed')\n\ndef released(panel):\n    pass\n\ndef changed(panel, u, v):\n    # a slider or pad moved; u and v run from 0 to 1\n    pass\n"
     },
     {
-      "id": 102,
+      "id": 108,
       "name": "midi_events",
       "type": "midi_events",
       "parent": 0,
       "pos": [
         2410.0,
-        668.0
+        798.0
       ],
       "size": [
         130.0,
@@ -2114,13 +2245,13 @@
       "text": "# Optional: runs for every MIDI message.\n# kind is note_on, note_off, control, program, bend, pressure or key_pressure.\n\ndef received(kind, channel, number, value):\n    pass\n"
     },
     {
-      "id": 103,
+      "id": 109,
       "name": "keyboard_events",
       "type": "keyboard_events",
       "parent": 0,
       "pos": [
         2580.0,
-        668.0
+        798.0
       ],
       "size": [
         130.0,
@@ -2132,13 +2263,13 @@
       "text": "# Runs when keys go down and up.\n\ndef pressed(key):\n    print(key, 'down')\n\ndef released(key):\n    pass\n"
     },
     {
-      "id": 104,
+      "id": 110,
       "name": "on_operator",
       "type": "on_operator",
       "parent": 0,
       "pos": [
         2750.0,
-        668.0
+        798.0
       ],
       "size": [
         130.0,
@@ -2150,13 +2281,13 @@
       "text": "# Reacts to changes in the network.\n\ndef created(node):\n    print(node.name, 'was created')\n\ndef removed(name):\n    pass\n\ndef renamed(node, old):\n    pass\n\ndef rewired(node):\n    pass\n\ndef failed(node, message):\n    print(node.path, message)\n\ndef recovered(node):\n    pass\n"
     },
     {
-      "id": 105,
+      "id": 111,
       "name": "annotation8",
       "type": "annotation",
       "parent": 0,
       "pos": [
-        1110.0,
-        720.0
+        0.0,
+        820.0
       ],
       "size": [
         1040.0,
@@ -2171,13 +2302,13 @@
       "viewer": true
     },
     {
-      "id": 106,
+      "id": 112,
       "name": "blobs_data",
       "type": "blobs_data",
       "parent": 0,
       "pos": [
-        1130.0,
-        768.0
+        20.0,
+        868.0
       ],
       "size": [
         130.0,
@@ -2191,13 +2322,13 @@
       "viewer": true
     },
     {
-      "id": 107,
-      "name": "dots_1_720",
+      "id": 113,
+      "name": "dots_0_820",
       "type": "select_points",
       "parent": 0,
       "pos": [
-        1300.0,
-        768.0
+        190.0,
+        868.0
       ],
       "size": [
         130.0,
@@ -2211,13 +2342,13 @@
       "viewer": true
     },
     {
-      "id": 108,
+      "id": 114,
       "name": "points_to_data",
       "type": "points_to_data",
       "parent": 0,
       "pos": [
-        1470.0,
-        768.0
+        360.0,
+        868.0
       ],
       "size": [
         130.0,
@@ -2225,7 +2356,7 @@
       ],
       "inputs": [
         {
-          "node": 107,
+          "node": 113,
           "out": 0
         }
       ],
@@ -2234,13 +2365,13 @@
       "viewer": true
     },
     {
-      "id": 109,
+      "id": 115,
       "name": "annotation9",
       "type": "annotation",
       "parent": 0,
       "pos": [
-        0.0,
-        820.0
+        1110.0,
+        850.0
       ],
       "size": [
         1040.0,
@@ -2255,13 +2386,13 @@
       "viewer": true
     },
     {
-      "id": 110,
+      "id": 116,
       "name": "gltf_data",
       "type": "gltf_data",
       "parent": 0,
       "pos": [
-        20.0,
-        868.0
+        1130.0,
+        898.0
       ],
       "size": [
         130.0,

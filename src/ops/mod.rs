@@ -15,6 +15,7 @@ pub mod device_more;
 pub mod mesh_more;
 pub mod points;
 pub mod comp_more;
+pub mod data_ideas;
 pub mod grid;
 
 pub type Res = Result<Out, String>;
@@ -39,7 +40,7 @@ impl std::fmt::Debug for OpDef { fn fmt(&self, f: &mut std::fmt::Formatter) -> s
 pub fn all() -> &'static [OpDef] {
     static R: OnceLock<Vec<OpDef>> = OnceLock::new();
     R.get_or_init(|| { let mut v = vec![]; comp::register(&mut v); image::register(&mut v); signal::register(&mut v); sound_in::register(&mut v); mesh::register(&mut v); data::register(&mut v);
-        image_more::register(&mut v); signal_more::register(&mut v); device_more::register(&mut v); mesh_more::register(&mut v); points::register(&mut v); comp_more::register(&mut v); grid::register(&mut v); v })
+        image_more::register(&mut v); signal_more::register(&mut v); device_more::register(&mut v); mesh_more::register(&mut v); points::register(&mut v); comp_more::register(&mut v); data_ideas::register(&mut v); grid::register(&mut v); v })
 }
 pub fn find(ty: &str) -> Option<&'static OpDef> {
     let ty = if ty == "petgrid" { "loomengrid" } else { ty }; // its name in projects from before 0.13

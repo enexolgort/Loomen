@@ -13,7 +13,7 @@ Loomen is a node-based app for making pictures and sound that run live, written 
 
 Loomen is an independent project with its own code, design and file format. It can't open files from the tools above. Until version 0.11 it was called PetDesigner, and its synthesizer PetGrid.
 
-Early (0.19), but usable: 778 operators, 224 of them LoomenGrid modules.
+Early (0.20), but usable: 788 operators, 224 of them LoomenGrid modules.
 
 ## LoomenDesigner
 

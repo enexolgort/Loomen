@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-28
+
+### Added
+- Five point operators: gravity with colliding galaxies, forked lightning, springs that wobble back, threads between neighbours, and even spacing
+- Five data and text operators: typewriter, word mixer that invents names in the style of yours, colour palettes from one colour, totals per group, and find text by example
+
 ## [0.19.0] - 2026-12-28
 
 ### Added

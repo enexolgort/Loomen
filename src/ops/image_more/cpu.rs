@@ -261,8 +261,10 @@ mod tests {
         let port = std::net::UdpSocket::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port(); let url = format!("udp://127.0.0.1:{port}");
         let mut e = eng(); let c = add(&mut e, "constant_image", &[("colorr", 1.0), ("colorg", 0.0), ("colorb", 0.0), ("resw", 64.0), ("resh", 64.0)], &[]);
         let o = add(&mut e, "stream_out", &[("on", 1.0)], &[c]); let i = add(&mut e, "stream_in", &[("on", 1.0), ("resw", 64.0), ("resh", 64.0)], &[]); text(&mut e, o, "url", &url); text(&mut e, i, "url", &url);
+        // About 10 seconds alone, and much longer while every other test keeps the machine busy.
         let t0 = Instant::now(); let mut got = None;
-        while got.is_none() && t0.elapsed() < Duration::from_secs(25) { e.step(1.0 / 30.0); if let Out::Image(t) = e.output(i, 0) { got = Some(e.gpu.read(&t).unwrap()[32 * 64 + 32]); } e.finish(); std::thread::sleep(Duration::from_millis(33)); }
+        while got.is_none() && t0.elapsed() < Duration::from_secs(80) { e.step(1.0 / 30.0); if let Out::Image(t) = e.output(i, 0) { got = Some(e.gpu.read(&t).unwrap()[32 * 64 + 32]); } e.finish(); std::thread::sleep(Duration::from_millis(33)); }
+        eprintln!("first picture after {:.1} s", t0.elapsed().as_secs_f32());
         let p = got.unwrap_or_else(|| panic!("in: {:?} out: {:?}", e.error(i), e.error(o))); assert!(p[0] > 0.85 && p[1] < 0.15 && p[3] == 1.0, "{p:?}");
         let t0 = Instant::now(); drop(e); assert!(t0.elapsed() < Duration::from_secs(5));
     }
