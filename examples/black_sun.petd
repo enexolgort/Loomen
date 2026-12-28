@@ -2886,6 +2886,7 @@
     "ambientb": 0.0,
     "ambientg": 0.0,
     "ambientr": 0.0,
+    "bga": 1.0,
     "geometry": "solar_wind"
    },
    "bypass": false,
@@ -2958,8 +2959,7 @@
     90.0
    ],
    "exprs": {
-    "bright": "0.93 * op('/play/trails')['value']",
-    "opacity": "0.93 * op('/play/trails')['value']"
+    "bright": "0.88 * op('/play/trails')['value']"
    },
    "inputs": [
     {
@@ -3209,6 +3209,9 @@
     130.0,
     90.0
    ],
+   "values": {
+    "operation": "add"
+   },
    "inputs": [
     {
      "node": 102,

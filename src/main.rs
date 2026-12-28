@@ -1,4 +1,4 @@
-mod data; mod engine; mod gpu; mod graph; mod io; mod noise; mod ops; mod points; mod py; mod render; mod ui;
+mod awake; mod data; mod engine; mod gpu; mod graph; mod io; mod noise; mod ops; mod points; mod py; mod render; mod ui;
 #[cfg(test)] mod tests;
 use eframe::egui;
 use graph::{Graph, ROOT};
@@ -48,14 +48,14 @@ fn run() -> Result<(), String> {
     setup.device_descriptor = Arc::new(|ad| wgpu::DeviceDescriptor { label: Some("loomen"), required_features: gpu::wanted_features(ad), required_limits: ad.limits(), ..Default::default() });
     if want != "low" && want != "high" { let w = want.clone(); setup.native_adapter_selector = Some(Arc::new(move |ads: &[wgpu::Adapter], surf: Option<&wgpu::Surface<'_>>| ads.iter().find(|a| a.get_info().name.to_lowercase().contains(&w) && surf.is_none_or(|s| a.is_surface_supported(s))).cloned().ok_or_else(|| format!("no usable GPU matches '{w}'. Available: {}", ads.iter().map(|a| a.get_info().name).collect::<Vec<_>>().join(", "))))); }
     let opt = eframe::NativeOptions { viewport: egui::ViewportBuilder::default().with_title("Loomen").with_app_id("loomen").with_icon(eframe::icon_data::from_png_bytes(ui::ICON).unwrap_or_default()).with_inner_size([1500.0, 900.0]).with_min_inner_size([800.0, 500.0]), renderer: eframe::Renderer::Wgpu, wgpu_options: egui_wgpu::WgpuConfiguration { wgpu_setup: egui_wgpu::WgpuSetup::CreateNew(setup), ..Default::default() }, ..Default::default() };
-    eframe::run_native("loomen", opt, Box::new(move |cc| {
+    awake::run(opt, move |cc| {
         let rs = cc.wgpu_render_state.clone().ok_or("no GPU renderer")?; let info = rs.adapter.get_info(); let soft = info.device_type == wgpu::DeviceType::Cpu;
         eprintln!("GPU: {} ({:?}, {:?})", info.name, info.backend, info.device_type);
         let mut app = ui::App::new(engine::Engine::new(gpu::Gpu::new(rs.device.clone(), rs.queue.clone())), rs.renderer.clone(), info.name.clone(), soft);
         app.pinch = ui::gesture::Pinch::new(cc);
         match &a.file { Some(f) => app.open(f.into()), None => app.example(a.example) } app.edit(a.edit.as_deref());
-        Ok(Box::new(app))
-    })).map_err(|e| e.to_string())
+        Ok(app)
+    })
 }
 fn is_video(f: &str) -> bool { [".mp4", ".mov", ".mkv", ".webm"].iter().any(|x| f.to_lowercase().ends_with(x)) }
 /// Camera moves for --view: `frame x y zoom; ...` with x, y the point of the network in the middle.

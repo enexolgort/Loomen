@@ -135,14 +135,13 @@ p.par.swirl.expr = "0.9 * op('/play/march')['value']"
 p.display = 1
 r.create('point_sprite', 'sparks', x=300, y=130, size=0.014, additive=1)
 r.create('camera', 'camera1', x=460, y=130, tz=5, fov=45)
-v = r.create('render', 'particles', x=460, y=0, geometry='solar_wind', camera='camera1', ambientr=0, ambientg=0, ambientb=0)
+v = r.create('render', 'particles', x=460, y=0, geometry='solar_wind', camera='camera1', ambientr=0, ambientg=0, ambientb=0, bga=1)  # solid black: transparent pixels would leave no trails
 
 # ------------------------------------------------ 3. trails: last frame, a little larger and darker, under the new one
 back = pic('feedback', 'last_frame', 700, 130, v, target='trails')
 grow = pic('transform_image', 'a_little_larger', 860, 130, back, scale=1.012)
 fade = pic('level', 'a_little_darker', 1020, 130, grow)
-for n in ['bright', 'opacity']:
-    fade.par[n].expr = "0.93 * op('/play/trails')['value']"
+fade.par.bright.expr = "0.88 * op('/play/trails')['value']"
 trails = pic('composite', 'trails', 1020, 0, v, fade, operation='lighten')
 
 # ------------------------------------------------ 4. the corona: a bright circle, torn by noise, with rays
@@ -156,7 +155,7 @@ rays.par.strength.expr = "(0.9 + 1.4 * op('/dirge/horn_breath')[0]) * op('/play/
 disc = pic('circle_image', 'black_disc', 860, 370, radx=0.146, rady=0.146, soft=0.003, fillr=0, fillg=0, fillb=0)
 night = pic('ramp', 'night', 860, 500, kind='radial', ar=0.16, ag=0.03, ab=0.015, br=0.04, bg=0.008, bb=0.01, cr=0.006, cg=0.004, cb=0.01, middle=0.4)
 light = pic('composite', 'all_light', 1180, 0, trails, rays, operation='add')
-space = pic('composite', 'with_night', 1340, 0, light, night)
+space = pic('composite', 'with_night', 1340, 0, light, night, operation='add')
 
 # ------------------------------------------------ 6. the film look: the disc goes on after the glow, so it stays black
 b = pic('bloom', 'glow', 1580, 0, space, threshold=0.55, strength=0.5, size=20)

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-28
+
+### Changed
+- The picture behind the network fills the height of the window, so tall pictures show in full
+
+### Fixed
+- Sound and signals keep playing when the window is hidden, on another workspace or behind a full-screen window
+- The mouse wheel always zooms. Wheels with fine steps used to switch between zooming and moving. Two fingers on a trackpad still move the view
+- The particles in the Black sun example leave trails again
+
 ## [0.15.0] - 2026-12-28
 
 ### Added

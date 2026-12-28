@@ -64,17 +64,27 @@ pub struct App {
     undo: Vec<String>, redo: Vec<String>, last: String, saved: String, pub dirty: bool, path: Option<PathBuf>,
     pub creator: Option<Creator>, pub wire: Option<(NodeId, usize, bool)>, pub boxsel: Option<Pos2>, pub text_node: Option<NodeId>, pub viewer: Option<NodeId>,
     console: bool, input: String, history: Vec<String>, hist: usize, perf: bool, pub perform: bool, help: bool, status: (String, f64), pending: Option<Pending>, clip: String, pub page: String,
-    pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, autosave: f64, pub close: bool, touchpad: bool, pub snap: bool, pub choosing: bool, held: Option<Held>, pub pinch: Option<gesture::Pinch>, zoomed: f32, curves: curves::Curves, code: code::Editor,
+    pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, drawn: std::time::Instant, usual: std::time::Duration, autosave: f64, pub close: bool, scroll: gesture::Scroll, pub snap: bool, pub choosing: bool, held: Option<Held>, pub pinch: Option<gesture::Pinch>, zoomed: f32, curves: curves::Curves, code: code::Editor,
     pub carried: Vec<NodeId>,
 }
 
 const KEYS: &str = "Tab or double-click   add an operator\nDrag from a connector   wire operators\nClick a wire   remove it\nTwo-finger swipe   pan (trackpad)\nPinch, or Ctrl + swipe   zoom (trackpad)\nMouse wheel   zoom\nHold Space and move, middle drag, arrows   pan\n+ and -   zoom\nF   frame selection / all\nShift + Tab   snap to grid on or off\nHold Ctrl while dragging   the opposite, for that move\nEnter   go inside a component\nU or Backspace   go up\nDelete   delete\nCtrl C / V / D   copy, paste, duplicate\nCtrl G   collapse into a component\nCtrl Z / Shift Z   undo, redo\nE   edit text, shader or curves\nP   open in the viewer\nB   bypass      R   display\nCtrl Space   play / pause\nF1   full-screen output\nF2   rename      F4   console";
 
+/// Where a picture goes when its height fills `full`, and which part of it shows. Only the sides are ever cut off.
+fn fit_height(full: Rect, aspect: f32) -> (Rect, Rect) {
+    let w = full.height() * aspect; let shown = w.min(full.width());
+    (Rect::from_center_size(full.center(), vec2(shown, full.height())), Rect::from_center_size(pos2(0.5, 0.5), vec2(shown / w.max(1e-3), 1.0)))
+}
+#[cfg(test)] #[test] fn a_picture_fills_the_height() {
+    let full = Rect::from_min_size(pos2(0.0, 0.0), vec2(1600.0, 900.0)); let all = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+    let (at, uv) = fit_height(full, 9.0 / 16.0); assert_eq!((at.height(), at.center(), uv), (900.0, full.center(), all)); assert!((at.width() - 506.25).abs() < 0.01);
+    let (at, uv) = fit_height(full, 32.0 / 9.0); assert_eq!(at, full); assert!((uv.width() - 0.5).abs() < 1e-4 && uv.height() == 1.0);
+}
 impl App {
     pub fn new(e: Engine, rend: Rend, adapter: String, software: bool) -> App {
         let last = e.g.save();
         App { e, rend, adapter, software, cur: ROOT, sel: vec![], views: HashMap::new(), want_frame: true, theme: Theme::load_active(), applied: None, editor: Default::default(), back: Backdrop { tex: None, screen: Rect::ZERO }, blur: None, texs: HashMap::new(), previews: HashMap::new(), orbits: HashMap::new(),
-            undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), autosave: 0.0, close: false, touchpad: false, snap: !cfg!(test) && theme::load_snap(), choosing: false, held: None, pinch: None, zoomed: 1.0, curves: Default::default(), code: Default::default(), carried: vec![] }
+            undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), drawn: std::time::Instant::now(), usual: crate::awake::STEP, autosave: 0.0, close: false, scroll: Default::default(), snap: !cfg!(test) && theme::load_snap(), choosing: false, held: None, pinch: None, zoomed: 1.0, curves: Default::default(), code: Default::default(), carried: vec![] }
     }
     /// Nothing but the network and its bars, for filming.
     pub fn quiet(&mut self) { self.status.0.clear(); }
@@ -137,10 +147,18 @@ impl App {
     pub fn text_target(&self, id: NodeId) -> bool { self.e.g.get(id).is_some_and(|n| n.family() == Family::Data || !n.ty.text.is_empty()) }
 
     // ----- frame -----
+    /// When the engine should advance if no frame is drawn before.
+    pub fn next_step(&self) -> std::time::Instant { crate::awake::next_step(self.drawn, self.last_t, self.usual) }
+    /// Sound, signals and everything else that is always on, for a window that is not drawn.
+    pub fn step_unseen(&mut self) {
+        let now = std::time::Instant::now(); let real = (now - self.last_t).as_secs_f64().clamp(1e-4, 0.25); self.last_t = now;
+        self.e.step(real); self.e.finish();
+    }
     pub fn frame(&mut self, ui: &mut Ui, dt: Option<f64>) {
         let ctx = ui.ctx().clone();
         let now = std::time::Instant::now();
         let real = (now - self.last_t).as_secs_f64().clamp(1e-4, 0.25); self.last_t = now;
+        self.usual = now - self.drawn; self.drawn = now;
         self.read_input(&ctx);
         self.e.step(dt.unwrap_or(real));
         if self.applied.as_ref() != Some(&self.theme) { self.theme.apply(&ctx); self.applied = Some(self.theme.clone()); }
@@ -170,15 +188,15 @@ impl App {
     /// Navigation this frame as (pan in points, zoom factor), whatever the pointing device.
     pub fn nav(&self, ui: &Ui) -> (Vec2, f32) {
         let (s, z) = ui.input(|i| (i.smooth_scroll_delta(), i.zoom_delta())); let z = z * self.zoomed;
-        if self.touchpad { (s, z) } else { (Vec2::ZERO, z * (s.y * 0.003).exp()) }
+        if self.scroll.fingers { (s, z) } else { (Vec2::ZERO, z * (s.y * 0.003).exp()) }
     }
     /// The open grid takes the letters of the computer keyboard as notes.
     pub fn plays_keys(&mut self) -> bool { self.e.g.get(self.cur).is_some_and(|n| n.ty.ty == "loomengrid") && self.e.pnum(self.cur, "keys") > 0.5 }
     fn read_input(&mut self, ctx: &Context) {
         let free = !ctx.text_edit_focused() && !code::focused(ctx) && self.creator.is_none() && !ctx.input(|i| i.modifiers.any()); self.e.input.playing = (free && self.plays_keys()).then_some(self.cur);
         self.zoomed = self.pinch.as_mut().map_or(1.0, |p| p.take());
-        // Trackpads report distances in points, wheels report lines.
-        ctx.input(|i| for e in &i.events { if let Event::MouseWheel { unit, .. } = e { self.touchpad = *unit == MouseWheelUnit::Point; } });
+        let told = self.pinch.as_ref().and_then(|p| p.fingers());
+        ctx.input(|i| for e in &i.events { if let Event::MouseWheel { unit, .. } = e { self.scroll.read(told, *unit == MouseWheelUnit::Point, i.time); } });
         let r = ctx.content_rect();
         ctx.input(|i| {
             if let Some(p) = i.pointer.latest_pos() { self.e.input.mouse = [(p.x - r.left()) / r.width().max(1.0), 1.0 - (p.y - r.top()) / r.height().max(1.0)]; }
@@ -202,14 +220,14 @@ impl App {
         let Some(t) = img else { theme::backdrop(ui.painter(), full, &self.theme, self.e.abs_time); self.back = Backdrop { tex: None, screen: full }; return };
         let b = self.blur.get_or_insert_with(|| Arc::new(self.e.gpu.texture(320, 180, wgpu::TextureFormat::Rgba16Float))).clone();
         let bg = self.theme.background.c().to_normalized_gamma_f32();
-        let body = "fn cv(uv: vec2f) -> vec2f { let r = (u.size[0].x / u.size[0].y) / p.asp; return (uv - 0.5) * select(vec2f(1.0, r), vec2f(1.0 / r, 1.0), r > 1.0) + 0.5; }\nfn px_(uv: vec2f) -> vec4f { var s = vec4f(0.0); var w = 0.0; for (var i = 0; i < 64; i++) { let f = (f32(i) + 0.5) / 64.0; let a = f32(i) * 2.39996; let g = exp(-f * 2.0); s += t0(clamp(cv(uv + vec2f(cos(a), sin(a) * p.asp) * sqrt(f) * p.rad), vec2f(0.0), vec2f(1.0))) * g; w += g; } let c = clamp(s / w, vec4f(0.0), vec4f(1.0)); return vec4f(c.rgb + vec3f(p.r, p.g, p.b) * (1.0 - c.a), 1.0); }";
+        let body = "fn cv(uv: vec2f) -> vec2f { let r = (u.size[0].x / u.size[0].y) / p.asp; return (uv - 0.5) * vec2f(1.0 / r, 1.0) + 0.5; }\nfn at(q: vec2f) -> vec4f { return t0(clamp(q, vec2f(0.0), vec2f(1.0))) * f32(q.x >= 0.0 && q.x <= 1.0); }\nfn px_(uv: vec2f) -> vec4f { var s = vec4f(0.0); var w = 0.0; for (var i = 0; i < 64; i++) { let f = (f32(i) + 0.5) / 64.0; let a = f32(i) * 2.39996; let g = exp(-f * 2.0); s += at(cv(uv + vec2f(cos(a), sin(a) * p.asp) * sqrt(f) * p.rad)) * g; w += g; } let c = clamp(s / w, vec4f(0.0), vec4f(1.0)); return vec4f(c.rgb + vec3f(p.r, p.g, p.b) * (1.0 - c.a), 1.0); }";
         let src = format!("{}struct P {{ asp: f32, rad: f32, r: f32, g: f32, b: f32, x: f32, y: f32, z: f32 }}\n@group(0) @binding(1) var<uniform> p: P;\n{body}\n@fragment fn fs(v: V) -> @location(0) vec4f {{ return px_(v.uv); }}", include_str!("../shaders/prelude.wgsl"));
         let vals = [full.width() / full.height().max(1.0), 0.02 + 0.08 * self.theme.blur, bg[0], bg[1], bg[2], 0.0, 0.0, 0.0];
         if let Err(x) = self.e.gpu.pass(&src, &vals, [Some(&t), None, None, None, None], Default::default(), &b) { self.e.say(Level::Error, x); }
         let bt = self.tid(1 << 60, &b); let id = self.tid(2 << 60, &t);
         ui.painter().rect_filled(full, 0.0, self.theme.background.c());
-        let k = (t.w as f32 / t.h as f32) / (full.width() / full.height()); let uv = if k > 1.0 { Rect::from_center_size(pos2(0.5, 0.5), vec2(1.0 / k, 1.0)) } else { Rect::from_center_size(pos2(0.5, 0.5), vec2(1.0, k)) };
-        ui.painter().image(id, full, uv, Color32::from_gray(if self.perform { 255 } else { 205 }));
+        let (at, uv) = fit_height(full, t.w as f32 / t.h as f32);
+        ui.painter().image(id, at, uv, Color32::from_gray(if self.perform { 255 } else { 205 }));
         self.back = Backdrop { tex: Some(bt), screen: full };
     }
     fn keys(&mut self, ctx: &Context) {

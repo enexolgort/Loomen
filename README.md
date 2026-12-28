@@ -114,7 +114,7 @@ The GPU in use is shown at the top right, in red if it is a software renderer.
 |---|---|
 | Add an operator | Tab or double-click, then type a name |
 | Pan | Two-finger swipe, hold Space and move, middle drag, or arrow keys |
-| Zoom | Pinch, Ctrl + swipe, mouse wheel, or + and - |
+| Zoom | Mouse wheel, pinch, Ctrl + swipe, or + and - |
 | Show everything | F |
 | Wire | Drag from one connector to another; click a wire to remove it |
 | Snap nodes to the grid | Shift + Tab, or **Snap** at the bottom left. Hold Ctrl while dragging for the opposite |
