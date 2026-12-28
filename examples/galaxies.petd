@@ -1,0 +1,477 @@
+{
+  "format": 1,
+  "kit": "designer",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "note1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -385.0,
+        0.0
+      ],
+      "size": [
+        740.0,
+        247.0
+      ],
+      "values": {
+        "note": "Loose blue points come in from the left. The first operator removes those that stand too close, the second draws threads between neighbours.\nTry: Reach in threads.",
+        "tintg": 0.42,
+        "tintr": 0.28,
+        "title": "1. The constellation"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "note2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        5.0,
+        270.0
+      ],
+      "size": [
+        350.0,
+        247.0
+      ],
+      "values": {
+        "note": "All stars feel the same gravity. Fast ones shine brighter. After 60 seconds they fade away softly and begin again.\nTry: Starting spin in galaxies, then press Reset.",
+        "tintb": 0.35,
+        "tintg": 0.42,
+        "tintr": 0.75,
+        "title": "2. The galaxies"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "note3",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        405.0,
+        135.0
+      ],
+      "size": [
+        350.0,
+        247.0
+      ],
+      "values": {
+        "note": "Go inside scene: it fetches both clouds. The material dots says how each point looks. Where many meet, their light adds up.\nTry: Point size in dots.",
+        "tintb": 0.55,
+        "tintg": 0.6,
+        "title": "3. The scene"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "note4",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        805.0,
+        135.0
+      ],
+      "size": [
+        720.0,
+        247.0
+      ],
+      "values": {
+        "note": "The camera walks slowly around the middle. Picture shows what it sees. The last two operators add a soft glow and calm the bright cores.\nTry: Field of view in camera1.",
+        "tintb": 0.7,
+        "tintg": 0.42,
+        "tintr": 0.5,
+        "title": "4. The camera"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "far_stars",
+      "type": "sphere_points",
+      "parent": 0,
+      "pos": [
+        -360.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 900.0,
+        "kind": "surface",
+        "radx": 7.0,
+        "rady": 7.0,
+        "radz": 7.0,
+        "seed": 4.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "night_blue",
+      "type": "color_points",
+      "parent": 0,
+      "pos": [
+        -190.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ag": 0.5,
+        "ar": 0.35,
+        "mode": "constant"
+      },
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "spaced",
+      "type": "thin_points",
+      "parent": 0,
+      "pos": [
+        30.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "radius": 0.75
+      },
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "threads",
+      "type": "link_points",
+      "parent": 0,
+      "pos": [
+        200.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "dots": 40.0,
+        "fade": 0.5,
+        "links": 2.0,
+        "radius": 1.25,
+        "strength": 0.5
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "galaxies",
+      "type": "gravity_points",
+      "parent": 0,
+      "pos": [
+        30.0,
+        400.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 40000.0,
+        "rate": 0.5,
+        "soft": 0.1
+      },
+      "exprs": {
+        "reset": "floor((absTime.seconds + 4) / 60)"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "by_speed",
+      "type": "color_points",
+      "parent": 0,
+      "pos": [
+        200.0,
+        400.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ab": 0.6,
+        "ag": 0.4,
+        "ar": 0.35,
+        "bb": 0.7,
+        "bg": 0.85,
+        "by": "vel",
+        "hi": 1.4,
+        "lo": 0.0,
+        "multiply": 1.0
+      },
+      "exprs": {
+        "aa": "min(1, ((absTime.seconds + 4) % 60) / 4, (60 - (absTime.seconds + 4) % 60) / 4)",
+        "ba": "min(1, ((absTime.seconds + 4) % 60) / 4, (60 - (absTime.seconds + 4) % 60) / 4)"
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "scene",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        430.0,
+        265.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "dots"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "fetch_threads",
+      "type": "select_points",
+      "parent": 11,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "/threads"
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "fetch_stars",
+      "type": "select_points",
+      "parent": 11,
+      "pos": [
+        0.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "op": "/by_speed"
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "dots",
+      "type": "point_sprite",
+      "parent": 0,
+      "pos": [
+        600.0,
+        265.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "additive": 1.0,
+        "size": 0.012
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        830.0,
+        265.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lookat": "scene"
+      },
+      "exprs": {
+        "tx": "4.2 * sin(absTime.seconds * 0.035)",
+        "ty": "1.7 + 0.6 * sin(absTime.seconds * 0.05)",
+        "tz": "4.2 * cos(absTime.seconds * 0.035)"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "picture",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        1000.0,
+        265.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "bgb": 0.022,
+        "bgg": 0.008,
+        "bgr": 0.006,
+        "geometry": "scene"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "glow",
+      "type": "bloom",
+      "parent": 0,
+      "pos": [
+        1200.0,
+        265.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 24.0,
+        "strength": 0.5,
+        "threshold": 0.5
+      },
+      "inputs": [
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "final",
+      "type": "tonemap",
+      "parent": 0,
+      "pos": [
+        1370.0,
+        265.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    }
+  ]
+}

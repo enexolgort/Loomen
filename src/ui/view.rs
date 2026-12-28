@@ -135,6 +135,14 @@ pub(super) mod tests {
         let q = r.rect("bar", "bar", 0); r.drag(q.left_center() + vec2(2.0, 0.0), q.center()); assert!((r.val("bar") - 0.5).abs() < 0.03);
         assert_eq!((r.pos("controls"), r.pos("solo"), r.pos("bar")), ([0.0, 0.0], [300.0, 0.0], [300.0, 200.0]));
     }
+    #[test] fn examples_open_without_errors() {
+        for (_, kit, of) in EXAMPLES { for (n, x) in *of {
+            let (g, warn) = Graph::load(x).unwrap(); assert!(warn.is_empty(), "{n}: {warn:?}"); assert_eq!(g.kit, *kit, "{n}");
+            let mut r = Rig::new(""); r.app.ask(Pending::Example(x)); assert!(r.app.path.is_none() && !r.app.unsaved()); assert_eq!(r.app.cur != ROOT, *kit == Kit::Grid, "{n} opens in the wrong place"); for _ in 0..20 { r.go(vec![]); }
+            let e = &r.app.e; for (i, k) in &e.g.nodes { assert!(e.error(*i).is_none(), "{n}: {}: {:?}", k.name, e.error(*i)); }
+            assert!(e.g.nodes.values().any(|k| k.ty.ty == "annotation"), "{n} explains nothing"); assert!(e.g.nodes.values().filter(|k| k.ty.ty == "loomengrid").count() == (*kit != Kit::Designer) as usize, "{n}");
+        } }
+    }
     #[test] fn a_new_grid_is_ready_to_play() {
         let key = |k: Key, on: bool| Event::Key { key: k, physical_key: None, pressed: on, repeat: false, modifiers: Modifiers::NONE };
         let mut r = Rig::new(""); r.app.choosing = true; r.go(vec![]); r.go(vec![key(Key::Escape, true), key(Key::Escape, false)]); assert!(!r.app.choosing);

@@ -1,0 +1,674 @@
+{
+  "format": 1,
+  "kit": "both",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 40.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "synth",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        20.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.95
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "melody",
+      "type": "phase_pitches_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.85,
+        "notes": "d4 _ _ a4 _ c5 _ _ f4 _ _ e4 _ g4 _ _ c4 _ _ a3 _ e4 _ _",
+        "sync": "4-bars"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "piano",
+      "type": "electric_piano_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bell": 0.2,
+        "release": 2.5,
+        "ring": 6.0,
+        "speed": 0.8,
+        "touch": 0.15,
+        "tremolo": 0.2
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        },
+        {
+          "node": 2,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "touch",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        370.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.2,
+        "decay": 0.9
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "gusts",
+      "type": "random_walk_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        500.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "range": 0.6,
+        "speed": 0.15
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "hiss",
+      "type": "noise_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        630.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "far_rain",
+      "type": "filter_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        500.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 1100.0,
+        "depth": 0.8,
+        "kind": "bandpass",
+        "reso": 0.0
+      },
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        },
+        {
+          "node": 5,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "drops",
+      "type": "water_drops_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        240.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.5,
+        "ring": 0.3,
+        "spread": 1.2
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "mix",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 2.0,
+        "g2": 1.9,
+        "g3": 0.47
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        },
+        {
+          "node": 8,
+          "out": 0
+        },
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "room",
+      "type": "reverb_grid",
+      "parent": 1,
+      "pos": [
+        530.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "damp": 0.6,
+        "mix": 0.35,
+        "seconds": 5.0
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "loudness",
+      "type": "follower_grid",
+      "parent": 1,
+      "pos": [
+        530.0,
+        240.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fall": 3.0,
+        "rise": 1.0
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "output",
+      "type": "output_grid",
+      "parent": 1,
+      "pos": [
+        700.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "drop",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        190.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "radx": 0.07,
+        "rady": 0.07,
+        "soft": 0.06
+      },
+      "exprs": {
+        "cx": "clamp((op('/synth/melody')[0] - 0.35) * 0.62, -0.42, 0.42)",
+        "cy": "0.22 * sin(op('/synth/melody')[0] * 23 + 1)",
+        "filla": "op('/synth/touch')[0]",
+        "fillb": "clamp(0.65 - 0.6 * op('/synth/melody')[0], 0.05, 1)",
+        "fillg": "clamp(0.75 - 0.6 * abs(op('/synth/melody')[0] - 0.35), 0, 1)",
+        "fillr": "clamp(0.2 + 0.65 * op('/synth/melody')[0], 0, 1)"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "paint",
+      "type": "wet_paint",
+      "parent": 0,
+      "pos": [
+        420.0,
+        62.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "drops": 0.0,
+        "keep": 30.0,
+        "paperb": 0.74,
+        "paperg": 0.88,
+        "paperr": 0.98,
+        "rim": 0.3,
+        "spread": 1.0,
+        "strength": 1.8,
+        "wet": 9.0
+      },
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "night",
+      "type": "level",
+      "parent": 0,
+      "pos": [
+        590.0,
+        62.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "invert": 1.0
+      },
+      "inputs": [
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "pool",
+      "type": "water_surface",
+      "parent": 0,
+      "pos": [
+        820.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "calm": 0.6,
+        "drop": 0.014,
+        "edges": "fade",
+        "push": 2.5,
+        "rain": 5.0,
+        "relief": 0.7,
+        "shine": 0.3,
+        "speed": 0.22
+      },
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        },
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "mist",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        990.0,
+        62.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "octaves": 4.0,
+        "offset": 0.45,
+        "period": 0.7,
+        "speed": 0.05
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "window",
+      "type": "layer_mix",
+      "parent": 0,
+      "pos": [
+        1220.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "blend1": "screen"
+      },
+      "exprs": {
+        "opacity1": "clamp(0.06 + 0.4 * op('/synth/loudness')[0], 0, 0.3)"
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "final",
+      "type": "grain",
+      "parent": 0,
+      "pos": [
+        1390.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.02,
+        "vignette": 0.3
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "about_sound",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "Rain and a slow piano play inside synth. Drop reads the note there: its pitch picks the place and the colour. Try: select synth and press Enter.",
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "1. The sound"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "about_paint",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        400.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "Each drop is wet paint. Night turns the paper dark and the paint into light. Try: set Invert in night to 0.",
+        "tintb": 0.55,
+        "tintg": 0.4,
+        "tintr": 0.7,
+        "title": "2. The colours"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "about_water",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        800.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "The same drop makes a ring in the pool, and rain adds small ones. Mist drifts slowly. Try: turn up Rain in pool.",
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "3. Water and mist"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "about_window",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1200.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "Mist lies over the pool, a little thicker when the sound is louder. Try: change the note names in synth / melody.",
+        "tintb": 0.55,
+        "tintg": 0.4,
+        "tintr": 0.7,
+        "title": "4. The window"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "about_notes",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "Melody plays the piano and moves the drop. Try: write other notes in melody.",
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "Notes for the picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

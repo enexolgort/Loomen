@@ -20,9 +20,30 @@ pub type Rend = Arc<egui::mutex::RwLock<egui_wgpu::Renderer>>;
 pub const ICON: &[u8] = include_bytes!("../../assets/icon-loomen.png");
 /// Name in two parts, and logo, for each kind of project.
 fn brand(k: Kit) -> (&'static str, &'static str, &'static [u8]) { match k { Kit::Designer => ("LoomenDesigner", "", include_bytes!("../../assets/icon-designer.png")), Kit::Grid => ("", "LoomenGrid", include_bytes!("../../assets/icon-grid.png")), Kit::Both => ("Loomen", "", ICON) } }
+/// The projects in the Examples menu, by kind.
+pub const EXAMPLES: &[(&str, Kit, &[(&str, &str)])] = &[
+    ("LoomenDesigner", Kit::Designer, &[
+        ("Ink and water", include_str!("../../examples/ink_and_water.petd")),
+        ("Old television", include_str!("../../examples/old_television.petd")),
+        ("Little weather", include_str!("../../examples/little_weather.petd")),
+        ("Tide pool", include_str!("../../examples/tide_pool.petd")),
+        ("Galaxies", include_str!("../../examples/galaxies.petd")),
+    ]),
+    ("LoomenGrid", Kit::Grid, &[
+        ("First beat", include_str!("../../examples/first_beat.petd")),
+        ("Your first synth", include_str!("../../examples/first_synth.petd")),
+        ("Jazz trio", include_str!("../../examples/jazz_trio.petd")),
+        ("Tape and slices", include_str!("../../examples/tape_and_slices.petd")),
+        ("Temple garden", include_str!("../../examples/temple_garden.petd")),
+    ]),
+    ("Sound and picture", Kit::Both, &[
+        ("Rain window", include_str!("../../examples/rain_window.petd")),
+        ("Bouncing bells", include_str!("../../examples/bouncing_bells.petd")),
+    ]),
+];
 /// What is being dragged: the node under the mouse, how far the mouse went, and where everything was before.
 pub struct Held { id: NodeId, by: Vec2, from: Vec<(NodeId, [f32; 2])> }
-#[derive(Clone)] pub enum Pending { New(Kit), Open(PathBuf), Quit }
+#[derive(Clone)] pub enum Pending { New(Kit), Open(PathBuf), Example(&'static str), Quit }
 pub struct Creator { pub at: [f32; 2], pub screen: Pos2, pub search: String, pub family: Option<Family>, pub from: Option<(NodeId, usize)>, pub fresh: bool }
 pub struct Orbit { pub yaw: f32, pub pitch: f32, pub zoom: f32 }
 impl Default for Orbit { fn default() -> Self { Orbit { yaw: 0.6, pitch: 0.35, zoom: 1.0 } } }
@@ -72,6 +93,10 @@ impl App {
 
     // ----- document -----
     fn reset(&mut self) { self.cur = ROOT; self.sel.clear(); self.views.clear(); self.want_frame = true; self.undo.clear(); self.redo.clear(); self.viewer = None; self.text_node = None; self.curves = Default::default(); self.code = Default::default(); self.previews.clear(); self.orbits.clear(); self.creator = None; self.last = self.e.g.save(); self.saved = self.last.clone(); }
+    /// A fresh copy of an example; saving asks for a place.
+    fn example(&mut self, s: &str) {
+        match Graph::load(s) { Ok((g, _)) => { self.e.replace_graph(g); self.path = None; self.reset(); self.enter_grid(); } Err(x) => self.toast(x) }
+    }
     pub fn open(&mut self, p: PathBuf) {
         match std::fs::read_to_string(&p).map_err(|e| e.to_string()).and_then(|s| Graph::load(&s)) {
             Ok((g, warn)) => { self.e.project_dir = p.parent().filter(|d| !d.as_os_str().is_empty()).map(|d| d.to_path_buf()).unwrap_or_else(|| ".".into()); self.e.replace_graph(g); for w in &warn { self.e.say(Level::Error, w.clone()); } self.reset(); self.enter_grid(); self.toast(if warn.is_empty() { format!("opened {}", p.display()) } else { format!("opened with {} warnings, see the console", warn.len()) }); self.path = Some(p); }
@@ -96,7 +121,7 @@ impl App {
         let mut g = Graph::new(); g.kit = kit; self.e.replace_graph(g); self.path = None; let grid = (kit == Kit::Grid).then(|| self.e.g.create(ROOT, "loomengrid", None, [0.0; 2]).ok()).flatten();
         if let Some(i) = grid && let Err(x) = self.e.run(i, crate::ops::grid::STARTER) { self.toast(x); } self.reset(); if let Some(i) = grid { self.enter(i); }
     }
-    fn go(&mut self, p: Pending) { match p { Pending::New(k) => self.start(k), Pending::Open(f) => self.open(f), Pending::Quit => { self.saved = self.last.clone(); self.close = true; } } }
+    fn go(&mut self, p: Pending) { match p { Pending::New(k) => self.start(k), Pending::Open(f) => self.open(f), Pending::Example(x) => self.example(x), Pending::Quit => { self.saved = self.last.clone(); self.close = true; } } }
     fn commit(&mut self) { let s = self.e.g.save(); if s != self.last { self.undo.push(std::mem::replace(&mut self.last, s)); if self.undo.len() > 200 { self.undo.remove(0); } self.redo.clear(); } self.dirty = false; }
     fn travel(&mut self, back: bool) {
         self.commit();
@@ -246,6 +271,7 @@ impl App {
                 let title = format!("{first} {second}").trim().to_string(); let said = Id::new("window title"); if ui.data(|d| d.get_temp::<String>(said)).as_ref() != Some(&title) { ui.ctx().send_viewport_cmd(ViewportCommand::Title(title.clone())); ui.data_mut(|d| d.insert_temp(said, title)); }
                 ui.menu_button("File", |ui| {
                     if ui.button("New...").clicked() { self.choosing = true; } if ui.button("Open...").clicked() { self.open_dialog(); } if ui.button("Save").clicked() { self.save(false); } if ui.button("Save as...").clicked() { self.save(true); }
+                    ui.menu_button("Examples", |ui| for (k, (title, _, of)) in EXAMPLES.iter().enumerate() { if k > 0 { ui.separator(); } ui.label(RichText::new(*title).weak()); for (n, x) in *of { if ui.button(*n).clicked() { self.ask(Pending::Example(x)); } } });
                     ui.separator();
                     if ui.button("Import component...").clicked() && let Some(p) = rfd::FileDialog::new().add_filter("Component", &["petc"]).pick_file() { match std::fs::read_to_string(&p) { Ok(s) => self.paste(&s), Err(x) => self.toast(x.to_string()) } }
                     if ui.add_enabled(!self.sel.is_empty(), Button::new("Export selection...")).clicked() && let Some(p) = rfd::FileDialog::new().add_filter("Component", &["petc"]).set_file_name("component.petc").save_file() { let r = std::fs::write(&p, self.e.g.copy(&self.sel)); self.toast(match r { Ok(_) => format!("exported {}", p.display()), Err(x) => x.to_string() }); }

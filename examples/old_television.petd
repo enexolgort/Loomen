@@ -1,0 +1,578 @@
+{
+  "format": 1,
+  "kit": "designer",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "night_lines",
+      "type": "guilloche",
+      "parent": 0,
+      "pos": [
+        40.0,
+        610.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "lines": 6.0,
+        "more": 3.0,
+        "oneb": 0.62,
+        "oneg": 0.42,
+        "oner": 0.12,
+        "paperb": 0.2,
+        "paperg": 0.07,
+        "paperr": 0.03,
+        "petals": 7.0,
+        "rings": 4.0,
+        "size": 2.2,
+        "speed": 0.12,
+        "twob": 0.55,
+        "twog": 0.2,
+        "twor": 0.42,
+        "width": 2.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "moon",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        40.0,
+        490.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cy": 0.1,
+        "fillb": 0.25,
+        "fillg": 0.58,
+        "fillr": 0.86,
+        "radx": 0.24,
+        "rady": 0.24,
+        "soft": 0.006
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "star",
+      "type": "polygon",
+      "parent": 0,
+      "pos": [
+        40.0,
+        370.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillb": 0.36,
+        "fillg": 0.4,
+        "fillr": 0.95,
+        "radius": 0.085,
+        "soft": 0.004,
+        "star": 0.5
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "title",
+      "type": "text_image",
+      "parent": 0,
+      "pos": [
+        40.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.82,
+        "colorg": 0.95,
+        "offy": -0.3,
+        "size": 190.0,
+        "text": "late show"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "star_orbit",
+      "type": "transform_image",
+      "parent": 0,
+      "pos": [
+        260.0,
+        370.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "angle": "12 * sin(absTime.seconds * 0.4)",
+        "tx": "0.3 * cos(absTime.seconds * 0.25)",
+        "ty": "0.1 + 0.25 * sin(absTime.seconds * 0.25)"
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "slow_water",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        260.0,
+        250.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "mono": 0.0,
+        "octaves": 1.0,
+        "period": 0.5,
+        "speed": 0.25
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "title_on_water",
+      "type": "displace",
+      "parent": 0,
+      "pos": [
+        460.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "wx": 0.05,
+        "wy": 0.09
+      },
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        },
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "title_shadow",
+      "type": "drop_shadow",
+      "parent": 0,
+      "pos": [
+        660.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "blur": 14.0,
+        "colora": 0.85,
+        "colorb": 0.1,
+        "colorg": 0.02,
+        "colorr": 0.02,
+        "offx": 0.008,
+        "offy": -0.012
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "scene",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        860.0,
+        370.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        },
+        {
+          "node": 5,
+          "out": 0
+        },
+        {
+          "node": 2,
+          "out": 0
+        },
+        {
+          "node": 1,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "television",
+      "type": "old_tv",
+      "parent": 0,
+      "pos": [
+        1090.0,
+        250.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 1.2,
+        "curve": 0.45,
+        "lines": 240.0,
+        "roll": 0.3,
+        "snow": 0.04,
+        "wobble": 0.3
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "typed_letters",
+      "type": "ascii_image",
+      "parent": 0,
+      "pos": [
+        1090.0,
+        370.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.1,
+        "contrast": 1.3,
+        "lift": 0.8,
+        "size": 12.0
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "pen_strokes",
+      "type": "crosshatch",
+      "parent": 0,
+      "pos": [
+        1090.0,
+        490.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colors": "from-picture",
+        "dark": 0.42,
+        "paperb": 0.8,
+        "paperg": 0.89,
+        "paperr": 0.93,
+        "spacing": 8.0
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "look_now",
+      "type": "switch_image",
+      "parent": 0,
+      "pos": [
+        1310.0,
+        310.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "index": "floor(absTime.seconds / 12) % 3"
+      },
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 11,
+          "out": 0
+        },
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "look_next",
+      "type": "switch_image",
+      "parent": 0,
+      "pos": [
+        1310.0,
+        430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "index": "(floor(absTime.seconds / 12) + 1) % 3"
+      },
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 11,
+          "out": 0
+        },
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "slow_fade",
+      "type": "cross_image",
+      "parent": 0,
+      "pos": [
+        1500.0,
+        370.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "cross": "smoothstep(0.75, 1, fract(absTime.seconds / 12))"
+      },
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        },
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "about_layers",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        210,
+        720
+      ],
+      "values": {
+        "note": "Four simple pictures. Try other words in title.",
+        "tinta": 0.8,
+        "tintb": 0.3,
+        "tintg": 0.12,
+        "tintr": 0.07,
+        "title": "1. Layers"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "about_movement",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        230.0,
+        0.0
+      ],
+      "size": [
+        800,
+        720
+      ],
+      "values": {
+        "note": "The star circles and the words float on slow water. In scene they are stacked: the first wire lies on top. Try more Weight in title_on_water.",
+        "tinta": 0.8,
+        "tintb": 0.22,
+        "tintg": 0.2,
+        "tintr": 0.05,
+        "title": "2. Movement"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "about_looks",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1050.0,
+        0.0
+      ],
+      "size": [
+        210,
+        720
+      ],
+      "values": {
+        "note": "The same picture, redrawn three ways. Try new letters in typed_letters.",
+        "tinta": 0.8,
+        "tintb": 0.08,
+        "tintg": 0.14,
+        "tintr": 0.28,
+        "title": "3. Looks"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "about_turns",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1280.0,
+        0.0
+      ],
+      "size": [
+        370,
+        720
+      ],
+      "values": {
+        "note": "One switch holds the look you see, the other the next one. slow_fade melts them together. Try 6 instead of 12 in all three formulas.",
+        "tinta": 0.8,
+        "tintb": 0.26,
+        "tintg": 0.09,
+        "tintr": 0.2,
+        "title": "4. Turns"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

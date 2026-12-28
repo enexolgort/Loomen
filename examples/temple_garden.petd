@@ -1,0 +1,616 @@
+{
+  "format": 1,
+  "kit": "grid",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "synth",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "note_chance",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        -25.5,
+        -117.0
+      ],
+      "size": [
+        510,
+        375
+      ],
+      "values": {
+        "note": "There is no beat here. Moments come when they like, and each one brings a new note and either the bowl or the gong. Try more gates per second in \"moments\".",
+        "tintb": 0.25,
+        "tintg": 0.5,
+        "tintr": 0.75,
+        "title": "1. Chance"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "note_tide",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        -25.5,
+        273.0
+      ],
+      "size": [
+        510,
+        375
+      ],
+      "values": {
+        "note": "\"tide\" makes slow movements that never repeat. They change the vowel the choir sings and bring more or less water. \"home\" holds the low note. Try another type in \"tide\".",
+        "tintb": 0.7,
+        "tintr": 0.25,
+        "title": "2. Slow tides"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "note_voices",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        527.0,
+        -117.0
+      ],
+      "size": [
+        200,
+        765
+      ],
+      "values": {
+        "note": "Five players share five notes, so any two sound good together. Try more singers in \"choir\".",
+        "tintb": 0.4,
+        "tintg": 0.35,
+        "tintr": 0.65,
+        "title": "3. Who plays"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "note_temple",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        773.5,
+        -117.0
+      ],
+      "size": [
+        880,
+        375
+      ],
+      "values": {
+        "note": "\"haze\" lets the notes hang in the air like mist. \"chapel\" puts everyone in one stone room. Try more mix in \"chapel\" to stand further away.",
+        "tintb": 0.7,
+        "tintg": 0.4,
+        "tintr": 0.45,
+        "title": "4. The temple"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "wander",
+      "type": "random_walk_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "range": 0.8,
+        "speed": 0.15
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "moments",
+      "type": "random_gates_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "even": 0.35,
+        "length": 2.0,
+        "rate": 0.24
+      },
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "melody",
+      "type": "markov_notes_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.9,
+        "notes": "2 5 7 9 . 7 5 2 0 2 -3 . 0 5 2 9 12 9 7 . 5 2",
+        "surprise": 0.08
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "bowl_or_gong",
+      "type": "chance_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chance": 0.72
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "tide",
+      "type": "attractor_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "hertz": 0.05,
+        "kind": "wander"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "home",
+      "type": "constants_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "a": 0.16667,
+        "b": 0.41667
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "choir",
+      "type": "choir_grid",
+      "parent": 1,
+      "pos": [
+        569.5,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "air": 0.12,
+        "attack": 1.8,
+        "bright": 0.25,
+        "depth": 0.7,
+        "release": 5.0,
+        "semis": -12.0,
+        "singers": 7.0,
+        "vowel": 3.2
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        },
+        {
+          "node": 8,
+          "out": 1
+        },
+        {
+          "node": 10,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "bowl",
+      "type": "singing_bowl_grid",
+      "parent": 1,
+      "pos": [
+        569.5,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "beat": 0.7,
+        "bright": 0.25,
+        "ring": 11.0
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        },
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "gong",
+      "type": "gong_grid",
+      "parent": 1,
+      "pos": [
+        569.5,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bloom": 0.9,
+        "bright": 0.25,
+        "ring": 12.0,
+        "semis": -19.0
+      },
+      "inputs": [
+        {
+          "node": 11,
+          "out": 0
+        },
+        {
+          "node": 9,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "water",
+      "type": "water_drops_grid",
+      "parent": 1,
+      "pos": [
+        569.5,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "rate": 0.9,
+        "ring": 0.5,
+        "spread": 1.4
+      },
+      "inputs": [
+        {
+          "node": 11,
+          "out": 1
+        },
+        null,
+        {
+          "node": 10,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "ground",
+      "type": "soft_pad_grid",
+      "parent": 1,
+      "pos": [
+        569.5,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.6,
+        "bright": 0.12,
+        "move": 0.6,
+        "semis": -12.0,
+        "speed": 0.05,
+        "sub": 0.3
+      },
+      "inputs": [
+        {
+          "node": 11,
+          "out": 0
+        },
+        {
+          "node": 11,
+          "out": 2
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "long_notes",
+      "type": "stereo_mixer_grid",
+      "parent": 1,
+      "pos": [
+        816.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 1.4,
+        "g2": 1.1,
+        "g3": 1.0,
+        "pan1": -0.15,
+        "pan2": 0.25,
+        "pan3": -0.1
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        },
+        {
+          "node": 13,
+          "out": 0
+        },
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "haze",
+      "type": "spectral_blur_grid",
+      "parent": 1,
+      "pos": [
+        986.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "mix": 0.45,
+        "rise": 0.6,
+        "seconds": 7.0
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "desk",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        1156.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 1.4,
+        "g3": 0.4
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        },
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "chapel",
+      "type": "convolve_grid",
+      "parent": 1,
+      "pos": [
+        1326.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "mix": 0.4,
+        "soft": 0.3
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "out",
+      "type": "output_grid",
+      "parent": 1,
+      "pos": [
+        1496.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.95
+      },
+      "inputs": [
+        {
+          "node": 20,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

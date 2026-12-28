@@ -13,7 +13,7 @@ Loomen is a node-based app for making pictures and sound that run live, written 
 
 Loomen is an independent project with its own code, design and file format. It can't open files from the tools above. Until version 0.11 it was called PetDesigner, and its synthesizer PetGrid.
 
-Early (0.21), but usable: 798 operators, 234 of them LoomenGrid modules.
+Early (0.22), but usable: 798 operators, 234 of them LoomenGrid modules.
 
 ## LoomenDesigner
 
@@ -61,7 +61,9 @@ A LoomenGrid gives out an ordinary signal, so its sound and its modules can driv
 
 To build one yourself from an empty project, open a page from the [tutorial](tutorial/README.md) folder in your browser: `tutorial/black_sun/index.html`, or `tutorial/rose_window/index.html` for a gothic window that an organ, a harpsichord, a choir and a bell light from behind. They explain every operator, let you play with each idea and play you the sound.
 
-## Operator catalogue and gaps
+## Examples and gaps
+
+New here? Open **File > Examples**. Twelve small projects explain themselves in titled frames: five for pictures, five for sound, two where sound and picture drive each other. The files are in `examples/`.
 
 See every operator at work: open a page of the atlas, such as `examples/atlas/image.petd`. There is one page per family.
 

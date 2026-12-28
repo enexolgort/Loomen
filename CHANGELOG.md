@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-28
+
+### Added
+- Twelve new examples in File > Examples: Ink and water, Old television, Little weather, Tide pool and Galaxies for pictures; First beat, Your first synth, Jazz trio, Tape and slices and Temple garden for sound; Rain window and Bouncing bells for both. Titled frames explain each step
+
+### Changed
+- Text and finished coral are only drawn again when something changes, which makes projects with typed text or coral much faster
+- The help of Outside says that it hears the first two channels of a signal
+
 ## [0.21.0] - 2026-12-28
 
 ### Added

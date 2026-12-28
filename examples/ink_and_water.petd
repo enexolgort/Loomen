@@ -1,0 +1,364 @@
+{
+  "format": 1,
+  "kit": "designer",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "about_floor",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "Watercolour drops fall on paper, run and dry by themselves. night_colours then gives them deep, dark colours. Try: turn the three Colour offsets of night_colours.",
+        "tintb": 0.8,
+        "tintg": 0.35,
+        "tintr": 0.3,
+        "title": "1. The painted floor"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "about_ink",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        290.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "A small soft triangle wanders about and gives off ink in its own colour. The ink swirls like the real thing. Try: change Swirls or Lasts in ink.",
+        "tintb": 0.3,
+        "tintg": 0.4,
+        "tintr": 0.8,
+        "title": "2. The ink"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "about_pond",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        400.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "Water lies over the painted floor, and the ink pushes little waves into it. shimmer lets the bright glints fade slowly. Try: more Rain in pond.",
+        "tintb": 0.65,
+        "tintg": 0.6,
+        "tintr": 0.2,
+        "title": "3. The pond"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "about_picture",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        800.0,
+        145.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "ink_on_water lays the ink over the pond as light. picture adds darker corners and a little grain. Try: another Operation in ink_on_water.",
+        "tintb": 0.3,
+        "tintg": 0.5,
+        "tintr": 0.6,
+        "title": "4. One picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "paint",
+      "type": "wet_paint",
+      "parent": 0,
+      "pos": [
+        25.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "drops": 1.5,
+        "size": 0.22
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "night_colours",
+      "type": "cosine_palette",
+      "parent": 0,
+      "pos": [
+        205.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cycles": 0.5,
+        "middle": 0.22,
+        "phaseb": 0.75,
+        "phaseg": 0.9,
+        "phaser": 0.15,
+        "swing": 0.22
+      },
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "ink_drop",
+      "type": "polygon",
+      "parent": 0,
+      "pos": [
+        25.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillg": 0.45,
+        "radius": 0.07,
+        "sides": 3.0,
+        "soft": 0.03
+      },
+      "exprs": {
+        "angle": "absTime.seconds * 20 % 360 - 180",
+        "cx": "0.3 * sin(absTime.seconds * 0.37)",
+        "cy": "-0.15 + 0.15 * sin(absTime.seconds * 0.53)",
+        "fillb": "0.35 + 0.25 * sin(absTime.seconds * 0.11)"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "ink",
+      "type": "smoke",
+      "parent": 0,
+      "pos": [
+        205.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.8,
+        "bright": 1.3,
+        "life": 9.0,
+        "rise": 0.25,
+        "rough": 0.4,
+        "swirl": 0.35
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "pond",
+      "type": "water_surface",
+      "parent": 0,
+      "pos": [
+        425.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "beat": 0.0,
+        "calm": 0.7,
+        "depth": 0.8,
+        "drop": 0.035,
+        "push": 0.12,
+        "rain": 1.5,
+        "shine": 0.4
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        },
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "shimmer",
+      "type": "afterglow",
+      "parent": 0,
+      "pos": [
+        605.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "drifty": 0.02,
+        "length_": 3.0,
+        "level": 0.3,
+        "soft": 1.0,
+        "strength": 0.6,
+        "tailb": 0.8,
+        "tailg": 0.5,
+        "tailr": 0.2
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "ink_on_water",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        825.0,
+        275.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "screen"
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        },
+        {
+          "node": 10,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "picture",
+      "type": "grain",
+      "parent": 0,
+      "pos": [
+        1005.0,
+        275.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.03,
+        "vignette": 0.45
+      },
+      "inputs": [
+        {
+          "node": 11,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    }
+  ]
+}

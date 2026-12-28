@@ -128,3 +128,9 @@ fn ev(e: &mut Engine, s: &str) -> String { match e.eval(ROOT, s) { Ok(v) => Host
     for f in std::fs::read_dir("examples/atlas").unwrap().flatten().filter(|f| f.path().extension().is_some_and(|x| x == "petd")) { let (g, w) = crate::graph::Graph::load(&std::fs::read_to_string(f.path()).unwrap()).unwrap(); assert!(w.is_empty(), "{w:?}"); seen.extend(g.nodes.values().map(|n| n.ty.ty)); }
     let missing: Vec<&str> = ops::all().iter().map(|d| d.ty).filter(|t| !seen.contains(t)).collect(); assert!(missing.is_empty(), "run write_atlas again, missing: {missing:?}");
 }
+
+#[test] fn unchanged_text_is_not_drawn_again() {
+    let mut e = eng(); e.run(ROOT, "t = op('/').create('typewriter', 'typing')\nx = op('/').create('text_image', 'x', text='one', size=40)").unwrap(); let x = e.g.resolve(ROOT, "x").unwrap();
+    let mut look = |e: &mut Engine| { e.step(0.1); match e.output(x, 0) { Out::Image(t) => t, _ => panic!("{:?}", e.error(x)) } };
+    let a = look(&mut e); e.g.get_mut(x).unwrap().touched += 1; assert!(std::sync::Arc::ptr_eq(&a, &look(&mut e))); e.run(ROOT, "op('x').par.text = 'two'").unwrap(); let b = look(&mut e); assert!(!std::sync::Arc::ptr_eq(&a, &b)); assert_ne!(e.gpu.read_rgba8(&a).unwrap(), e.gpu.read_rgba8(&b).unwrap());
+}

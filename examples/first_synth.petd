@@ -1,0 +1,649 @@
+{
+  "format": 1,
+  "kit": "grid",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "synth",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "note_1",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        -5.0,
+        -115.0
+      ],
+      "size": [
+        510.0,
+        382.0
+      ],
+      "values": {
+        "note": "Press the keys A to P, laid out like a piano. Every key is moved to a note that fits the tune, so nothing sounds wrong. The wobble below makes it sing a little. Try: more Depth in wobble. For a MIDI keyboard: click root at the top, select synth and turn on MIDI keyboard.",
+        "tintg": 0.45,
+        "tintr": 0.25,
+        "title": "1. The note"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "note_2",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        525.0,
+        -115.0
+      ],
+      "size": [
+        350.0,
+        502.0
+      ],
+      "values": {
+        "note": "An oscillator makes the raw tone: a wave that repeats very fast. Two of them, a little out of tune, sound warm. Some hiss adds breath. Try: another Wave in first_tone.",
+        "tintb": 0.55,
+        "tintg": 0.35,
+        "tintr": 0.6,
+        "title": "2. The oscillators"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "note_3",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        885.0,
+        -115.0
+      ],
+      "size": [
+        520.0,
+        382.0
+      ],
+      "values": {
+        "note": "The filter takes away the bright part of a tone. An envelope is a movement that each key starts: opening moves the filter, loudness moves the volume. Try: a longer Attack in loudness.",
+        "tintb": 0.25,
+        "tintg": 0.5,
+        "tintr": 0.75,
+        "title": "3. The filter and its envelopes"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "note_4",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        1415.0,
+        -115.0
+      ],
+      "size": [
+        710.0,
+        242.0
+      ],
+      "values": {
+        "note": "The row below plays a slow tune by itself. Here it meets your sound, and both get a soft echo. Try: switch on Fast in spinning_speaker, or change the numbers in tune.",
+        "tintb": 0.5,
+        "tintg": 0.6,
+        "tintr": 0.3,
+        "title": "4. The tune and the room"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "keys",
+      "type": "notes_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "in_the_scale",
+      "type": "quantize_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "scale": "pentatonic"
+      },
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "wobble",
+      "type": "lfo_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": 0.12,
+        "hertz": 5.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "singing_note",
+      "type": "bend_grid",
+      "parent": 1,
+      "pos": [
+        380.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "range": 1.0
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        },
+        {
+          "node": 8,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "first_tone",
+      "type": "oscillator_grid",
+      "parent": 1,
+      "pos": [
+        550.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "saw"
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "second_tone",
+      "type": "wavetable_grid",
+      "parent": 1,
+      "pos": [
+        550.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cents": 6.0,
+        "position": 0.4,
+        "semis": -12.0
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "breath",
+      "type": "noise_grid",
+      "parent": 1,
+      "pos": [
+        550.0,
+        270.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "pink"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "raw_tone",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        720.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.4,
+        "g2": 0.5,
+        "g3": 0.06
+      },
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 11,
+          "out": 0
+        },
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "opening",
+      "type": "adsr_grid",
+      "parent": 1,
+      "pos": [
+        910.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.03,
+        "decay": 0.9,
+        "release": 0.5,
+        "sustain": 0.4
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "filter",
+      "type": "ladder_grid",
+      "parent": 1,
+      "pos": [
+        1080.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 380.0,
+        "depth": 2.8,
+        "reso": 0.3
+      },
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        },
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "loudness",
+      "type": "adsr_grid",
+      "parent": 1,
+      "pos": [
+        1080.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.02,
+        "decay": 0.6,
+        "release": 0.45,
+        "sustain": 0.7,
+        "touch": 0.4
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "your_sound",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        1250.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 2.0
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "spinning_speaker",
+      "type": "rotary_speaker_grid",
+      "parent": 1,
+      "pos": [
+        1440.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": 0.6,
+        "drive": 0.1
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "slow_beat",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        1080.0,
+        270.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.8,
+        "rate": "1/2"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "tune",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        1250.0,
+        270.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "-3 4 7 . 2 . -5 . 0 7 9 . 4 . - . -8 2 4 . 7 . 0 . -3 . 2 4 0 . - ."
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "soft_piano",
+      "type": "electric_piano_grid",
+      "parent": 1,
+      "pos": [
+        1440.0,
+        270.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "touch": 0.2,
+        "tremolo": 0.2
+      },
+      "inputs": [
+        {
+          "node": 20,
+          "out": 0
+        },
+        {
+          "node": 20,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "together",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        1610.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.6,
+        "g2": 0.6
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        },
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "echo",
+      "type": "delay_grid",
+      "parent": 1,
+      "pos": [
+        1780.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "feedback": 0.4,
+        "mix": 0.28,
+        "sync": "1/4",
+        "tone": 0.35
+      },
+      "inputs": [
+        {
+          "node": 22,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "out",
+      "type": "output_grid",
+      "parent": 1,
+      "pos": [
+        1970.0,
+        10.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 1.0
+      },
+      "inputs": [
+        {
+          "node": 23,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

@@ -1,0 +1,738 @@
+{
+  "format": 1,
+  "kit": "designer",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "about_light",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -30.0,
+        -100.0
+      ],
+      "size": [
+        1020,
+        360
+      ],
+      "values": {
+        "note": "Sun and moon follow the real sky, only faster. The height of the sun picks a row in the table of colours.\nTry: change a number in sky_colours, or the hour in sun_moon.",
+        "tintb": 0.25,
+        "tintg": 0.5,
+        "tintr": 0.75,
+        "title": "1. The light"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "about_weather",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -30.0,
+        290.0
+      ],
+      "size": [
+        1020,
+        360
+      ],
+      "values": {
+        "note": "The weather changes slowly by itself. Its wind carries the clouds, and the last 20 seconds of wind become the hill in front.\nTry: turn Calm to stormy up in weather.",
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "2. The weather"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "about_life",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -30.0,
+        680.0
+      ],
+      "size": [
+        1020,
+        360
+      ],
+      "values": {
+        "note": "A double pendulum moves the firefly, so it never flies the same way twice. The text looks at the sun and the clouds, then types what it sees.\nTry: write other words in the words node.",
+        "tintb": 0.35,
+        "tintg": 0.65,
+        "tintr": 0.45,
+        "title": "3. A firefly and a few words"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "sun_moon",
+      "type": "sun_and_moon",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "day": 26.0,
+        "hour": 17.0,
+        "lat": 48.0,
+        "month": 9.0,
+        "speed": 0.5,
+        "when": "set"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "sun_height",
+      "type": "math_signal",
+      "parent": 0,
+      "pos": [
+        170.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "clamp": 1.0,
+        "fromhi": 24.0,
+        "fromlo": -12.0,
+        "range": 1.0
+      },
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "sky_colours",
+      "type": "table",
+      "parent": 0,
+      "pos": [
+        0.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "top_r,top_g,top_b,low_r,low_g,low_b,hill_r,hill_g,hill_b\n0.015,0.030,0.100,0.060,0.120,0.250,0.035,0.085,0.140\n0.030,0.040,0.150,0.240,0.140,0.300,0.055,0.075,0.140\n0.080,0.110,0.300,0.850,0.330,0.220,0.090,0.090,0.140\n0.120,0.240,0.450,0.950,0.600,0.330,0.110,0.160,0.160\n0.110,0.330,0.580,0.780,0.760,0.620,0.100,0.230,0.190\n0.100,0.360,0.640,0.600,0.780,0.800,0.100,0.270,0.200\n0.090,0.350,0.660,0.560,0.780,0.840,0.100,0.290,0.200\n"
+    },
+    {
+      "id": 7,
+      "name": "colour_curves",
+      "type": "data_to_signal",
+      "parent": 0,
+      "pos": [
+        170.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "colours_now",
+      "type": "lookup_signal",
+      "parent": 0,
+      "pos": [
+        340.0,
+        65.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        },
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "sky",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        510.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "vertical",
+        "res": "custom",
+        "three": 0.0
+      },
+      "exprs": {
+        "ab": "op('colours_now')['low_b']",
+        "ag": "op('colours_now')['low_g']",
+        "ar": "op('colours_now')['low_r']",
+        "cb": "op('colours_now')['top_b']",
+        "cg": "op('colours_now')['top_g']",
+        "cr": "op('colours_now')['top_r']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "sun",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        510.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillb": 0.5,
+        "radx": 0.075,
+        "rady": 0.075,
+        "res": "custom",
+        "soft": 0.004
+      },
+      "exprs": {
+        "cx": "(op('sun_moon')['sun_compass'] - 180) / 220",
+        "cy": "op('sun_moon')['sun_height'] / 75 - 0.16",
+        "fillb": "0.3 + 0.4 * op('sun_height')['sun_height']",
+        "fillg": "0.55 + 0.35 * op('sun_height')['sun_height']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "moon",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        680.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillg": 0.92,
+        "fillr": 0.9,
+        "radx": 0.045,
+        "rady": 0.045,
+        "res": "custom",
+        "soft": 0.004
+      },
+      "exprs": {
+        "cx": "(op('sun_moon')['moon_compass'] - 180) / 220",
+        "cy": "op('sun_moon')['moon_height'] / 95 - 0.16",
+        "filla": "0.15 + 0.8 * op('sun_moon')['moon_lit'] * (1 - 0.8 * op('sun_moon')['daylight'])"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "weather",
+      "type": "weather_signal",
+      "parent": 0,
+      "pos": [
+        0.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "change": 14.0,
+        "gusts": 0.6,
+        "lightning": 0.0,
+        "storm": 0.3
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "soft_weather",
+      "type": "filter_signal",
+      "parent": 0,
+      "pos": [
+        170.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "width": 1.2
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "cloud_travel",
+      "type": "speed",
+      "parent": 0,
+      "pos": [
+        340.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "cloud_shapes",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        510.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 0.42,
+        "period": 0.24,
+        "res": "custom",
+        "speed": 0.03
+      },
+      "exprs": {
+        "tx": "-0.1 * op('cloud_travel')['wind'] - 0.008 * absTime.seconds"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "clouds",
+      "type": "expression_image",
+      "parent": 0,
+      "pos": [
+        680.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "alpha": "0.85 * smoothstep(0.0, 0.07, r - 0.68 + 0.2 * p.value3 - 3.0 * (y - 0.72) * (y - 0.72))",
+        "blue": "p.value2 * 0.85 * smoothstep(0.0, 0.07, r - 0.68 + 0.2 * p.value3 - 3.0 * (y - 0.72) * (y - 0.72))",
+        "green": "p.value1 * 0.85 * smoothstep(0.0, 0.07, r - 0.68 + 0.2 * p.value3 - 3.0 * (y - 0.72) * (y - 0.72))",
+        "red": "p.value0 * 0.85 * smoothstep(0.0, 0.07, r - 0.68 + 0.2 * p.value3 - 3.0 * (y - 0.72) * (y - 0.72))"
+      },
+      "exprs": {
+        "value0": "0.25 + 0.75 * op('colours_now')['low_r']",
+        "value1": "0.25 + 0.75 * op('colours_now')['low_g']",
+        "value2": "0.3 + 0.7 * op('colours_now')['low_b']",
+        "value3": "op('soft_weather')['cloud']"
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "only_wind",
+      "type": "delete_channels",
+      "parent": 0,
+      "pos": [
+        340.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "channels": "wind",
+        "delete": "others"
+      },
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "wind_line",
+      "type": "trail",
+      "parent": 0,
+      "pos": [
+        510.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "window": 20.0
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "wind_pixels",
+      "type": "signal_to_image",
+      "parent": 0,
+      "pos": [
+        680.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "format": "32-bit",
+        "res": "custom",
+        "resh": 1.0,
+        "resw": 640.0
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "land",
+      "type": "expression_image",
+      "parent": 0,
+      "pos": [
+        850.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "alpha": "max(smoothstep(0.0, 0.003, 0.31 + 0.05 * sin(x * 5.0 + 0.6) + 0.02 * sin(x * 13.0) - y), smoothstep(0.0, 0.003, 0.14 + 0.28 * r - y))",
+        "blue": "p.value2 * mix(1.25 * smoothstep(0.0, 0.003, 0.31 + 0.05 * sin(x * 5.0 + 0.6) + 0.02 * sin(x * 13.0) - y), 0.7, smoothstep(0.0, 0.003, 0.14 + 0.28 * r - y)) + 0.3 * (1.0 - smoothstep(0.001, 0.005, abs(0.14 + 0.28 * r - y)))",
+        "green": "p.value1 * mix(1.25 * smoothstep(0.0, 0.003, 0.31 + 0.05 * sin(x * 5.0 + 0.6) + 0.02 * sin(x * 13.0) - y), 0.7, smoothstep(0.0, 0.003, 0.14 + 0.28 * r - y)) + 0.3 * (1.0 - smoothstep(0.001, 0.005, abs(0.14 + 0.28 * r - y)))",
+        "red": "p.value0 * mix(1.25 * smoothstep(0.0, 0.003, 0.31 + 0.05 * sin(x * 5.0 + 0.6) + 0.02 * sin(x * 13.0) - y), 0.7, smoothstep(0.0, 0.003, 0.14 + 0.28 * r - y)) + 0.3 * (1.0 - smoothstep(0.001, 0.005, abs(0.14 + 0.28 * r - y)))",
+        "res": "custom"
+      },
+      "exprs": {
+        "value0": "op('colours_now')['hill_r']",
+        "value1": "op('colours_now')['hill_g']",
+        "value2": "op('colours_now')['hill_b']"
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "double_pendulum",
+      "type": "pendulum",
+      "parent": 0,
+      "pos": [
+        0.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "angle": 100.0,
+        "gravity": 0.5
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "firefly",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        170.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillb": 0.4,
+        "fillg": 0.85,
+        "radx": 0.018,
+        "rady": 0.018,
+        "res": "custom",
+        "soft": 0.02
+      },
+      "exprs": {
+        "cx": "0.2 + 0.09 * op('double_pendulum')['x']",
+        "cy": "-0.17 + 0.08 * op('double_pendulum')['y']",
+        "filla": "1 - op('sun_moon')['daylight']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "words",
+      "type": "template_text",
+      "parent": 0,
+      "pos": [
+        0.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "{'Night' if op('sun_moon')['sun_height'] < -8 else ('Dawn' if op('sun_moon')['sun_compass'] < 180 else 'Dusk') if op('sun_moon')['sun_height'] < 3 else 'Morning' if op('sun_moon')['sun_compass'] < 165 else 'Noon' if op('sun_moon')['sun_compass'] < 200 else 'Afternoon'}, {'a clear sky' if op('soft_weather')['cloud'] < 0.25 else 'a few clouds' if op('soft_weather')['cloud'] < 0.8 else 'many clouds'}"
+    },
+    {
+      "id": 24,
+      "name": "typing",
+      "type": "typewriter",
+      "parent": 0,
+      "pos": [
+        170.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "after": "stay",
+        "blink": 0.8,
+        "delay": 0.0,
+        "speed": 12.0
+      },
+      "inputs": [
+        {
+          "node": 23,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true,
+      "text": "Hello.\nThis text is writing itself."
+    },
+    {
+      "id": 25,
+      "name": "caption",
+      "type": "text_image",
+      "parent": 0,
+      "pos": [
+        340.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "align": "left",
+        "colorb": 0.8,
+        "colorg": 0.9,
+        "colorr": 0.95,
+        "offx": 0.04,
+        "offy": 0.05,
+        "res": "custom",
+        "size": 30.0,
+        "source": "typing",
+        "valign": "bottom"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "picture",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        1105.0,
+        455.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 25,
+          "out": 0
+        },
+        {
+          "node": 22,
+          "out": 0
+        },
+        {
+          "node": 20,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        },
+        {
+          "node": 11,
+          "out": 0
+        },
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    }
+  ]
+}

@@ -98,7 +98,8 @@ fn g_supershape(cx: &mut Cx) -> Res {
 // ---------- coral ----------
 /// A closed line that lengthens while its points keep their distance, so it has to fold. Lengths are in units of the point spacing.
 #[derive(Default)] struct Coral { k: Vec<f32>, p: Vec<Vec2>, /// Where each point stood in the last stored layer.
-    from: Vec<u32>, layers: Vec<(Vec<Vec2>, Vec<u32>)>, step: usize, dice: usize, full: bool }
+    from: Vec<u32>, layers: Vec<(Vec<Vec2>, Vec<u32>)>, step: usize, dice: usize, full: bool, /// The finished shape and the settings it belongs to.
+    done: Option<(Vec<Value>, Out)> }
 const NEW_PT: u32 = u32::MAX;
 impl Coral {
     fn start(k: Vec<f32>, r: f32, seed: f32) -> Coral { let n = ((r * TAU) as usize).clamp(8, 400); let p = (0..n).map(|i| { let a = i as f32 / n as f32 * TAU; Vec2::from_angle(-a) * r * (1.0 + 0.1 * (rnd(seed, i, 7) - 0.5)) }).collect(); let mut s = Coral { k, p, ..Default::default() }; s.store(); s }
@@ -131,6 +132,7 @@ fn tower(l: &[(Vec<Vec2>, Vec<u32>)], scale: f32, high: impl Fn(usize) -> f32) -
 fn g_coral(cx: &mut Cx) -> Res {
     let goal = n_(cx, "steps", 0).min(5000); let fine = cx.f("fine").max(1e-3); let near = cx.f("near").clamp(1.2, 8.0); let (rate, room, seed) = (cx.f("rate").clamp(0.0, 0.5), cx.f("room").max(0.0) / fine, cx.f("seed")); let start = (cx.f("start").abs() / fine).clamp(1.5, 60.0); let most = n_(cx, "most", 10).min(6000); let every = n_(cx, "every", 1);
     let k = vec![fine, near, rate, room, seed, start, most as f32, every as f32]; let mut s: Box<Coral> = cx.take(); if s.k != k || s.step > goal { *s = Coral::start(k, start, seed); }
+    if let Some((v, o)) = &s.done && *v == cx.vals { let o = o.clone(); cx.put(s); return Ok(o); }
     // A long growth is spread over several frames, which also shows it growing.
     let mut work = 150_000usize; while s.step < goal && work > 0 && !(s.full && s.step > 0 && s.layers.len() > 600) { s.grow(near, rate, if room > 0.0 { room.max(start) } else { 0.0 }, seed, most); if s.step % every == 0 && s.layers.len() <= 600 { s.store(); } work = work.saturating_sub(s.p.len() + 20); }
     let (h, a, b) = (cx.f("height"), cx.color("low"), cx.color("high")); let mut m = Mesh::default(); let n = s.p.len();
@@ -140,7 +142,7 @@ fn g_coral(cx: &mut Cx) -> Res {
         _ => { let mut v: Vec<u32> = s.p.iter().enumerate().map(|(i, q)| m.pt(Vec3::new(q.x, 0.0, q.y) * fine, Vec3::Y, Vec2::new(i as f32 / n as f32, 0.0))).collect(); v.push(v[0]); m.line(v); }
     }
     let line = cx.m("as") == "line"; let far = m.pts.iter().map(|p| p.p.length()).fold(1e-9, f32::max); for p in m.pts.iter_mut() { p.c = a.lerp(b, if line { p.p.length() / far } else { p.uv.y }); }
-    let (at, full) = (s.step, s.full); cx.put(s); offset(cx, &mut m); let r = done(cx, m); note(cx, r, &format!("{at} of {goal} steps, {n} points around{}", if full { "\nat its largest number of points" } else { "" }))
+    let (at, full) = (s.step, s.full); let ready = at >= goal || (full && s.layers.len() > 600); offset(cx, &mut m); let r = done(cx, m); s.done = r.as_ref().ok().filter(|_| ready).map(|o| (cx.vals.clone(), o.clone())); cx.put(s); note(cx, r, &format!("{at} of {goal} steps, {n} points around{}", if full { "\nat its largest number of points" } else { "" }))
 }
 
 pub fn register(v: &mut Vec<OpDef>) {
@@ -178,6 +180,10 @@ pub fn register(v: &mut Vec<OpDef>) {
             for i in 0..n { for j in i + 2..n { if i == 0 && j == n - 1 { continue; } bad += crosses(p[i], p[(i + 1) % n], p[j], p[(j + 1) % n]) as usize; } } assert_eq!(bad, 0, "rate {rate}: the line crosses itself");
             let t = tower(&s.layers, 1.0, |k| k as f32); check(&t, "tower"); let b = borders(&t); assert_eq!(b.len(), 2, "the wall has gaps"); let c = t.prims.iter().map(|q| { let c = centre(&t, q); t.face_normal(q).dot(Vec3::new(c.x, 0.0, c.z)) }).sum::<f32>(); assert!(c > 0.0, "inside out");
         }
+    }
+    #[test] fn finished_coral_is_not_built_again() {
+        let mut e = engine(); run(&mut e, "a = add('coral', 'a')\na.steps = 30"); for _ in 0..20 { e.step(1.0 / 60.0); get(&mut e, "a"); } let a = get(&mut e, "a"); e.step(1.0 / 60.0); assert!(Arc::ptr_eq(&a, &get(&mut e, "a")));
+        run(&mut e, "op('a').par.steps = 40"); e.step(1.0 / 60.0); let b = get(&mut e, "a"); assert!(b.pts.len() > a.pts.len(), "it still answers to its settings");
     }
     #[test] fn coral_grows_step_by_step() {
         let mut e = engine(); run(&mut e, "a = add('coral', 'a')\na.steps = 90\nb = add('coral', 'b')\nb.steps = 30\nw = add('coral', 'w')\nw.as = 'wall'\nl = add('coral', 'l')\nl.as = 'line'\nl.steps = 0"); for _ in 0..5 { e.step(0.016); } for k in [31, 50, 90] { run(&mut e, &format!("op('b').par.steps = {k}")); get(&mut e, "b"); } let (a, b) = (get(&mut e, "a"), get(&mut e, "b"));

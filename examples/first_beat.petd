@@ -1,0 +1,715 @@
+{
+  "format": 1,
+  "kit": "grid",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 100.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "synth",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "beat",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        416.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "rate": "1/16",
+        "swing": 0.22
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "rhythm",
+      "type": "drum_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        416.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "a": "x.....x...x.....x.....x..x......",
+        "c": "x.x.x.x.x.xxx.x."
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "fall",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        408.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 0.045
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "kick_tone",
+      "type": "oscillator_grid",
+      "parent": 1,
+      "pos": [
+        578.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "depth": 2.0,
+        "semis": -29.0
+      },
+      "inputs": [
+        null,
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "kick_shape",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        578.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.005,
+        "decay": 0.3
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "kick",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        748.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        },
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "hiss",
+      "type": "noise_grid",
+      "parent": 1,
+      "pos": [
+        408.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "pink"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "snare_tone",
+      "type": "oscillator_grid",
+      "parent": 1,
+      "pos": [
+        408.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "triangle",
+        "semis": -5.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "snare_mix",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        578.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.9,
+        "g2": 0.35
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        },
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "snare_shape",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        578.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.002,
+        "decay": 0.16
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "snare",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        748.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 11,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "hats",
+      "type": "drum_grid",
+      "parent": 1,
+      "pos": [
+        748.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "hat"
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 2
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "bassline",
+      "type": "acid_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        819.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.8,
+        "notes": "0! . . - 0 - 10~ 12 - - 7 . 5 3~ 5 - 5! . . - 5 - 3~ 5 - - 12 . 10 7 3 -",
+        "slide": 0.07
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "bass_wave",
+      "type": "oscillator_grid",
+      "parent": 1,
+      "pos": [
+        408.0,
+        819.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "saw"
+      },
+      "inputs": [
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "bass_shape",
+      "type": "adsr_grid",
+      "parent": 1,
+      "pos": [
+        408.0,
+        949.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.008,
+        "release": 0.12,
+        "sustain": 0.55
+      },
+      "inputs": [
+        {
+          "node": 14,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "bass_filter",
+      "type": "ladder_grid",
+      "parent": 1,
+      "pos": [
+        578.0,
+        819.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 210.0,
+        "depth": 2.4,
+        "drive": 0.8,
+        "reso": 0.25
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "bass",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        748.0,
+        884.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "make_room",
+      "type": "sidechain_grid",
+      "parent": 1,
+      "pos": [
+        986.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.7,
+        "attack": 0.006,
+        "release": 0.16
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        },
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "desk",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        1156.0,
+        78.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.85,
+        "g2": 1.15,
+        "g3": 0.26,
+        "g4": 0.75
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        },
+        {
+          "node": 12,
+          "out": 0
+        },
+        {
+          "node": 13,
+          "out": 0
+        },
+        {
+          "node": 19,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "warmth",
+      "type": "drive_grid",
+      "parent": 1,
+      "pos": [
+        1326.0,
+        78.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 1.2,
+        "level": 1.1
+      },
+      "inputs": [
+        {
+          "node": 20,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "out",
+      "type": "output_grid",
+      "parent": 1,
+      "pos": [
+        1496.0,
+        78.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 1.0
+      },
+      "inputs": [
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "note_rhythm",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        -20.0,
+        316.0
+      ],
+      "size": [
+        340,
+        230
+      ],
+      "values": {
+        "note": "A clock counts and three lanes say who plays: kick, snare, hats. Try: click the squares.",
+        "title": "1. The rhythm"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "note_drums",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        388.0,
+        -100.0
+      ],
+      "size": [
+        530,
+        760
+      ],
+      "values": {
+        "note": "Top: the kick is a deep tone that falls very fast. Middle: the snare is hiss with a short tone in it. Bottom: the hats are a ready-made drum. Try: make kick_shape longer.",
+        "tintb": 0.35,
+        "tintg": 0.45,
+        "tintr": 0.75,
+        "title": "2. The drums"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "note_bass",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        150.0,
+        719.0
+      ],
+      "size": [
+        768,
+        360
+      ],
+      "values": {
+        "note": "A line of notes plays a bright wave. The filter makes it dark and opens a little on each note. Try: turn up the cutoff of bass_filter.",
+        "tintb": 0.7,
+        "tintg": 0.4,
+        "tintr": 0.45,
+        "title": "3. The bass"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "note_together",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        966.0,
+        -100.0
+      ],
+      "size": [
+        720,
+        760
+      ],
+      "values": {
+        "note": "The bass gets quiet for a moment at each kick, so both stay clear. Then a little drive makes everything warm. Try: set the amount of make_room to 0.",
+        "tintb": 0.5,
+        "tintg": 0.6,
+        "title": "4. All together"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

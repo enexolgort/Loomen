@@ -1,0 +1,604 @@
+{
+  "format": 1,
+  "kit": "designer",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "controls",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        20.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 720.0,
+        "image": "/tide_pool",
+        "radius": 0.0,
+        "w": 1280.0
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "walk",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Walk around",
+        "max": 90.0,
+        "min": -90.0,
+        "w": 240.0,
+        "x": 24.0,
+        "y": 24.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "sunshine",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Sunshine",
+        "max": 1.6,
+        "min": 0.2,
+        "value": 1.0,
+        "w": 240.0,
+        "x": 24.0,
+        "y": 68.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "growth",
+      "type": "slider",
+      "parent": 1,
+      "pos": [
+        0.0,
+        220.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.5,
+        "h": 34.0,
+        "label": "Coral growth",
+        "max": 300.0,
+        "min": 60.0,
+        "value": 260.0,
+        "w": 240.0,
+        "x": 24.0,
+        "y": 112.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "water_light",
+      "type": "caustics",
+      "parent": 0,
+      "pos": [
+        440.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 1.1,
+        "count": 4.0,
+        "fringe": 0.4,
+        "res": "custom",
+        "resh": 1024.0,
+        "resw": 1024.0,
+        "speed": 0.35
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "stone",
+      "type": "pbr",
+      "parent": 0,
+      "pos": [
+        440.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "map": "/water_light",
+        "rough": 0.75
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "wet",
+      "type": "pbr",
+      "parent": 0,
+      "pos": [
+        860.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "rim": 0.25,
+        "rough": 0.3
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "bed",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        610.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "/stone",
+        "rx": -90.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "pebbles",
+      "type": "voronoi_mesh",
+      "parent": 8,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 520.0,
+        "frame": "disc",
+        "highb": 0.75,
+        "highg": 0.9,
+        "highr": 0.95,
+        "lowb": 0.46,
+        "round": 0.7,
+        "sizex": 10.0,
+        "sizey": 10.0,
+        "soft": 0.9,
+        "vary": 0.7
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "reef",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        860.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "/wet",
+        "ty": 0.15
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "coral",
+      "type": "coral",
+      "parent": 10,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "height": 1.7,
+        "highb": 0.45,
+        "highg": 0.6,
+        "lowb": 0.25,
+        "lowg": 0.08,
+        "lowr": 0.6,
+        "tx": -0.7
+      },
+      "exprs": {
+        "steps": "op('/controls/growth')['value']"
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "crystal",
+      "type": "crystal",
+      "parent": 10,
+      "pos": [
+        0.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 18.0,
+        "highb": 0.95,
+        "highg": 0.45,
+        "highr": 0.55,
+        "lowb": 0.55,
+        "lowg": 0.25,
+        "lowr": 0.2,
+        "spread": 60.0,
+        "tx": 1.2
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "shells",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        1030.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "i_lookat": "/reef",
+        "instances": "/shells/places",
+        "material": "/wet"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "shell",
+      "type": "seashell",
+      "parent": 13,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "along": 40.0,
+        "around": 20.0,
+        "size": 0.5
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "places",
+      "type": "phyllotaxis",
+      "parent": 13,
+      "pos": [
+        0.0,
+        140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "count": 26.0,
+        "radius": 3.0,
+        "smax": 1.0,
+        "smin": 0.7,
+        "ty": 0.27
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "eye",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        190.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fov": 34.0,
+        "lookat": "/reef",
+        "ty": 2.8
+      },
+      "exprs": {
+        "tx": "6 * sin((op('/controls/walk')['value'] + 8 * sin(absTime.seconds * 0.12)) * 0.01745)",
+        "tz": "6 * cos((op('/controls/walk')['value'] + 8 * sin(absTime.seconds * 0.12)) * 0.01745)"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "sun",
+      "type": "light",
+      "parent": 0,
+      "pos": [
+        190.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.75,
+        "colorg": 0.9,
+        "cone": 80.0,
+        "kind": "spot",
+        "lookat": "/reef",
+        "shadow": 1.0,
+        "soft": 0.8,
+        "tx": -3.0,
+        "ty": 6.0,
+        "tz": 3.5
+      },
+      "exprs": {
+        "dimmer": "op('/controls/sunshine')['value'] * 3"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "view",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        1280.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ambientb": 0.4,
+        "ambientg": 0.3,
+        "ambientr": 0.2,
+        "bga": 1.0,
+        "bgb": 0.08,
+        "bgg": 0.05,
+        "bgr": 0.01,
+        "camera": "eye",
+        "fog": 0.06,
+        "fogcolorb": 0.08,
+        "fogcolorg": 0.05,
+        "fogcolorr": 0.01,
+        "geometry": "bed reef shells",
+        "lights": "sun"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "tide_pool",
+      "type": "ssao",
+      "parent": 0,
+      "pos": [
+        1450.0,
+        100.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "radius": 0.35,
+        "render": "/view",
+        "strength": 0.8
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "note1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -5.0,
+        0.0
+      ],
+      "size": [
+        350.0,
+        377.0
+      ],
+      "values": {
+        "note": "They turn the camera (eye), dim the sun and grow the coral. Press F1 for the full picture and drag Coral growth.",
+        "title": "1. Three sliders"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "note2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        415.0,
+        0.0
+      ],
+      "size": [
+        350.0,
+        377.0
+      ],
+      "values": {
+        "note": "The material stone paints this moving light onto a bed of pebbles. Try a higher Speed in water_light.",
+        "title": "2. Water light on stones"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "note3",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        835.0,
+        0.0
+      ],
+      "size": [
+        350.0,
+        377.0
+      ],
+      "values": {
+        "note": "All share the shiny material wet. One shell is copied to 26 places. Open shells with Enter and try more Points in places.",
+        "title": "3. Coral, crystals and shells"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "note4",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1255.0,
+        0.0
+      ],
+      "size": [
+        350.0,
+        217.0
+      ],
+      "values": {
+        "note": "view films the shapes through the camera. tide_pool adds soft shade where things touch: try a larger Radius.",
+        "title": "4. The picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

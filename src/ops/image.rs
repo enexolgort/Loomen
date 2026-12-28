@@ -185,13 +185,16 @@ fn hold(cx: &mut Cx) -> Res {
 }
 
 // ----- text -----
+/// The last picture of a text and all it was made from: what feeds it may run every frame without changing a letter.
+#[derive(Default)] struct Written { key: String, tex: Option<Arc<Tex>> }
 fn text(cx: &mut Cx) -> Res {
     use ab_glyph::{Font, FontArc, PxScale, ScaleFont};
     let (w, h, _) = target_size(cx);
     let mut t = cx.s("text");
     if !cx.s("source").is_empty() { let d = cx.refer_data("source").ok_or("source is not a Data operator")?; t = d.to_text(); }
     let t: String = t.replace("\\n", "\n").chars().take(20_000).collect();
-    let path = cx.s("font");
+    let path = cx.s("font"); let changed = if path.is_empty() { None } else { let f = cx.e.file(&path); std::fs::metadata(f).and_then(|m| m.modified()).ok() };
+    let key = format!("{w} {h} {changed:?} {:?} {t}", cx.vals); let old: Box<Written> = cx.take(); if let Some(x) = old.tex.clone().filter(|_| old.key == key) { cx.put(old); return Ok(Out::Image(x)); }
     let font = if path.is_empty() { FontArc::try_from_slice(if cx.b("mono") { epaint_default_fonts::HACK_REGULAR } else { epaint_default_fonts::UBUNTU_LIGHT }).unwrap() } else { let f = cx.e.file(&path); FontArc::try_from_vec(std::fs::read(&f).map_err(|e| format!("{path}: {e}"))?).map_err(|e| format!("{path}: {e}"))? };
     let sf = font.as_scaled(PxScale::from(cx.f("size").clamp(1.0, 2000.0)));
     let track = cx.f("tracking");
@@ -224,7 +227,7 @@ fn text(cx: &mut Cx) -> Res {
     let pre = |c: glam::Vec4| [c.x * c.w, c.y * c.w, c.z * c.w, c.w];
     let (f, b) = (pre(fg), pre(bg));
     let px: Vec<u8> = cov.iter().flat_map(|k| { let a = f[3] * k; std::array::from_fn::<u8, 4, _>(|i| ((f[i] * k + b[i] * (1.0 - a)).clamp(0.0, 1.0) * 255.0 + 0.5) as u8) }).collect();
-    let t = out_tex(cx, w, h, TextureFormat::Rgba8Unorm); cx.e.gpu.upload(&t, &px); Ok(Out::Image(t))
+    let t = out_tex(cx, w, h, TextureFormat::Rgba8Unorm); cx.e.gpu.upload(&t, &px); cx.put(Box::new(Written { key, tex: Some(t.clone()) })); Ok(Out::Image(t))
 }
 
 // ----- files, devices -----
