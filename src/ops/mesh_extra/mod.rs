@@ -7,7 +7,8 @@ mod deform;
 mod lines;
 mod shapes;
 
-pub fn register(v: &mut Vec<OpDef>) { shapes::register(v); deform::register(v); surface::register(v); solid::register(v); lines::register(v); }
+mod growth;
+pub fn register(v: &mut Vec<OpDef>) { growth::register(v); shapes::register(v); deform::register(v); surface::register(v); solid::register(v); lines::register(v); }
 /// Operators whose defaults rightly refuse a sphere joined with a line, for the test that cooks everything.
 #[cfg(test)] pub(super) const PICKY: &[&str] = &["boolean", "bridge", "cap_holes", "lattice", "ray_project", "creep", "object_merge", "bone_deform", "delaunay"];
 

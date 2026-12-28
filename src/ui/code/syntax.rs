@@ -183,7 +183,7 @@ mod tests {
         for (ty, t, l) in [("shader", "", Lang::Wgsl), ("on_frame", "", Lang::Py), ("text", "fn image(uv: vec2f) -> vec4f {", Lang::Wgsl), ("text", "[1, 2]", Lang::Json), ("text", "def onStart():", Lang::Py), ("text", "hello there", Lang::Plain), ("table", "", Lang::Table), ("text", "a\tb", Lang::Table), ("text", "", Lang::Plain)] { assert_eq!(Lang::guess(ty, t), l, "{ty} {t}"); }
     }
     #[test] fn real_files() {
-        let mut n = 0; for f in std::fs::read_dir("examples").unwrap().flatten().chain(std::fs::read_dir("src/shaders").unwrap().flatten()) { if !f.path().is_file() { continue; } let t = std::fs::read_to_string(f.path()).unwrap(); let t: String = t.chars().take(60_000).collect(); for l in Lang::ALL { sound(l, &t); } n += 1; } assert!(n > 5);
+        let mut n = 0; for f in std::fs::read_dir("examples/atlas").unwrap().flatten().chain(std::fs::read_dir("src/shaders").unwrap().flatten()) { if !f.path().is_file() { continue; } let Ok(t) = std::fs::read_to_string(f.path()) else { continue }; let t: String = t.chars().take(60_000).collect(); for l in Lang::ALL { sound(l, &t); } n += 1; } assert!(n > 5);
         for t in [crate::ops::image::SHADER_TEMPLATE, crate::ops::comp::MATERIAL_TEMPLATE, include_str!("../../shaders/prelude.wgsl"), include_str!("../../shaders/scene.wgsl")] { let s = spans(Lang::Wgsl, t); for h in [Hue::Keyword, Hue::Type, Hue::Number, Hue::Builtin, Hue::Comment, Hue::Function] { assert!(s.iter().any(|x| x.1 == h), "{h:?}"); } }
         for d in crate::ops::all().iter().filter(|d| !d.text.is_empty()) { let l = Lang::guess(d.ty, d.text); sound(l, d.text); if d.text.contains("def ") { assert_eq!(l, Lang::Py, "{}", d.ty); } }
     }

@@ -158,9 +158,9 @@ pub(super) mod tests {
         let (a, b) = (r.pos("a"), r.pos("b")); r.app.sel = vec![r.id("a"), r.id("b")]; pull(&mut r, "a", vec2(60.0, 30.0), false); let (c, d) = (r.pos("a"), r.pos("b")); assert!(on(c)); for k in 0..2 { assert!((b[k] - a[k] - d[k] + c[k]).abs() < 1e-3); }
     }
     #[test] fn controls_work_in_full_screen() {
-        let mut r = Rig::new(include_str!("../../examples/chladni_cube.py")); r.app.perform = true; for _ in 0..4 { r.go(vec![]); }
+        let mut r = Rig::new("r = op('/')\nr.create('noise_image', 'back')\nc = r.create('panel', 'play', x=0, y=200, w=1280, h=720, image='/back', radius=0)\nc.create('slider', 'note', min=90, max=900, value=447)\nl = r.create('lfo', 'follow', x=300, y=0)\nl.par.freq.expr = \"op('/play/note')['value']\"\nc.display = 1"); r.app.perform = true; for _ in 0..4 { r.go(vec![]); }
         let q = r.rect("play", "play/note", 1); r.drag(q.left_center() + vec2(3.0, 0.0), q.lerp_inside(vec2(0.75, 0.5))); let v = r.val("play/note"); assert!((v - 697.5).abs() < 15.0, "{v}");
-        let id = r.id("cube/drifting"); let hz = r.app.e.pnum(id, "hz"); assert!((hz - v).abs() < 0.01, "{hz}");
+        let id = r.id("follow"); let hz = r.app.e.pnum(id, "freq"); assert!((hz - v).abs() < 0.01, "{hz}");
     }
     #[test] fn controls_work_in_the_viewer() {
         for (p, w, n) in [("controls", "controls/k", 2), ("solo", "solo", 0)] {

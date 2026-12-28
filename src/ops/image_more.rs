@@ -7,7 +7,7 @@ use std::collections::VecDeque;
 use wgpu::TextureFormat;
 mod cpu;
 mod cutout;
-mod looks;
+mod looks; mod worlds;
 mod scene;
 
 const I: Family = Family::Image;
@@ -208,7 +208,7 @@ fn px_(uv: vec2f) -> vec4f { let d = px(); var f = vec2f(0.0); if (p.have_ > 0.5
     cx.put(st); r
 }
 
-pub fn register(v: &mut Vec<OpDef>) { looks::register(v);
+pub fn register(v: &mut Vec<OpDef>) { looks::register(v); worlds::register(v);
     let (g, a, c, d, k, s) = ("Generate", "Adjust", "Combine", "Distort", "Key", "Source & Output");
     let ops = vec![
         def(I, "analyze_image", s, "Finds the average, sum, darkest or brightest value of a picture, or of each row or column.", analyze).ins(1, 1).menu("find", "Find", "average sum minimum maximum").menu("over", "Over", "whole each-row each-column"),

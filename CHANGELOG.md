@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-28
+
+### Added
+- Ten living image operators that remember what happened before: smoke, water surface, wet paint, slime, falling sand, automaton, frost, burn, slit scan and afterglow
+- Ten mesh operators: roots, seashell, supershape, coral, strange surfaces such as the Moebius strip, stones, crystal, maze, chain and knitting
+
+### Changed
+- Started without a file, Loomen asks what you want to make
+
+### Removed
+- All example projects, the Examples menu and the --example option, to be made again later. The operator catalogue in examples/atlas stays
+
 ## [0.18.0] - 2026-12-28
 
 ### Added

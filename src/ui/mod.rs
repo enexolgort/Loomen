@@ -20,39 +20,9 @@ pub type Rend = Arc<egui::mutex::RwLock<egui_wgpu::Renderer>>;
 pub const ICON: &[u8] = include_bytes!("../../assets/icon-loomen.png");
 /// Name in two parts, and logo, for each kind of project.
 fn brand(k: Kit) -> (&'static str, &'static str, &'static [u8]) { match k { Kit::Designer => ("LoomenDesigner", "", include_bytes!("../../assets/icon-designer.png")), Kit::Grid => ("", "LoomenGrid", include_bytes!("../../assets/icon-grid.png")), Kit::Both => ("Loomen", "", ICON) } }
-pub const EXAMPLES: &[(&str, &str)] = &[
-    ("Welcome", include_str!("../../examples/welcome.py")),
-    ("Feedback tunnel", include_str!("../../examples/feedback_tunnel.py")),
-    ("3D scene", include_str!("../../examples/scene.py")),
-    ("Control panel", include_str!("../../examples/control_panel.py")),
-    ("Shader playground", include_str!("../../examples/shader_playground.py")),
-    ("Keyframes", include_str!("../../examples/keyframes.py")),
-    ("Showcase", include_str!("../../examples/showcase.py")),
-    ("Points", include_str!("../../examples/points.py")),
-    ("Ink", include_str!("../../examples/ink.py")),
-    ("Clockwork", include_str!("../../examples/clockwork.py")),
-    ("Avalanche", include_str!("../../examples/avalanche.py")),
-    ("Night drive", include_str!("../../examples/night_drive.py")),
-    ("Million particles", include_str!("../../examples/million.py")),
-    ("Poster", include_str!("../../examples/poster.py")),
-    ("Chladni plate", include_str!("../../examples/chladni.py")),
-    ("Chladni cube", include_str!("../../examples/chladni_cube.py")),
-    ("Fire iris", include_str!("../../examples/fire_iris.py")),
-    ("Night sea (sound and picture)", include_str!("../../examples/ocean.py")),
-    ("Resonance (sound and picture)", include_str!("../../examples/resonance.py")),
-    ("Rain on a window (sound)", include_str!("../../examples/rain.py")),
-    ("Cathedral choir (sound)", include_str!("../../examples/choir.py")),
-    ("Deep space (sound)", include_str!("../../examples/deep_space.py")),
-    ("Forest at night (sound)", include_str!("../../examples/night_forest.py")),
-    ("Giant ambient (sound)", include_str!("../../examples/giant_ambient.py")),
-    ("Swing band (sound)", include_str!("../../examples/swing_band.py")),
-    ("Black cathedral", include_str!("../../examples/black_cathedral.py")),
-    ("Black sun", include_str!("../../examples/black_sun.py")),
-    ("Groove (sound)", include_str!("../../examples/groove.py")),
-];
 /// What is being dragged: the node under the mouse, how far the mouse went, and where everything was before.
 pub struct Held { id: NodeId, by: Vec2, from: Vec<(NodeId, [f32; 2])> }
-#[derive(Clone)] pub enum Pending { New(Kit), Open(PathBuf), Example(usize), Quit }
+#[derive(Clone)] pub enum Pending { New(Kit), Open(PathBuf), Quit }
 pub struct Creator { pub at: [f32; 2], pub screen: Pos2, pub search: String, pub family: Option<Family>, pub from: Option<(NodeId, usize)>, pub fresh: bool }
 pub struct Orbit { pub yaw: f32, pub pitch: f32, pub zoom: f32 }
 impl Default for Orbit { fn default() -> Self { Orbit { yaw: 0.6, pitch: 0.35, zoom: 1.0 } } }
@@ -102,11 +72,6 @@ impl App {
 
     // ----- document -----
     fn reset(&mut self) { self.cur = ROOT; self.sel.clear(); self.views.clear(); self.want_frame = true; self.undo.clear(); self.redo.clear(); self.viewer = None; self.text_node = None; self.curves = Default::default(); self.code = Default::default(); self.previews.clear(); self.orbits.clear(); self.creator = None; self.last = self.e.g.save(); self.saved = self.last.clone(); }
-    pub fn example(&mut self, i: usize) {
-        self.e.replace_graph(Graph::new()); self.path = None;
-        if let Err(x) = self.e.run(ROOT, EXAMPLES[i].1) { self.e.say(Level::Error, format!("example: {x}")); self.toast(x); }
-        self.e.g.kit = self.e.g.guess_kit(); self.reset(); self.enter_grid();
-    }
     pub fn open(&mut self, p: PathBuf) {
         match std::fs::read_to_string(&p).map_err(|e| e.to_string()).and_then(|s| Graph::load(&s)) {
             Ok((g, warn)) => { self.e.project_dir = p.parent().filter(|d| !d.as_os_str().is_empty()).map(|d| d.to_path_buf()).unwrap_or_else(|| ".".into()); self.e.replace_graph(g); for w in &warn { self.e.say(Level::Error, w.clone()); } self.reset(); self.enter_grid(); self.toast(if warn.is_empty() { format!("opened {}", p.display()) } else { format!("opened with {} warnings, see the console", warn.len()) }); self.path = Some(p); }
@@ -131,7 +96,7 @@ impl App {
         let mut g = Graph::new(); g.kit = kit; self.e.replace_graph(g); self.path = None; let grid = (kit == Kit::Grid).then(|| self.e.g.create(ROOT, "loomengrid", None, [0.0; 2]).ok()).flatten();
         if let Some(i) = grid && let Err(x) = self.e.run(i, crate::ops::grid::STARTER) { self.toast(x); } self.reset(); if let Some(i) = grid { self.enter(i); }
     }
-    fn go(&mut self, p: Pending) { match p { Pending::New(k) => self.start(k), Pending::Open(f) => self.open(f), Pending::Example(i) => self.example(i), Pending::Quit => { self.saved = self.last.clone(); self.close = true; } } }
+    fn go(&mut self, p: Pending) { match p { Pending::New(k) => self.start(k), Pending::Open(f) => self.open(f), Pending::Quit => { self.saved = self.last.clone(); self.close = true; } } }
     fn commit(&mut self) { let s = self.e.g.save(); if s != self.last { self.undo.push(std::mem::replace(&mut self.last, s)); if self.undo.len() > 200 { self.undo.remove(0); } self.redo.clear(); } self.dirty = false; }
     fn travel(&mut self, back: bool) {
         self.commit();
@@ -281,7 +246,6 @@ impl App {
                 let title = format!("{first} {second}").trim().to_string(); let said = Id::new("window title"); if ui.data(|d| d.get_temp::<String>(said)).as_ref() != Some(&title) { ui.ctx().send_viewport_cmd(ViewportCommand::Title(title.clone())); ui.data_mut(|d| d.insert_temp(said, title)); }
                 ui.menu_button("File", |ui| {
                     if ui.button("New...").clicked() { self.choosing = true; } if ui.button("Open...").clicked() { self.open_dialog(); } if ui.button("Save").clicked() { self.save(false); } if ui.button("Save as...").clicked() { self.save(true); }
-                    ui.menu_button("Examples", |ui| for (i, (n, _)) in EXAMPLES.iter().enumerate() { if ui.button(*n).clicked() { self.ask(Pending::Example(i)); } });
                     ui.separator();
                     if ui.button("Import component...").clicked() && let Some(p) = rfd::FileDialog::new().add_filter("Component", &["petc"]).pick_file() { match std::fs::read_to_string(&p) { Ok(s) => self.paste(&s), Err(x) => self.toast(x.to_string()) } }
                     if ui.add_enabled(!self.sel.is_empty(), Button::new("Export selection...")).clicked() && let Some(p) = rfd::FileDialog::new().add_filter("Component", &["petc"]).set_file_name("component.petc").save_file() { let r = std::fs::write(&p, self.e.g.copy(&self.sel)); self.toast(match r { Ok(_) => format!("exported {}", p.display()), Err(x) => x.to_string() }); }
