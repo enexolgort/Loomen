@@ -21,6 +21,8 @@ pub trait Dsp: Send {
     /// Text or file parameter number `k`, sent before the first sample and whenever it changes. File paths are complete.
     /// An error shows on the module. It runs outside the sample loop, but keep it quick: share loaded files between voices.
     fn text(&mut self, _k: usize, _s: &str) -> Result<(), String> { Ok(()) }
+    /// How many steps a sequencer has walked since it started, for the settings panel to show.
+    fn step(&self) -> Option<usize> { None }
 }
 
 pub fn hz(pitch: f32) -> f32 { 261.625_57 * pitch.clamp(-9.0, 7.0).exp2() }

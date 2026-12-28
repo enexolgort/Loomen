@@ -4,6 +4,7 @@ pub mod curves;
 pub mod gesture;
 pub mod network;
 pub mod params;
+pub mod steps;
 pub mod theme;
 pub mod theme_editor;
 pub mod view;

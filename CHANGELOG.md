@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-28
+
+### Added
+- Drum steps has a step grid: click or drag squares to set hits, change the length, shift, repeat or spread a lane, and see which step is playing
+- Ten instruments for LoomenGrid: electric piano, bowed string, reed, brass, gong, singing bowl, choir, soft pad, pulsar and water drops
+- Ten filters and tone modules for LoomenGrid: lowpass gate, morphing filter, auto wah, band split, note comb, instrument bodies, small speakers, air, warm tape and auto level
+- Ten note makers for LoomenGrid, among them Chord steps, Walking bass and Improviser, which play jazz from chord names, and Break steps, which reorders a drum loop
+- Ten modulation and mixing modules for LoomenGrid, among them Song sections, which switches parts on for bars you write as text, such as 1-8 17-32
+- Ten image operators: letters, woven maze, contour lines, pen strokes, old TV, pixel sort, cloth, pool light, banknote lines and endless palettes
+- Ten signal operators: pendulum, bouncing ball, heartbeat, fireflies, sun and moon, weather, polyrhythm, wandering states, snap to beat and predict
+
 ## [0.17.0] - 2026-12-28
 
 ### Added

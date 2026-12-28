@@ -2,6 +2,7 @@
 use super::*;
 mod formula; mod maths; mod pitch; mod timing;
 use {formula::*, maths::*, pitch::*, timing::*};
+pub use timing::{LANE, drum_lane};
 
 table! { "octave_grid" Octaves false, "ratio_grid" Ratio false, "pitch_scale_grid" Stretch false, "chord_grid" Chord false, "scale_custom_grid" OwnScale false, "arpeggio_grid" Arpeggio false, "pitch_to_hz_grid" ToHertz false, "detect_pitch_grid" Detect false, "bend_grid" Bend false,
     "long_steps_grid" LongSteps false, "drum_steps_grid" DrumSteps false, "gate_length_grid" GateLength false, "gate_delay_grid" GateDelay false, "gate_repeat_grid" GateRepeat false, "swing_grid" Swing false, "clock_multiply_grid" ClockMultiply false, "burst_grid" Burst false, "probability_seq_grid" ChanceSteps false, "song_position_grid" SongPosition false, "delay_note_grid" DelayNote false,
@@ -33,7 +34,7 @@ pub fn defs() -> Vec<OpDef> {
         m("bend_grid", rh, "Bends a pitch up and down, like the wheel on a keyboard.", &["pitch", "bend"], out).f("bend", "Bend", 0.0, -1.0, 1.0).f("range", "Range (semitones)", 2.0, 0.0, 48.0),
         // Gates and sequencers
         m("long_steps_grid", rh, "A melody of up to 64 steps, written as semitones. A minus sign alone is a rest, and a dot holds the note before it.", &["clock", "restart"], &["pitch", "gate"]).str("notes", "Steps", "0 3 7 10 12 . 7 -"),
-        m("drum_steps_grid", rh, "Three rhythms written as text: x is a hit and a dot is silence. Lanes of different lengths drift against each other.", &["clock", "restart"], &["a", "b", "c"]).str("a", "Lane a", "x...x...x...x...").str("b", "Lane b", "....x.......x...").str("c", "Lane c", "x.x.x.x.x.x.x.xx"),
+        m("drum_steps_grid", rh, "Three rhythms. Click and drag the squares, or type them as text: x is a hit and a dot is silence. Lanes of different lengths drift against each other.", &["clock", "restart"], &["a", "b", "c"]).str("a", "Lane a", "x...x...x...x...").str("b", "Lane b", "....x.......x...").str("c", "Lane c", "x.x.x.x.x.x.x.xx"),
         time(m("gate_length_grid", rh, "Sets how long a gate stays open, however long it was before.", &["gate"], out), 0.1, 10.0).tog("again", "New gates strike again", true),
         time(m("gate_delay_grid", rh, "Passes a gate on later.", &["gate"], out), 0.1, 10.0),
         time(m("gate_repeat_grid", rh, "Turns each gate into several quick ones, for rolls.", &["gate"], out).int("count", "How many", 4, 1, 32), 0.03, 2.0).f("length", "Gate length", 0.5, 0.02, 0.98),

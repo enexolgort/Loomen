@@ -13,7 +13,7 @@ Loomen is a node-based app for making pictures and sound that run live, written 
 
 Loomen is an independent project with its own code, design and file format. It can't open files from the tools above. Until version 0.11 it was called PetDesigner, and its synthesizer PetGrid.
 
-Early (0.15), but usable: 698 operators, 184 of them LoomenGrid modules.
+Early (0.18), but usable: 758 operators, 224 of them LoomenGrid modules.
 
 ## LoomenDesigner
 
@@ -41,15 +41,15 @@ Writing shaders with an AI assistant? Give it [docs/shader-prompt.md](docs/shade
 
 ## LoomenGrid
 
-A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its 184 modules. The most useful ones:
+A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its 224 modules. The most useful ones:
 
 | Group | Modules |
 |---|---|
-| Sound sources | oscillator, wavetable, sampler, grains, FM, sync, additive, organ, bells, blown pipe, drums, vowels, plucked string, noise |
-| Filters and shaping | clean, ladder, acid, vowel and comb filters, resonators, equalizer, drive, tube, fuzz, wave folder, drawn curves |
+| Sound sources | oscillator, wavetable, sampler, grains, FM, sync, additive, organ, bells, electric piano, reed, brass, bowed string, gong, choir, soft pad, blown pipe, drums, vowels, plucked string, noise |
+| Filters and shaping | clean, ladder, acid, vowel and comb filters, resonators, equalizer, drive, tube, fuzz, wave folder, drawn curves, lowpass gate, auto wah, instrument bodies, small speakers, warm tape |
 | Modulation | ADSR, drawn and looping envelopes, LFOs, wobble, followers, random walk |
 | Phase | phasors, bend, pinch, skew, split, sync, and steps, notes or drawn shapes read by a phase |
-| Rhythm and notes | clock, melodies and drum patterns written as text, euclid, arpeggio, chords, ratchets, swing, chance, scales |
+| Rhythm and notes | clock, drum patterns on a step grid, melodies and jazz chords written as text, walking bass, improviser, acid lines, drum loop slicer, euclid, arpeggio, chords, ratchets, swing, chance, scales |
 | Logic | toggle, latch, counter, edges, comparisons |
 | Mixing and math | mixers, crossfade, mid/side, sidechain, ranges and curves, your own formulas |
 | Space | delay, tape echo, reverb, plate, shimmer, chorus, flanger, phaser, frequency and pitch shift, compressor, limiter, stutter |
@@ -57,6 +57,8 @@ A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its
 
 - Play it with the keys A to P, or a MIDI keyboard. **Voices** sets how many notes sound at once.
 - Large patches are shared between processor cores: up to 8, or half of what the computer has.
+- **Drum steps** shows each rhythm as a row of squares: click or drag to set hits, and an outline follows the step that plays. It is still text underneath.
+- For an instant jazz trio, type chords such as `Dm9 | G13 | Cmaj7` into **Chord steps**, **Walking bass** and **Improviser**.
 - Every module shows its own wave, and wires may go round in circles.
 - Open `examples/groove.petd` for drums, bass and a melody that never quite repeats.
 - Four quiet places to rest in: `rain.petd`, `choir.petd`, `deep_space.petd` and `night_forest.petd`, also in the Examples menu.

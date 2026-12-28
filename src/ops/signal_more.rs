@@ -8,6 +8,7 @@ use crate::py::hash01;
 use std::collections::{HashMap, VecDeque};
 use std::f32::consts::{PI, TAU};
 mod motion;
+mod ideas;
 mod space;
 
 const S: Family = Family::Signal;
@@ -184,7 +185,7 @@ fn color(cx: &mut Cx) -> Res {
     let [Some(a), Some(b), Some(c)] = t.at else { return Err(format!("choose an input with three channels: {}", from.join(", "))) }; for i in 0..s.len() { let v = t.get(&s, i).to_array(); let v = if hsv { to_hsv(v) } else { to_rgb(v) }; t.set(&mut s, i, v.into()); } for (k, n) in [a, b, c].into_iter().zip(to) { s.ch[k].name = n.into(); } s.dedup(); ok(s)
 }
 
-pub fn register(v: &mut Vec<OpDef>) {
+pub fn register(v: &mut Vec<OpDef>) { ideas::register(v);
     let (g, m, c, t) = ("Generate", "Math", "Channels", "Time"); let o = |ty, grp, help, f: CookFn| def(S, ty, grp, help, f); const UNIT: &str = "samples seconds fraction";
     let mut bl = o("blend_signal", m, "Mixes up to eight signals by weight, for example poses.", blend).ins(1, 8).menu("mode", "Mix", "average add offsets"); for i in 0..8 { bl = bl.f(&format!("weight{i}"), &format!("Weight {}", i + 1), if i < 2 { 1.0 } else { 0.0 }, 0.0, 1.0); }
     v.extend([bl,

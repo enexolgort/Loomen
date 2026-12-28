@@ -18,7 +18,7 @@ impl App {
             ui.separator();
             ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
                 let defs: Vec<_> = self.e.g.nodes[&id].params.iter().map(|p| p.def.clone()).collect(); let builtin = ty.params.len(); let mut i = 0;
-                while i < defs.len() { let mut j = i + 1; while !defs[i].group.is_empty() && j < defs.len() && defs[j].group == defs[i].group { j += 1; } if defs[i].page == self.page { self.row(ui, id, i..j, i >= builtin); } i = j; }
+                while i < defs.len() { let mut j = i + 1; while !defs[i].group.is_empty() && j < defs.len() && defs[j].group == defs[i].group { j += 1; } if defs[i].page == self.page { if ty.ty == "drum_steps_grid" && i < builtin { self.lane(ui, id, i); } else { self.row(ui, id, i..j, i >= builtin); } } i = j; }
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
                     ui.menu_button("+ Parameter", |ui| { let k = Id::new("newpar"); let mut t: String = ui.data(|d| d.get_temp(k)).unwrap_or_else(|| "speed".into()); ui.text_edit_singleline(&mut t); for kind in ["float", "int", "toggle", "text", "file", "op", "pulse"] { if ui.button(kind).clicked() { let c = Graph::clean_name(&t); match self.e.g.nodes.get_mut(&id).unwrap().add_custom(&c, kind) { Ok(_) => { self.page = "Custom".into(); self.dirty = true; } Err(x) => self.toast(x) } } } ui.data_mut(|d| d.insert_temp(k, t)); });
@@ -39,17 +39,22 @@ impl App {
         ui.weak("Channels (drag onto a parameter, or click to copy)");
         for (k, c) in s.ch.iter().enumerate().take(64) { let x = format!("op('{path}')['{}']", c.name); let r = ui.add(Label::new(RichText::new(format!("{}  {:.3}", c.name, s.last(k))).monospace().size(12.0)).sense(Sense::click_and_drag())); r.dnd_set_drag_payload(x.clone()); if r.clicked() { ui.ctx().copy_text(x); self.toast("reference copied"); } }
     }
-    fn put(&mut self, id: NodeId, i: usize, v: Value) { let ids: Vec<NodeId> = if self.sel.contains(&id) { self.sel.clone() } else { vec![id] }; let (ty, name) = (self.e.g.nodes[&id].ty, self.e.g.nodes[&id].params[i].def.name.clone()); for k in ids { if let Some(n) = self.e.g.nodes.get_mut(&k) && n.ty == ty { n.set(&name, v.clone()); } } self.dirty = true; }
-    fn row(&mut self, ui: &mut Ui, id: NodeId, rg: std::ops::Range<usize>, custom: bool) {
+    pub(super) fn put(&mut self, id: NodeId, i: usize, v: Value) { let ids: Vec<NodeId> = if self.sel.contains(&id) { self.sel.clone() } else { vec![id] }; let (ty, name) = (self.e.g.nodes[&id].ty, self.e.g.nodes[&id].params[i].def.name.clone()); for k in ids { if let Some(n) = self.e.g.nodes.get_mut(&k) && n.ty == ty { n.set(&name, v.clone()); } } self.dirty = true; }
+    /// The name of a parameter, with its menu. A click switches between a value and an expression.
+    pub(super) fn name(&mut self, ui: &mut Ui, id: NodeId, rg: std::ops::Range<usize>, custom: bool, wide: f32) {
+        let d = self.e.g.nodes[&id].params[rg.start].def.clone(); let isx = rg.clone().any(|i| self.e.g.nodes[&id].params[i].expr.is_some());
+        let changed = rg.clone().any(|i| { let p = &self.e.g.nodes[&id].params[i]; p.expr.is_some() || p.value != p.def.default });
+        let l = ui.allocate_ui_with_layout(vec2(wide, 20.0), Layout::left_to_right(Align::Center), |ui| { ui.set_min_width(wide); ui.add(Label::new(RichText::new(&d.label).size(12.5).color(if isx { self.theme.accent.c() } else if changed { self.theme.text.c() } else { self.theme.text_dim.c() })).truncate().sense(Sense::click())) }).inner.on_hover_text(format!("{}\nClick: value or expression. Right-click: more.", rg.clone().map(|i| self.e.g.nodes[&id].params[i].def.name.clone()).collect::<Vec<_>>().join(", ")));
+        if l.clicked() { for i in rg.clone() { let v = self.e.param(id, i).ok(); let p = &mut self.e.g.nodes.get_mut(&id).unwrap().params[i]; if isx { if let Some(v) = v { p.value = v; } p.expr = None; } else { p.expr = Some(match &p.value { Value::Num(n) => fmt_num(*n), Value::Str(s) => format!("'{}'", s.replace('\\', "\\\\").replace('\'', "\\'")) }); } } self.dirty = true; }
+        l.context_menu(|ui| { if ui.button("Reset").clicked() { for i in rg.clone() { let p = &mut self.e.g.nodes.get_mut(&id).unwrap().params[i]; p.value = p.def.default.clone(); p.expr = None; } self.dirty = true; }
+            if ui.button("Copy reference").clicked() { let t = format!("op('{}').par.{}", self.e.g.path(id), d.name); ui.data_mut(|m| m.insert_temp(Id::new("ref"), t.clone())); ui.ctx().copy_text(t); }
+            if let Some(t) = ui.data(|m| m.get_temp::<String>(Id::new("ref"))) && ui.button("Paste reference").clicked() { let stem = t.strip_suffix(&d.name); for i in rg.clone() { let p = &mut self.e.g.nodes.get_mut(&id).unwrap().params[i]; p.expr = Some(match stem { Some(s) if rg.len() > 1 => format!("{s}{}", p.def.name), _ => t.clone() }); } self.dirty = true; }
+            if custom && ui.button("Remove parameter").clicked() { let n = self.e.g.nodes.get_mut(&id).unwrap(); n.params.remove(rg.start); self.dirty = true; } });
+    }
+    pub(super) fn row(&mut self, ui: &mut Ui, id: NodeId, rg: std::ops::Range<usize>, custom: bool) {
         let d = self.e.g.nodes[&id].params[rg.start].def.clone(); let isx = rg.clone().any(|i| self.e.g.nodes[&id].params[i].expr.is_some());
         ui.horizontal(|ui| {
-            let changed = rg.clone().any(|i| { let p = &self.e.g.nodes[&id].params[i]; p.expr.is_some() || p.value != p.def.default });
-            let l = ui.allocate_ui_with_layout(vec2(104.0, 20.0), Layout::left_to_right(Align::Center), |ui| { ui.set_min_width(104.0); ui.add(Label::new(RichText::new(&d.label).size(12.5).color(if isx { self.theme.accent.c() } else if changed { self.theme.text.c() } else { self.theme.text_dim.c() })).truncate().sense(Sense::click())) }).inner.on_hover_text(format!("{}\nClick: value or expression. Right-click: more.", rg.clone().map(|i| self.e.g.nodes[&id].params[i].def.name.clone()).collect::<Vec<_>>().join(", ")));
-            if l.clicked() { for i in rg.clone() { let v = self.e.param(id, i).ok(); let p = &mut self.e.g.nodes.get_mut(&id).unwrap().params[i]; if isx { if let Some(v) = v { p.value = v; } p.expr = None; } else { p.expr = Some(match &p.value { Value::Num(n) => fmt_num(*n), Value::Str(s) => format!("'{}'", s.replace('\\', "\\\\").replace('\'', "\\'")) }); } } self.dirty = true; }
-            l.context_menu(|ui| { if ui.button("Reset").clicked() { for i in rg.clone() { let p = &mut self.e.g.nodes.get_mut(&id).unwrap().params[i]; p.value = p.def.default.clone(); p.expr = None; } self.dirty = true; }
-                if ui.button("Copy reference").clicked() { let t = format!("op('{}').par.{}", self.e.g.path(id), d.name); ui.data_mut(|m| m.insert_temp(Id::new("ref"), t.clone())); ui.ctx().copy_text(t); }
-                if let Some(t) = ui.data(|m| m.get_temp::<String>(Id::new("ref"))) && ui.button("Paste reference").clicked() { let stem = t.strip_suffix(&d.name); for i in rg.clone() { let p = &mut self.e.g.nodes.get_mut(&id).unwrap().params[i]; p.expr = Some(match stem { Some(s) if rg.len() > 1 => format!("{s}{}", p.def.name), _ => t.clone() }); } self.dirty = true; }
-                if custom && ui.button("Remove parameter").clicked() { let n = self.e.g.nodes.get_mut(&id).unwrap(); n.params.remove(rg.start); self.dirty = true; } });
+            self.name(ui, id, rg.clone(), custom, 104.0);
             if self.e.g.nodes[&id].params.len() < rg.end { return; }
             if isx { ui.vertical(|ui| for i in rg.clone() { let Some(mut x) = self.e.g.nodes[&id].params[i].expr.clone() else { let v = self.e.g.nodes[&id].params[i].value.text(); ui.weak(v); continue }; let r = ui.add(TextEdit::singleline(&mut x).font(TextStyle::Monospace).text_color(self.theme.accent.c()).desired_width(f32::INFINITY)); if r.changed() { self.e.g.nodes.get_mut(&id).unwrap().params[i].expr = Some(x); self.dirty = true; } self.drop(&r, id, i);
                 match self.e.param(id, i) { Ok(v) => ui.label(RichText::new(format!("= {}", v.text())).size(10.5).color(self.theme.text_dim.c())), Err(m) => ui.label(RichText::new(m).size(10.5).color(self.theme.error.c())) }; }); return; }
@@ -71,5 +76,5 @@ impl App {
         });
     }
     /// Accept a dragged channel as an expression.
-    fn drop(&mut self, r: &Response, id: NodeId, i: usize) { if let Some(x) = r.dnd_release_payload::<String>() { self.e.g.nodes.get_mut(&id).unwrap().params[i].expr = Some((*x).clone()); self.dirty = true; } }
+    pub(super) fn drop(&mut self, r: &Response, id: NodeId, i: usize) { if let Some(x) = r.dnd_release_payload::<String>() { self.e.g.nodes.get_mut(&id).unwrap().params[i].expr = Some((*x).clone()); self.dirty = true; } }
 }

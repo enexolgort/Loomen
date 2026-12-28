@@ -17,13 +17,20 @@ impl Later {
     }
 }
 
+/// Reads one lane of drum steps. Spaces and `|` only set steps apart.
+pub fn drum_lane(s: &str) -> Result<Vec<bool>, String> {
+    let v = s.chars().filter(|c| !c.is_whitespace() && *c != '|').map(|c| match c { 'x' | 'X' | '1' => Ok(true), '.' | '-' | '0' => Ok(false), _ => Err(format!("\"{c}\" is no step; use x for a hit and . for silence")) }).collect::<Result<Vec<_>, String>>()?;
+    if v.len() > LANE { return Err(format!("a lane holds up to {LANE} steps")); } Ok(v)
+}
+/// The most steps in a lane.
+pub const LANE: usize = 256;
 #[derive(Default)] pub struct DrumSteps { lanes: [Vec<bool>; 3], w: March }
 impl Dsp for DrumSteps {
     fn tick(&mut self, n: &Now, _p: &[f32], i: &[In; INS], o: &mut [St; OUTS]) { let c = i[0].mono(auto_clock(n)); let k = self.w.go(c, i[1].mono(0.0), usize::MAX); for (o, l) in o.iter_mut().zip(&self.lanes) { *o = [if self.w.on() && !l.is_empty() && l[k % l.len()] { c } else { 0.0 }; 2]; } }
     fn text(&mut self, k: usize, s: &str) -> Result<(), String> {
-        let v = s.chars().filter(|c| !c.is_whitespace() && *c != '|').map(|c| match c { 'x' | 'X' | '1' => Ok(true), '.' | '-' | '0' => Ok(false), _ => Err(format!("\"{c}\" is no step; use x for a hit and . for silence")) }).collect::<Result<Vec<_>, String>>()?;
-        if v.len() > 256 { return Err("a lane holds up to 256 steps".into()); } if let Some(l) = self.lanes.get_mut(k) { *l = v; } Ok(())
+        let v = drum_lane(s)?; if let Some(l) = self.lanes.get_mut(k) { *l = v; } Ok(())
     }
+    fn step(&self) -> Option<usize> { self.w.on().then_some(self.w.k) }
 }
 #[derive(Default)] pub struct GateLength { e: Edge, left: f32, s: Strike }
 dsp!(GateLength, |s, n, p, i, o| { let hit = s.e.up(i[0].mono(n.note.gate)); if hit { s.left = span(n, p[0], p[1]).round().max(1.0); } let on = s.left > 0.5; if on { s.left -= 1.0; } o[0] = s.s.out(on, hit && p[2] > 0.5); });

@@ -41,7 +41,7 @@ pub const OUT: &str = "o = me.create('output_grid', 'out', level=1)\n";
         keys(&mut e, g, "a"); let v = hear(&mut e, g, 0.6); assert!(v.iter().all(|x| x.is_finite() && x.abs() < 12.0), "{}", d.ty); let m = e.g.resolve(g, "m").unwrap(); let l = loud(&hear(&mut e, m, 0.5));
         // Silence is right for some: the note is C, which is pitch 0; both inputs carry the same saw, so nothing is left between them;
         // a steady tone has one hit only, long gone; and the sum of a fast wave stays near 0.
-        if !matches!(d.ty, "outside_grid" | "notes_grid" | "transpose_grid" | "quantize_grid" | "pitch_scale_grid" | "chord_grid" | "scale_custom_grid" | "delay_note_grid" | "detect_pitch_grid" | "subtract_grid" | "modulo_grid" | "transient_grid" | "integrate_grid") { assert!(l > 0.01, "{} is silent", d.ty); }
+        if ![super::more::voices::QUIET, super::more::colours::QUIET, super::more::players::QUIET, super::more::motions::QUIET].concat().contains(&d.ty) && !matches!(d.ty, "outside_grid" | "notes_grid" | "transpose_grid" | "quantize_grid" | "pitch_scale_grid" | "chord_grid" | "scale_custom_grid" | "delay_note_grid" | "detect_pitch_grid" | "subtract_grid" | "modulo_grid" | "transient_grid" | "integrate_grid") { assert!(l > 0.01, "{} is silent", d.ty); }
         let Out::Signal(s) = e.output(m, 0) else { panic!() }; assert_eq!(s.ch.len(), d.outs.len().max(2), "{}", d.ty); assert_eq!(e.g.out_count(m), d.outs.len());
     }
 }

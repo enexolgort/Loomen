@@ -102,25 +102,28 @@ impl App {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
     /// The whole editor, driven by made-up mouse events.
-    struct Rig { app: App, ctx: Context, t: f64 }
+    pub struct Rig { pub app: App, pub ctx: Context, t: f64, /** What the last frame drew. */ drawn: Vec<epaint::ClippedShape> }
     impl Rig {
-        fn new(script: &str) -> Rig {
+        pub fn new(script: &str) -> Rig {
             let mut e = Engine::new(crate::gpu::Gpu::headless().unwrap()); e.offline = true; e.run(ROOT, script).unwrap();
             let rend = Arc::new(egui::mutex::RwLock::new(egui_wgpu::Renderer::new(&e.gpu.device, wgpu::TextureFormat::Rgba8Unorm, Default::default())));
-            let mut r = Rig { app: App::new(e, rend, "test".into(), false), ctx: Context::default(), t: 0.0 }; for _ in 0..4 { r.go(vec![]); } r
+            let mut r = Rig { app: App::new(e, rend, "test".into(), false), ctx: Context::default(), t: 0.0, drawn: vec![] }; for _ in 0..4 { r.go(vec![]); } r
         }
-        fn go(&mut self, events: Vec<Event>) {
+        pub fn go(&mut self, events: Vec<Event>) {
             self.t += 0.05; let inp = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1400.0, 900.0))), time: Some(self.t), events, ..Default::default() };
-            let app = &mut self.app; let mut o = self.ctx.run_ui(inp, |ui| app.frame(ui, Some(1.0 / 60.0))); o.textures_delta.clear(); self.app.e.gpu.flush();
+            let app = &mut self.app; let mut o = self.ctx.run_ui(inp, |ui| app.frame(ui, Some(1.0 / 60.0))); o.textures_delta.clear(); self.drawn = o.shapes; self.app.e.gpu.flush();
         }
-        fn id(&self, path: &str) -> NodeId { self.app.e.g.resolve(ROOT, path).unwrap() }
+        /// Where a text stands on the screen; the last one drawn if there are several.
+        pub fn find(&self, t: &str) -> Option<Rect> { self.drawn.iter().rev().find_map(|s| match &s.shape { Shape::Text(x) if x.galley.text() == t => Some(x.visual_bounding_rect()), _ => None }) }
+        pub fn click(&mut self, p: Pos2) { self.go(vec![Event::PointerMoved(p)]); self.btn(p, true); self.btn(p, false); self.go(vec![]); }
+        pub fn id(&self, path: &str) -> NodeId { self.app.e.g.resolve(ROOT, path).unwrap() }
         fn rect(&self, panel: &str, item: &str, n: usize) -> Rect { self.ctx.read_response(Id::new(("pi", self.id(panel), self.id(item), n))).expect("the control is not on screen").rect }
-        fn btn(&mut self, p: Pos2, pressed: bool) { self.go(vec![Event::PointerMoved(p), Event::PointerButton { pos: p, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE }]); }
+        pub fn btn(&mut self, p: Pos2, pressed: bool) { self.go(vec![Event::PointerMoved(p), Event::PointerButton { pos: p, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE }]); }
         fn held(&mut self, p: Pos2, m: Modifiers) { self.go(vec![Event::ModifiersChanged(m), Event::PointerMoved(p)]); }
-        fn drag(&mut self, a: Pos2, b: Pos2) { self.go(vec![Event::PointerMoved(a)]); self.btn(a, true); for i in 1..=4 { self.go(vec![Event::PointerMoved(a.lerp(b, i as f32 / 4.0))]); } self.btn(b, false); self.go(vec![]); }
+        pub fn drag(&mut self, a: Pos2, b: Pos2) { self.go(vec![Event::PointerMoved(a)]); self.btn(a, true); for i in 1..=4 { self.go(vec![Event::PointerMoved(a.lerp(b, i as f32 / 4.0))]); } self.btn(b, false); self.go(vec![]); }
         fn val(&mut self, path: &str) -> f32 { let id = self.id(path); let Out::Signal(s) = self.app.e.output(id, 0) else { panic!("{path} has no signal") }; s.val("value").unwrap() }
         fn pos(&self, path: &str) -> [f32; 2] { self.app.e.g.nodes[&self.id(path)].pos }
     }
