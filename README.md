@@ -68,6 +68,8 @@ A LoomenGrid gives out an ordinary signal, so its sound and its modules can driv
 
 To learn how such a piece is made, open `examples/black_sun.petd`: numbered frames lead from the sound to the finished picture, with ordinary operators only. `examples/black_cathedral.petd` is its bigger sister, drawn by shaders. Press F1 in either for the picture with its sliders.
 
+To build one yourself from an empty project, open a page from the [tutorial](tutorial/README.md) folder in your browser: `tutorial/black_sun/index.html`, or `tutorial/rose_window/index.html` for a gothic window that an organ, a harpsichord, a choir and a bell light from behind. They explain every operator, let you play with each idea and play you the sound.
+
 ## Examples and gaps
 
 See every operator at work: open a page of the atlas, such as `examples/atlas/image.petd`. There is one page per family.

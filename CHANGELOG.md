@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-28
+
+### Added
+- Two interactive tutorials in the tutorial folder, for your browser: Black sun and Rose window. Each builds a whole piece from an empty project and explains every operator
+- Rose window, a gothic stained glass window lit by organ, harpsichord, choir, bell and heartbeat, made with ordinary operators only
+
 ## [0.15.1] - 2026-12-28
 
 ### Changed

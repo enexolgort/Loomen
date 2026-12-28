@@ -1,0 +1,2622 @@
+{
+  "format": 1,
+  "kit": "both",
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 60.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "nave",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.85
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "bars",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.95,
+        "rate": "1-bar"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "eighths",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.8,
+        "rate": "1/8"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "place",
+      "type": "song_position_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        2600.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "loop": 3.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "low",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "2 0 -2 1 -3 -2 -2 -3"
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "middle",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "5 4 2 4 2 2 2 1"
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "high",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "9 9 7 7 5 5 7 4"
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "bass",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "-22 -24 -26 -27 -22 -26 -29 -27"
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "bass_slow",
+      "type": "slew_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        481.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fall": 0.5,
+        "rise": 0.5
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "organ_low",
+      "type": "organ_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "click": 0.05,
+        "d1": 4.0,
+        "d2": 0.0,
+        "d4": 5.0,
+        "d5": 2.0,
+        "d6": 3.0,
+        "d8": 1.0,
+        "d9": 1.0
+      },
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "organ_middle",
+      "type": "organ_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "click": 0.05,
+        "d1": 4.0,
+        "d2": 0.0,
+        "d4": 5.0,
+        "d5": 2.0,
+        "d6": 3.0,
+        "d8": 1.0,
+        "d9": 1.0
+      },
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "organ_high",
+      "type": "organ_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "click": 0.05,
+        "d1": 4.0,
+        "d2": 0.0,
+        "d4": 5.0,
+        "d5": 2.0,
+        "d6": 3.0,
+        "d8": 1.0,
+        "d9": 1.0
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "pedal",
+      "type": "organ_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "click": 0.0,
+        "d2": 0.0,
+        "d3": 6.0,
+        "d4": 2.0,
+        "d9": 0.0
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "organ_mix",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.4,
+        "g2": 0.4,
+        "g3": 0.46
+      },
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 11,
+          "out": 0
+        },
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "bellows",
+      "type": "smooth_noise_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "character": 0.1,
+        "speed": 0.12
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "organ_swell",
+      "type": "range_grid",
+      "parent": 1,
+      "pos": [
+        850.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "inhigh": 0.9,
+        "inlow": 0.1,
+        "outlow": 0.25
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "organ",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        850.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 14,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "fingers",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "2 5 9 14 17 14 9 5 0 4 9 12 16 12 9 4 -2 2 7 10 14 10 7 2 1 4 7 13 16 13 7 4 -3 2 5 9 14 9 5 2 -2 2 5 10 14 10 5 2 -2 2 7 10 14 10 7 2 -3 1 4 9 13 9 4 1"
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "harpsichord",
+      "type": "string_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.85,
+        "ring": 2.2,
+        "semis": 12.0
+      },
+      "inputs": [
+        {
+          "node": 18,
+          "out": 0
+        },
+        {
+          "node": 18,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "key_hit",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1170.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.004,
+        "decay": 0.42
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "vibrato",
+      "type": "smooth_noise_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "character": 0.15,
+        "depth": 0.018,
+        "speed": 4.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "sing_low",
+      "type": "add_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        },
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "voice_low",
+      "type": "formant_osc_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1430.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "focus": 0.4,
+        "size": 0.8,
+        "vowel": 3.3
+      },
+      "inputs": [
+        {
+          "node": 22,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "sing_middle",
+      "type": "add_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        },
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "voice_middle",
+      "type": "formant_osc_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "focus": 0.4,
+        "size": 0.95,
+        "vowel": 3.0
+      },
+      "inputs": [
+        {
+          "node": 24,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "sing_high",
+      "type": "add_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1690.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        },
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "voice_high",
+      "type": "formant_osc_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1690.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "focus": 0.4,
+        "size": 1.1,
+        "vowel": 2.6
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "choir_mix",
+      "type": "stereo_mixer_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.5,
+        "g2": 0.45,
+        "g3": 0.42,
+        "pan1": -0.6,
+        "pan2": 0.6
+      },
+      "inputs": [
+        {
+          "node": 23,
+          "out": 0
+        },
+        {
+          "node": 25,
+          "out": 0
+        },
+        {
+          "node": 27,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "breath",
+      "type": "smooth_noise_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        1690.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "both": 0.0,
+        "character": 0.1,
+        "speed": 0.08
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "choir_swell",
+      "type": "range_grid",
+      "parent": 1,
+      "pos": [
+        850.0,
+        1690.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "inhigh": 0.75,
+        "inlow": 0.35
+      },
+      "inputs": [
+        {
+          "node": 29,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "choir",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        850.0,
+        1560.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 28,
+          "out": 0
+        },
+        {
+          "node": 30,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "every_four",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.1
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "great_bell",
+      "type": "bell_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1950.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.45,
+        "ring": 11.0,
+        "semis": -10.0
+      },
+      "inputs": [
+        null,
+        {
+          "node": 32,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "bell_hit",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        2080.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.02,
+        "decay": 5.0
+      },
+      "inputs": [
+        {
+          "node": 32,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "sixteenths",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        2210.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.4,
+        "rate": "1/16"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "heart_pattern",
+      "type": "drum_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        2210.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "a": "x.........x.....x.........x..x..",
+        "b": "........x...............x.......",
+        "c": "."
+      },
+      "inputs": [
+        {
+          "node": 35,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "heart",
+      "type": "drum_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        2210.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 0.7,
+        "snap": 0.25,
+        "tone": 0.3,
+        "tune": -5.0
+      },
+      "inputs": [
+        {
+          "node": 36,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "stone_tom",
+      "type": "drum_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        2340.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 0.7,
+        "kind": "tom",
+        "snap": 0.3,
+        "tune": -10.0
+      },
+      "inputs": [
+        {
+          "node": 36,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "heart_hit",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        2470.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.004,
+        "decay": 0.6
+      },
+      "inputs": [
+        {
+          "node": 36,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "near",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        1190.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.42,
+        "g2": 0.6
+      },
+      "exprs": {
+        "g2": "0.6 * op('/screen/play/heart')['value']"
+      },
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        },
+        {
+          "node": 37,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "far",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        1190.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 1.5,
+        "g2": 1.0,
+        "g3": 0.42,
+        "g4": 0.45,
+        "g5": 0.4
+      },
+      "exprs": {
+        "g1": "1.5 * op('/screen/play/organ')['value']",
+        "g2": "1 * op('/screen/play/harp')['value']",
+        "g3": "0.42 * op('/screen/play/choir')['value']"
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        },
+        {
+          "node": 19,
+          "out": 0
+        },
+        {
+          "node": 31,
+          "out": 0
+        },
+        {
+          "node": 33,
+          "out": 0
+        },
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "stone_hall",
+      "type": "reverb_grid",
+      "parent": 1,
+      "pos": [
+        1360.0,
+        1300.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "damp": 0.5,
+        "mix": 0.45,
+        "seconds": 6.5,
+        "size": 1.7
+      },
+      "inputs": [
+        {
+          "node": 41,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "everything",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        1530.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.8,
+        "g2": 0.95
+      },
+      "inputs": [
+        {
+          "node": 40,
+          "out": 0
+        },
+        {
+          "node": 42,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "clean",
+      "type": "dc_block_grid",
+      "parent": 1,
+      "pos": [
+        1700.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 22.0
+      },
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "ceiling",
+      "type": "limiter_grid",
+      "parent": 1,
+      "pos": [
+        1870.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 44,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "out",
+      "type": "output_grid",
+      "parent": 1,
+      "pos": [
+        2040.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9
+      },
+      "inputs": [
+        {
+          "node": 45,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "centre",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        0.0,
+        360.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "radx": 0.06,
+        "rady": 0.06
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "arc_up",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        0.0,
+        490.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "cx": 0.089,
+        "cy": 0.077,
+        "radx": 0.111,
+        "rady": 0.111
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "arc_down",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        0.0,
+        620.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "cx": 0.089,
+        "cy": -0.077,
+        "radx": 0.111,
+        "rady": 0.111
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 50,
+      "name": "petal",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        160.0,
+        490.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        },
+        {
+          "node": 49,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "medallion",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        0.0,
+        750.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "cx": 0.173,
+        "radx": 0.063,
+        "rady": 0.063
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "eyelet",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        0.0,
+        880.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "cx": 0.193,
+        "cy": 0.092,
+        "radx": 0.02,
+        "rady": 0.02
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "drop",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        0.0,
+        1010.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "angle": 15.0,
+        "bga": 1.0,
+        "cx": 0.123,
+        "cy": 0.058,
+        "radx": 0.03,
+        "rady": 0.02
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "one_slice",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        320.0,
+        490.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "lighten"
+      },
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        },
+        {
+          "node": 50,
+          "out": 0
+        },
+        {
+          "node": 51,
+          "out": 0
+        },
+        {
+          "node": 52,
+          "out": 0
+        },
+        {
+          "node": 53,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "rose",
+      "type": "kaleidoscope",
+      "parent": 0,
+      "pos": [
+        480.0,
+        490.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "angle": 15.0,
+        "segments": 12.0
+      },
+      "inputs": [
+        {
+          "node": 54,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "colours",
+      "type": "gradient",
+      "parent": 0,
+      "pos": [
+        480.0,
+        685.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "at2": 0.1,
+        "at3": 0.24,
+        "at4": 0.4,
+        "at5": 0.55,
+        "at6": 0.75,
+        "blend": "smooth",
+        "c1b": 0.3,
+        "c1g": 0.8,
+        "c2b": 0.08,
+        "c2g": 0.45,
+        "c3b": 0.08,
+        "c3g": 0.04,
+        "c3r": 0.95,
+        "c4b": 0.2,
+        "c4g": 0.02,
+        "c4r": 0.75,
+        "c5b": 1.0,
+        "c5g": 0.2,
+        "c5r": 0.06,
+        "c6b": 0.9,
+        "c6g": 0.45,
+        "c6r": 0.05,
+        "kind": "radial",
+        "stops": 6.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 57,
+      "name": "shards",
+      "type": "voronoi_image",
+      "parent": 0,
+      "pos": [
+        320.0,
+        815.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "border": 0.05,
+        "count": 30.0,
+        "hue": 0.6,
+        "sat": 0.12,
+        "vary": 0.12
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 58,
+      "name": "pieces",
+      "type": "kaleidoscope",
+      "parent": 0,
+      "pos": [
+        480.0,
+        815.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "segments": 12.0
+      },
+      "inputs": [
+        {
+          "node": 57,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 59,
+      "name": "glass",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        640.0,
+        685.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 56,
+          "out": 0
+        },
+        {
+          "node": 58,
+          "out": 0
+        },
+        {
+          "node": 55,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 60,
+      "name": "clouds",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        640.0,
+        1010.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amp": 0.35,
+        "period": 0.5,
+        "speed": 0.15
+      },
+      "exprs": {
+        "offset": "0.25 + 0.3 * op('/nave/organ_swell')['left']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 61,
+      "name": "candle",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        480.0,
+        1140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "fillb": 0.55,
+        "fillg": 0.82,
+        "radx": 0.09,
+        "rady": 0.09,
+        "soft": 0.08
+      },
+      "exprs": {
+        "cx": "0.173*math.cos(2*math.pi*math.floor((op('/nave/place')[0]-1+op('/nave/place')[2])*8+0.01)/12)",
+        "cy": "0.308*math.sin(2*math.pi*math.floor((op('/nave/place')[0]-1+op('/nave/place')[2])*8+0.01)/12)"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 62,
+      "name": "flame",
+      "type": "level",
+      "parent": 0,
+      "pos": [
+        640.0,
+        1140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "bright": "(0.4 + 2.6 * op('/nave/key_hit')['left']) * op('/screen/play/candle')['value']"
+      },
+      "inputs": [
+        {
+          "node": 61,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 63,
+      "name": "light",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        800.0,
+        1010.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "lighten"
+      },
+      "inputs": [
+        {
+          "node": 60,
+          "out": 0
+        },
+        {
+          "node": 62,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 64,
+      "name": "mood",
+      "type": "hsv_adjust",
+      "parent": 0,
+      "pos": [
+        800.0,
+        685.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "hue": "0.12 * (op('/nave/bass_slow')['left'] + 2.1) + op('/screen/play/hue')['value']"
+      },
+      "inputs": [
+        {
+          "node": 59,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 65,
+      "name": "lit_glass",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        960.0,
+        750.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 64,
+          "out": 0
+        },
+        {
+          "node": 63,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "sunlight",
+      "type": "level",
+      "parent": 0,
+      "pos": [
+        1120.0,
+        750.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "bright": "(3.2 + 3.5 * op('/nave/bell_hit')['left']) * op('/screen/play/sun')['value']"
+      },
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
+      "name": "rock",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        640.0,
+        165.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 0.65,
+        "octaves": 7.0,
+        "offset": 0.55,
+        "period": 0.06,
+        "speed": 0.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 68,
+      "name": "frame",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        320.0,
+        230.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "border": 0.02,
+        "edgeb": 1.0,
+        "edgeg": 1.0,
+        "edger": 1.0,
+        "filla": 0.0,
+        "radx": 0.415,
+        "rady": 0.415
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 69,
+      "name": "carving",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        480.0,
+        295.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "lighten"
+      },
+      "inputs": [
+        {
+          "node": 68,
+          "out": 0
+        },
+        {
+          "node": 55,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 70,
+      "name": "worn_edges",
+      "type": "blur",
+      "parent": 0,
+      "pos": [
+        640.0,
+        295.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "extend": "hold",
+        "size": 6.0
+      },
+      "inputs": [
+        {
+          "node": 69,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 71,
+      "name": "relief",
+      "type": "emboss",
+      "parent": 0,
+      "pos": [
+        800.0,
+        295.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "angle": 120.0,
+        "strength": 1.6,
+        "width": 3.0
+      },
+      "inputs": [
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 72,
+      "name": "stone",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        960.0,
+        295.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 71,
+          "out": 0
+        },
+        {
+          "node": 67,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 73,
+      "name": "moonlight",
+      "type": "level",
+      "parent": 0,
+      "pos": [
+        1120.0,
+        295.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.36
+      },
+      "inputs": [
+        {
+          "node": 72,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 74,
+      "name": "window",
+      "type": "matte",
+      "parent": 0,
+      "pos": [
+        1280.0,
+        555.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 66,
+          "out": 0
+        },
+        {
+          "node": 73,
+          "out": 0
+        },
+        {
+          "node": 55,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 75,
+      "name": "beams",
+      "type": "light_rays",
+      "parent": 0,
+      "pos": [
+        1440.0,
+        555.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length_": 0.85,
+        "threshold": 0.3
+      },
+      "exprs": {
+        "strength": "(0.1 + 0.35 * op('/nave/choir_swell')['left']) * op('/screen/play/rays')['value']"
+      },
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 76,
+      "name": "air",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        960.0,
+        1010.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "speck"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 77,
+      "name": "speck",
+      "type": "point_sprite",
+      "parent": 0,
+      "pos": [
+        960.0,
+        1140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "additive": 1.0,
+        "colorb": 0.6,
+        "colorg": 0.85,
+        "size": 0.012
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 78,
+      "name": "camera1",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        1120.0,
+        1140.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 79,
+      "name": "dust",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        1120.0,
+        1010.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "geometry": "air"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 80,
+      "name": "light_in_the_air",
+      "type": "blur",
+      "parent": 0,
+      "pos": [
+        1280.0,
+        750.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 80.0
+      },
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "lit_dust",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        1440.0,
+        750.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 79,
+          "out": 0
+        },
+        {
+          "node": 80,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 82,
+      "name": "all_light",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        1600.0,
+        555.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "add"
+      },
+      "inputs": [
+        {
+          "node": 75,
+          "out": 0
+        },
+        {
+          "node": 81,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 83,
+      "name": "glow",
+      "type": "bloom",
+      "parent": 0,
+      "pos": [
+        1760.0,
+        555.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 40.0,
+        "threshold": 0.35
+      },
+      "exprs": {
+        "strength": "0.5 + 0.6 * op('/nave/heart_hit')['left'] ** 2"
+      },
+      "inputs": [
+        {
+          "node": 82,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 84,
+      "name": "film_curve",
+      "type": "tonemap",
+      "parent": 0,
+      "pos": [
+        1920.0,
+        555.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "curve": "filmic"
+      },
+      "inputs": [
+        {
+          "node": 83,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 85,
+      "name": "picture",
+      "type": "grain",
+      "parent": 0,
+      "pos": [
+        2080.0,
+        555.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.03,
+        "vignette": 0.55
+      },
+      "inputs": [
+        {
+          "node": 84,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 86,
+      "name": "motes",
+      "type": "particles_points",
+      "parent": 76,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "birth": 1600.0,
+        "drag": 0.4,
+        "life": 9.0,
+        "most": 20000.0,
+        "shrink": 0.0,
+        "sizex": 7.0,
+        "sizey": 4.0,
+        "sizez": 0.6,
+        "spread": 0.03,
+        "tperiod": 0.9,
+        "turb": 0.25,
+        "vy": 0.03
+      },
+      "exprs": {
+        "turb": "0.15 + 1.2 * op('/nave/heart_hit')['left'] ** 2"
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 87,
+      "name": "screen",
+      "type": "panel",
+      "parent": 0,
+      "pos": [
+        2240.0,
+        555.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "h": 720.0,
+        "image": "picture",
+        "pad": 0.0,
+        "w": 1280.0
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 88,
+      "name": "play",
+      "type": "panel",
+      "parent": 87,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 0.4,
+        "h": 376.0,
+        "layout": "column",
+        "w": 250.0,
+        "x": 24.0,
+        "y": 24.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 89,
+      "name": "candle",
+      "type": "slider",
+      "parent": 88,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Candle",
+        "max": 2.0,
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 90,
+      "name": "sun",
+      "type": "slider",
+      "parent": 88,
+      "pos": [
+        0.0,
+        110.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Daylight",
+        "max": 2.0,
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 91,
+      "name": "rays",
+      "type": "slider",
+      "parent": 88,
+      "pos": [
+        0.0,
+        220.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Rays",
+        "max": 3.0,
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 92,
+      "name": "hue",
+      "type": "slider",
+      "parent": 88,
+      "pos": [
+        0.0,
+        330.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Hue shift",
+        "max": 0.5,
+        "min": -0.5
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 93,
+      "name": "organ",
+      "type": "slider",
+      "parent": 88,
+      "pos": [
+        0.0,
+        440.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Organ",
+        "max": 1.5,
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 94,
+      "name": "harp",
+      "type": "slider",
+      "parent": 88,
+      "pos": [
+        0.0,
+        550.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Harpsichord",
+        "max": 1.5,
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 95,
+      "name": "choir",
+      "type": "slider",
+      "parent": 88,
+      "pos": [
+        0.0,
+        660.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Choir",
+        "max": 1.5,
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 96,
+      "name": "heart",
+      "type": "slider",
+      "parent": 88,
+      "pos": [
+        0.0,
+        770.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Heartbeat",
+        "max": 1.5,
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}
