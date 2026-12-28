@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-28
+
+### Added
+- Rose window in phone format, 1080 by 1920, and a tutorial chapter on turning a finished piece upright
+
+### Fixed
+- Loomen no longer crashes when you close its window
+
 ## [0.16.0] - 2026-12-28
 
 ### Added

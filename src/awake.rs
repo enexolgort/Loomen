@@ -22,18 +22,19 @@ pub fn next_step(last_drawn: Instant, last_step: Instant, usual: Duration) -> In
     if last_step > last_drawn { last_step + STEP } else { last_drawn + (usual * 2).clamp(Duration::from_millis(30), Duration::from_millis(100)) }
 }
 
-struct Awake<'a> { inner: eframe::EframeWinitApplication<'a>, app: Rc<OnceCell<Shared>> }
+/// Both parts are let go in `exiting`. After that the connection to the desktop is closed, and freeing a window crashes.
+struct Awake<'a> { inner: Option<eframe::EframeWinitApplication<'a>>, app: Rc<OnceCell<Shared>> }
 impl ApplicationHandler<eframe::UserEvent> for Awake<'_> {
-    fn resumed(&mut self, l: &ActiveEventLoop) { self.inner.resumed(l); }
-    fn window_event(&mut self, l: &ActiveEventLoop, w: WindowId, e: WindowEvent) { self.inner.window_event(l, w, e); }
-    fn new_events(&mut self, l: &ActiveEventLoop, c: StartCause) { self.inner.new_events(l, c); }
-    fn user_event(&mut self, l: &ActiveEventLoop, e: eframe::UserEvent) { self.inner.user_event(l, e); }
-    fn device_event(&mut self, l: &ActiveEventLoop, d: DeviceId, e: DeviceEvent) { self.inner.device_event(l, d, e); }
-    fn suspended(&mut self, l: &ActiveEventLoop) { self.inner.suspended(l); }
-    fn exiting(&mut self, l: &ActiveEventLoop) { self.inner.exiting(l); }
-    fn memory_warning(&mut self, l: &ActiveEventLoop) { self.inner.memory_warning(l); }
+    fn resumed(&mut self, l: &ActiveEventLoop) { if let Some(i) = &mut self.inner { i.resumed(l); } }
+    fn window_event(&mut self, l: &ActiveEventLoop, w: WindowId, e: WindowEvent) { if let Some(i) = &mut self.inner { i.window_event(l, w, e); } }
+    fn new_events(&mut self, l: &ActiveEventLoop, c: StartCause) { if let Some(i) = &mut self.inner { i.new_events(l, c); } }
+    fn user_event(&mut self, l: &ActiveEventLoop, e: eframe::UserEvent) { if let Some(i) = &mut self.inner { i.user_event(l, e); } }
+    fn device_event(&mut self, l: &ActiveEventLoop, d: DeviceId, e: DeviceEvent) { if let Some(i) = &mut self.inner { i.device_event(l, d, e); } }
+    fn suspended(&mut self, l: &ActiveEventLoop) { if let Some(i) = &mut self.inner { i.suspended(l); } }
+    fn exiting(&mut self, l: &ActiveEventLoop) { if let Some(mut i) = self.inner.take() { i.exiting(l); } self.app = Rc::default(); }
+    fn memory_warning(&mut self, l: &ActiveEventLoop) { if let Some(i) = &mut self.inner { i.memory_warning(l); } }
     fn about_to_wait(&mut self, l: &ActiveEventLoop) {
-        self.inner.about_to_wait(l);
+        if let Some(i) = &mut self.inner { i.about_to_wait(l); }
         let Some(Ok(mut a)) = self.app.get().map(|a| a.try_borrow_mut()) else { return };
         if a.next_step() <= Instant::now() { a.step_unseen(); }
         let next = a.next_step();
@@ -46,7 +47,7 @@ pub fn run(opt: eframe::NativeOptions, make: impl FnOnce(&eframe::CreationContex
     let events = EventLoop::<eframe::UserEvent>::with_user_event().build().map_err(|e| e.to_string())?;
     let app: Rc<OnceCell<Shared>> = Rc::default(); let slot = app.clone();
     let inner = eframe::create_native("loomen", opt, Box::new(move |cc| { let a = Rc::new(RefCell::new(make(cc)?)); let _ = slot.set(a.clone()); Ok(Box::new(Shell(a))) }), &events);
-    events.run_app(&mut Awake { inner, app }).map_err(|e| e.to_string())
+    events.run_app(&mut Awake { inner: Some(inner), app }).map_err(|e| e.to_string())
 }
 
 #[cfg(test)]
