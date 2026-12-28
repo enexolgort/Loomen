@@ -3176,7 +3176,7 @@
       ],
       "size": [
         1040.0,
-        440.0
+        700.0
       ],
       "values": {
         "size": 22.0,
@@ -3477,12 +3477,182 @@
     },
     {
       "id": 202,
+      "name": "freeze1",
+      "type": "freeze_grid",
+      "parent": 1,
+      "pos": [
+        870.0,
+        5168.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 203,
+      "name": "spectral_blur1",
+      "type": "spectral_blur_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        5298.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 204,
+      "name": "convolve1",
+      "type": "convolve_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        5298.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 205,
+      "name": "reverse1",
+      "type": "reverse_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        5298.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 206,
+      "name": "tape_stop1",
+      "type": "tape_stop_grid",
+      "parent": 1,
+      "pos": [
+        530.0,
+        5298.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 207,
+      "name": "looper1",
+      "type": "looper_grid",
+      "parent": 1,
+      "pos": [
+        700.0,
+        5298.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 208,
+      "name": "beat_slicer1",
+      "type": "beat_slicer_grid",
+      "parent": 1,
+      "pos": [
+        870.0,
+        5298.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 209,
+      "name": "vocoder1",
+      "type": "vocoder_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        5428.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 210,
+      "name": "rotary_speaker1",
+      "type": "rotary_speaker_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        5428.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 211,
+      "name": "harmonizer1",
+      "type": "harmonizer_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        5428.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 212,
       "name": "annotation9",
       "type": "annotation",
       "parent": 1,
       "pos": [
         0.0,
-        5350.0
+        5610.0
       ],
       "size": [
         1040.0,
@@ -3497,183 +3667,13 @@
       "viewer": true
     },
     {
-      "id": 203,
+      "id": 213,
       "name": "phasor1",
       "type": "phasor_grid",
       "parent": 1,
       "pos": [
         20.0,
-        5398.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 204,
-      "name": "transport1",
-      "type": "transport_grid",
-      "parent": 1,
-      "pos": [
-        190.0,
-        5398.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 205,
-      "name": "phase_counter1",
-      "type": "phase_counter_grid",
-      "parent": 1,
-      "pos": [
-        360.0,
-        5398.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 206,
-      "name": "phase_bend1",
-      "type": "phase_bend_grid",
-      "parent": 1,
-      "pos": [
-        530.0,
-        5398.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 207,
-      "name": "phase_pinch1",
-      "type": "phase_pinch_grid",
-      "parent": 1,
-      "pos": [
-        700.0,
-        5398.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 208,
-      "name": "phase_skew1",
-      "type": "phase_skew_grid",
-      "parent": 1,
-      "pos": [
-        870.0,
-        5398.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 209,
-      "name": "phase_split1",
-      "type": "phase_split_grid",
-      "parent": 1,
-      "pos": [
-        20.0,
-        5528.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 210,
-      "name": "phase_scale1",
-      "type": "phase_scale_grid",
-      "parent": 1,
-      "pos": [
-        190.0,
-        5528.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 211,
-      "name": "phase_shift1",
-      "type": "phase_shift_grid",
-      "parent": 1,
-      "pos": [
-        360.0,
-        5528.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 212,
-      "name": "phase_mirror1",
-      "type": "phase_mirror_grid",
-      "parent": 1,
-      "pos": [
-        530.0,
-        5528.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 213,
-      "name": "phase_wrap1",
-      "type": "phase_wrap_grid",
-      "parent": 1,
-      "pos": [
-        700.0,
-        5528.0
+        5658.0
       ],
       "size": [
         130.0,
@@ -3685,12 +3685,12 @@
     },
     {
       "id": 214,
-      "name": "phase_reset1",
-      "type": "phase_reset_grid",
+      "name": "transport1",
+      "type": "transport_grid",
       "parent": 1,
       "pos": [
-        870.0,
-        5528.0
+        190.0,
+        5658.0
       ],
       "size": [
         130.0,
@@ -3702,11 +3702,11 @@
     },
     {
       "id": 215,
-      "name": "phase_formant1",
-      "type": "phase_formant_grid",
+      "name": "phase_counter1",
+      "type": "phase_counter_grid",
       "parent": 1,
       "pos": [
-        20.0,
+        360.0,
         5658.0
       ],
       "size": [
@@ -3719,42 +3719,8 @@
     },
     {
       "id": 216,
-      "name": "phase_sine1",
-      "type": "phase_sine_grid",
-      "parent": 1,
-      "pos": [
-        190.0,
-        5658.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 217,
-      "name": "phase_triangle1",
-      "type": "phase_triangle_grid",
-      "parent": 1,
-      "pos": [
-        360.0,
-        5658.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 218,
-      "name": "phase_pulse1",
-      "type": "phase_pulse_grid",
+      "name": "phase_bend1",
+      "type": "phase_bend_grid",
       "parent": 1,
       "pos": [
         530.0,
@@ -3769,9 +3735,9 @@
       "viewer": true
     },
     {
-      "id": 219,
-      "name": "phase_window1",
-      "type": "phase_window_grid",
+      "id": 217,
+      "name": "phase_pinch1",
+      "type": "phase_pinch_grid",
       "parent": 1,
       "pos": [
         700.0,
@@ -3786,9 +3752,9 @@
       "viewer": true
     },
     {
-      "id": 220,
-      "name": "phase_steps1",
-      "type": "phase_steps_grid",
+      "id": 218,
+      "name": "phase_skew1",
+      "type": "phase_skew_grid",
       "parent": 1,
       "pos": [
         870.0,
@@ -3803,9 +3769,9 @@
       "viewer": true
     },
     {
-      "id": 221,
-      "name": "phase_gates1",
-      "type": "phase_gates_grid",
+      "id": 219,
+      "name": "phase_split1",
+      "type": "phase_split_grid",
       "parent": 1,
       "pos": [
         20.0,
@@ -3820,9 +3786,9 @@
       "viewer": true
     },
     {
-      "id": 222,
-      "name": "phase_pitches1",
-      "type": "phase_pitches_grid",
+      "id": 220,
+      "name": "phase_scale1",
+      "type": "phase_scale_grid",
       "parent": 1,
       "pos": [
         190.0,
@@ -3837,9 +3803,9 @@
       "viewer": true
     },
     {
-      "id": 223,
-      "name": "phase_curve1",
-      "type": "phase_curve_grid",
+      "id": 221,
+      "name": "phase_shift1",
+      "type": "phase_shift_grid",
       "parent": 1,
       "pos": [
         360.0,
@@ -3854,9 +3820,9 @@
       "viewer": true
     },
     {
-      "id": 224,
-      "name": "array1",
-      "type": "array_grid",
+      "id": 222,
+      "name": "phase_mirror1",
+      "type": "phase_mirror_grid",
       "parent": 1,
       "pos": [
         530.0,
@@ -3871,13 +3837,217 @@
       "viewer": true
     },
     {
+      "id": 223,
+      "name": "phase_wrap1",
+      "type": "phase_wrap_grid",
+      "parent": 1,
+      "pos": [
+        700.0,
+        5788.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 224,
+      "name": "phase_reset1",
+      "type": "phase_reset_grid",
+      "parent": 1,
+      "pos": [
+        870.0,
+        5788.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
       "id": 225,
+      "name": "phase_formant1",
+      "type": "phase_formant_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        5918.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 226,
+      "name": "phase_sine1",
+      "type": "phase_sine_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        5918.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 227,
+      "name": "phase_triangle1",
+      "type": "phase_triangle_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        5918.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 228,
+      "name": "phase_pulse1",
+      "type": "phase_pulse_grid",
+      "parent": 1,
+      "pos": [
+        530.0,
+        5918.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 229,
+      "name": "phase_window1",
+      "type": "phase_window_grid",
+      "parent": 1,
+      "pos": [
+        700.0,
+        5918.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 230,
+      "name": "phase_steps1",
+      "type": "phase_steps_grid",
+      "parent": 1,
+      "pos": [
+        870.0,
+        5918.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 231,
+      "name": "phase_gates1",
+      "type": "phase_gates_grid",
+      "parent": 1,
+      "pos": [
+        20.0,
+        6048.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 232,
+      "name": "phase_pitches1",
+      "type": "phase_pitches_grid",
+      "parent": 1,
+      "pos": [
+        190.0,
+        6048.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 233,
+      "name": "phase_curve1",
+      "type": "phase_curve_grid",
+      "parent": 1,
+      "pos": [
+        360.0,
+        6048.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 234,
+      "name": "array1",
+      "type": "array_grid",
+      "parent": 1,
+      "pos": [
+        530.0,
+        6048.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 235,
       "name": "annotation10",
       "type": "annotation",
       "parent": 1,
       "pos": [
         0.0,
-        5970.0
+        6230.0
       ],
       "size": [
         1040.0,
@@ -3892,13 +4062,13 @@
       "viewer": true
     },
     {
-      "id": 226,
+      "id": 236,
       "name": "not1",
       "type": "not_grid",
       "parent": 1,
       "pos": [
         20.0,
-        6018.0
+        6278.0
       ],
       "size": [
         130.0,
@@ -3909,13 +4079,13 @@
       "viewer": true
     },
     {
-      "id": 227,
+      "id": 237,
       "name": "nand_nor1",
       "type": "nand_nor_grid",
       "parent": 1,
       "pos": [
         190.0,
-        6018.0
+        6278.0
       ],
       "size": [
         130.0,
@@ -3926,13 +4096,13 @@
       "viewer": true
     },
     {
-      "id": 228,
+      "id": 238,
       "name": "toggle1",
       "type": "toggle_grid",
       "parent": 1,
       "pos": [
         360.0,
-        6018.0
+        6278.0
       ],
       "size": [
         130.0,
@@ -3943,13 +4113,13 @@
       "viewer": true
     },
     {
-      "id": 229,
+      "id": 239,
       "name": "latch1",
       "type": "latch_grid",
       "parent": 1,
       "pos": [
         530.0,
-        6018.0
+        6278.0
       ],
       "size": [
         130.0,
@@ -3960,13 +4130,13 @@
       "viewer": true
     },
     {
-      "id": 230,
+      "id": 240,
       "name": "counter1",
       "type": "counter_grid",
       "parent": 1,
       "pos": [
         700.0,
-        6018.0
+        6278.0
       ],
       "size": [
         130.0,
@@ -3977,13 +4147,13 @@
       "viewer": true
     },
     {
-      "id": 231,
+      "id": 241,
       "name": "edge1",
       "type": "edge_grid",
       "parent": 1,
       "pos": [
         870.0,
-        6018.0
+        6278.0
       ],
       "size": [
         130.0,
@@ -3994,13 +4164,13 @@
       "viewer": true
     },
     {
-      "id": 232,
+      "id": 242,
       "name": "equal1",
       "type": "equal_grid",
       "parent": 1,
       "pos": [
         20.0,
-        6148.0
+        6408.0
       ],
       "size": [
         130.0,
@@ -4011,13 +4181,13 @@
       "viewer": true
     },
     {
-      "id": 233,
+      "id": 243,
       "name": "between1",
       "type": "between_grid",
       "parent": 1,
       "pos": [
         190.0,
-        6148.0
+        6408.0
       ],
       "size": [
         130.0,
@@ -4028,13 +4198,13 @@
       "viewer": true
     },
     {
-      "id": 234,
+      "id": 244,
       "name": "majority1",
       "type": "majority_grid",
       "parent": 1,
       "pos": [
         360.0,
-        6148.0
+        6408.0
       ],
       "size": [
         130.0,
@@ -4045,13 +4215,13 @@
       "viewer": true
     },
     {
-      "id": 235,
+      "id": 245,
       "name": "any_change1",
       "type": "any_change_grid",
       "parent": 1,
       "pos": [
         530.0,
-        6148.0
+        6408.0
       ],
       "size": [
         130.0,

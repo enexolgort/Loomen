@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-28
+
+### Added
+- Ten space and time modules for LoomenGrid: looper, beat slicer, reverse, tape stop, freeze, spectral blur, harmonizer, vocoder, rotary speaker, and Convolve, which puts a sound into a real place from a recording
+
 ## [0.20.0] - 2026-12-28
 
 ### Added

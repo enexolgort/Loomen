@@ -12,7 +12,7 @@ use dsp::*;
 /// Links module types to their sound: type, struct, and whether it hears all voices together.
 macro_rules! table { ($($ty:literal $t:ident $once:literal),* $(,)?) => { pub const TABLE: &[Kind_] = &[$(Kind_ { ty: $ty, make: || Box::new($t::default()), once: $once }),*]; } }
 /// Further modules, one file for each area.
-mod more { use super::*; pub mod effects; pub mod envelopes; pub mod logic; pub mod phase; pub mod sources; pub mod voices; pub mod colours; pub mod players; pub mod motions; }
+mod more { use super::*; pub mod effects; pub mod envelopes; pub mod logic; pub mod phase; pub mod sources; pub mod voices; pub mod colours; pub mod players; pub mod motions; pub mod halls; }
 pub use more::logic::{LANE, drum_lane};
 
 const G: Family = Family::Grid;
@@ -41,7 +41,7 @@ table! { "notes_grid" Notes false, "outside_grid" Outside false, "output_grid" S
     "divide_grid" Divide false, "dice_grid" Dice false, "delay_grid" Delay true, "reverb_grid" Reverb true, "chorus_grid" Chorus true, "voices_grid" Sum true }
 
 /// How a module type sounds. Every file of modules has its own table.
-fn kind(ty: &str) -> &'static Kind_ { [TABLE, more::phase::TABLE, more::sources::TABLE, more::envelopes::TABLE, more::effects::TABLE, more::logic::TABLE, more::voices::TABLE, more::colours::TABLE, more::players::TABLE, more::motions::TABLE].into_iter().flatten().find(|k| k.ty == ty).unwrap_or_else(|| panic!("{ty} is in no table")) }
+fn kind(ty: &str) -> &'static Kind_ { [TABLE, more::phase::TABLE, more::sources::TABLE, more::envelopes::TABLE, more::effects::TABLE, more::logic::TABLE, more::voices::TABLE, more::colours::TABLE, more::players::TABLE, more::motions::TABLE, more::halls::TABLE].into_iter().flatten().find(|k| k.ty == ty).unwrap_or_else(|| panic!("{ty} is in no table")) }
 /// Starts the definition of a module: type, group in the add menu, help, and names of its inputs and outputs.
 pub fn define(ty: &'static str, group: &'static str, help: &'static str, ins: &'static [&'static str], outs: &'static [&'static str]) -> OpDef { assert!(ins.len() <= INS && outs.len() <= OUTS && !outs.is_empty()); let mut d = def(G, ty, group, help, module).ins(0, ins.len()).always(); d.pins = ins; d.outs = outs; d }
 /// Input 1 of a module that listens outside carries an ordinary signal; every other wire stays inside the grid.
@@ -174,6 +174,6 @@ pub fn register(v: &mut Vec<OpDef>) {
         m("chorus_grid", sp, "Thickens a sound with wavering copies. Hears all voices together.", &["in"], out).f("speed", "Speed (Hz)", 0.4, 0.01, 8.0).f("depth", "Depth", 0.5, 0.0, 1.0).f("mix", "Mix", 0.5, 0.0, 1.0),
         m("voices_grid", mi, "Adds all voices into one, for effects that should only run once.", &["in"], out).f("level", "Level", 1.0, 0.0, 2.0),
     ]);
-    for d in [more::phase::defs(), more::sources::defs(), more::envelopes::defs(), more::effects::defs(), more::logic::defs(), more::voices::defs(), more::colours::defs(), more::players::defs(), more::motions::defs()] { v.extend(d); }
+    for d in [more::phase::defs(), more::sources::defs(), more::envelopes::defs(), more::effects::defs(), more::logic::defs(), more::voices::defs(), more::colours::defs(), more::players::defs(), more::motions::defs(), more::halls::defs()] { v.extend(d); }
 }
 #[cfg(test)] mod tests;

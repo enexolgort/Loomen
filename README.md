@@ -13,7 +13,7 @@ Loomen is a node-based app for making pictures and sound that run live, written 
 
 Loomen is an independent project with its own code, design and file format. It can't open files from the tools above. Until version 0.11 it was called PetDesigner, and its synthesizer PetGrid.
 
-Early (0.20), but usable: 788 operators, 224 of them LoomenGrid modules.
+Early (0.21), but usable: 798 operators, 234 of them LoomenGrid modules.
 
 ## LoomenDesigner
 
@@ -35,7 +35,7 @@ Writing shaders with an AI assistant? Give it [docs/shader-prompt.md](docs/shade
 
 ## LoomenGrid
 
-A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its 224 modules. The most useful ones:
+A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its 234 modules. The most useful ones:
 
 | Group | Modules |
 |---|---|
@@ -46,7 +46,7 @@ A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its
 | Rhythm and notes | clock, drum patterns on a step grid, melodies and jazz chords written as text, walking bass, improviser, acid lines, drum loop slicer, euclid, arpeggio, chords, ratchets, swing, chance, scales |
 | Logic | toggle, latch, counter, edges, comparisons |
 | Mixing and math | mixers, crossfade, mid/side, sidechain, ranges and curves, your own formulas |
-| Space | delay, tape echo, reverb, plate, shimmer, chorus, flanger, phaser, frequency and pitch shift, compressor, limiter, stutter |
+| Space | delay, tape echo, reverb, plate, shimmer, real rooms from a recording, freeze, blur, reverse, tape stop, looper, beat slicer, vocoder, harmonizer, rotary speaker, chorus, flanger, phaser, frequency and pitch shift, compressor, limiter, stutter |
 | In and out | notes, outside, output |
 
 - Play it with the keys A to P, or a MIDI keyboard. **Voices** sets how many notes sound at once.
