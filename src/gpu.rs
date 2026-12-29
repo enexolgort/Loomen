@@ -13,7 +13,7 @@ pub struct Gpu {
     pub device: Device, pub queue: Queue, enc: Option<CommandEncoder>,
     layout: PipelineLayout, bgl: BindGroupLayout, pub clamp: Sampler, pub repeat: Sampler, pub nearest: Sampler,
     pipes: HashMap<(u64, TextureFormat), Result<RenderPipeline, String>>,
-    pub black: Arc<Tex>, pub white: Arc<Tex>, pub filter32: bool, pub pts: crate::points::Pool,
+    pub black: Arc<Tex>, pub white: Arc<Tex>, pub filter32: bool, film: Option<Tex>, pub pts: crate::points::Pool,
 }
 
 pub fn hash(b: impl std::hash::Hash) -> u64 { use std::hash::Hasher; let mut h = std::collections::hash_map::DefaultHasher::new(); b.hash(&mut h); h.finish() }
@@ -46,7 +46,7 @@ impl Gpu {
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor { label: None, bind_group_layouts: &[Some(&bgl)], immediate_size: 0 });
         let samp = |m, f| device.create_sampler(&SamplerDescriptor { address_mode_u: m, address_mode_v: m, mag_filter: f, min_filter: f, ..Default::default() });
         let (clamp, repeat, nearest) = (samp(AddressMode::ClampToEdge, FilterMode::Linear), samp(AddressMode::Repeat, FilterMode::Linear), samp(AddressMode::ClampToEdge, FilterMode::Nearest));
-        let mut g = Gpu { black: Arc::new(mk(&device, 1, 1, TextureFormat::Rgba8Unorm)), white: Arc::new(mk(&device, 1, 1, TextureFormat::Rgba8Unorm)), device, queue, enc: None, layout, bgl, clamp, repeat, nearest, pipes: HashMap::new(), filter32, pts: Default::default() };
+        let mut g = Gpu { black: Arc::new(mk(&device, 1, 1, TextureFormat::Rgba8Unorm)), white: Arc::new(mk(&device, 1, 1, TextureFormat::Rgba8Unorm)), device, queue, enc: None, layout, bgl, clamp, repeat, nearest, pipes: HashMap::new(), filter32, film: None, pts: Default::default() };
         let w = g.white.clone(); g.upload(&w, &[255; 4]);
         let b = g.black.clone(); g.upload(&b, &[0; 4]);
         g
@@ -137,7 +137,10 @@ impl Gpu {
     }
     /// 8-bit straight-alpha pixels, ready for an image file or a video encoder.
     pub fn read_rgba8(&mut self, t: &Tex) -> Result<Vec<u8>, String> {
-        Ok(self.read(t)?.iter().flat_map(|c| { let a = c[3].clamp(0.0, 1.0); let k = if a > 0.0 { 1.0 / a } else { 1.0 }; [c[0] * k, c[1] * k, c[2] * k, a].map(|v| (v.clamp(0.0, 1.0) * 255.0 + 0.5) as u8) }).collect())
+        // The graphics card converts far quicker than a loop over every pixel.
+        let src = format!("{}{}", include_str!("shaders/prelude.wgsl"), "struct P { x: vec4f }\n@group(0) @binding(1) var<uniform> p: P;\n@fragment fn fs(v: V) -> @location(0) vec4f { let c = textureLoad(in0, vec2i(v.pos.xy), 0); let a = clamp(c.a, 0.0, 1.0); return vec4f(clamp(c.rgb / select(1.0, a, a > 0.0), vec3f(0.0), vec3f(1.0)), a) + p.x * 0.0; }");
+        let o = match self.film.take().filter(|o| (o.w, o.h) == (t.w, t.h)) { Some(o) => o, None => self.texture(t.w, t.h, TextureFormat::Rgba8Unorm) };
+        self.pass(&src, &[0.0; 4], [Some(t), None, None, None, None], Uniform::default(), &o)?; let r = self.read_raw(&o); self.film = Some(o); r
     }
 }
 fn mk(d: &Device, w: u32, h: u32, fmt: TextureFormat) -> Tex {

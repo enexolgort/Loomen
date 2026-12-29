@@ -152,6 +152,16 @@ pub(super) mod tests {
         r.go(vec![key(Key::U, false)]); r.app.e.g.nodes.get_mut(&g).unwrap().set("keys", Value::Num(0.0)); r.go(vec![key(Key::U, true)]); assert_eq!(r.app.cur, ROOT);
         r.app.dirty = false; r.app.go(Pending::New(Kit::Designer)); assert_eq!((r.app.cur, r.app.e.g.nodes.len(), r.app.e.g.kit), (ROOT, 1, Kit::Designer));
     }
+    #[test] fn a_double_click_opens_a_window() {
+        let mut r = Rig::new("r = op('/')\nr.create('blur', 'a', x=0, y=0)\nr.create('text', 't', x=200, y=0)\nr.create('container', 'b', x=400, y=0)\n"); let (a, t, b) = (r.id("a"), r.id("t"), r.id("b"));
+        fn twice(r: &mut Rig, id: NodeId) { let q = r.ctx.read_response(Id::new(("n", id))).unwrap().rect; let p = q.left_top() + vec2(20.0, 8.0); r.go(vec![Event::PointerMoved(p)]); for _ in 0..2 { r.btn(p, true); r.btn(p, false); } r.go(vec![]); }
+        twice(&mut r, a); assert_eq!(r.app.peeks.iter().map(|p| p.id).collect::<Vec<_>>(), [a]); let c = r.ctx.clone(); r.app.peek(&c, a); r.app.peek(&c, t); assert_eq!(r.app.peeks.len(), 2, "one window for each operator");
+        r.app.open_op(&c, t); assert_eq!(r.app.text_node, Some(t)); r.app.e.g.delete(a); r.go(vec![]); r.go(vec![]); assert!(r.app.peeks.iter().all(|p| p.id == t)); r.app.open_op(&c, b); assert_eq!(r.app.cur, b);
+    }
+    #[test] fn the_film_window_offers_what_is_on_show() {
+        let mut r = Rig::new("r = op('/')\nr.create('noise_image', 'a')\nr.create('noise_image', 'z', display=1)\n"); r.app.ask_film(); for _ in 0..3 { r.go(vec![]); } let z = r.id("z"); assert_eq!(r.app.film.as_ref().unwrap().op, Some(z)); r.app.e.g.delete(z); r.go(vec![]); let a = r.id("a"); assert_eq!(r.app.film.as_ref().unwrap().op, Some(a));
+        r.go(vec![Event::Key { key: Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE }]); r.go(vec![]); assert!(r.app.film.is_none() && r.app.filmed.is_some());
+    }
     #[test] fn snapping_to_the_grid() {
         let mut r = Rig::new("r = op('/')\nr.create('blur', 'a', x=3, y=7)\nr.create('blur', 'b', x=214, y=31)\n");
         // Grab the title of a node and pull it, with Ctrl held or not.
@@ -172,7 +182,7 @@ pub(super) mod tests {
     }
     #[test] fn controls_work_in_the_viewer() {
         for (p, w, n) in [("controls", "controls/k", 2), ("solo", "solo", 0)] {
-            let mut r = Rig::new(SCRIPT); r.app.viewer = Some(r.id(p)); for i in r.app.e.g.nodes.values_mut() { i.viewer = false; } for _ in 0..4 { r.go(vec![]); }
+            let mut r = Rig::new(SCRIPT); let i = r.id(p); r.app.peeks = vec![apart::Peek::new(i)]; for i in r.app.e.g.nodes.values_mut() { i.viewer = false; } for _ in 0..4 { r.go(vec![]); }
             let q = r.rect(p, w, n); r.drag(q.center(), q.center() - vec2(0.0, 60.0)); assert!((r.val(w) - 0.4).abs() < 0.05, "{w} {}", r.val(w));
         }
     }

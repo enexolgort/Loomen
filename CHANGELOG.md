@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-29
+
+### Added
+- File > Make a video...: choose a picture, length, frame rate and size, and get a finished video with sound while you go on working. It can also save only the sound
+- Videos made with --render have sound; --sound saves only the sound
+- Dotted and triplet note lengths (1/8d, 1/16t and others) wherever a module follows the tempo
+- Formula has six inputs, a to f
+- Scripts can set the size of a frame (w and h) and the kind of project (kit)
+
+### Changed
+- Double-clicking an operator opens it in a separate window instead of one inside the app; several can be open at once
+
+### Fixed
+- Adding two solid pictures gave an opacity of 2, which could turn later layers black
+
 ## [0.22.0] - 2026-12-28
 
 ### Added

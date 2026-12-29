@@ -126,6 +126,7 @@ struct ProjectFile { format: u32, #[serde(default)] kit: Option<Kit>, timeline: 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Default)] #[serde(rename_all = "lowercase")]
 pub enum Kit { Designer, Grid, #[default] Both }
 impl Kit {
+    pub fn name(self) -> String { Kit::ALL.iter().find(|k| k.0 == self).map_or("both".into(), |k| k.1.to_lowercase()) }
     pub const ALL: [(Kit, &str, &str); 3] = [(Kit::Designer, "Designer", "Visuals: images, 3D, points, signals and data."), (Kit::Grid, "Grid", "Sound: a modular synthesizer, ready to play."), (Kit::Both, "Both", "Everything together, so that sound and picture can drive each other.")];
     /// Whether the add menu shows an operator, inside or outside a LoomenGrid. Grid modules only live inside one.
     pub fn offers(self, d: &crate::ops::OpDef, inside: bool) -> bool { let module = d.family == Family::Grid; if module && !inside || d.ty == "loomengrid" && inside { return false; } match self { Kit::Designer => !module && d.ty != "loomengrid", Kit::Grid => module || d.ty == "loomengrid", Kit::Both => true } }

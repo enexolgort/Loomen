@@ -83,7 +83,7 @@ impl App {
                 if b.clicked() { match k { 0 => self.e.g.nodes.get_mut(&id).unwrap().viewer ^= true, 1 => self.e.g.nodes.get_mut(&id).unwrap().bypass ^= true, _ => self.toggle_display(id) } self.dirty = true; } } }
             if resp.drag_started_by(PointerButton::Primary) || resp.clicked() { let add = ui.input(|i| i.modifiers.shift || i.modifiers.command); if resp.clicked() && add && selected { self.sel.retain(|s| *s != id); } else { if !selected && !add { self.sel.clear(); } self.sel.retain(|s| *s != id); self.sel.push(id); } }
             if resp.dragged_by(PointerButton::Primary) && !space { let ids = self.sel.clone(); self.carry(ui, id, &ids, resp.drag_delta() / z); }
-            if resp.double_clicked() { if self.e.g.nodes[&id].is_comp() { self.enter(id); return; } if self.text_target(id) { self.text_node = Some(id); } else { self.viewer = Some(id); } }
+            if resp.double_clicked() { let c = ui.ctx().clone(); self.open_op(&c, id); if self.cur == id { return; } }
             // resize from the corner
             let grip = ui.interact(Rect::from_center_size(r.right_bottom(), Vec2::splat(14.0)), Id::new(("g", id)), Sense::drag()).on_hover_cursor(CursorIcon::ResizeNwSe); if grip.dragged() { self.stretch(ui, id, grip.drag_delta() / z, [90.0, 44.0], [900.0, 700.0]); }
             resp.context_menu(|ui| self.node_menu(ui, id));
@@ -121,7 +121,7 @@ impl App {
     pub fn node_menu(&mut self, ui: &mut Ui, id: NodeId) {
         if !self.sel.contains(&id) { self.sel = vec![id]; }
         if self.e.g.nodes[&id].is_comp() && ui.button("Go inside").clicked() { self.enter(id); return; }
-        if ui.button("Open viewer").clicked() { self.viewer = Some(id); } if self.text_target(id) && ui.button(if self.has_curves(id) { "Edit curves" } else { "Edit text" }).clicked() { self.text_node = Some(id); }
+        if ui.button("Open viewer").clicked() { let c = ui.ctx().clone(); self.peek(&c, id); } if self.text_target(id) && ui.button(if self.has_curves(id) { "Edit curves" } else { "Edit text" }).clicked() { let c = ui.ctx().clone(); self.edit_text(&c, id); }
         if ui.button("Rename").clicked() { self.rename = Some((id, self.e.g.nodes[&id].name.clone())); } if ui.button("Copy path").clicked() { let p = self.e.g.path(id); ui.ctx().copy_text(p); }
         if ui.button("Collapse into component").clicked() { let s = self.sel.clone(); match self.e.g.collapse(&s) { Ok(c) => { self.sel = vec![c]; self.dirty = true; } Err(x) => self.toast(x) } }
         ui.menu_button("Comment", |ui| if ui.text_edit_singleline(&mut self.e.g.nodes.get_mut(&id).unwrap().comment).changed() { self.dirty = true; });

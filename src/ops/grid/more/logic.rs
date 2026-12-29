@@ -68,7 +68,7 @@ pub fn defs() -> Vec<OpDef> {
         m("maximum_grid", mi, "The highest of up to six inputs.", six, out),
         m("product_grid", mi, "Multiplies up to six inputs.", six, out),
         m("average_of_grid", mi, "The average of the wired inputs, so that more inputs do not get louder.", six, out),
-        m("formula_grid", mi, "Works out a formula with a, b, c, d, pitch and time (s). It knows + - * / % ^ < > <= >= == !=, pi, and sin cos tan abs min max floor fract sqrt exp log tanh clamp mix.", &["a", "b", "c", "d"], out).str("formula", "Formula", "tanh(a * 3)"),
+        m("formula_grid", mi, "Works out a formula with a, b, c, d, e, f, pitch and time (s). It knows + - * / % ^ < > <= >= == !=, pi, and sin cos tan abs min max floor fract sqrt exp log tanh clamp mix.", &["a", "b", "c", "d", "e", "f"], out).str("formula", "Formula", "tanh(a * 3)"),
         m("slope_grid", mi, "How fast the input rises or falls, up to 10 either way.", &["in"], out).f("per", "Change in this time (s)", 0.005, 0.0001, 10.0).f("smooth", "Smooth (s)", 0.005, 0.0, 1.0),
         m("integrate_grid", mi, "Adds up the input over time: a steady 1 climbs by the speed every second.", &["in", "restart"], out).f("speed", "Speed", 1.0, -100.0, 100.0).f("limit", "Limit", 1.0, 0.001, 100.0).menu("edge", "At the limit", "stop wrap"),
         m("constants_grid", mi, "Three numbers that never change by themselves.", &[], &["a", "b", "c"]).f("a", "Value a", 0.25, -4.0, 4.0).f("b", "Value b", 0.5, -4.0, 4.0).f("c", "Value c", 1.0, -4.0, 4.0),

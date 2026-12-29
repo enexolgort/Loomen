@@ -96,9 +96,9 @@ dsp!(Lfo, |s, n, p, i, o| {
     let y = match p[0] as i32 { 0 => (f * TAU).sin(), 1 => 1.0 - 4.0 * ((f + 0.25).fract() - 0.5).abs(), 2 => 2.0 * f - 1.0, 3 => if f < 0.5 { 1.0 } else { -1.0 }, 4 => r(k), _ => { let u = f * f * (3.0 - 2.0 * f); r(k) + (r(k + 1.0) - r(k)) * u } };
     o[0] = [(if p[4] > 0.5 { y } else { y * 0.5 + 0.5 }) * p[3]; 2];
 });
-/// Length in quarter notes of the choices in every sync menu.
-pub const SYNC: &str = "free 4-bars 2-bars 1-bar 1/2 1/4 1/8 1/8t 1/16 1/32";
-pub fn beats(k: i32) -> f64 { [0.0, 16.0, 8.0, 4.0, 2.0, 1.0, 0.5, 1.0 / 3.0, 0.25, 0.125][k.clamp(0, 9) as usize] }
+/// Length in quarter notes of the choices in every sync menu: d is dotted (half as long again), t a triplet. New ones go last, as projects may point at a place in the list.
+pub const SYNC: &str = "free 4-bars 2-bars 1-bar 1/2 1/4 1/8 1/8t 1/16 1/32 1/2d 1/4d 1/8d 1/16d 1/4t 1/16t";
+pub fn beats(k: i32) -> f64 { [0.0, 16.0, 8.0, 4.0, 2.0, 1.0, 0.5, 1.0 / 3.0, 0.25, 0.125, 3.0, 1.5, 0.75, 0.375, 2.0 / 3.0, 1.0 / 6.0][k.clamp(0, 15) as usize] }
 
 // ----- envelopes -----
 #[derive(Default)] pub struct Adsr { v: f32, down: bool, e: Edge }
@@ -194,3 +194,7 @@ dsp!(Reverb, |s, n, p, i, o| {
 #[derive(Default)] pub struct Chorus { l: [Line; 2], t: f32 }
 dsp!(Chorus, |s, n, p, i, o| { s.t = (s.t + p[0] * DT).fract(); let x = i[0].or(0.0); for k in 0..2 { s.l[k].fit(4096); s.l[k].write(x[k]); let a = |q: f32| (12.0 + 8.0 * p[1] * ((s.t + q + k as f32 * 0.25) * TAU).sin()) * 0.001 * RATE; let y = (s.l[k].read(a(0.0)) + s.l[k].read(a(0.5))) * 0.5; o[0][k] = x[k] * (1.0 - p[2]) + y * p[2]; } });
 #[derive(Default)] pub struct Sum; dsp!(Sum, |s, n, p, i, o| { let x = i[0].or(0.0); o[0] = both(|k| x[k] * p[0]); });
+#[cfg(test)] #[test] fn every_sync_choice_has_a_length() {
+    let of = |s: &str| if s == "free" { 0.0 } else if let Some((n, u)) = s.split_once('-') { let _ = u; n.parse::<f64>().unwrap() * 4.0 } else { let r = s.strip_prefix("1/").unwrap(); let (n, k) = if let Some(n) = r.strip_suffix('d') { (n, 1.5) } else if let Some(n) = r.strip_suffix('t') { (n, 2.0 / 3.0) } else { (r, 1.0) }; 4.0 / n.parse::<f64>().unwrap() * k };
+    for (k, s) in SYNC.split(' ').enumerate() { assert!((beats(k as i32) - of(s)).abs() < 1e-9, "{s}"); }
+}

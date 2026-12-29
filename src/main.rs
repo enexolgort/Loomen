@@ -1,4 +1,4 @@
-mod awake; mod data; mod engine; mod gpu; mod graph; mod io; mod noise; mod ops; mod points; mod py; mod render; mod ui;
+mod awake; mod data; mod engine; mod film; mod gpu; mod graph; mod io; mod noise; mod ops; mod points; mod py; mod render; mod ui;
 #[cfg(test)] mod tests;
 use eframe::egui;
 use graph::{Graph, ROOT};
@@ -8,8 +8,9 @@ const USAGE: &str = "Loomen - real-time node-based visual programming
 
 usage: loomen [project.petd] [options]
   --gpu high|low|NAME     which graphics card to use (default: high)
-  --edit OP               open the text or curve editor of operator OP
-  --render OP FILE.png    render operator OP without a window, then exit (.mp4 records every frame)
+  --edit OP               open operator OP in its own window
+  --render OP FILE.png    render operator OP without a window, then exit (.mp4 records every frame, with sound)
+  --sound FILE.wav        record only the sound of --frames frames, then exit
   --frames N              frames to advance before --render or --shot (default 60)
   --fps N                 frames per second of a video
   --skip N                frames to run before a video starts
@@ -19,12 +20,14 @@ usage: loomen [project.petd] [options]
   --full                  --shot shows the full-screen output, as with F1
   --save FILE.petd        write the loaded project to a file, then exit
   --size WxH              picture size for --render, for projects that use the default size
+  --folder DIR            where the project looks for its files (default: next to it)
+  --progress              report every frame of a video, and stop when the input closes
   --list                  list every operator
   --about OP              settings of one operator
   --version, --help";
-struct Args { file: Option<String>, gpu: String, render: Option<(String, String)>, shot: Option<(String, u32, u32)>, frames: u32, script: Option<String>, edit: Option<String>, view: Option<String>, scale: f32, size: Option<(u32, u32)>, skip: u32, fps: f64, save: Option<String>, full: bool }
+struct Args { file: Option<String>, gpu: String, render: Option<(String, String)>, shot: Option<(String, u32, u32)>, frames: u32, script: Option<String>, edit: Option<String>, view: Option<String>, scale: f32, size: Option<(u32, u32)>, skip: u32, fps: f64, save: Option<String>, full: bool, sound: Option<String>, folder: Option<String>, progress: bool }
 fn args() -> Result<Args, String> {
-    let mut a = Args { file: None, gpu: "high".into(), render: None, shot: None, frames: 60, script: None, edit: None, view: None, scale: 1.0, size: None, skip: 0, fps: 0.0, save: None, full: false }; let mut it = std::env::args().skip(1);
+    let mut a = Args { file: None, gpu: "high".into(), render: None, shot: None, frames: 60, script: None, edit: None, view: None, scale: 1.0, size: None, skip: 0, fps: 0.0, save: None, full: false, sound: None, folder: None, progress: false }; let mut it = std::env::args().skip(1);
     while let Some(x) = it.next() { let mut nx = |w: &str| it.next().ok_or(format!("{x} needs {w}")); match x.as_str() {
         "--help" | "-h" => { println!("{USAGE}"); std::process::exit(0) } "--version" => { println!("loomen {}", env!("CARGO_PKG_VERSION")); std::process::exit(0) }
         "--list" => { for d in ops::all() { println!("{:<10} {:<18} {}", d.family.name(), d.ty, d.help); } std::process::exit(0) }
@@ -32,6 +35,7 @@ fn args() -> Result<Args, String> {
         "--size" => { let s = nx("a size such as 1080x1920")?; a.size = Some(s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))).ok_or("size must look like 1080x1920")?); }
         "--fps" => a.fps = nx("a number")?.parse::<f64>().ok().filter(|f| (1.0..=240.0).contains(f)).ok_or("--fps needs a number from 1 to 240")?,
         "--skip" => a.skip = nx("a number")?.parse().map_err(|_| "--skip needs a number")?,
+        "--sound" => a.sound = Some(nx("a file")?), "--folder" => a.folder = Some(nx("a folder")?), "--progress" => a.progress = true,
         "--full" => a.full = true, "--save" => a.save = Some(nx("a file")?), "--edit" => a.edit = Some(nx("an operator path")?), "--gpu" => a.gpu = nx("a name")?, "--frames" => a.frames = nx("a number")?.parse().map_err(|_| "--frames needs a number")?, "--view" => a.view = Some(nx("camera positions")?), "--scale" => a.scale = nx("a number")?.parse::<f32>().ok().filter(|s| (0.25..=8.0).contains(s)).ok_or("--scale needs a number from 0.25 to 8")?, "--run" => a.script = Some(nx("a script")?),
         "--render" => a.render = Some((nx("an operator path")?, nx("a file")?)), "--shot" => { let f = nx("a file")?; let s = nx("a size such as 1600x900")?; let (w, h) = s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))).ok_or("size must look like 1600x900")?; a.shot = Some((f, w, h)); }
         f if f.starts_with('-') => return Err(format!("unknown option {f}\n\n{USAGE}")), f => a.file = Some(f.into()) } }
@@ -40,7 +44,7 @@ fn args() -> Result<Args, String> {
 fn main() { if let Err(e) = run() { eprintln!("loomen: {e}"); std::process::exit(1); } }
 fn run() -> Result<(), String> {
     let a = args()?;
-    if a.render.is_some() || a.shot.is_some() || a.save.is_some() { return headless(a); }
+    if a.render.is_some() || a.shot.is_some() || a.save.is_some() || a.sound.is_some() { return headless(a); }
     let want = a.gpu.to_lowercase();
     let mut setup = egui_wgpu::WgpuSetupCreateNew::without_display_handle();
     setup.power_preference = if want == "low" { wgpu::PowerPreference::LowPower } else { wgpu::PowerPreference::HighPerformance };
@@ -56,7 +60,13 @@ fn run() -> Result<(), String> {
         Ok(app)
     })
 }
-fn is_video(f: &str) -> bool { [".mp4", ".mov", ".mkv", ".webm"].iter().any(|x| f.to_lowercase().ends_with(x)) }
+fn film(e: &mut engine::Engine, a: &Args, op: Option<graph::NodeId>, out: &str) -> Result<(), String> {
+    static STOP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    if a.fps > 0.0 { e.g.timeline.fps = a.fps; } let f = film::Film { op, out: std::path::Path::new(out), frames: a.frames, skip: a.skip, dt: 1.0 / e.g.timeline.fps }; let all = f.skip + f.frames.max(1);
+    if a.progress { std::thread::spawn(|| { let _ = std::io::copy(&mut std::io::stdin(), &mut std::io::sink()); STOP.store(true, std::sync::atomic::Ordering::Relaxed); }); }
+    let made = film::make(e, &f, &STOP, |k| if a.progress { println!("frame {k}/{all}"); })?; failing(e);
+    if a.progress { println!("made {}", made.display()); } else if made != f.out { println!("{out} exists already, so this one is {}", made.display()); } Ok(())
+}
 /// Camera moves for --view: `frame x y zoom; ...` with x, y the point of the network in the middle.
 fn camera(s: &str) -> Result<Vec<[f32; 4]>, String> {
     let v: Vec<[f32; 4]> = s.split(';').filter(|k| !k.trim().is_empty()).map(|k| { let n: Vec<f32> = k.split_whitespace().filter_map(|x| x.parse().ok()).collect(); <[f32; 4]>::try_from(n).map_err(|_| format!("--view: '{}' is not: frame x y zoom", k.trim())) }).collect::<Result<_, _>>()?;
@@ -74,23 +84,15 @@ fn failing(e: &engine::Engine) {
 }
 fn headless(a: Args) -> Result<(), String> {
     let mut e = engine::Engine::new(gpu::Gpu::headless_on(a.gpu != "low")?); e.offline = true;
-    if a.render.is_some() || a.save.is_some() {
-        match &a.file { Some(f) => { let (g, w) = Graph::load(&std::fs::read_to_string(f).map_err(|x| format!("{f}: {x}"))?)?; for x in w { eprintln!("warning: {x}"); } e.project_dir = std::path::Path::new(f).parent().map(|p| p.into()).unwrap_or_default(); e.replace_graph(g); } None => {} }
+    if a.render.is_some() || a.save.is_some() || a.sound.is_some() {
+        match &a.file { Some(f) => { let (g, w) = Graph::load(&std::fs::read_to_string(f).map_err(|x| format!("{f}: {x}"))?)?; for x in w { eprintln!("warning: {x}"); } e.project_dir = std::path::Path::new(f).parent().map(|p| p.into()).unwrap_or_default(); e.replace_graph(g); } None => {} } if let Some(d) = &a.folder { e.project_dir = d.into(); }
         if let Some(s) = &a.script { e.run(ROOT, s)?; }
         if let Some((w, h)) = a.size { for n in e.g.nodes.values_mut() { if n.family() == graph::Family::Image && n.param("resw").is_some_and(|p| p.value.num() == p.def.default.num() && p.expr.is_none()) { n.set("resw", graph::Value::Num(w as f64)); n.set("resh", graph::Value::Num(h as f64)); } } }
         if let Some(f) = &a.save { std::fs::write(f, e.g.save()).map_err(|x| format!("{f}: {x}"))?; }
+        if let Some(f) = &a.sound { if !film::is(f, &film::SOUND) { return Err(format!("--sound needs a file that ends in {}", film::SOUND.join(", "))); } return film(&mut e, &a, None, f); }
         let Some((op, out)) = &a.render else { return Ok(()) };
         let id = e.g.resolve(ROOT, op).ok_or(format!("no operator '{op}'"))?; if a.fps > 0.0 { e.g.timeline.fps = a.fps; } let dt = 1.0 / e.g.timeline.fps;
-        if is_video(out) {
-            let mut enc: Option<io::Encoder> = None;
-            for _ in 0..a.skip { e.step(dt); e.output(id, 0); e.finish(); let _ = e.gpu.device.poll(wgpu::PollType::wait_indefinitely()); }
-            for _ in 0..a.frames.max(1) {
-                e.step(dt); let o = e.output(id, 0); if let Some(x) = e.error(id) { return Err(format!("{op}: {x}")); }
-                let data::Out::Image(t) = o else { return Err(format!("{op} is not an image")) }; let px = e.gpu.read_rgba8(&t)?; e.finish();
-                if enc.is_none() { enc = Some(io::Encoder::start(std::path::Path::new(out), t.w, t.h, (1.0 / dt) as f32, "high")?); } enc.as_mut().unwrap().write(&px, t.w, t.h)?;
-            }
-            failing(&e); let Some(enc) = enc else { return Ok(()) }; if enc.path != std::path::Path::new(out) { println!("{out} exists already, so this one is {}", enc.path.display()); } return enc.finish();
-        }
+        if film::is(out, &film::VIDEO) { return film(&mut e, &a, Some(id), out); }
         for _ in 0..a.frames.max(1) - 1 { e.step(dt); e.output(id, 0); e.finish(); let _ = e.gpu.device.poll(wgpu::PollType::wait_indefinitely()); } // heavy pictures would pile up in memory
         e.step(dt); let o = e.output(id, 0); if let Some(x) = e.error(id) { return Err(format!("{op}: {x}")); }
         let data::Out::Image(t) = o else { return Err(format!("{op} is not an image")) }; let px = e.gpu.read_rgba8(&t)?; failing(&e);
@@ -102,7 +104,7 @@ fn headless(a: Args) -> Result<(), String> {
     if let Some(i) = app.e.g.nodes[&ROOT].children.last() { app.sel = vec![*i]; } app.want_frame = false;
     let ctx = egui::Context::default(); let target = app.e.gpu.texture(w, h, fmt); let sd = egui_wgpu::ScreenDescriptor { size_in_pixels: [w, h], pixels_per_point: a.scale };
     let fps = if a.fps > 0.0 { a.fps } else { 60.0 }; app.e.g.timeline.fps = fps;
-    let cam = a.view.as_deref().map(camera).transpose()?; let mut enc = if is_video(&out) { Some(io::Encoder::start(std::path::Path::new(&out), w, h, fps as f32, "high")?) } else { None };
+    let cam = a.view.as_deref().map(camera).transpose()?; let mut enc = if film::is(&out, &film::VIDEO) { Some(io::Encoder::start(std::path::Path::new(&out), w, h, fps as f32, "high")?) } else { None };
     for k in 0..(a.frames + a.skip).max(2) {
         if k == 0 { app.sel.clear(); app.want_frame = true; } if k == 1 && cam.is_none() && enc.is_none() && let Some(i) = app.e.g.nodes[&ROOT].children.last() { app.sel = vec![*i]; }
         if enc.is_some() { app.quiet(); }

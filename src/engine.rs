@@ -60,6 +60,8 @@ impl Engine {
         self.project_dir.join(p)
     }
 
+    /// Whether sound goes anywhere: to the speakers, or into a file being made.
+    pub fn heard(&self) -> bool { !self.offline || self.audio.tape.is_some() }
     /// Advance time by `dt` seconds and run everything that must run without being looked at.
     pub fn step(&mut self, dt: f64) {
         self.tick += 1;
@@ -336,7 +338,7 @@ impl py::Host for HostCx<'_> {
                     "par" => V::Obj("pars", id, "".into()), "panel" => V::Obj("panel", id, "".into()), "children" => py::list(x.children.iter().map(|c| op(*c)).collect()), "inputs" => py::list(x.inputs.iter().flatten().map(|w| op(w.node)).collect()),
                     "outputs" => py::list(self.e.g.nodes.values().filter(|m| m.inputs.iter().flatten().any(|w| w.node == id)).map(|m| op(m.id)).collect()),
                     "x" => V::Num(x.pos[0] as f64), "y" => V::Num(x.pos[1] as f64), "text" => { if x.family() != Family::Data { return Err(format!("{} has no text", x.name)); } let t = self.data(id)?; s(t.to_text()) }
-                    "comment" => s(&x.comment), "bypass" => V::Bool(x.bypass), "display" => V::Bool(x.display), "error" => self.e.error(id).map_or(V::None, s), "cookTime" => V::Num(self.e.rt.get(&id).map_or(0.0, |r| r.ms as f64)),
+                    "kit" if id == ROOT => s(&self.e.g.kit.name()), "w" if x.ty.ty == "annotation" => V::Num(x.size[0] as f64), "h" if x.ty.ty == "annotation" => V::Num(x.size[1] as f64), "comment" => s(&x.comment), "bypass" => V::Bool(x.bypass), "display" => V::Bool(x.display), "error" => self.e.error(id).map_or(V::None, s), "cookTime" => V::Num(self.e.rt.get(&id).map_or(0.0, |r| r.ms as f64)),
                     "attributes" => match self.e.output(id, 0) { Out::Points(p) => py::list(p.names().iter().map(s).collect()), _ => return Err(format!("{} holds no points", self.e.g.path(id))) },
                     "numRows" => V::Int(self.data(id)?.grid().len() as i64), "numCols" => V::Int(self.data(id)?.cols().max(1) as i64),
                     "width" | "height" | "numChans" | "numSamples" | "rate" | "numPoints" | "numPrims" | "chans" => match (self.e.output(id, 0), n) { (Out::Image(t), "width") => V::Int(t.w as i64), (Out::Image(t), "height") => V::Int(t.h as i64), (Out::Signal(g), "numChans") => V::Int(g.ch.len() as i64), (Out::Signal(g), "numSamples") => V::Int(g.len() as i64), (Out::Signal(g), "rate") => V::Num(g.rate as f64), (Out::Signal(g), "chans") => py::list(g.ch.iter().map(|c| V::Obj("channel", id, c.name.as_str().into())).collect()), (Out::Mesh(m), "numPoints") => V::Int(m.pts.len() as i64), (Out::Mesh(m), "numPrims") => V::Int(m.prims.len() as i64), (Out::Points(p), "numPoints") => V::Int(self.e.gpu.count_of(&p)? as i64), _ => return Err(format!("{} has no '{n}'", self.e.g.path(id))) },
@@ -357,7 +359,8 @@ impl py::Host for HostCx<'_> {
                 if n == "name" { let t = self.show(&v); self.e.g.rename(id, &t); return Ok(()); }
                 if n == "text" { let t = self.show(&v); return self.edit_text(id, t); }
                 if n == "comment" { let t = self.show(&v); self.e.g.get_mut(id).ok_or("gone")?.comment = t; return Ok(()); }
-                let x = self.to_num(&v)?; let nd = self.e.g.get_mut(id).ok_or("operator no longer exists")?;
+                if n == "kit" && id == ROOT { let t = self.show(&v); self.e.g.kit = Kit::ALL.into_iter().find(|k| k.1.eq_ignore_ascii_case(&t)).ok_or("kit is designer, grid or both")?.0; return Ok(()); }
+                let x = self.to_num(&v)?; let nd = self.e.g.get_mut(id).ok_or("operator no longer exists")?; if nd.ty.ty == "annotation" && (n == "w" || n == "h") { nd.size[(n == "h") as usize] = (x as f32).clamp(60.0, 20_000.0); return Ok(()); }
                 match n { "x" => nd.pos[0] = x as f32, "y" => nd.pos[1] = x as f32, "bypass" => nd.bypass = x != 0.0, "viewer" => nd.viewer = x != 0.0,
                     "display" => { let p = nd.parent; nd.display = x != 0.0; if x != 0.0 && nd.family() == Family::Image { for c in self.e.g.nodes[&p].children.clone() { let m = self.e.g.nodes.get_mut(&c).unwrap(); if c != id && m.family() == Family::Image { m.display = false; } } } }
                     _ => return Err(format!("cannot set '{n}' on an operator")) }
@@ -403,7 +406,7 @@ impl py::Host for HostCx<'_> {
         Ok(match m {
             "op" => { let p = self.text(a, 0)?; self.e.g.resolve(id, &p).map_or(V::None, op) } "ops" => { let p = self.text(a, 0)?; py::list(self.e.g.matches(id, &p).into_iter().map(op).collect()) } "parent" => op(self.e.g.nodes[&id].parent),
             "create" => { let t = self.text(a, 0)?; let n = match a.get(1) { Some(v) => Some(self.show(v)), None => None }; if self.e.g.nodes.len() > 20_000 { return Err("too many operators".into()); } let k = self.e.g.nodes[&id].children.len() as f32; let nid = self.e.g.create(id, &t, n.as_deref(), [(k % 8.0) * 180.0, (k / 8.0).floor() * 140.0])?;
-                for (n, v) in kw { match n.as_str() { "text" if self.e.g.nodes[&nid].param("text").is_some() => self.set_par(nid, n, v.clone())?, "x" | "y" | "text" | "display" | "viewer" | "comment" => self.set_attr(&op(nid), n, v.clone())?, _ => self.set_par(nid, n, v.clone())? } } op(nid) }
+                for (n, v) in kw { match n.as_str() { "text" if self.e.g.nodes[&nid].param("text").is_some() => self.set_par(nid, n, v.clone())?, "x" | "y" | "text" | "display" | "viewer" | "comment" => self.set_attr(&op(nid), n, v.clone())?, "w" | "h" if t == "annotation" => self.set_attr(&op(nid), n, v.clone())?, _ => self.set_par(nid, n, v.clone())? } } op(nid) }
             "copy" => { let V::Obj("op", src, _) = a.first().ok_or("copy() needs an operator")? else { return Err("copy() needs an operator".into()) }; let d = self.e.g.copy(&[*src]); let v = self.e.g.paste(id, &d, [160.0, 0.0])?; let n = *v.first().ok_or("nothing copied")?; if let Some(t) = a.get(1) { let t = self.show(t); self.e.g.rename(n, &t); } op(n) }
             "destroy" => { if id == ROOT { return Err("the root cannot be destroyed".into()); } self.e.kill.push(id); V::None }
             "connect" | "setInput" => { let (slot, src) = if m == "setInput" { (a.first(), a.get(1)) } else { (a.get(1), a.first()) }; let slot = match slot { Some(v) => self.to_num(v)? as usize, None => 0 }; let out = match a.get(2) { Some(v) => self.to_num(v)? as usize, None => 0 }; match src { Some(V::Obj("op", f, _)) => self.e.g.connect(*f, out, id, slot)?, Some(V::None) => self.e.g.disconnect(id, slot), _ => return Err("connect() needs an operator".into()) } op(id) }

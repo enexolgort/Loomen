@@ -1,6 +1,8 @@
 //! The editor: application state, panels and shortcuts.
+pub mod apart;
 pub mod code;
 pub mod curves;
+pub mod film;
 pub mod gesture;
 pub mod network;
 pub mod params;
@@ -54,13 +56,13 @@ pub struct App {
     pub theme: Theme, applied: Option<Theme>, editor: theme_editor::ThemeEditor, pub back: Backdrop, blur: Option<Arc<Tex>>,
     texs: HashMap<u64, (TextureId, wgpu::TextureView)>, pub previews: HashMap<NodeId, (u64, Arc<Tex>)>, pub orbits: HashMap<NodeId, Orbit>,
     undo: Vec<String>, redo: Vec<String>, last: String, saved: String, pub dirty: bool, path: Option<PathBuf>,
-    pub creator: Option<Creator>, pub wire: Option<(NodeId, usize, bool)>, pub boxsel: Option<Pos2>, pub text_node: Option<NodeId>, pub viewer: Option<NodeId>,
+    pub creator: Option<Creator>, pub wire: Option<(NodeId, usize, bool)>, pub boxsel: Option<Pos2>, pub text_node: Option<NodeId>, pub peeks: Vec<apart::Peek>, busy: bool,
     console: bool, input: String, history: Vec<String>, hist: usize, perf: bool, pub perform: bool, help: bool, status: (String, f64), pending: Option<Pending>, clip: String, pub page: String,
     pub rename: Option<(NodeId, String)>, last_t: std::time::Instant, drawn: std::time::Instant, usual: std::time::Duration, autosave: f64, pub close: bool, scroll: gesture::Scroll, pub snap: bool, pub choosing: bool, held: Option<Held>, pub pinch: Option<gesture::Pinch>, zoomed: f32, curves: curves::Curves, code: code::Editor,
-    pub carried: Vec<NodeId>,
+    pub carried: Vec<NodeId>, pub film: Option<film::Film>, pub filmed: Option<film::Film>, pub job: Option<film::Job>,
 }
 
-const KEYS: &str = "Tab or double-click   add an operator\nDrag from a connector   wire operators\nClick a wire   remove it\nTwo-finger swipe   pan (trackpad)\nPinch, or Ctrl + swipe   zoom (trackpad)\nMouse wheel   zoom\nHold Space and move, middle drag, arrows   pan\n+ and -   zoom\nF   frame selection / all\nShift + Tab   snap to grid on or off\nHold Ctrl while dragging   the opposite, for that move\nEnter   go inside a component\nU or Backspace   go up\nDelete   delete\nCtrl C / V / D   copy, paste, duplicate\nCtrl G   collapse into a component\nCtrl Z / Shift Z   undo, redo\nE   edit text, shader or curves\nP   open in the viewer\nB   bypass      R   display\nCtrl Space   play / pause\nF1   full-screen output\nF2   rename      F4   console";
+const KEYS: &str = "Tab or double-click   add an operator\nDrag from a connector   wire operators\nClick a wire   remove it\nTwo-finger swipe   pan (trackpad)\nPinch, or Ctrl + swipe   zoom (trackpad)\nMouse wheel   zoom\nHold Space and move, middle drag, arrows   pan\n+ and -   zoom\nF   frame selection / all\nShift + Tab   snap to grid on or off\nHold Ctrl while dragging   the opposite, for that move\nEnter   go inside a component\nU or Backspace   go up\nDelete   delete\nCtrl C / V / D   copy, paste, duplicate\nCtrl G   collapse into a component\nCtrl Z / Shift Z   undo, redo\nDouble-click an operator   open it in its own window\nE   edit text, shader or curves in a window\nP   see it in a window\nCtrl W   close such a window\nB   bypass      R   display\nCtrl Space   play / pause\nF1   full-screen output\nF2   rename      F4   console";
 
 /// Where a picture goes when its height fills `full`, and which part of it shows. Only the sides are ever cut off.
 fn fit_height(full: Rect, aspect: f32) -> (Rect, Rect) {
@@ -76,7 +78,7 @@ impl App {
     pub fn new(e: Engine, rend: Rend, adapter: String, software: bool) -> App {
         let last = e.g.save();
         App { e, rend, adapter, software, cur: ROOT, sel: vec![], views: HashMap::new(), want_frame: true, theme: Theme::load_active(), applied: None, editor: Default::default(), back: Backdrop { tex: None, screen: Rect::ZERO }, blur: None, texs: HashMap::new(), previews: HashMap::new(), orbits: HashMap::new(),
-            undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, viewer: None, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), drawn: std::time::Instant::now(), usual: crate::awake::STEP, autosave: 0.0, close: false, scroll: Default::default(), snap: !cfg!(test) && theme::load_snap(), choosing: false, held: None, pinch: None, zoomed: 1.0, curves: Default::default(), code: Default::default(), carried: vec![] }
+            film: None, filmed: None, job: None, undo: vec![], redo: vec![], saved: last.clone(), last, dirty: false, path: None, creator: None, wire: None, boxsel: None, text_node: None, peeks: vec![], busy: false, console: false, input: String::new(), history: vec![], hist: 0, perf: false, perform: false, help: false, status: (String::new(), 0.0), pending: None, clip: String::new(), page: String::new(), rename: None, last_t: std::time::Instant::now(), drawn: std::time::Instant::now(), usual: crate::awake::STEP, autosave: 0.0, close: false, scroll: Default::default(), snap: !cfg!(test) && theme::load_snap(), choosing: false, held: None, pinch: None, zoomed: 1.0, curves: Default::default(), code: Default::default(), carried: vec![] }
     }
     /// Nothing but the network and its bars, for filming.
     pub fn quiet(&mut self) { self.status.0.clear(); }
@@ -92,7 +94,7 @@ impl App {
     }
 
     // ----- document -----
-    fn reset(&mut self) { self.cur = ROOT; self.sel.clear(); self.views.clear(); self.want_frame = true; self.undo.clear(); self.redo.clear(); self.viewer = None; self.text_node = None; self.curves = Default::default(); self.code = Default::default(); self.previews.clear(); self.orbits.clear(); self.creator = None; self.last = self.e.g.save(); self.saved = self.last.clone(); }
+    fn reset(&mut self) { self.cur = ROOT; self.sel.clear(); self.views.clear(); self.want_frame = true; self.undo.clear(); self.redo.clear(); self.peeks.clear(); self.text_node = None; self.curves = Default::default(); self.code = Default::default(); self.previews.clear(); self.orbits.clear(); self.creator = None; self.last = self.e.g.save(); self.saved = self.last.clone(); }
     /// A fresh copy of an example; saving asks for a place.
     fn example(&mut self, s: &str) {
         match Graph::load(s) { Ok((g, _)) => { self.e.replace_graph(g); self.path = None; self.reset(); self.enter_grid(); } Err(x) => self.toast(x) }
@@ -113,7 +115,7 @@ impl App {
         }
     }
     /// Open the text or curve editor of the operator at `path`.
-    pub fn edit(&mut self, path: Option<&str>) { if let Some(p) = path { self.text_node = self.e.g.resolve(ROOT, p).filter(|i| self.text_target(*i)); if self.text_node.is_none() { eprintln!("nothing to edit at '{p}'"); } } }
+    pub fn edit(&mut self, path: Option<&str>) { if let Some(p) = path { let id = self.e.g.resolve(ROOT, p).filter(|i| *i != ROOT); self.text_node = id.filter(|i| self.text_target(*i)); match id { None => eprintln!("nothing to open at '{p}'"), Some(i) if self.text_node.is_none() => self.peeks.push(apart::Peek::new(i)), _ => {} } } }
     fn unsaved(&self) -> bool { self.last != self.saved }
     pub fn ask(&mut self, p: Pending) { if self.dirty { self.commit(); } if self.unsaved() { self.pending = Some(p); } else { self.go(p); } }
     /// An empty project of one kind. A grid opens inside its synthesizer.
@@ -167,12 +169,12 @@ impl App {
         }
         self.outputs(&ctx);
         let th = &mut self.theme; if self.editor.show(&ctx, th, self.back) { /* applied next frame */ }
-        if self.dirty && !ctx.input(|i| i.pointer.any_down()) && !ctx.text_edit_focused() { self.commit(); }
+        if self.dirty && !self.busy && !ctx.input(|i| i.pointer.any_down()) && !ctx.text_edit_focused() { self.commit(); }
         if self.e.abs_time - self.autosave > 60.0 { self.autosave = self.e.abs_time; if self.dirty { self.commit(); } if self.unsaved() && let Some(p) = &self.path { let _ = std::fs::write(p.with_extension("autosave.petd"), &self.last); } }
         if self.e.quit { self.e.quit = false; self.ask(Pending::Quit); }
         self.e.finish();
         let g = &self.e.g; self.sel.retain(|i| g.get(*i).is_some()); if g.get(self.cur).is_none() { self.cur = ROOT; }
-        for o in [&mut self.viewer, &mut self.text_node] { if o.is_some_and(|i| g.get(i).is_none()) { *o = None; } }
+        self.peeks.retain(|p| g.get(p.id).is_some()); if self.text_node.is_some_and(|i| g.get(i).is_none()) { self.text_node = None; }
         let mut dead = vec![]; self.previews.retain(|k, _| { let ok = g.get(*k).is_some(); if !ok { dead.push(*k as u64 | 1 << 40); } ok });
         self.texs.retain(|k, v| { let id = *k as u32; let ok = *k >> 60 != 0 || g.get(id).is_some(); if !ok { self.rend.write().free_texture(&v.0); } ok });
     }
@@ -245,7 +247,7 @@ impl App {
         if k(Key::F, none) || k(Key::Home, none) { self.want_frame = true; }
         let one = self.sel.last().copied();
         if let Some(i) = one {
-            if k(Key::Enter, none) { self.enter(i); } if k(Key::P, none) { self.viewer = Some(i); } if k(Key::E, none) && self.text_target(i) { self.text_node = Some(i); }
+            if k(Key::Enter, none) { self.enter(i); } if k(Key::P, none) { self.peek(ctx, i); } if k(Key::E, none) && self.text_target(i) { self.edit_text(ctx, i); }
             if k(Key::F2, none) { self.rename = Some((i, self.e.g.nodes[&i].name.clone())); }
             if k(Key::B, none) { for i in self.sel.clone() { let n = self.e.g.nodes.get_mut(&i).unwrap(); n.bypass = !n.bypass; } self.dirty = true; }
             if k(Key::R, none) { self.toggle_display(i); }
@@ -273,6 +275,7 @@ impl App {
                     if ui.button("New...").clicked() { self.choosing = true; } if ui.button("Open...").clicked() { self.open_dialog(); } if ui.button("Save").clicked() { self.save(false); } if ui.button("Save as...").clicked() { self.save(true); }
                     ui.menu_button("Examples", |ui| for (k, (title, _, of)) in EXAMPLES.iter().enumerate() { if k > 0 { ui.separator(); } ui.label(RichText::new(*title).weak()); for (n, x) in *of { if ui.button(*n).clicked() { self.ask(Pending::Example(x)); } } });
                     ui.separator();
+                    if ui.add_enabled(self.job.is_none(), Button::new("Make a video...")).on_hover_text("With its sound, or only the sound").clicked() { self.ask_film(); }
                     if ui.button("Import component...").clicked() && let Some(p) = rfd::FileDialog::new().add_filter("Component", &["petc"]).pick_file() { match std::fs::read_to_string(&p) { Ok(s) => self.paste(&s), Err(x) => self.toast(x.to_string()) } }
                     if ui.add_enabled(!self.sel.is_empty(), Button::new("Export selection...")).clicked() && let Some(p) = rfd::FileDialog::new().add_filter("Component", &["petc"]).set_file_name("component.petc").save_file() { let r = std::fs::write(&p, self.e.g.copy(&self.sel)); self.toast(match r { Ok(_) => format!("exported {}", p.display()), Err(x) => x.to_string() }); }
                     ui.menu_button("Add menu shows", |ui| for (k, n, h) in Kit::ALL { if ui.radio(self.e.g.kit == k, n).on_hover_text(h).clicked() { self.e.g.kit = k; self.dirty = true; } });
@@ -325,25 +328,8 @@ impl App {
     }
     pub fn window<'a>(&self, t: &str) -> Window<'a> { Window::new(t).frame(Frame::NONE.inner_margin(14)) }
     fn windows(&mut self, ctx: &Context) {
-        if let Some(id) = self.text_node {
-            let mut open = true; let n = &self.e.g.nodes[&id]; let title = format!("{}  ·  {}", n.name, n.ty.label);
-            self.window("Text").id(Id::new("texted")).title_bar(false).default_size((ctx.content_rect().size() * 0.86).min(vec2(940.0, 680.0))).min_size([420.0, 260.0]).default_pos([64.0, 52.0]).resizable(true).show(ctx, |ui| {
-                self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius);
-                ui.horizontal(|ui| { ui.strong(title); ui.with_layout(Layout::right_to_left(Align::Center), |ui| { if ui.button("Close").clicked() { open = false; } if self.has_curves(id) { let l = if self.curves.text { "Curves" } else { "Text" }; if ui.button(l).clicked() { self.curves.text = !self.curves.text; } } let n = &self.e.g.nodes[&id]; if !n.ty.text.is_empty() && ui.button("Template").on_hover_text("Replace with the starter template").clicked() { let t = n.ty.text.to_string(); let n = self.e.g.nodes.get_mut(&id).unwrap(); n.text = t; n.touched += 1; self.dirty = true; } }); });
-                if self.has_curves(id) && !self.curves.text { self.curve_editor(ui, id); return; }
-                self.code_editor(ui, id);
-            });
-            if !open { self.text_node = None; }
-        }
-        if let Some(id) = self.viewer {
-            let mut open = true; let name = self.e.g.path(id);
-            self.window("Viewer").id(Id::new("viewer")).title_bar(false).default_size([640.0, 420.0]).resizable(true).show(ctx, |ui| {
-                self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius);
-                ui.horizontal(|ui| { ui.strong(name); ui.with_layout(Layout::right_to_left(Align::Center), |ui| if ui.button("Close").clicked() { open = false; }); });
-                let r = ui.available_rect_before_wrap(); ui.allocate_rect(r, Sense::hover()); self.big_view(ui, r, Some(id), false);
-            });
-            if !open { self.viewer = None; }
-        }
+        self.film_windows(ctx);
+        self.apart_windows(ctx);
         if self.perf { let mut v: Vec<(NodeId, f32, u64)> = self.e.rt.iter().map(|(k, r)| (*k, r.ms, r.cooks)).collect(); v.sort_by(|a, b| b.1.total_cmp(&a.1)); let total: f32 = v.iter().map(|x| x.1).sum();
             self.window("Performance").id(Id::new("perf")).title_bar(false).default_width(360.0).show(ctx, |ui| { self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius); ui.horizontal(|ui| { ui.strong(format!("Cook time (CPU, nested)   {:.0} fps", self.e.fps)); if ui.button("Close").clicked() { self.perf = false; } }); ui.weak(format!("{} operators cooked, {total:.2} ms summed", v.len())); Grid::new("pg").striped(true).show(ui, |ui| for (k, ms, c) in v.into_iter().take(16) { if ui.link(self.e.g.path(k)).clicked() { let p = self.e.g.nodes[&k].parent; self.enter(p); self.sel = vec![k]; } ui.monospace(format!("{ms:.2} ms")); ui.weak(format!("{c} cooks")); ui.end_row(); }); }); }
         if self.help { self.window("Shortcuts").id(Id::new("help")).title_bar(false).show(ctx, |ui| { self.glass(ui, ui.max_rect().expand(12.0), self.theme.radius); ui.strong("Shortcuts"); ui.label(KEYS); if ui.button("Close").clicked() { self.help = false; } }); }

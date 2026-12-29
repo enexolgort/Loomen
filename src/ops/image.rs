@@ -135,7 +135,7 @@ fn bl(a: vec3f, b: vec3f) -> vec3f { let m = i32(p.operation);
   if (m == 17) { let h = rgb2hsv(a); let k = rgb2hsv(b); return hsv2rgb(vec3f(h.x, k.y, k.z)); }
   return a; }
 fn px_(uv: vec2f) -> vec4f { let a = t0(uv); let b = t1(uv); let m = i32(p.operation); var r: vec4f;
-  if (m == 0) { r = a + b * (1.0 - a.a); } else if (m == 1) { r = b + a * (1.0 - b.a); } else if (m == 2) { r = a + b; } else if (m == 3) { r = vec4f(a.rgb - b.rgb, max(a.a, b.a)); }
+  if (m == 0) { r = a + b * (1.0 - a.a); } else if (m == 1) { r = b + a * (1.0 - b.a); } else if (m == 2) { r = vec4f(a.rgb + b.rgb, max(min(a.a + b.a, 1.0), max(a.a, b.a))); } else if (m == 3) { r = vec4f(a.rgb - b.rgb, max(a.a, b.a)); }
   else if (m == 4) { r = a * b.a; } else if (m == 5) { r = a * (1.0 - b.a); } else if (m == 6) { r = a * b.a + b * (1.0 - a.a); }
   else { let s = bl(unpre(a).rgb, unpre(b).rgb); r = vec4f(s * a.a * b.a + a.rgb * (1.0 - b.a) + b.rgb * (1.0 - a.a), a.a + b.a - a.a * b.a); }
   return mix(b, r, p.opacity); }";

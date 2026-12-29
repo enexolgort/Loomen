@@ -14,12 +14,13 @@ type Queue = Arc<Mutex<VecDeque<[f32; 2]>>>;
 // ---------- sound card ----------
 /// Mixer and sound-card output. `clear` drops queued sound, `end_frame` runs once per engine step.
 #[derive(Default)]
-pub struct AudioOut { mix: Vec<[f32; 2]>, queue: Queue, stream: Option<cpal::Stream>, tried: bool, pub error: Option<String>, ratio: f64, pos: f64, prev: [f32; 2], pub level: f32 }
+pub struct AudioOut { mix: Vec<[f32; 2]>, queue: Queue, stream: Option<cpal::Stream>, tried: bool, pub error: Option<String>, ratio: f64, pos: f64, prev: [f32; 2], pub level: f32, /// Takes down everything that would be heard, instead of playing it.
+    pub tape: Option<Tape> }
 impl AudioOut {
     pub fn clear(&mut self) { self.mix.clear(); if let Ok(mut q) = self.queue.lock() { q.clear(); } }
     /// Add one frame's worth of 48 kHz samples; several operators may add to the same frame.
     pub fn push(&mut self, l: &[f32], r: &[f32], gain: f32) {
-        if self.stream.is_none() && !self.tried { self.tried = true; if let Err(e) = self.open() { self.error = Some(e); } }
+        if self.stream.is_none() && !self.tried && self.tape.is_none() { self.tried = true; if let Err(e) = self.open() { self.error = Some(e); } }
         self.add(l, r, gain);
     }
     fn add(&mut self, l: &[f32], r: &[f32], gain: f32) {
@@ -44,7 +45,8 @@ impl AudioOut {
         s.play().map_err(|e| format!("audio output: {e}"))?;
         self.stream = Some(s); self.error = None; Ok(())
     }
-    pub fn end_frame(&mut self, _dt: f32) {
+    pub fn end_frame(&mut self, dt: f32) {
+        if let Some(t) = &mut self.tape { t.add(&self.mix, dt); }
         self.level = self.mix.iter().map(|m| m[0].abs().max(m[1].abs())).fold(self.level * 0.9, f32::max);
         if self.stream.is_none() { self.mix.clear(); return; }
         let Ok(mut q) = self.queue.lock() else { return };
@@ -58,6 +60,26 @@ impl AudioOut {
         }
         let max = (out_rate * 0.25) as usize; let n = q.len(); if n > max { q.drain(..n - max / 2); }
     }
+}
+/// Raw stereo sound on its way to a file. Silence is filled in, so it stays as long as the picture.
+pub struct Tape { f: std::io::BufWriter<std::fs::File>, sent: u64, due: f64, peak: f32, bad: Option<String> }
+impl Tape {
+    pub fn start(p: &Path) -> Result<Tape, String> { Ok(Tape { f: std::io::BufWriter::new(std::fs::File::create(p).map_err(|e| format!("{}: {e}", p.display()))?), sent: 0, due: 0.0, peak: 0.0, bad: None }) }
+    fn add(&mut self, m: &[[f32; 2]], dt: f32) {
+        self.due += dt as f64 * RATE as f64; let quiet = (self.due as u64).saturating_sub(self.sent + m.len() as u64); let quiet = if m.is_empty() || quiet > 2 { quiet } else { 0 };
+        for s in m.iter().copied().chain(std::iter::repeat_n([0.0; 2], quiet as usize)) { for x in s.map(limit) { self.peak = self.peak.max(x.abs()); if let Err(e) = self.f.write_all(&x.to_le_bytes()) { self.bad.get_or_insert(format!("sound: {e}")); } } }
+        self.sent += m.len() as u64 + quiet;
+    }
+    /// Whether there was anything to hear.
+    pub fn finish(mut self) -> Result<bool, String> { self.f.flush().map_err(|e| format!("sound: {e}"))?; self.bad.map_or(Ok(self.peak > 1e-5), Err) }
+}
+/// The name itself, or the name with the first number that is free.
+pub fn free_name(p: &Path) -> PathBuf { let (stem, ext) = (p.file_stem().unwrap_or_default().to_string_lossy(), p.extension().unwrap_or_default().to_string_lossy()); let mut q = p.to_path_buf(); let mut i = 1; while q.exists() { q = p.with_file_name(format!("{stem}_{i}.{ext}")); i += 1; } q }
+/// Puts raw sound under a video, or makes a sound file of it.
+pub fn join(video: Option<&Path>, pcm: &Path, out: &Path) -> Result<(), String> {
+    let mut c = Command::new("ffmpeg"); c.args(["-v", "error", "-n"]); if let Some(v) = video { c.arg("-i").arg(src(v)); } c.args(["-f", "f32le", "-ar", "48000", "-ac", "2", "-i"]).arg(src(pcm));
+    let ext = out.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase(); if video.is_some() { c.args(["-c:v", "copy", "-c:a", if ext == "webm" { "libopus" } else { "aac" }]); if ext != "webm" && ext != "mkv" { c.args(["-movflags", "+faststart"]); } } if !matches!(ext.as_str(), "wav" | "flac") { c.args(["-b:a", "256k"]); }
+    let o = c.arg(src(out)).stdin(Stdio::null()).output().map_err(|e| missing(e, "ffmpeg"))?; if o.status.success() { Ok(()) } else { Err(String::from_utf8_lossy(&o.stderr).trim().lines().last().unwrap_or("ffmpeg failed").to_string()) }
 }
 /// Transparent up to 0.8, then bends smoothly and never exceeds 1.
 pub fn limit(x: f32) -> f32 { if !x.is_finite() { 0.0 } else if x.abs() <= 0.8 { x } else { x.signum() * (0.8 + 0.2 * ((x.abs() - 0.8) / 0.2).tanh()) } }
@@ -189,8 +211,7 @@ impl Encoder {
         let ext = p.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
         if p.is_dir() || p.file_name().is_none() || ext.is_empty() { return Err("choose a video file name, for example take.mp4".into()); }
         if let Some(d) = p.parent() && !d.as_os_str().is_empty() && !d.is_dir() { return Err(format!("folder {} does not exist", d.display())); }
-        let mut path = p.to_path_buf(); let stem = p.file_stem().unwrap_or_default().to_string_lossy().into_owned();
-        let mut i = 1; while path.exists() { path = p.with_file_name(format!("{stem}_{i}.{ext}")); i += 1; }
+        let path = free_name(p);
         let mut c = Command::new("ffmpeg");
         c.args(["-v", "error", "-n", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", &format!("{w}x{h}"), "-r", &format!("{fps}"), "-i", "-", "-an"]);
         if ext != "gif" { c.args(["-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2"]); }

@@ -107,7 +107,7 @@ fn loomengrid(cx: &mut Cx) -> Res {
     let n = st.slice.next(cx.e.abs_time, cx.e.dt); let bpm = cx.e.g.timeline.bpm.clamp(10.0, 999.0); let mut o = st.run(n, bpm);
     let level = cx.f("level").max(0.0); for x in o.iter_mut().flatten() { *x *= level * level; }
     let sounding = st.voices.iter().filter(|v| v.key.is_some()).count(); let (count, err) = (st.mods.len(), st.midi_err.clone()); cx.put(st); cx.info(format!("{count} modules, {sounding} of {voices} voices playing"));
-    if cx.b("speaker") && !cx.e.offline { cx.e.audio.push(&o[0], &o[1], 1.0); if let Some(x) = cx.e.audio.error.clone() { return Err(x); } } if let Some(x) = err { return Err(x); }
+    if cx.b("speaker") && cx.e.heard() { cx.e.audio.push(&o[0], &o[1], 1.0); if let Some(x) = cx.e.audio.error.clone() { return Err(x); } } if let Some(x) = err { return Err(x); }
     let [l, r] = o; Ok(Out::Signal(Arc::new(Signal { rate: RATE, sliced: true, ch: vec![Chan { name: "left".into(), v: l }, Chan { name: "right".into(), v: r }] })))
 }
 /// How many steps the sequencer `id` has walked since it started. Voice one tells, which plays even without a key.

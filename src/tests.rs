@@ -134,3 +134,21 @@ fn ev(e: &mut Engine, s: &str) -> String { match e.eval(ROOT, s) { Ok(v) => Host
     let mut look = |e: &mut Engine| { e.step(0.1); match e.output(x, 0) { Out::Image(t) => t, _ => panic!("{:?}", e.error(x)) } };
     let a = look(&mut e); e.g.get_mut(x).unwrap().touched += 1; assert!(std::sync::Arc::ptr_eq(&a, &look(&mut e))); e.run(ROOT, "op('x').par.text = 'two'").unwrap(); let b = look(&mut e); assert!(!std::sync::Arc::ptr_eq(&a, &b)); assert_ne!(e.gpu.read_rgba8(&a).unwrap(), e.gpu.read_rgba8(&b).unwrap());
 }
+
+#[test] fn scripts_build_whole_projects() {
+    let mut e = eng(); e.run(ROOT, "op('/').kit = 'grid'\nn = op('/').create('annotation', 'n', title='Hello', w=700, h=320)\nn.h = n.h + 10").unwrap(); let n = e.g.resolve(ROOT, "n").unwrap(); assert_eq!((e.g.kit, e.g.nodes[&n].size), (Kit::Grid, [700.0, 330.0]));
+    let (g, _) = Graph::load(&e.g.save()).unwrap(); assert_eq!((g.kit, g.nodes[&n].size), (Kit::Grid, [700.0, 330.0])); assert!(e.run(ROOT, "op('/').kit = 'piano'").is_err());
+}
+#[test] fn adding_keeps_pictures_solid() {
+    let mut e = eng(); e.run(ROOT, "R = {'res': 'custom', 'resw': 8, 'resh': 8, 'format': '32-bit'}\na = op('/').create('constant_image', 'a', colorr=0.4, colorg=0.4, colorb=0.4, colora=1, **R)\ns = op('/').create('composite', 's', operation='add', **R)\ns.connect(a, 0)\ns.connect(a, 1)\nm = op('/').create('composite', 'm', operation='multiply', **R)\nm.connect(s, 0)\nm.connect(a, 1)").unwrap();
+    let px = |e: &mut Engine, n: &str| { let id = e.g.resolve(ROOT, n).unwrap(); match e.output(id, 0) { Out::Image(t) => e.gpu.read(&t).unwrap()[9], _ => panic!("{n}: {:?}", e.error(id)) } };
+    e.step(0.1); let (s, m) = (px(&mut e, "s"), px(&mut e, "m")); assert!((s[0] - 0.8).abs() < 0.01 && (s[3] - 1.0).abs() < 0.01, "{s:?}"); assert!((m[0] - 0.32).abs() < 0.01 && (m[3] - 1.0).abs() < 0.01, "{m:?}");
+}
+
+#[test] fn pictures_come_back_the_right_way_up_and_in_straight_colours() {
+    for f in ["8-bit", "16-bit", "32-bit"] {
+        let mut e = eng(); e.run(ROOT, &format!("e = op('/').create('expression_image', 'e', res='custom', resw=33, resh=21, format='{f}', red='x * 0.5 + 0.5', green='y', blue='0.25', alpha='0.4 + 0.6 * step(0.0, x)')")).unwrap(); let id = e.g.resolve(ROOT, "e").unwrap(); e.step(0.1); let Out::Image(t) = e.output(id, 0) else { panic!("{:?}", e.error(id)) };
+        let want: Vec<f32> = e.gpu.read(&t).unwrap().iter().flat_map(|c| { let a = c[3].clamp(0.0, 1.0); let k = if a > 0.0 { 1.0 / a } else { 1.0 }; [c[0] * k, c[1] * k, c[2] * k, a].map(|v| v.clamp(0.0, 1.0) * 255.0) }).collect();
+        let got = e.gpu.read_rgba8(&t).unwrap(); assert_eq!(got.len(), 33 * 21 * 4); assert!(got.iter().zip(&want).all(|(g, w)| (*g as f32 - w).abs() < 0.6), "{f}"); assert!(got.chunks(4).any(|c| c != &got[..4]), "not one flat colour");
+    }
+}

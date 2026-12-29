@@ -13,7 +13,7 @@ Loomen is a node-based app for making pictures and sound that run live, written 
 
 Loomen is an independent project with its own code, design and file format. It can't open files from the tools above. Until version 0.11 it was called PetDesigner, and its synthesizer PetGrid.
 
-Early (0.22), but usable: 798 operators, 234 of them LoomenGrid modules.
+Early (0.23), but usable: 798 operators, 234 of them LoomenGrid modules.
 
 ## LoomenDesigner
 
@@ -92,7 +92,8 @@ loomen project.petd              # open a project
 loomen --gpu low                 # integrated GPU (or high, or part of a name)
 loomen --list                    # every operator with a description
 loomen show.petd --render final out.png --frames 120   # render without a window
-loomen show.petd --render final out.mp4 --frames 600   # the same as a video
+loomen show.petd --render final out.mp4 --frames 600   # the same as a video, with sound
+loomen show.petd --sound out.wav --frames 3600         # only the sound
 loomen show.petd --shot ui.mp4 1920x1080 --frames 300  # film the editor
 loomen show.petd --render final out.mp4 --fps 30 --skip 60 --frames 300   # 30 fps, starting 60 frames in
 loomen --about noise_image                             # settings of one operator
@@ -104,14 +105,16 @@ The GPU in use is shown at the top right, in red if it is a software renderer.
 
 | Action | How |
 |---|---|
-| Add an operator | Tab or double-click, then type a name |
+| Open an operator in its own window | double-click it, or P |
+| Make a finished video with sound | File > Make a video... |
+| Add an operator | Tab or double-click the background, then type a name |
 | Pan | Two-finger swipe, hold Space and move, middle drag, or arrow keys |
 | Zoom | Mouse wheel, pinch, Ctrl + swipe, or + and - |
 | Show everything | F |
 | Wire | Drag from one connector to another; click a wire to remove it |
 | Snap nodes to the grid | Shift + Tab, or **Snap** at the bottom left. Hold Ctrl while dragging for the opposite |
 | Edit a script, shader or animation curves | E |
-| Use a slider, knob or button | drag it right on its node, or in the viewer (P) |
+| Use a slider, knob or button | drag it right on its node, or in its own window (P) |
 | Go into or out of a component | Enter / U |
 | Full-screen output, with working controls if a panel's display flag is on | F1 |
 
