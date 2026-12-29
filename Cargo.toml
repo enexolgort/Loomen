@@ -1,6 +1,6 @@
 [package]
 name = "loomen"
-version = "0.25.0"
+version = "0.26.0"
 edition = "2024"
 description = "Real-time node-based visual programming environment"
 license = "MIT"

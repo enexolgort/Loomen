@@ -1,0 +1,961 @@
+{
+  "format": 1,
+  "kit": "designer",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "camera",
+      "type": "camera_in",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "mirrored",
+      "type": "flip",
+      "parent": 0,
+      "pos": [
+        170.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "x": 1.0
+      },
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "wait",
+      "type": "cache_image",
+      "parent": 0,
+      "pos": [
+        340.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "frames": 8.0,
+        "index": 3.0
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "face",
+      "type": "face_tracking",
+      "parent": 0,
+      "pos": [
+        170.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "mirror": 1.0,
+        "points": 1.0,
+        "smooth_": 0.25
+      },
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "fire",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        0.0,
+        1010.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Fire",
+        "value": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "cover",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        170.0,
+        1010.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Cover the face",
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "net",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        340.0,
+        1010.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Show the net",
+        "value": 0.35
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "play",
+      "type": "constant_signal",
+      "parent": 0,
+      "pos": [
+        340.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "name0": "heat",
+        "name1": "x",
+        "name2": "y",
+        "name3": "size"
+      },
+      "exprs": {
+        "value0": "op('/fire')[0] * (1 + 1.2 * op('/face')['mouth_open'])",
+        "value1": "op('/face')['x'] * 32 / 9",
+        "value2": "op('/face')['y'] * 2 + 0.12 * op('/face')['size']",
+        "value3": "op('/face')['size']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "turbulence",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        620.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amp": 0.75,
+        "gain": 0.55,
+        "octaves": 4.0,
+        "offset": 0.46,
+        "period": 0.16,
+        "speed": 0.5
+      },
+      "exprs": {
+        "tx": "-0.5 * op('/face')['x']",
+        "ty": "-0.55 * absTime.seconds"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "fire_colours",
+      "type": "gradient",
+      "parent": 0,
+      "pos": [
+        620.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "at2": 0.35,
+        "at3": 0.6,
+        "at4": 0.82,
+        "c1b": 0.01,
+        "c1g": 0.012,
+        "c1r": 0.1,
+        "c2b": 0.015,
+        "c2g": 0.07,
+        "c2r": 0.55,
+        "c3b": 0.04,
+        "c3g": 0.33,
+        "c3r": 1.0,
+        "c4b": 0.25,
+        "c4g": 0.72,
+        "c4r": 1.0,
+        "c5b": 0.7,
+        "c5g": 0.93,
+        "c5r": 1.0,
+        "stops": 5.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "burning",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        790.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        },
+        {
+          "node": 10,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "face_shape",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        790.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "soft": 0.05
+      },
+      "exprs": {
+        "angle": "op('/face')['tilt']",
+        "cx": "op('/face')['x']",
+        "cy": "op('/face')['y'] + 0.05 * op('/face')['size']",
+        "filla": "op('/cover')[0]",
+        "radx": "0.47 * op('/face')['size']",
+        "rady": "0.66 * op('/face')['size']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "mask",
+      "type": "expression_image",
+      "parent": 0,
+      "pos": [
+        960.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "alpha": "a2",
+        "blue": "b * a2",
+        "green": "g * a2",
+        "red": "r * a2"
+      },
+      "inputs": [
+        {
+          "node": 11,
+          "out": 0
+        },
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "flames",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        0.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "flames_look"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "emit",
+      "type": "particles_points",
+      "parent": 14,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "aa": 0.022,
+        "ab": 0.12,
+        "ag": 0.45,
+        "bb": 0.01,
+        "bg": 0.06,
+        "br": 0.8,
+        "drag": 0.6,
+        "inherit": 0.25,
+        "life": 1.1,
+        "lifevar": 0.65,
+        "most": 60000.0,
+        "shape": "ball",
+        "shrink": 0.75,
+        "sizez": 0.1,
+        "spread": 0.35,
+        "tperiod": 0.45,
+        "tspeed": 1.2,
+        "turb": 2.2
+      },
+      "exprs": {
+        "birth": "26000 * op('/play')['heat']",
+        "sizex": "1.75 * op('/play')['size']",
+        "sizey": "1.9 * op('/play')['size']",
+        "tx": "op('/play')['x']",
+        "ty": "op('/play')['y']",
+        "vy": "0.6 + 1.0 * op('/play')['heat']"
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "flames_look",
+      "type": "point_sprite",
+      "parent": 0,
+      "pos": [
+        170.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "additive": 1.0,
+        "size": 0.12
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "sparks",
+      "type": "geometry",
+      "parent": 0,
+      "pos": [
+        0.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "material": "sparks_look"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "emit",
+      "type": "particles_points",
+      "parent": 17,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ab": 0.35,
+        "ag": 0.75,
+        "bb": 0.03,
+        "bg": 0.2,
+        "drag": 0.5,
+        "inherit": 0.4,
+        "life": 2.2,
+        "lifevar": 0.7,
+        "most": 20000.0,
+        "shape": "ball",
+        "shrink": 0.4,
+        "sizez": 0.1,
+        "spread": 0.6,
+        "tperiod": 0.6,
+        "tspeed": 0.8,
+        "turb": 3.0
+      },
+      "exprs": {
+        "birth": "700 * op('/play')['heat']",
+        "sizex": "1.8 * op('/play')['size']",
+        "sizey": "2 * op('/play')['size']",
+        "tx": "op('/play')['x']",
+        "ty": "op('/play')['y']",
+        "vy": "1.0 + 0.6 * op('/play')['heat']"
+      },
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "sparks_look",
+      "type": "point_sprite",
+      "parent": 0,
+      "pos": [
+        170.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "additive": 1.0,
+        "size": 0.012
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "viewer",
+      "type": "camera",
+      "parent": 0,
+      "pos": [
+        340.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ortho": 1.0,
+        "width": 3.5555555555555554
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "draw_flames",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        340.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ambientb": 0.0,
+        "ambientg": 0.0,
+        "ambientr": 0.0,
+        "camera": "viewer",
+        "geometry": "flames"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "draw_sparks",
+      "type": "render",
+      "parent": 0,
+      "pos": [
+        510.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ambientb": 0.0,
+        "ambientg": 0.0,
+        "ambientr": 0.0,
+        "camera": "viewer",
+        "geometry": "sparks"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "night",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        620.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ab": 0.07,
+        "ag": 0.04,
+        "bb": 0.055,
+        "bg": 0.028,
+        "br": 0.035,
+        "cb": 0.03,
+        "cg": 0.014,
+        "cr": 0.015,
+        "kind": "vertical"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "room",
+      "type": "layer_mix",
+      "parent": 0,
+      "pos": [
+        790.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fit_": "fill"
+      },
+      "exprs": {
+        "opacity1": "0 if op('/camera').par.on else 1"
+      },
+      "inputs": [
+        {
+          "node": 23,
+          "out": 0
+        },
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "firelight",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        620.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillb": 0.12,
+        "fillg": 0.4,
+        "radx": 0.62,
+        "rady": 0.62,
+        "soft": 0.5
+      },
+      "exprs": {
+        "cx": "op('/face')['x']",
+        "cy": "op('/face')['y']",
+        "filla": "0.16 * op('/play')['heat'] + 0.04 * sin(absTime.seconds * 7) * sin(absTime.seconds * 4.3) * op('/play')['heat']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "face_net",
+      "type": "draw_faces",
+      "parent": 0,
+      "pos": [
+        960.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "draw": "net",
+        "firstb": 0.5,
+        "firstg": 0.8,
+        "line": 0.0022
+      },
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "scene",
+      "type": "layer_mix",
+      "parent": 0,
+      "pos": [
+        1130.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "blend1": "add",
+        "blend2": "add",
+        "blend3": "add",
+        "blend5": "screen",
+        "opacity6": 0.75
+      },
+      "exprs": {
+        "opacity1": "op('/net')[0]"
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 0
+        },
+        {
+          "node": 22,
+          "out": 0
+        },
+        {
+          "node": 21,
+          "out": 0
+        },
+        {
+          "node": 13,
+          "out": 0
+        },
+        {
+          "node": 25,
+          "out": 0
+        },
+        {
+          "node": 24,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "glow",
+      "type": "bloom",
+      "parent": 0,
+      "pos": [
+        1300.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 40.0,
+        "strength": 0.3,
+        "threshold": 0.55,
+        "tintb": 0.35,
+        "tintg": 0.6
+      },
+      "inputs": [
+        {
+          "node": 27,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "final",
+      "type": "grain",
+      "parent": 0,
+      "pos": [
+        1470.0,
+        780.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.015,
+        "vignette": 0.3
+      },
+      "inputs": [
+        {
+          "node": 28,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "frame_1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -25.0,
+        -115.0
+      ],
+      "size": [
+        525.0,
+        350.0
+      ],
+      "values": {
+        "note": "The camera is off. Select camera and turn on Active. Nothing leaves this computer. face finds your face, wait holds the picture back a moment so the fire keeps up with you.",
+        "tintb": 0.8,
+        "tintg": 0.5,
+        "title": "1. Your camera and your face"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "frame_2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        595.0,
+        -115.0
+      ],
+      "size": [
+        525.0,
+        350.0
+      ],
+      "values": {
+        "note": "Rising noise gets the colours of fire and is cut to the shape of your face. This part is solid and does the hiding. Try: other colours in fire colours, or a larger Radius in face shape.",
+        "tintb": 0.3,
+        "tintg": 0.4,
+        "tintr": 0.75,
+        "title": "2. The mask"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "frame_3",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -25.0,
+        270.0
+      ],
+      "size": [
+        695.0,
+        350.0
+      ],
+      "values": {
+        "note": "Thousands of glowing dots are born on your face and rise, large ones for flames and tiny ones for sparks. They stay behind when you move. Press Enter on flames or sparks. Try: Turbulence or Life in emit.",
+        "tintb": 0.35,
+        "tintg": 0.6,
+        "tintr": 0.75,
+        "title": "3. Particles"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "frame_4",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        595.0,
+        660.0
+      ],
+      "size": [
+        1035.0,
+        350.0
+      ],
+      "values": {
+        "note": "All layers on top of each other: net, sparks, flames, mask, firelight and room. Then a glow. Press F1 for the full picture.",
+        "tintg": 0.4,
+        "tintr": 0.55,
+        "title": "4. One picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "frame_5",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -25.0,
+        890.0
+      ],
+      "size": [
+        525.0,
+        235.0
+      ],
+      "values": {
+        "note": "Fire: how strong it burns. Opening your mouth makes it flare up. Cover the face: 0 takes the mask away. Show the net: the lines of the face that was found.",
+        "tintb": 0.65,
+        "tintg": 0.6,
+        "tintr": 0.3,
+        "title": "5. Play with it"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

@@ -82,6 +82,18 @@ pub fn moves(q: &[P3], wide: [f32; 2]) -> Moves {
 }
 
 // ----- outlines -----
+/// Every line of the net of small triangles that covers a face, each once.
+pub fn net() -> &'static [[usize; 2]] {
+    static N: std::sync::OnceLock<Vec<[usize; 2]>> = std::sync::OnceLock::new();
+    N.get_or_init(|| {
+        let mut n = std::collections::BTreeSet::new();
+        for l in include_str!("../../../assets/models/face_shape.obj").lines().filter_map(|l| l.strip_prefix("f ")) {
+            let c: Vec<usize> = l.split_whitespace().filter_map(|c| c.split('/').next()?.parse::<usize>().ok()?.checked_sub(1)).collect();
+            for i in 0..c.len() { let (a, b) = (c[i], c[(i + 1) % c.len()]); if a != b && a.max(b) < POINTS { n.insert([a.min(b), a.max(b)]); } }
+        }
+        n.into_iter().collect()
+    })
+}
 /// The lines of a face, each a chain of points, and whether it closes.
 pub const LINES: [(&[usize], bool); 9] = [(&EDGE, true), (&EYE_RIGHT, true), (&EYE_LEFT, true), (&[70, 63, 105, 66, 107, 55, 65, 52, 53, 46], true), (&[300, 293, 334, 296, 336, 285, 295, 282, 283, 276], true), (&LIPS, true), (&LIPS_IN, true), (&[168, 6, 197, 195, 5, 4], false), (&[64, 98, 97, 2, 326, 327, 294], false)];
 const EDGE: [usize; 36] = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109];

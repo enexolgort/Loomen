@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-29
+
+### Added
+- Draw faces can show a net of small triangles over the whole face: set Draw to net
+- New example, Face on fire: your webcam with your face hidden behind a burning mask, flames and sparks
+
+### Removed
+- The example Ink from two hands
+
 ## [0.25.0] - 2026-12-29
 
 ### Added

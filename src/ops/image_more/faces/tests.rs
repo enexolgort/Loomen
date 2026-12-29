@@ -103,6 +103,8 @@ fn near(v: &Values, tail: &str, want: [f32; 2]) { let got = [v[&format!("nose_x{
     // Without all points a plain face is drawn at almost the same places.
     e.g.nodes.get_mut(&k).unwrap().set("points", Value::Num(0.0)); let q = pixels(&mut e, d); let sum = |p: &[[f32; 4]]| { let n = p.iter().filter(|p| p[3] > 0.5).count() as f32; let s = p.iter().enumerate().filter(|(_, p)| p[3] > 0.5).fold([0.0; 2], |a, (i, _)| [a[0] + (i % 960) as f32 / n, a[1] + (i / 960) as f32 / n]); (n, s) }; let ((a, m), (b, o)) = (sum(&p), sum(&q)); assert!((a / b - 1.0).abs() < 0.3 && (m[0] - o[0]).abs() < 12.0 && (m[1] - o[1]).abs() < 15.0, "{a} {m:?} {b} {o:?}");
     // Something else on the wire is explained.
+    // The net covers the whole face, also between the outlines, and has every line of the reference face once.
+    assert!((1200..1500).contains(&super::net().len())); let covered = |p: &[[f32; 4]]| p.iter().filter(|c| c[3] > 0.5).count(); let plain = covered(&p); text(&mut e, d, "draw", "net"); let p = pixels(&mut e, d); assert!(e.error(d).is_none(), "{:?}", e.error(d)); assert!(covered(&p) as f32 > plain as f32 * 1.8, "{} {plain}", covered(&p));
     let c = add(&mut e, "constant_signal", &[], &[]); let d = add(&mut e, "draw_faces", &[], &[c]); look(&mut e, d); assert!(e.error(d).is_some_and(|x| x.contains("Face tracking")));
 }
 /// A mirrored picture is drawn with the closed eye on the right side.
