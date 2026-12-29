@@ -3362,11 +3362,34 @@
     },
     {
       "id": 157,
+      "name": "face_tracking",
+      "type": "face_tracking",
+      "parent": 0,
+      "pos": [
+        2750.0,
+        928.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 155,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 158,
       "name": "joystick",
       "type": "joystick",
       "parent": 0,
       "pos": [
-        2750.0,
+        2920.0,
         928.0
       ],
       "size": [
@@ -3378,12 +3401,12 @@
       "viewer": true
     },
     {
-      "id": 158,
+      "id": 159,
       "name": "midi_map",
       "type": "midi_map",
       "parent": 0,
       "pos": [
-        2920.0,
+        3090.0,
         928.0
       ],
       "size": [
@@ -3402,32 +3425,9 @@
       "text": "# source name low high start\n# The source is a channel of the MIDI input, such as ch1c7 or ch1n60.\nch1c7 volume 0 1 0.5\nch1c10 pan -1 1 0\n"
     },
     {
-      "id": 159,
+      "id": 160,
       "name": "dmx_out",
       "type": "dmx_out",
-      "parent": 0,
-      "pos": [
-        3090.0,
-        928.0
-      ],
-      "size": [
-        130.0,
-        90.0
-      ],
-      "inputs": [
-        {
-          "node": 151,
-          "out": 0
-        }
-      ],
-      "bypass": false,
-      "display": false,
-      "viewer": true
-    },
-    {
-      "id": 160,
-      "name": "dmx_in",
-      "type": "dmx_in",
       "parent": 0,
       "pos": [
         2240.0,
@@ -3437,17 +3437,40 @@
         130.0,
         90.0
       ],
+      "inputs": [
+        {
+          "node": 151,
+          "out": 0
+        }
+      ],
       "bypass": false,
       "display": false,
       "viewer": true
     },
     {
       "id": 161,
+      "name": "dmx_in",
+      "type": "dmx_in",
+      "parent": 0,
+      "pos": [
+        2410.0,
+        1058.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 162,
       "name": "pipe_out",
       "type": "pipe_out",
       "parent": 0,
       "pos": [
-        2410.0,
+        2580.0,
         1058.0
       ],
       "size": [
@@ -3465,12 +3488,12 @@
       "viewer": true
     },
     {
-      "id": 162,
+      "id": 163,
       "name": "pipe_in",
       "type": "pipe_in",
       "parent": 0,
       "pos": [
-        2580.0,
+        2750.0,
         1058.0
       ],
       "size": [
@@ -3482,7 +3505,7 @@
       "viewer": true
     },
     {
-      "id": 163,
+      "id": 164,
       "name": "annotation8",
       "type": "annotation",
       "parent": 0,
@@ -3503,7 +3526,7 @@
       "viewer": true
     },
     {
-      "id": 164,
+      "id": 165,
       "name": "cells_1_850",
       "type": "select_data",
       "parent": 0,
@@ -3523,7 +3546,7 @@
       "viewer": true
     },
     {
-      "id": 165,
+      "id": 166,
       "name": "data_to_signal",
       "type": "data_to_signal",
       "parent": 0,
@@ -3537,7 +3560,7 @@
       ],
       "inputs": [
         {
-          "node": 164,
+          "node": 165,
           "out": 0
         }
       ],
@@ -3546,7 +3569,7 @@
       "viewer": true
     },
     {
-      "id": 166,
+      "id": 167,
       "name": "solid_1_850",
       "type": "select_mesh",
       "parent": 0,
@@ -3566,7 +3589,7 @@
       "viewer": true
     },
     {
-      "id": 167,
+      "id": 168,
       "name": "mesh_to_signal",
       "type": "mesh_to_signal",
       "parent": 0,
@@ -3580,7 +3603,7 @@
       ],
       "inputs": [
         {
-          "node": 166,
+          "node": 167,
           "out": 0
         }
       ],
@@ -3589,7 +3612,7 @@
       "viewer": true
     },
     {
-      "id": 168,
+      "id": 169,
       "name": "picture_1_850",
       "type": "select_image",
       "parent": 0,
@@ -3609,7 +3632,7 @@
       "viewer": true
     },
     {
-      "id": 169,
+      "id": 170,
       "name": "image_to_signal",
       "type": "image_to_signal",
       "parent": 0,
@@ -3623,7 +3646,7 @@
       ],
       "inputs": [
         {
-          "node": 168,
+          "node": 169,
           "out": 0
         }
       ],
@@ -3632,7 +3655,7 @@
       "viewer": true
     },
     {
-      "id": 170,
+      "id": 171,
       "name": "info_signal",
       "type": "info_signal",
       "parent": 0,
@@ -3652,7 +3675,7 @@
       "viewer": true
     },
     {
-      "id": 171,
+      "id": 172,
       "name": "waves_1_850",
       "type": "select_signal",
       "parent": 0,
@@ -3672,7 +3695,7 @@
       "viewer": true
     },
     {
-      "id": 172,
+      "id": 173,
       "name": "script_signal",
       "type": "script_signal",
       "parent": 0,
@@ -3686,7 +3709,7 @@
       ],
       "inputs": [
         {
-          "node": 171,
+          "node": 172,
           "out": 0
         }
       ],
@@ -3696,7 +3719,7 @@
       "text": "# Return a dict: channel name -> number, or a list of numbers.\n# `me` is this operator; read its first input with me.inputs[0]['chan1'].\ndef cook(me):\n    t = absTime.seconds\n    return {'x': math.cos(t), 'y': math.sin(t)}\n"
     },
     {
-      "id": 173,
+      "id": 174,
       "name": "scan_signal",
       "type": "scan_signal",
       "parent": 0,
@@ -3710,7 +3733,7 @@
       ],
       "inputs": [
         {
-          "node": 166,
+          "node": 167,
           "out": 0
         }
       ],
@@ -3719,7 +3742,7 @@
       "viewer": true
     },
     {
-      "id": 174,
+      "id": 175,
       "name": "measure",
       "type": "measure",
       "parent": 0,
@@ -3733,7 +3756,7 @@
       ],
       "inputs": [
         {
-          "node": 166,
+          "node": 167,
           "out": 0
         }
       ],
@@ -3742,7 +3765,7 @@
       "viewer": true
     },
     {
-      "id": 175,
+      "id": 176,
       "name": "dots_1_850",
       "type": "select_points",
       "parent": 0,
@@ -3762,7 +3785,7 @@
       "viewer": true
     },
     {
-      "id": 176,
+      "id": 177,
       "name": "points_to_signal",
       "type": "points_to_signal",
       "parent": 0,
@@ -3776,7 +3799,7 @@
       ],
       "inputs": [
         {
-          "node": 175,
+          "node": 176,
           "out": 0
         }
       ],
@@ -3785,7 +3808,7 @@
       "viewer": true
     },
     {
-      "id": 177,
+      "id": 178,
       "name": "analyze_points",
       "type": "analyze_points",
       "parent": 0,
@@ -3799,7 +3822,7 @@
       ],
       "inputs": [
         {
-          "node": 175,
+          "node": 176,
           "out": 0
         }
       ],
@@ -3808,7 +3831,7 @@
       "viewer": true
     },
     {
-      "id": 178,
+      "id": 179,
       "name": "annotation9",
       "type": "annotation",
       "parent": 0,
@@ -3829,7 +3852,7 @@
       "viewer": true
     },
     {
-      "id": 179,
+      "id": 180,
       "name": "polyrhythm",
       "type": "polyrhythm",
       "parent": 0,
@@ -3846,7 +3869,7 @@
       "viewer": true
     },
     {
-      "id": 180,
+      "id": 181,
       "name": "waves_2_1240",
       "type": "select_signal",
       "parent": 0,
@@ -3866,7 +3889,7 @@
       "viewer": true
     },
     {
-      "id": 181,
+      "id": 182,
       "name": "markov_signal",
       "type": "markov_signal",
       "parent": 0,
@@ -3880,7 +3903,7 @@
       ],
       "inputs": [
         {
-          "node": 180,
+          "node": 181,
           "out": 0
         }
       ],
@@ -3890,7 +3913,7 @@
       "text": "# state: next chance, next chance\ncalm: calm 2, rising 3\nrising: storm 2, calm 1\nstorm: storm 1, falling 3\nfalling: calm 3, rising 1\n"
     },
     {
-      "id": 182,
+      "id": 183,
       "name": "snap_to_beat",
       "type": "snap_to_beat",
       "parent": 0,
@@ -3904,7 +3927,7 @@
       ],
       "inputs": [
         {
-          "node": 180,
+          "node": 181,
           "out": 0
         }
       ],
@@ -3913,7 +3936,7 @@
       "viewer": true
     },
     {
-      "id": 183,
+      "id": 184,
       "name": "step_sequencer",
       "type": "step_sequencer",
       "parent": 0,
@@ -3927,7 +3950,7 @@
       ],
       "inputs": [
         {
-          "node": 180,
+          "node": 181,
           "out": 0
         }
       ],
@@ -3937,7 +3960,7 @@
       "text": "# name: steps. x = hit, o = soft hit, . = rest, or numbers\nkick: x... x... x... x...\nsnare: .... x... .... x..o\nnote: 60 63 67 70 72 70 67 63\n"
     },
     {
-      "id": 184,
+      "id": 185,
       "name": "euclid_rhythm",
       "type": "euclid_rhythm",
       "parent": 0,
@@ -3951,7 +3974,7 @@
       ],
       "inputs": [
         {
-          "node": 180,
+          "node": 181,
           "out": 0
         }
       ],
@@ -3960,7 +3983,7 @@
       "viewer": true
     },
     {
-      "id": 185,
+      "id": 186,
       "name": "tap_tempo",
       "type": "tap_tempo",
       "parent": 0,
@@ -3974,7 +3997,7 @@
       ],
       "inputs": [
         {
-          "node": 180,
+          "node": 181,
           "out": 0
         }
       ],
@@ -3983,7 +4006,7 @@
       "viewer": true
     },
     {
-      "id": 186,
+      "id": 187,
       "name": "chance",
       "type": "chance",
       "parent": 0,
@@ -3997,7 +4020,7 @@
       ],
       "inputs": [
         {
-          "node": 180,
+          "node": 181,
           "out": 0
         }
       ],
@@ -4006,7 +4029,7 @@
       "viewer": true
     },
     {
-      "id": 187,
+      "id": 188,
       "name": "annotation10",
       "type": "annotation",
       "parent": 0,
@@ -4027,7 +4050,7 @@
       "viewer": true
     },
     {
-      "id": 188,
+      "id": 189,
       "name": "waves_1_1340",
       "type": "select_signal",
       "parent": 0,
@@ -4047,7 +4070,7 @@
       "viewer": true
     },
     {
-      "id": 189,
+      "id": 190,
       "name": "angle_signal",
       "type": "angle_signal",
       "parent": 0,
@@ -4061,7 +4084,7 @@
       ],
       "inputs": [
         {
-          "node": 188,
+          "node": 189,
           "out": 0
         }
       ],
@@ -4070,7 +4093,7 @@
       "viewer": true
     },
     {
-      "id": 190,
+      "id": 191,
       "name": "transform_signal",
       "type": "transform_signal",
       "parent": 0,
@@ -4084,7 +4107,7 @@
       ],
       "inputs": [
         {
-          "node": 188,
+          "node": 189,
           "out": 0
         }
       ],
@@ -4093,7 +4116,7 @@
       "viewer": true
     },
     {
-      "id": 191,
+      "id": 192,
       "name": "object_signal",
       "type": "object_signal",
       "parent": 0,
@@ -4113,7 +4136,7 @@
       "viewer": true
     },
     {
-      "id": 192,
+      "id": 193,
       "name": "inverse_kin",
       "type": "inverse_kin",
       "parent": 0,
@@ -4127,7 +4150,7 @@
       ],
       "inputs": [
         {
-          "node": 188,
+          "node": 189,
           "out": 0
         }
       ],
@@ -4136,7 +4159,7 @@
       "viewer": true
     },
     {
-      "id": 193,
+      "id": 194,
       "name": "solid_1_1340",
       "type": "select_mesh",
       "parent": 0,
@@ -4156,7 +4179,7 @@
       "viewer": true
     },
     {
-      "id": 194,
+      "id": 195,
       "name": "path_signal",
       "type": "path_signal",
       "parent": 0,
@@ -4170,7 +4193,7 @@
       ],
       "inputs": [
         {
-          "node": 193,
+          "node": 194,
           "out": 0
         }
       ],
@@ -4179,7 +4202,7 @@
       "viewer": true
     },
     {
-      "id": 195,
+      "id": 196,
       "name": "annotation11",
       "type": "annotation",
       "parent": 0,
@@ -4200,7 +4223,7 @@
       "viewer": true
     },
     {
-      "id": 196,
+      "id": 197,
       "name": "panel_signal",
       "type": "panel_signal",
       "parent": 0,
@@ -4220,7 +4243,7 @@
       "viewer": true
     },
     {
-      "id": 197,
+      "id": 198,
       "name": "parameter_signal",
       "type": "parameter_signal",
       "parent": 0,
@@ -4240,7 +4263,7 @@
       "viewer": true
     },
     {
-      "id": 198,
+      "id": 199,
       "name": "perform_signal",
       "type": "perform_signal",
       "parent": 0,
@@ -4257,7 +4280,7 @@
       "viewer": true
     },
     {
-      "id": 199,
+      "id": 200,
       "name": "annotation12",
       "type": "annotation",
       "parent": 0,
@@ -4278,7 +4301,7 @@
       "viewer": true
     },
     {
-      "id": 200,
+      "id": 201,
       "name": "file_in_signal",
       "type": "file_in_signal",
       "parent": 0,
@@ -4298,7 +4321,7 @@
       "viewer": true
     },
     {
-      "id": 201,
+      "id": 202,
       "name": "waves_1_1700",
       "type": "select_signal",
       "parent": 0,
@@ -4318,7 +4341,7 @@
       "viewer": true
     },
     {
-      "id": 202,
+      "id": 203,
       "name": "file_out_signal",
       "type": "file_out_signal",
       "parent": 0,
@@ -4332,7 +4355,7 @@
       ],
       "inputs": [
         {
-          "node": 201,
+          "node": 202,
           "out": 0
         }
       ],

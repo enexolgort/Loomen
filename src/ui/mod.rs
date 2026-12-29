@@ -42,6 +42,8 @@ pub const EXAMPLES: &[(&str, Kit, &[(&str, &str)])] = &[
         ("Rain window", include_str!("../../examples/rain_window.petd")),
         ("Bouncing bells", include_str!("../../examples/bouncing_bells.petd")),
         ("Ink from your hand", include_str!("../../examples/hand_ink.petd")),
+        ("Ink from two hands", include_str!("../../examples/hand_ink_two.petd")),
+        ("A moon with your face", include_str!("../../examples/face_moon.petd")),
     ]),
 ];
 /// What is being dragged: the node under the mouse, how far the mouse went, and where everything was before.

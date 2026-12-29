@@ -1,4 +1,4 @@
-//! A tiny runner for the networks in assets/models (cutting out people, finding hands): plain Rust, one thread, no other libraries.
+//! A tiny runner for the networks in assets/models (cutting out people, finding hands and faces): plain Rust, one thread, no other libraries.
 //! It reads ONNX files and knows only the few layer types these networks use.
 use std::collections::HashMap;
 
@@ -144,6 +144,11 @@ fn conv(a: &Block, k: usize, stride: usize, pad: [usize; 4], deep: bool, out: us
     let (h, wd) = ((a.h + pad[0] + pad[2] - k) / stride + 1, (a.w + pad[1] + pad[3] - k) / stride + 1); let mut o = Block { c: out, h, w: wd, v: Vec::with_capacity(out * h * wd) };
     for x in b { o.v.resize(o.v.len() + h * wd, *x); }
     if k == 1 { mix(&a.v, &mut o.v, h * wd, w); return o; }
+    // A 2x2 pattern without a border is a sum over four times as many channels: one for each place in the pattern.
+    if k == 2 && !deep && pad == [0; 4] {
+        let mut v = Vec::with_capacity(a.c * 4 * h * wd); for p in a.v.chunks_exact(a.h * a.w) { for (ky, kx) in [(0, 0), (0, 1), (1, 0), (1, 1)] { for y in 0..h { v.extend(p[(y * stride + ky) * a.w + kx..].iter().step_by(stride).take(wd)); } } }
+        mix(&v, &mut o.v, h * wd, w); return o;
+    }
     // Rows with zeros around them, so that every pixel is handled the same way.
     let (pw, ph) = (a.w + pad[1] + pad[3], a.h + pad[0] + pad[2]); let per = if deep { 1 } else { a.c };
     let wide: Vec<Vec<f32>> = a.v.chunks_exact(a.h * a.w).map(|p| { let mut q = vec![0.0; pw * ph]; for (y, r) in p.chunks_exact(a.w).enumerate() { q[(y + pad[0]) * pw + pad[1]..][..a.w].copy_from_slice(r); } q }).collect();

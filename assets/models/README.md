@@ -69,3 +69,49 @@ They are made for hands that are fairly close to the camera. Fast movement, glov
 ## Test picture
 
 `test_hand.jpg` is only used by the automated tests. It is a smaller copy of "A hand" by Khunou S from Wikimedia Commons (https://commons.wikimedia.org/wiki/File:A_hand.jpg), released under CC0 1.0 (public domain dedication).
+
+# Face models
+
+Used by the **Face tracking** operator and built into the program. The first two find faces anywhere in a picture, one those that are near and one those that are far. The third finds 478 points on one face.
+
+| File | Picture size | Bytes | SHA-256 |
+|---|---|---:|---|
+| `face_near.onnx` | 128 x 128 | 416679 | `0d587885babb52517592ddbe49b700f355f34954c8168eea1b40fba6cf2441c1` |
+| `face_far.onnx` | 192 x 192 | 2073075 | `9a13b84d13f060c17e0992630f3f13865eb363ff94cdec65501fce004317899e` |
+| `face_points.onnx` | 256 x 256 | 4920979 | `d16e5a55e6a480284d468ee32469692464049518c311662ab3956681de31e3e9` |
+| `face_shape.obj` | 468 points of a plain face | 45999 | `8bac80443397e113f41a8b565ea72c59390bc031d9defab289dba7bc0c54e618` |
+
+## Source
+
+These are Google's MediaPipe models BlazeFace short range, BlazeFace full range and Face Mesh V2. Google publishes them only as TensorFlow Lite files. The files here are unmodified copies (only renamed) of ONNX conversions that others made with `tf2onnx`:
+
+- `face_near.onnx`: https://huggingface.co/finisher-editor/finisher-blazeface-short-range-onnx/resolve/main/model.onnx
+- `face_far.onnx`: https://huggingface.co/finisher-editor/finisher-blazeface-full-range-onnx/resolve/main/model.onnx
+- `face_points.onnx`: https://huggingface.co/fernandotonon/QtMeshEditor-facemesh-onnx/resolve/main/face_landmarks.onnx
+- `face_shape.obj`: https://raw.githubusercontent.com/google-ai-edge/mediapipe/v0.10.21/mediapipe/modules/face_geometry/data/canonical_face_model.obj (Google's own file, unmodified)
+
+The conversions store the same numbers with 32 instead of 16 bits. Every weight in the three files was compared with Google's originals, and all are equal:
+
+- https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite (SHA-256 `b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f`)
+- https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Full-Range/resolve/main/blaze_face_full_range.tflite (SHA-256 `3698b18f063835bc609069ef052228fbe86d9c9a6dc8dcb7c7c2d69aed2b181b`)
+- `face_landmarks_detector.tflite` (SHA-256 `c7d54204ce0448474c7f3fa9af494787c0965cbdd6f20fc72867e43046bd43d5`) inside https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task (SHA-256 `64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff`)
+
+## Licence
+
+Apache License 2.0, full text in `LICENSE-APACHE-2.0.txt`:
+
+- Google's model cards for all three say "LICENSED UNDER Apache License, Version 2.0": the PDF files in https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Short-Range, https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Full-Range and https://huggingface.co/litert-community/MediaPipe-FaceLandmarker
+- The pages of the ONNX conversions are marked `license: apache-2.0`.
+- `face_shape.obj` is part of MediaPipe, which is under the same licence: https://github.com/google-ai-edge/mediapipe
+
+## Limits
+
+They are made for faces that look roughly towards the camera, up to a few metres away. Glasses, hands in front of the face, poor light and heads turned far to the side make them less exact. They say where a face is and how it moves. They are not for recognising who someone is, and Google's model cards rule out surveillance.
+
+## Test picture
+
+`test_faces.jpg` is only used by the automated tests. It shows parts of four pictures from Wikimedia Commons side by side, made smaller and without metadata. All are marked as public domain there:
+
+- Abraham Lincoln, photographed by Alexander Gardner in 1863: https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_November_1863.jpg
+- Joseph Ducreux, Self-Portrait, Yawning, painted around 1783: https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Self-Portrait,_Yawning_-_71.PA.56_-_J._Paul_Getty_Museum.jpg
+- A stone head of King Jayavarman VII in the Musée Guimet, photographed by Vassil from the front and from the side: https://commons.wikimedia.org/wiki/File:Jayavarman_VII_Guimet_90508_1.jpg and https://commons.wikimedia.org/wiki/File:Jayavarman_VII_Guimet_90508_2.jpg

@@ -1,0 +1,943 @@
+{
+  "format": 1,
+  "kit": "both",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 44.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "camera",
+      "type": "camera_in",
+      "parent": 0,
+      "pos": [
+        25.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "face",
+      "type": "face_tracking",
+      "parent": 0,
+      "pos": [
+        205.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "mirror": 1.0
+      },
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "wander",
+      "type": "random_walk",
+      "parent": 0,
+      "pos": [
+        425.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chans": 5.0,
+        "pull": 0.35,
+        "seed": 4.0,
+        "smooth": 1.5,
+        "speed": 0.3
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "leader",
+      "type": "constant_signal",
+      "parent": 0,
+      "pos": [
+        605.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "name0": "x",
+        "name1": "y",
+        "name2": "tilt",
+        "name3": "turn",
+        "name4": "open",
+        "name5": "smile",
+        "name6": "left",
+        "name7": "right"
+      },
+      "exprs": {
+        "value0": "(0.22 * op('wander')[0]) * (1 - op('face')['seen']) + (0.8 * op('face')['x']) * op('face')['seen']",
+        "value1": "(0.12 * op('wander')[1]) * (1 - op('face')['seen']) + (0.6 * op('face')['y']) * op('face')['seen']",
+        "value2": "(0.25 * op('wander')[2]) * (1 - op('face')['seen']) + (op('face')['tilt'] / 45) * op('face')['seen']",
+        "value3": "(0.7 * op('wander')[3]) * (1 - op('face')['seen']) + (op('face')['turn'] / 45) * op('face')['seen']",
+        "value4": "(clamp(sin(absTime.seconds * 0.5) - 0.3, 0, 0.6)) * (1 - op('face')['seen']) + (op('face')['mouth_open']) * op('face')['seen']",
+        "value5": "(clamp(0.35 + 0.6 * op('wander')[4], 0, 1)) * (1 - op('face')['seen']) + (op('face')['smile']) * op('face')['seen']",
+        "value6": "(clamp(1.6 - abs((absTime.seconds + 2) % 7 - 3.5) * 9, 0, 1)) * (1 - op('face')['seen']) + (op('face')['blink_left']) * op('face')['seen']",
+        "value7": "(clamp(1.6 - abs((absTime.seconds + 2) % 7 - 3.5) * 9, 0, 1)) * (1 - op('face')['seen']) + (op('face')['blink_right']) * op('face')['seen']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "eye_left",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        25.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillb": 0.2,
+        "fillg": 0.09,
+        "fillr": 0.13,
+        "soft": 0.008
+      },
+      "exprs": {
+        "cx": "-0.054 + 0.032 * op('leader')['turn']",
+        "cy": "0.055",
+        "radx": "0.021",
+        "rady": "0.034 - 0.031 * op('leader')['left']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "eye_right",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        195.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillb": 0.2,
+        "fillg": 0.09,
+        "fillr": 0.13,
+        "soft": 0.008
+      },
+      "exprs": {
+        "cx": "0.054 + 0.032 * op('leader')['turn']",
+        "cy": "0.055",
+        "radx": "0.021",
+        "rady": "0.034 - 0.031 * op('leader')['right']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "mouth",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        25.0,
+        550.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillb": 0.16,
+        "fillg": 0.1,
+        "fillr": 0.3,
+        "soft": 0.008
+      },
+      "exprs": {
+        "cx": "0.036 * op('leader')['turn']",
+        "cy": "-0.095 - 0.02 * op('leader')['open']",
+        "radx": "(0.045 + 0.03 * op('leader')['smile'] - 0.008 * op('leader')['open'])",
+        "rady": "(0.008 + 0.05 * op('leader')['open'] + 0.03 * op('leader')['smile'])"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "upper_lip",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        195.0,
+        550.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fillb": 0.2,
+        "fillg": 0.09,
+        "fillr": 0.13,
+        "soft": 0.008
+      },
+      "exprs": {
+        "cx": "0.036 * op('leader')['turn']",
+        "cy": "-0.095 - 0.02 * op('leader')['open'] + 2 * (0.008 + 0.05 * op('leader')['open'] + 0.03 * op('leader')['smile']) * (1 - 0.8 * op('leader')['smile'] * (1 - op('leader')['open']))",
+        "radx": "(0.045 + 0.03 * op('leader')['smile'] - 0.008 * op('leader')['open']) * 1.25",
+        "rady": "(0.008 + 0.05 * op('leader')['open'] + 0.03 * op('leader')['smile'])"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "smiling",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        365.0,
+        550.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "outside"
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        },
+        {
+          "node": 8,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "disc",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        365.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "soft": 0.006
+      },
+      "exprs": {
+        "cx": "0",
+        "cy": "0",
+        "fillb": "0.95 - 0.38 * op('leader')['smile']",
+        "fillg": "0.8 - 0.02 * op('leader')['smile']",
+        "fillr": "0.74 + 0.24 * op('leader')['smile']",
+        "radx": "0.27",
+        "rady": "0.27"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "glow",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        365.0,
+        680.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "bgb": 0.11,
+        "bgg": 0.04,
+        "bgr": 0.045,
+        "filla": 0.3,
+        "soft": 0.36
+      },
+      "exprs": {
+        "cx": "op('leader')['x']",
+        "cy": "op('leader')['y']",
+        "fillb": "0.95 - 0.38 * op('leader')['smile']",
+        "fillg": "0.8 - 0.02 * op('leader')['smile']",
+        "fillr": "0.74 + 0.24 * op('leader')['smile']",
+        "radx": "0.36",
+        "rady": "0.36"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "moon",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        585.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        },
+        {
+          "node": 6,
+          "out": 0
+        },
+        {
+          "node": 9,
+          "out": 0
+        },
+        {
+          "node": 10,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "follow",
+      "type": "transform_image",
+      "parent": 0,
+      "pos": [
+        755.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "angle": "45 * op('leader')['tilt']",
+        "tx": "op('leader')['x']",
+        "ty": "op('leader')['y']"
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "picture",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        585.0,
+        550.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        },
+        {
+          "node": 11,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "final",
+      "type": "grain",
+      "parent": 0,
+      "pos": [
+        925.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.02,
+        "vignette": 0.3
+      },
+      "inputs": [
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "synth",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        825.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "mouth",
+      "type": "select_signal",
+      "parent": 16,
+      "pos": [
+        25.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "channels": "open",
+        "op": "/leader"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "open",
+      "type": "outside_grid",
+      "parent": 16,
+      "pos": [
+        195.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "scale": 2.0
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "chords",
+      "type": "chord_steps_grid",
+      "parent": 16,
+      "pos": [
+        25.0,
+        480.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chords": "Fmaj9 | Am7 | Dm9 | Cmaj9",
+        "middle": -3.0,
+        "open": 1.0,
+        "root": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "held",
+      "type": "value_grid",
+      "parent": 16,
+      "pos": [
+        25.0,
+        610.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "pad",
+      "type": "soft_pad_grid",
+      "parent": 16,
+      "pos": [
+        195.0,
+        480.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 2.5,
+        "release": 4.0,
+        "speed": 0.08,
+        "sub": 0.2
+      },
+      "exprs": {
+        "bright": "clamp(0.15 + 0.45 * abs(op('leader')['turn']), 0, 0.6)"
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 0
+        },
+        {
+          "node": 20,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "mix",
+      "type": "mixer_grid",
+      "parent": 16,
+      "pos": [
+        545.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.75,
+        "g2": 0.65,
+        "g3": 0.45
+      },
+      "inputs": [
+        {
+          "node": 23,
+          "out": 0
+        },
+        {
+          "node": 24,
+          "out": 0
+        },
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "choir1",
+      "type": "choir_grid",
+      "parent": 16,
+      "pos": [
+        365.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "air": 0.08,
+        "attack": 0.9,
+        "depth": -1.9,
+        "release": 2.0,
+        "vowel": 3.4
+      },
+      "exprs": {
+        "bright": "0.12 + 0.2 * op('leader')['open'] + 0.2 * abs(op('leader')['turn'])"
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 2
+        },
+        {
+          "node": 18,
+          "out": 0
+        },
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "choir2",
+      "type": "choir_grid",
+      "parent": 16,
+      "pos": [
+        365.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "air": 0.08,
+        "attack": 0.9,
+        "depth": -1.9,
+        "release": 2.0,
+        "vowel": 3.4
+      },
+      "exprs": {
+        "bright": "0.12 + 0.2 * op('leader')['open'] + 0.2 * abs(op('leader')['turn'])"
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 1
+        },
+        {
+          "node": 18,
+          "out": 0
+        },
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "room",
+      "type": "reverb_grid",
+      "parent": 16,
+      "pos": [
+        725.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "damp": 0.6,
+        "mix": 0.35,
+        "seconds": 5.0
+      },
+      "inputs": [
+        {
+          "node": 22,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "output",
+      "type": "output_grid",
+      "parent": 16,
+      "pos": [
+        905.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 25,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "about_face",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "The camera is off. Select camera, turn on Active and look at the screen. Nothing leaves this computer. Try: turn Smoothing in face down to 0.",
+        "tintb": 0.3,
+        "tintg": 0.45,
+        "tintr": 0.75,
+        "title": "1. Your face"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "about_leader",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        400.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "Wander moves the moon by itself. As soon as a face is seen, leader follows your head, eyes and mouth instead. Try: more Speed in wander.",
+        "tintb": 0.6,
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "2. Who leads"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "about_moon",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        290.0
+      ],
+      "size": [
+        520.0,
+        490.0
+      ],
+      "values": {
+        "note": "The eyes get flat when you blink, the mouth grows when you open yours. Smiling cuts upper lip out of mouth, so only a curve is left. A smile also makes disc and glow warmer. Try: another Fill in eye left.",
+        "tintb": 0.65,
+        "tintg": 0.4,
+        "tintr": 0.55,
+        "title": "3. A moon made of circles"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "about_picture",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        560.0,
+        290.0
+      ],
+      "size": [
+        520.0,
+        360.0
+      ],
+      "values": {
+        "note": "Moon lays the parts on top of each other. Follow moves and leans the whole moon with your head. Glow is the light around it and the sky. Try: another Background in glow.",
+        "tintb": 0.3,
+        "tintg": 0.45,
+        "tintr": 0.75,
+        "title": "4. One picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "about_sound",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        800.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "Open your mouth and a choir sings. Turn your head and the sound gets brighter. Try: select synth and press Enter.",
+        "tintb": 0.6,
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "5. The sound"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "about_choir",
+      "type": "annotation",
+      "parent": 16,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1060.0,
+        370.0
+      ],
+      "values": {
+        "note": "Open brings your mouth in. As soon as it opens, both choirs start to sing, and the vowel goes from oo to ah the wider it gets.\nTry: another Voice height in choir1.",
+        "tintb": 0.6,
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "Your mouth lets the choir sing"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "about_chords",
+      "type": "annotation",
+      "parent": 16,
+      "pos": [
+        0.0,
+        410.0
+      ],
+      "size": [
+        350.0,
+        350.0
+      ],
+      "values": {
+        "note": "Pad holds the low note, brighter when your head is turned. Try: write other names in chords.",
+        "tintb": 0.65,
+        "tintg": 0.4,
+        "tintr": 0.55,
+        "title": "Soft chords"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

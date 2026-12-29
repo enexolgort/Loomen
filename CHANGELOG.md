@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-29
+
+### Added
+- Face tracking: follows up to two faces in a webcam picture, a film or a photo, with position, turn, nod, tilt, mouth, smile, blinks and eyebrows, and all 478 points if you like. It runs on this computer, sends nothing anywhere and does not recognise who someone is
+- Draw faces: shows the outlines of the faces that were found
+- New example, A moon with your face: a moon that moves, blinks, smiles and sings with you
+- New example, Ink from two hands: each hand paints in its own colour and plays its own sound
+
+### Changed
+- Hand tracking and Person cutout share faster calculations with Face tracking
+
 ## [0.24.0] - 2026-12-29
 
 ### Added

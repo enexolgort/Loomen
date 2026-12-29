@@ -1,10 +1,11 @@
+use super::super::follow::Calm;
 use super::super::hand_finder::tests::photo;
 use super::super::tests::{add, eng, pixels, text};
 use super::*;
 use crate::{engine::Engine, graph::{NodeId, Value}};
 
 fn hand(at: [[f32; 3]; POINTS]) -> Hand { Hand { at, right: 0.0, sure: 1.0 } }
-fn rest() -> [[f32; 3]; POINTS] { Shown::default().at }
+fn rest() -> [[f32; 3]; POINTS] { Shown::default().held.at }
 fn moved(x: f32, y: f32) -> [[f32; 3]; POINTS] { rest().map(|p| [p[0] + x, p[1] + y, p[2]]) }
 fn read(s: &Shown) -> std::collections::HashMap<String, f32> { let mut o = vec![]; s.channels(&mut o, "", 1.0, false, true); o.into_iter().collect() }
 const DT: f32 = 1.0 / 60.0;
@@ -28,10 +29,10 @@ const DT: f32 = 1.0 / 60.0;
     for _ in 0..300 { s.step(None, 0.5, true, DT); let n = read(&s)["x"]; assert!((n - x).abs() < 0.02); x = n; } assert!(x.abs() < 0.01, "back in the middle: {x}");
 }
 #[test] fn fists_pinches_and_turns_are_read() {
-    let of = |p: [[f32; 3]; POINTS]| read(&Shown { at: p, ..Default::default() });
+    let of = |p: [[f32; 3]; POINTS]| read(&Shown { held: Held::new(p), ..Default::default() });
     let mut fist = rest(); for r in [5, 9, 13, 17] { let k = fist[r]; fist[r + 1] = [k[0], k[1] + 0.02, 0.05]; fist[r + 2] = [k[0], k[1] - 0.03, 0.06]; fist[r + 3] = [k[0], k[1] - 0.03, 0.03]; } assert!(of(fist)["open"] < 0.1, "{}", of(fist)["open"]);
     let mut pinch = rest(); pinch[4] = [-0.09, 0.1, 0.0]; pinch[8] = [-0.08, 0.11, 0.0]; assert!(of(pinch)["pinch"] > 0.95);
-    let left = rest().map(|p| [-p[1], p[0], p[2]]); let r = of(left); assert!((r["angle"] - 90.0).abs() < 2.0, "{}", r["angle"]); let mut o = vec![]; Shown { at: left, ..Default::default() }.channels(&mut o, "2", 2.0, true, false); let get = |n: &str| o.iter().find(|c| c.0 == n).unwrap().1; assert!((get("angle2") + 90.0).abs() < 2.0 && get("index_x2") > 0.0 && (get("index_x2") - 0.107).abs() < 0.01, "{o:?}");
+    let left = rest().map(|p| [-p[1], p[0], p[2]]); let r = of(left); assert!((r["angle"] - 90.0).abs() < 2.0, "{}", r["angle"]); let mut o = vec![]; Shown { held: Held::new(left), ..Default::default() }.channels(&mut o, "2", 2.0, true, false); let get = |n: &str| o.iter().find(|c| c.0 == n).unwrap().1; assert!((get("angle2") + 90.0).abs() < 2.0 && get("index_x2") > 0.0 && (get("index_x2") - 0.107).abs() < 0.01, "{o:?}");
 }
 
 fn feed(e: &mut Engine, s: NodeId, t: &Arc<Tex>, im: &::image::RgbaImage) { e.gpu.upload(t, im.as_raw()); let r = e.rt.get_mut(&s).unwrap(); r.out = Out::Image(t.clone()); r.ver += 1; }
