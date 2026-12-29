@@ -1,0 +1,825 @@
+{
+  "format": 1,
+  "kit": "both",
+  "timeline": {
+    "fps": 30.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 50.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "camera",
+      "type": "camera_in",
+      "parent": 0,
+      "pos": [
+        25.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "hand",
+      "type": "hand_tracking",
+      "parent": 0,
+      "pos": [
+        205.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "mirror": 1.0,
+        "points": 1.0
+      },
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "wander",
+      "type": "random_walk",
+      "parent": 0,
+      "pos": [
+        425.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "pull": 0.3,
+        "seed": 7.0,
+        "smooth": 1.2,
+        "speed": 0.35
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "leader",
+      "type": "constant_signal",
+      "parent": 0,
+      "pos": [
+        605.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "name0": "x",
+        "name1": "y",
+        "name2": "open",
+        "name3": "pinch"
+      },
+      "exprs": {
+        "value0": "0.38 * op('wander')[0] * (1 - op('hand')['seen']) + op('hand')['index_x'] * op('hand')['seen']",
+        "value1": "0.36 * op('wander')[1] * (1 - op('hand')['seen']) + op('hand')['index_y'] * op('hand')['seen']",
+        "value2": "(0.5 + 0.3 * op('wander')[2]) * (1 - op('hand')['seen']) + op('hand')['open'] * op('hand')['seen']",
+        "value3": "op('hand')['pinch'] * op('hand')['seen']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "brush",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        25.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "soft": 0.03
+      },
+      "exprs": {
+        "cx": "op('leader')['x']",
+        "cy": "op('leader')['y']",
+        "fillb": "0.2 + 0.6 * op('leader')['pinch']",
+        "fillg": "clamp(0.45 + 0.4 * op('leader')['y'], 0.2, 0.7)",
+        "fillr": "0.95 - 0.7 * op('leader')['pinch']",
+        "radx": "0.012 + 0.025 * op('leader')['open']",
+        "rady": "0.012 + 0.025 * op('leader')['open']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "ink",
+      "type": "smoke",
+      "parent": 0,
+      "pos": [
+        205.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.55,
+        "bright": 1.3,
+        "life": 9.0,
+        "rise": 0.12,
+        "rough": 0.35,
+        "swirl": 0.35
+      },
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "fingers",
+      "type": "draw_hands",
+      "parent": 0,
+      "pos": [
+        425.0,
+        360.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "dot": 0.012,
+        "firsta": 0.6,
+        "line": 0.004
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "evening",
+      "type": "ramp",
+      "parent": 0,
+      "pos": [
+        425.0,
+        490.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ab": 0.09,
+        "ag": 0.03,
+        "bb": 0.13,
+        "bg": 0.045,
+        "br": 0.09,
+        "cb": 0.13,
+        "cg": 0.07,
+        "cr": 0.17,
+        "kind": "vertical"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "picture",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        605.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "screen"
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        },
+        {
+          "node": 6,
+          "out": 0
+        },
+        {
+          "node": 8,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "final",
+      "type": "grain",
+      "parent": 0,
+      "pos": [
+        775.0,
+        420.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.02,
+        "vignette": 0.35
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "synth",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        825.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "height",
+      "type": "select_signal",
+      "parent": 11,
+      "pos": [
+        25.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "channels": "y",
+        "op": "/leader"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "pitch",
+      "type": "outside_grid",
+      "parent": 11,
+      "pos": [
+        195.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "offset": 0.3,
+        "scale": 2.0
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "note",
+      "type": "quantize_grid",
+      "parent": 11,
+      "pos": [
+        365.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "scale": "pentatonic"
+      },
+      "inputs": [
+        {
+          "node": 13,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "new_note",
+      "type": "any_change_grid",
+      "parent": 11,
+      "pos": [
+        365.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.2
+      },
+      "inputs": [
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "piano",
+      "type": "electric_piano_grid",
+      "parent": 11,
+      "pos": [
+        535.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bell": 0.2,
+        "release": 2.5,
+        "ring": 6.0,
+        "speed": 0.8,
+        "touch": 0.12,
+        "tremolo": 0.2
+      },
+      "inputs": [
+        {
+          "node": 14,
+          "out": 0
+        },
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "chords",
+      "type": "chord_steps_grid",
+      "parent": 11,
+      "pos": [
+        25.0,
+        480.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "chords": "Dm9 | G13 | Cmaj9 | Am9",
+        "middle": -5.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "held",
+      "type": "value_grid",
+      "parent": 11,
+      "pos": [
+        25.0,
+        610.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "pad1",
+      "type": "soft_pad_grid",
+      "parent": 11,
+      "pos": [
+        195.0,
+        480.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 2.5,
+        "release": 4.0,
+        "speed": 0.1,
+        "sub": 0.2
+      },
+      "exprs": {
+        "bright": "0.05 + 0.4 * op('/leader')['open']"
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 0
+        },
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "pad2",
+      "type": "soft_pad_grid",
+      "parent": 11,
+      "pos": [
+        195.0,
+        610.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 2.5,
+        "release": 4.0,
+        "speed": 0.1,
+        "sub": 0.2
+      },
+      "exprs": {
+        "bright": "0.05 + 0.4 * op('/leader')['open']"
+      },
+      "inputs": [
+        {
+          "node": 17,
+          "out": 2
+        },
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "mix",
+      "type": "mixer_grid",
+      "parent": 11,
+      "pos": [
+        745.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 1.2,
+        "g2": 0.35,
+        "g3": 0.35
+      },
+      "inputs": [
+        {
+          "node": 16,
+          "out": 0
+        },
+        {
+          "node": 19,
+          "out": 0
+        },
+        {
+          "node": 20,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "room",
+      "type": "reverb_grid",
+      "parent": 11,
+      "pos": [
+        915.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "damp": 0.6,
+        "seconds": 4.0
+      },
+      "inputs": [
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "output",
+      "type": "output_grid",
+      "parent": 11,
+      "pos": [
+        1085.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 22,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "about_hand",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "The camera is off. Select camera, turn on Active and hold up one hand. Nothing leaves this computer. Try: turn Smoothing in hand down to 0.",
+        "tintb": 0.3,
+        "tintg": 0.45,
+        "tintr": 0.75,
+        "title": "1. Your hand"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "about_leader",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        400.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "Wander drifts about by itself. As soon as a hand is seen, leader follows your index finger instead. Try: more Speed in wander.",
+        "tintb": 0.6,
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "2. Who leads"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "about_ink",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        0.0,
+        290.0
+      ],
+      "size": [
+        360.0,
+        320.0
+      ],
+      "values": {
+        "note": "Brush sits where leader says, and ink flows from it. An open hand gives more, and thumb and index finger together turn it blue. Try: Lasts or Swirls in ink.",
+        "tintb": 0.65,
+        "tintg": 0.4,
+        "tintr": 0.55,
+        "title": "3. Ink from a fingertip"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "about_picture",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        400.0,
+        290.0
+      ],
+      "size": [
+        530.0,
+        320.0
+      ],
+      "values": {
+        "note": "Fingers draws the hand that was found. Picture lays it and the ink over the evening colours. Try: a wider Line in fingers.",
+        "tintb": 0.3,
+        "tintg": 0.45,
+        "tintr": 0.75,
+        "title": "4. One picture"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "about_sound",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        800.0,
+        0.0
+      ],
+      "size": [
+        360.0,
+        240.0
+      ],
+      "values": {
+        "note": "A high hand plays high notes on a piano, an open hand makes the soft chords brighter. Try: select synth and press Enter.",
+        "tintb": 0.6,
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "5. The sound"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "about_melody",
+      "type": "annotation",
+      "parent": 11,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1240.0,
+        370.0
+      ],
+      "values": {
+        "note": "Pitch brings the height of the finger in, and note moves it to the nearest note of a scale that always fits. Each new note strikes the piano.\nTry: another Scale in note.",
+        "tintb": 0.6,
+        "tintg": 0.5,
+        "tintr": 0.3,
+        "title": "Your height is the melody"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "about_chords",
+      "type": "annotation",
+      "parent": 11,
+      "pos": [
+        0.0,
+        410.0
+      ],
+      "size": [
+        350.0,
+        350.0
+      ],
+      "values": {
+        "note": "Two pads hold the chords, brighter with an open hand. Try: write other names in chords.",
+        "tintb": 0.65,
+        "tintg": 0.4,
+        "tintr": 0.55,
+        "title": "Soft chords"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

@@ -13,7 +13,7 @@ Loomen is a node-based app for making pictures and sound that run live, written 
 
 Loomen is an independent project with its own code, design and file format. It can't open files from the tools above. Until version 0.11 it was called PetDesigner, and its synthesizer PetGrid.
 
-Early (0.23), but usable: 798 operators, 234 of them LoomenGrid modules.
+Early (0.24), but usable: 800 operators, 234 of them LoomenGrid modules.
 
 ## LoomenDesigner
 
@@ -30,6 +30,8 @@ Early (0.23), but usable: 798 operators, 234 of them LoomenGrid modules.
 React to music: add **Sound in**, turn on **Listen**, and wire it to **Music levels**. It hears everything the computer plays, one app (type part of its name, such as `spotify`), or the microphone. This needs PipeWire (`pw-record` and `pw-dump`). Sound is only measured live; nothing is recorded or sent.
 
 Cut yourself out of the background: wire **Camera in** to **Person cutout**. It finds people by itself, on your computer. **Remove background** compares with the empty room instead, so it also keeps things you hold. The person models are Google's MediaPipe Selfie Segmentation, Apache License 2.0; see [assets/models](assets/models/README.md).
+
+Play with your hands: wire **Camera in** to **Hand tracking**. It gives you the place of the palm and the fingertips, how open the hand is, and whether thumb and index finger touch. It also runs on your computer only and uses Google's MediaPipe hand models (Apache 2.0). **File > Examples > Ink from your hand** shows it at work.
 
 Writing shaders with an AI assistant? Give it [docs/shader-prompt.md](docs/shader-prompt.md).
 
@@ -63,7 +65,7 @@ To build one yourself from an empty project, open a page from the [tutorial](tut
 
 ## Examples and gaps
 
-New here? Open **File > Examples**. Twelve small projects explain themselves in titled frames: five for pictures, five for sound, two where sound and picture drive each other. The files are in `examples/`.
+New here? Open **File > Examples**. Thirteen small projects explain themselves in titled frames: five for pictures, five for sound, three where sound and picture drive each other. The files are in `examples/`.
 
 See every operator at work: open a page of the atlas, such as `examples/atlas/image.petd`. There is one page per family.
 

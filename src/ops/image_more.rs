@@ -6,7 +6,7 @@ use crate::gpu::Uniform;
 use std::collections::VecDeque;
 use wgpu::TextureFormat;
 mod cpu;
-mod cutout;
+mod cutout; mod hand_finder; mod hands;
 mod looks; mod worlds;
 mod scene;
 
@@ -261,7 +261,7 @@ fn px_(uv: vec2f) -> vec4f { let t = floor(u.time * max(p.rate, 0.0)); var q = u
         def(I, "optical_flow", k, "Measures how the picture moves between frames: red is sideways, green is up. Feed it to Displace.", optical_flow).ins(1, 1).always().menu("quality", "Detail", "medium low high").f("strength", "Strength", 10.0, 0.0, 50.0).f("threshold", "Ignore below", 0.0005, 0.0, 0.02).f("steady", "Smoothing", 0.3, 0.0, 0.95).f("offset", "Offset", 0.5, 0.0, 1.0).menu("show", "Show", "vectors colors").common(),
     ];
     for o in ops { v.push(if o.shader.is_empty() { o } else { o.common() }); }
-    cpu::register(v); cutout::register(v); scene::register(v);
+    cpu::register(v); cutout::register(v); hands::register(v); scene::register(v);
 }
 
 #[cfg(test)]

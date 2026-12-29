@@ -2,7 +2,7 @@
 //! Both find a rough outline first; `finish` then follows the real edges and takes the old background's colour out of them.
 use super::*;
 use std::sync::mpsc::{Receiver, Sender, channel};
-#[path = "net.rs"] mod net;
+#[path = "net.rs"] pub(super) mod net;
 
 const F16: TextureFormat = TextureFormat::Rgba16Float;
 type Pic = Arc<Tex>;

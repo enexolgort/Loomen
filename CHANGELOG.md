@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-29
+
+### Added
+- Hand tracking: follows up to two hands in a webcam picture, a film or a photo, with position, fingertips, pinch, open hand, size and angle, and all 21 points if you like. It runs on this computer and sends nothing anywhere
+- Draw hands: shows the hands that were found
+- New example, Ink from your hand: paint and play a soft piano with your hand
+
+### Changed
+- Person cutout shares faster calculations with Hand tracking
+
 ## [0.23.0] - 2026-12-29
 
 ### Added
