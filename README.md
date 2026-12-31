@@ -63,7 +63,7 @@ A LoomenGrid is a synthesizer inside one operator. Go in with Enter and wire its
 
 A LoomenGrid gives out an ordinary signal, so its sound and its modules can drive any picture setting, for example `op('/synth/kick_shape')['left']`. **Outside** brings signals the other way.
 
-To build one yourself from an empty project, open a page from the [tutorial](tutorial/README.md) folder in your browser: `tutorial/black_sun/index.html`, or `tutorial/rose_window/index.html` for a gothic window that an organ, a harpsichord, a choir and a bell light from behind. They explain every operator, let you play with each idea and play you the sound.
+To build one yourself from an empty project, open a page from the [tutorial](tutorial/README.md) folder in your browser: `tutorial/black_sun/index.html`, or `tutorial/rose_window/index.html` for a gothic window that an organ, a harpsichord, a choir and a bell light from behind, or `tutorial/glitch_mirror/index.html` for a webcam mirror that glitches your face and hands, or `tutorial/bronn/index.html` for a fall down a stone well to black metal guitars. They explain every operator and let you play with each idea.
 
 ## Examples and gaps
 

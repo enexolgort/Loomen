@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.26.1] - 2026-12-31
+
+### Added
+- Two new interactive tutorials in the tutorial folder, each with its finished project: Brønn, the view from the bottom of a stone well with tremolo picked guitars and screams, and Glitch mirror, a webcam mirror that finds your face and hands and glitches only there
+
 ## [0.26.0] - 2026-12-29
 
 ### Added

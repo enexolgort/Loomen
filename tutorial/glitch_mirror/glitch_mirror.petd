@@ -1,0 +1,1031 @@
+{
+  "format": 1,
+  "kit": "designer",
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 120.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "camera",
+      "type": "camera_in",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "mirrored",
+      "type": "flip",
+      "parent": 0,
+      "pos": [
+        170.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "x": 1.0
+      },
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "wait",
+      "type": "cache_image",
+      "parent": 0,
+      "pos": [
+        340.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "frames": 8.0,
+        "index": 3.0
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "face",
+      "type": "face_tracking",
+      "parent": 0,
+      "pos": [
+        170.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "mirror": 1.0,
+        "points": 1.0
+      },
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "face_net",
+      "type": "draw_faces",
+      "parent": 0,
+      "pos": [
+        340.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "draw": "net",
+        "line": 0.002
+      },
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "hand",
+      "type": "hand_tracking",
+      "parent": 0,
+      "pos": [
+        170.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "hands": 2.0,
+        "mirror": 1.0,
+        "points": 1.0
+      },
+      "inputs": [
+        {
+          "node": 1,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "hand_net",
+      "type": "draw_hands",
+      "parent": 0,
+      "pos": [
+        340.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "dot": 0.008,
+        "line": 0.004
+      },
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "motion",
+      "type": "optical_flow",
+      "parent": 0,
+      "pos": [
+        680.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "steady": 0.4
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "blocks",
+      "type": "pixelate",
+      "parent": 0,
+      "pos": [
+        850.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 20.0
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "last_picture",
+      "type": "feedback",
+      "parent": 0,
+      "pos": [
+        680.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "target": "/mosh"
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "pushed",
+      "type": "displace",
+      "parent": 0,
+      "pos": [
+        850.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "extend": "mirror",
+        "wx": -0.3,
+        "wy": -0.3
+      },
+      "inputs": [
+        {
+          "node": 10,
+          "out": 0
+        },
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "mosh",
+      "type": "layer_mix",
+      "parent": 0,
+      "pos": [
+        1020.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "opacity1": 0.08
+      },
+      "exprs": {
+        "opacity1": "max(0.002, 0.16 * (1 - op('/melt')[0]) * (1 - op('/gesture')['hold']))"
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        },
+        {
+          "node": 11,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "clock",
+      "type": "beat",
+      "parent": 0,
+      "pos": [
+        680.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bpm": 100.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "specks",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        680.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "cells",
+        "octaves": 1.0,
+        "period": 0.12,
+        "speed": 0.6
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "squares",
+      "type": "pixelate",
+      "parent": 0,
+      "pos": [
+        850.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 48.0
+      },
+      "inputs": [
+        {
+          "node": 14,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "torn",
+      "type": "displace",
+      "parent": 0,
+      "pos": [
+        1020.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "extend": "mirror",
+        "wx": 0.0,
+        "wy": 0.0
+      },
+      "exprs": {
+        "wx": "0.6 * op('/tear')[0] * max((1 - op('/clock')['ramp']) ** 3, op('/gesture')['hold'])"
+      },
+      "inputs": [
+        {
+          "node": 12,
+          "out": 0
+        },
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "red_left",
+      "type": "transform_image",
+      "parent": 0,
+      "pos": [
+        1360.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "extend": "mirror",
+        "tx": -0.02
+      },
+      "exprs": {
+        "tx": "-0.04 * op('/colours')[0] * (1 + 3 * op('/gesture')['stretch'])"
+      },
+      "inputs": [
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "blue_right",
+      "type": "transform_image",
+      "parent": 0,
+      "pos": [
+        1360.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "extend": "mirror",
+        "tx": 0.02
+      },
+      "exprs": {
+        "tx": "0.04 * op('/colours')[0] * (1 + 3 * op('/gesture')['stretch'])"
+      },
+      "inputs": [
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "red_in",
+      "type": "expression_image",
+      "parent": 0,
+      "pos": [
+        1530.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "red": "r2"
+      },
+      "inputs": [
+        {
+          "node": 16,
+          "out": 0
+        },
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "split",
+      "type": "expression_image",
+      "parent": 0,
+      "pos": [
+        1530.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "blue": "b2"
+      },
+      "inputs": [
+        {
+          "node": 19,
+          "out": 0
+        },
+        {
+          "node": 18,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "face_spot",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        1870.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "soft": 0.07
+      },
+      "exprs": {
+        "angle": "op('/face')['tilt']",
+        "cx": "op('/face')['x']",
+        "cy": "op('/face')['y']",
+        "filla": "op('/face')['seen']",
+        "radx": "0.45 * op('/face')['size']",
+        "rady": "0.6 * op('/face')['size']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "hand_one",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        1870.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "soft": 0.06
+      },
+      "exprs": {
+        "cx": "op('/hand')['x']",
+        "cy": "op('/hand')['y'] + 0.5 * op('/hand')['size']",
+        "filla": "op('/hand')['seen']",
+        "radx": "1.2 * op('/hand')['size']",
+        "rady": "1.2 * op('/hand')['size']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "hand_two",
+      "type": "circle_image",
+      "parent": 0,
+      "pos": [
+        1870.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "soft": 0.06
+      },
+      "exprs": {
+        "cx": "op('/hand')['x2']",
+        "cy": "op('/hand')['y2'] + 0.5 * op('/hand')['size2']",
+        "filla": "op('/hand')['seen2']",
+        "radx": "1.2 * op('/hand')['size2']",
+        "rady": "1.2 * op('/hand')['size2']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "where",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        2040.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 21,
+          "out": 0
+        },
+        {
+          "node": 22,
+          "out": 0
+        },
+        {
+          "node": 23,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "cut_out",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        2040.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "inside"
+      },
+      "inputs": [
+        {
+          "node": 20,
+          "out": 0
+        },
+        {
+          "node": 24,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "glitched",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        2210.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 25,
+          "out": 0
+        },
+        {
+          "node": 3,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "gesture",
+      "type": "constant_signal",
+      "parent": 0,
+      "pos": [
+        170.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "name0": "hold",
+        "name1": "stretch"
+      },
+      "exprs": {
+        "value0": "max(max(0, op('/hand')['pinch'] - 0.6) * 2.5 * op('/hand')['seen'], max(0, op('/hand')['pinch2'] - 0.6) * 2.5 * op('/hand')['seen2'])",
+        "value1": "max(0, abs(op('/hand')['x'] - op('/hand')['x2']) - 0.2) * op('/hand')['seen'] * op('/hand')['seen2']"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "lines",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        2210.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        },
+        {
+          "node": 5,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "picture",
+      "type": "layer_mix",
+      "parent": 0,
+      "pos": [
+        2380.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "opacity1": "op('/wireframe')[0]"
+      },
+      "inputs": [
+        {
+          "node": 28,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "melt",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        0.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Melt",
+        "value": 0.5
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "tear",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        170.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Tear",
+        "value": 0.8
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "colours",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        340.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Colour split",
+        "value": 0.5
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "wireframe",
+      "type": "button",
+      "parent": 0,
+      "pos": [
+        510.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Wireframe",
+        "mode": "toggle",
+        "value": 1.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "frame_1",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -25.0,
+        -100.0
+      ],
+      "size": [
+        520.0,
+        605.0
+      ],
+      "values": {
+        "note": "The camera is off: select camera and turn on Active. Nothing leaves this computer.",
+        "tintb": 0.6,
+        "tintr": 0.2,
+        "title": "1. Camera, face and hands"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "frame_2",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        655.0,
+        -100.0
+      ],
+      "size": [
+        520.0,
+        605.0
+      ],
+      "values": {
+        "note": "The last picture is pushed along by your movement. On each beat it is torn into squares.",
+        "tintb": 0.28,
+        "tintg": 0.3,
+        "tintr": 0.75,
+        "title": "2. Melt and tear"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "frame_3",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1335.0,
+        -100.0
+      ],
+      "size": [
+        350.0,
+        345.0
+      ],
+      "values": {
+        "note": "Red goes left, blue goes right.",
+        "tintb": 0.6,
+        "tintr": 0.2,
+        "title": "3. Split the colours"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "frame_4",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1845.0,
+        -100.0
+      ],
+      "size": [
+        690.0,
+        475.0
+      ],
+      "values": {
+        "note": "Circles that follow you decide where the glitch shows.",
+        "tintb": 0.28,
+        "tintg": 0.3,
+        "tintr": 0.75,
+        "title": "4. Only face and hands"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "frame_5",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        -25.0,
+        550.0
+      ],
+      "size": [
+        690.0,
+        215.0
+      ],
+      "values": {
+        "note": "Pinch to freeze it, pull both hands apart to stretch the colours.",
+        "tintb": 0.3,
+        "tintg": 0.45,
+        "tintr": 0.6,
+        "title": "5. Play with it"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}
