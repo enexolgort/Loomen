@@ -1,0 +1,3301 @@
+{
+  "format": 1,
+  "kit": "both",
+  "timeline": {
+    "fps": 60.0,
+    "start": 1,
+    "end": 100000,
+    "looping": true,
+    "bpm": 132.0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "name": "",
+      "type": "container",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 1,
+      "name": "rust",
+      "type": "loomengrid",
+      "parent": 0,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 2,
+      "name": "quarters",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "length": 0.9,
+        "rate": "1/4"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 3,
+      "name": "melody",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "16 . 12 11 . 12 8 . . . . 12 17 . 14 11 . 14 8 . 11 4 . . 16 . 12 11 . 12 8 . . 7 . . 17 . 20 19 . 17 16 . . . . -"
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 4,
+      "name": "worn_key",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "a + 0.012 * sin(a * 40) * (1 + 2 * (b>=97))"
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 5,
+      "name": "keys",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "mix(a, b, (c>=73)*(c<=88)) * (1 - (c==100) - (c==103)*(d>2) - (c==104) - (c==106)*(d>1) - (c>=111))"
+      },
+      "inputs": [
+        {
+          "node": 3,
+          "out": 1
+        },
+        {
+          "node": 2,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 6,
+      "name": "finger",
+      "type": "humanize_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cents": 0.0,
+        "late": 0.025,
+        "seed": 5.0,
+        "strength": 0.4
+      },
+      "inputs": [
+        {
+          "node": 5,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 7,
+      "name": "hammer",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.0013,
+        "decay": 0.004
+      },
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 8,
+      "name": "air",
+      "type": "noise_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "pink"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 9,
+      "name": "strike",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        850.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "a * a * b * (0.5 + 1.2 * c)"
+      },
+      "inputs": [
+        {
+          "node": 7,
+          "out": 0
+        },
+        {
+          "node": 6,
+          "out": 1
+        },
+        {
+          "node": 8,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 10,
+      "name": "felt",
+      "type": "filter_grid",
+      "parent": 1,
+      "pos": [
+        1020.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 170.0,
+        "kind": "highpass",
+        "reso": 0.0
+      },
+      "inputs": [
+        {
+          "node": 9,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 11,
+      "name": "string_a",
+      "type": "string_grid",
+      "parent": 1,
+      "pos": [
+        1190.0,
+        0.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.86,
+        "ring": 15.0
+      },
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        },
+        null,
+        {
+          "node": 10,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 12,
+      "name": "string_b",
+      "type": "string_grid",
+      "parent": 1,
+      "pos": [
+        1190.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.84,
+        "ring": 11.0,
+        "semis": 0.1
+      },
+      "exprs": {
+        "semis": "0.5 * op('/despair')[0]"
+      },
+      "inputs": [
+        {
+          "node": 4,
+          "out": 0
+        },
+        null,
+        {
+          "node": 10,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 13,
+      "name": "glow",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        -130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.01,
+        "decay": 1.5
+      },
+      "inputs": [
+        {
+          "node": 6,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 14,
+      "name": "left_hand",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "-15 -8 -3 -15 -8 0 -19 -12 -7 -19 -12 -4 -10 -3 2 -13 -7 2 -20 -13 -8 -20 -13 -4"
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 15,
+      "name": "left_keys",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "a * (b>=9) * (1 - (b>=49)*(b<=56)*(c>=2)) * (1 - (b>=97)*(c>=2)) * (b<=108)"
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 16,
+      "name": "left_hammer",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.004,
+        "decay": 0.01
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 17,
+      "name": "left_felt",
+      "type": "filter_grid",
+      "parent": 1,
+      "pos": [
+        1020.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 70.0,
+        "kind": "highpass",
+        "reso": 0.0
+      },
+      "inputs": [
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 18,
+      "name": "left_string",
+      "type": "string_grid",
+      "parent": 1,
+      "pos": [
+        1190.0,
+        520.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.7,
+        "ring": 14.0,
+        "semis": -0.08
+      },
+      "inputs": [
+        {
+          "node": 14,
+          "out": 0
+        },
+        null,
+        {
+          "node": 17,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 19,
+      "name": "left_glow",
+      "type": "pluck_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        650.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.01,
+        "decay": 1.1
+      },
+      "inputs": [
+        {
+          "node": 15,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 20,
+      "name": "strings",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        1394.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.9,
+        "g2": 0.48,
+        "g3": 0.24,
+        "g4": 0.015
+      },
+      "inputs": [
+        {
+          "node": 11,
+          "out": 0
+        },
+        {
+          "node": 12,
+          "out": 0
+        },
+        {
+          "node": 18,
+          "out": 0
+        },
+        {
+          "node": 16,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 21,
+      "name": "wood",
+      "type": "peak_eq_grid",
+      "parent": 1,
+      "pos": [
+        1564.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 240.0,
+        "gain": 5.0
+      },
+      "inputs": [
+        {
+          "node": 20,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 22,
+      "name": "torn_piano",
+      "type": "drive_grid",
+      "parent": 1,
+      "pos": [
+        1564.0,
+        260.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 20.0,
+        "level": 0.3
+      },
+      "inputs": [
+        {
+          "node": 21,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 23,
+      "name": "hurt",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        1564.0,
+        390.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "0.8*clamp((a-17)/15,0,1)*(a<=48) + 0.4*(a>=49)*(a<=56) + 0.85*(a>=57)*(a<=96) + 0.1*(a>=97)"
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 24,
+      "name": "piano",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        1734.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "mix(a, b, c)"
+      },
+      "inputs": [
+        {
+          "node": 21,
+          "out": 0
+        },
+        {
+          "node": 22,
+          "out": 0
+        },
+        {
+          "node": 23,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 25,
+      "name": "empty_room",
+      "type": "reverb_grid",
+      "parent": 1,
+      "pos": [
+        1904.0,
+        130.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "damp": 0.55,
+        "seconds": 2.4,
+        "size": 0.8
+      },
+      "inputs": [
+        {
+          "node": 24,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 26,
+      "name": "song",
+      "type": "song_position_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "beats": 3.0,
+        "loop": 112.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 27,
+      "name": "wall_plan",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "0.8*(a>=33)*(a<=48) + (a>=57)*(a<=88) + 0.35*clamp((a+b-21)/12,0,1)*(a<=32) + (a>=89)*(a<=96)*((97-a-b)/8)^2"
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 2
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 28,
+      "name": "wall",
+      "type": "slew_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "fall": 0.12,
+        "rise": 0.03
+      },
+      "inputs": [
+        {
+          "node": 27,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 29,
+      "name": "strokes",
+      "type": "clock_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        1196.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "rate": "1/16"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 30,
+      "name": "tune",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        1196.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "0 . . . . -1 0 . . . . -4 -3 . . -1 . 2 -4 . . . . . 4 . . . . 3 0 . . 1 . 0 2 . . 5 . 2 4 . . -4 . ."
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 31,
+      "name": "hand",
+      "type": "humanize_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        1326.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cents": 0.0,
+        "late": 0.008,
+        "seed": 11.0
+      },
+      "inputs": [
+        {
+          "node": 29,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 32,
+      "name": "lead_string",
+      "type": "string_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1196.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.75,
+        "ring": 9.0
+      },
+      "inputs": [
+        {
+          "node": 30,
+          "out": 0
+        },
+        {
+          "node": 31,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 33,
+      "name": "fuzz",
+      "type": "drive_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        1196.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 20.0,
+        "level": 0.8
+      },
+      "inputs": [
+        {
+          "node": 32,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 34,
+      "name": "more_fuzz",
+      "type": "drive_grid",
+      "parent": 1,
+      "pos": [
+        680.0,
+        1196.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 16.0,
+        "kind": "hard",
+        "level": 0.6
+      },
+      "inputs": [
+        {
+          "node": 33,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 35,
+      "name": "amp",
+      "type": "small_speaker_grid",
+      "parent": 1,
+      "pos": [
+        850.0,
+        1196.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "drive": 20.0,
+        "kind": "guitar-cabinet"
+      },
+      "inputs": [
+        {
+          "node": 34,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 36,
+      "name": "roots",
+      "type": "long_steps_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        1586.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "notes": "-15 . . . . . -19 . . . . . -10 . . -13 . . -20 . . . . ."
+      },
+      "inputs": [
+        {
+          "node": 2,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 37,
+      "name": "low_string",
+      "type": "string_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1586.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.7,
+        "ring": 9.0
+      },
+      "inputs": [
+        {
+          "node": 36,
+          "out": 0
+        },
+        {
+          "node": 29,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 38,
+      "name": "fifth_string",
+      "type": "string_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        1716.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 0.7,
+        "ring": 9.0,
+        "semis": 7.06
+      },
+      "inputs": [
+        {
+          "node": 36,
+          "out": 0
+        },
+        {
+          "node": 29,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 39,
+      "name": "low_fuzz",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        595.0,
+        1586.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "tanh((a + b) * 20) * 0.8"
+      },
+      "inputs": [
+        {
+          "node": 37,
+          "out": 0
+        },
+        {
+          "node": 38,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 40,
+      "name": "low_amp",
+      "type": "small_speaker_grid",
+      "parent": 1,
+      "pos": [
+        850.0,
+        1586.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "drive": 28.0,
+        "kind": "guitar-cabinet"
+      },
+      "inputs": [
+        {
+          "node": 39,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 41,
+      "name": "bass",
+      "type": "sub_grid",
+      "parent": 1,
+      "pos": [
+        850.0,
+        1716.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "kind": "triangle"
+      },
+      "inputs": [
+        {
+          "node": 36,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 42,
+      "name": "guitars",
+      "type": "stereo_mixer_grid",
+      "parent": 1,
+      "pos": [
+        1088.0,
+        1326.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 0.6,
+        "g2": 0.6,
+        "g3": 0.3,
+        "pan1": -0.45,
+        "pan2": 0.45
+      },
+      "inputs": [
+        {
+          "node": 35,
+          "out": 0
+        },
+        {
+          "node": 40,
+          "out": 0
+        },
+        {
+          "node": 41,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 43,
+      "name": "wall_of_sound",
+      "type": "multiply_grid",
+      "parent": 1,
+      "pos": [
+        1258.0,
+        1326.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 42,
+          "out": 0
+        },
+        {
+          "node": 28,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 44,
+      "name": "make_room",
+      "type": "sidechain_grid",
+      "parent": 1,
+      "pos": [
+        1428.0,
+        1326.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.35,
+        "attack": 0.01
+      },
+      "inputs": [
+        {
+          "node": 43,
+          "out": 0
+        },
+        {
+          "node": 24,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 45,
+      "name": "slow_beat",
+      "type": "drum_steps_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        2028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "a": "x.........x.x...........",
+        "b": "......x...........x.....",
+        "c": "x...x..."
+      },
+      "inputs": [
+        {
+          "node": 29,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 46,
+      "name": "blast_beat",
+      "type": "drum_steps_grid",
+      "parent": 1,
+      "pos": [
+        0.0,
+        2158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "a": "x.",
+        "b": ".x",
+        "c": "x..."
+      },
+      "inputs": [
+        {
+          "node": 29,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 47,
+      "name": "kick_when",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        2028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "mix(a, b, (c>=65)*(c<=80))"
+      },
+      "inputs": [
+        {
+          "node": 45,
+          "out": 0
+        },
+        {
+          "node": 46,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 48,
+      "name": "snare_when",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        170.0,
+        2158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "mix(a, b, (c>=65)*(c<=80))"
+      },
+      "inputs": [
+        {
+          "node": 45,
+          "out": 1
+        },
+        {
+          "node": 46,
+          "out": 1
+        },
+        {
+          "node": 26,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 49,
+      "name": "kick",
+      "type": "drum_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        2028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 0.22,
+        "snap": 0.45,
+        "tone": 0.3,
+        "tune": 1.0
+      },
+      "inputs": [
+        {
+          "node": 47,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 50,
+      "name": "snare",
+      "type": "drum_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        2158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 0.2,
+        "kind": "snare",
+        "snap": 0.35,
+        "tune": -3.0
+      },
+      "inputs": [
+        {
+          "node": 48,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 51,
+      "name": "ride",
+      "type": "drum_grid",
+      "parent": 1,
+      "pos": [
+        340.0,
+        2288.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "decay": 0.6,
+        "kind": "hat",
+        "snap": 0.1,
+        "tone": 0.35,
+        "tune": -10.0
+      },
+      "inputs": [
+        {
+          "node": 45,
+          "out": 2
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 52,
+      "name": "drums",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        510.0,
+        2158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "(0.9 * a + 0.7 * b + 0.25 * c) * (d >= 0.8)"
+      },
+      "inputs": [
+        {
+          "node": 49,
+          "out": 0
+        },
+        {
+          "node": 50,
+          "out": 0
+        },
+        {
+          "node": 51,
+          "out": 0
+        },
+        {
+          "node": 27,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 53,
+      "name": "scream_bars",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        782.0,
+        2028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "(a==41) + (a==42)*(b<3) + (a==47) + (a==53) + (a==54)*(b<3) + (a==56) + (a==57) + (a>=65)*(a<=88)*((a%4==1) + (a%4==2) + (a%8==7)) + (a==91) + (a==92)"
+      },
+      "inputs": [
+        {
+          "node": 26,
+          "out": 0
+        },
+        {
+          "node": 26,
+          "out": 1
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 54,
+      "name": "scream",
+      "type": "adsr_grid",
+      "parent": 1,
+      "pos": [
+        952.0,
+        2028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "attack": 0.12,
+        "decay": 1.5,
+        "release": 1.3,
+        "sustain": 0.8
+      },
+      "inputs": [
+        {
+          "node": 53,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 55,
+      "name": "strain",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        1122.0,
+        2028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "0.9 * a^2 - 0.5 + 0.2 * sin(time * 53) * sin(time * 31)"
+      },
+      "inputs": [
+        {
+          "node": 54,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 56,
+      "name": "throat",
+      "type": "formant_osc_grid",
+      "parent": 1,
+      "pos": [
+        1292.0,
+        2028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "focus": 0.35,
+        "semis": 10.0,
+        "size": 0.85,
+        "vowel": 0.6
+      },
+      "inputs": [
+        {
+          "node": 55,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 57,
+      "name": "breath",
+      "type": "vowel_grid",
+      "parent": 1,
+      "pos": [
+        1292.0,
+        2158.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "sharp": 0.35,
+        "vowel": 0.6
+      },
+      "inputs": [
+        {
+          "node": 8,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 58,
+      "name": "voice",
+      "type": "formula_grid",
+      "parent": 1,
+      "pos": [
+        1462.0,
+        2028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "formula": "(0.25 * a * (0.5 + 0.5 * sin(time * 240)) + 2 * b) * c"
+      },
+      "inputs": [
+        {
+          "node": 56,
+          "out": 0
+        },
+        {
+          "node": 57,
+          "out": 0
+        },
+        {
+          "node": 54,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 59,
+      "name": "torn_voice",
+      "type": "drive_grid",
+      "parent": 1,
+      "pos": [
+        1632.0,
+        2028.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 9.0,
+        "level": 0.6
+      },
+      "inputs": [
+        {
+          "node": 58,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 60,
+      "name": "rain",
+      "type": "crackle_grid",
+      "parent": 1,
+      "pos": [
+        1972.0,
+        1040.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "density": 90.0,
+        "hiss": 0.12,
+        "level": 0.8,
+        "size": 1.6,
+        "tone": 0.3
+      },
+      "exprs": {
+        "level": "2 * op('/rain')[0]"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 61,
+      "name": "everybody",
+      "type": "mixer_grid",
+      "parent": 1,
+      "pos": [
+        2142.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "g1": 1.2,
+        "g2": 0.95,
+        "g3": 1.35,
+        "g4": 0.42,
+        "g5": 1.0
+      },
+      "inputs": [
+        {
+          "node": 44,
+          "out": 0
+        },
+        {
+          "node": 52,
+          "out": 0
+        },
+        {
+          "node": 25,
+          "out": 0
+        },
+        {
+          "node": 59,
+          "out": 0
+        },
+        {
+          "node": 60,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 62,
+      "name": "far_away",
+      "type": "reverb_grid",
+      "parent": 1,
+      "pos": [
+        2312.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "damp": 0.5,
+        "mix": 0.2,
+        "seconds": 4.0,
+        "size": 1.5
+      },
+      "inputs": [
+        {
+          "node": 61,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 63,
+      "name": "old_tape",
+      "type": "warm_tape_grid",
+      "parent": 1,
+      "pos": [
+        2482.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "hiss": 0.08,
+        "low": 1.0,
+        "top": 10000.0,
+        "wobble": 0.45
+      },
+      "exprs": {
+        "drive": "20 * op('/dirt')[0]"
+      },
+      "inputs": [
+        {
+          "node": 62,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 64,
+      "name": "clean",
+      "type": "dc_block_grid",
+      "parent": 1,
+      "pos": [
+        2652.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "cutoff": 28.0
+      },
+      "inputs": [
+        {
+          "node": 63,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 65,
+      "name": "ceiling",
+      "type": "limiter_grid",
+      "parent": 1,
+      "pos": [
+        2822.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "gain": 1.0
+      },
+      "inputs": [
+        {
+          "node": 64,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 66,
+      "name": "out",
+      "type": "output_grid",
+      "parent": 1,
+      "pos": [
+        2992.0,
+        910.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "level": 0.9
+      },
+      "inputs": [
+        {
+          "node": 65,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 67,
+      "name": "wires",
+      "type": "checker",
+      "parent": 0,
+      "pos": [
+        220.0,
+        20.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ab": 0.0,
+        "ag": 0.0,
+        "ar": 0.0,
+        "bb": 1.0,
+        "bg": 1.0,
+        "br": 1.0,
+        "count": 42.0,
+        "kind": "stripes",
+        "res": "custom",
+        "resh": 1280.0,
+        "resw": 720.0,
+        "width": 0.11
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 68,
+      "name": "rust_spots",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        220.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amp": 0.6,
+        "gain": 0.65,
+        "octaves": 5.0,
+        "offset": 0.25,
+        "period": 0.06,
+        "res": "custom",
+        "resh": 1280.0,
+        "resw": 720.0,
+        "seed": 3.0,
+        "speed": 0.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 69,
+      "name": "moth",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        220.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amp": 1.6,
+        "octaves": 2.0,
+        "offset": 1.0,
+        "period": 0.035,
+        "res": "custom",
+        "resh": 1280.0,
+        "resw": 720.0,
+        "seed": 7.0,
+        "speed": 0.0
+      },
+      "exprs": {
+        "offset": "1 - 0.8 * min(1, max(0, (op('/rust/song')[0] + op('/rust/song')[2] - 34) / 56))"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 70,
+      "name": "torn_out",
+      "type": "directional_blur",
+      "parent": 0,
+      "pos": [
+        385.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 0.5,
+        "angle": 90.0
+      },
+      "inputs": [
+        {
+          "node": 69,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 71,
+      "name": "old_wires",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        550.0,
+        20.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 67,
+          "out": 0
+        },
+        {
+          "node": 68,
+          "out": 0
+        },
+        {
+          "node": 70,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 72,
+      "name": "struck_wire",
+      "type": "rectangle_image",
+      "parent": 0,
+      "pos": [
+        220.0,
+        540.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "res": "custom",
+        "resh": 1280.0,
+        "resw": 720.0,
+        "sizex": 0.005,
+        "sizey": 2.0,
+        "soft": 0.003
+      },
+      "exprs": {
+        "cx": "(math.floor((op('/rust/worn_key')[0] * 12 + 21) * 0.57) + 0.5) / 24 - 0.5",
+        "fillb": "op('/rust/glow')[0]",
+        "fillg": "op('/rust/glow')[0]",
+        "fillr": "op('/rust/glow')[0]"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 73,
+      "name": "low_wire",
+      "type": "rectangle_image",
+      "parent": 0,
+      "pos": [
+        220.0,
+        670.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bga": 1.0,
+        "res": "custom",
+        "resh": 1280.0,
+        "resw": 720.0,
+        "sizex": 0.007,
+        "sizey": 2.0,
+        "soft": 0.003
+      },
+      "exprs": {
+        "cx": "(math.floor((op('/rust/left_hand')[0] * 12 + 21) * 0.57) + 0.5) / 24 - 0.5",
+        "fillb": "op('/rust/left_glow')[0]",
+        "fillg": "op('/rust/left_glow')[0]",
+        "fillr": "op('/rust/left_glow')[0]"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 74,
+      "name": "struck",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        385.0,
+        540.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "lighten"
+      },
+      "inputs": [
+        {
+          "node": 72,
+          "out": 0
+        },
+        {
+          "node": 73,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 75,
+      "name": "swinging",
+      "type": "ripple",
+      "parent": 0,
+      "pos": [
+        550.0,
+        540.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "extend": "hold",
+        "freq": 1.5,
+        "kind": "waves"
+      },
+      "exprs": {
+        "amount": "0.03 * max(op('/rust/glow')[0], op('/rust/left_glow')[0])",
+        "phase": "absTime.frame * 0.37 % 1"
+      },
+      "inputs": [
+        {
+          "node": 74,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 76,
+      "name": "loose",
+      "type": "level",
+      "parent": 0,
+      "pos": [
+        748.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "exprs": {
+        "bright": "1.6 * op('/rust/wall')[0]"
+      },
+      "inputs": [
+        {
+          "node": 71,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 77,
+      "name": "shedding",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        913.0,
+        410.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "add"
+      },
+      "inputs": [
+        {
+          "node": 75,
+          "out": 0
+        },
+        {
+          "node": 76,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 78,
+      "name": "dust",
+      "type": "smoke",
+      "parent": 0,
+      "pos": [
+        1078.0,
+        410.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amount": 2.5,
+        "bright": 1.3,
+        "edges": "open",
+        "life": 3.5,
+        "rise": -0.6
+      },
+      "exprs": {
+        "amount": "5 * op('/rust_fall')[0]",
+        "rough": "0.6 + 2.4 * op('/rust/wall')[0]",
+        "swirl": "0.3 + 0.9 * op('/rust/wall')[0]"
+      },
+      "inputs": [
+        {
+          "node": 77,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 79,
+      "name": "all_wires",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        1243.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "add"
+      },
+      "inputs": [
+        {
+          "node": 75,
+          "out": 0
+        },
+        {
+          "node": 71,
+          "out": 0
+        },
+        {
+          "node": 78,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 80,
+      "name": "fan",
+      "type": "corner_pin",
+      "parent": 0,
+      "pos": [
+        1441.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "tlx": 0.3,
+        "trx": 0.8
+      },
+      "inputs": [
+        {
+          "node": 79,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 81,
+      "name": "leaning",
+      "type": "transform_image",
+      "parent": 0,
+      "pos": [
+        1606.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "angle": 11.0,
+        "scale": 1.6,
+        "tx": -0.07
+      },
+      "inputs": [
+        {
+          "node": 80,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 82,
+      "name": "tremor",
+      "type": "noise_image",
+      "parent": 0,
+      "pos": [
+        1606.0,
+        410.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "amp": 0.8,
+        "mono": 0.0,
+        "period": 0.16,
+        "res": "custom",
+        "resh": 1280.0,
+        "resw": 720.0,
+        "speed": 2.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 83,
+      "name": "shaken",
+      "type": "displace",
+      "parent": 0,
+      "pos": [
+        1771.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "wx": 0.05,
+        "wy": 0.0
+      },
+      "exprs": {
+        "wx": "0.1 * op('/shaking')[0] * op('/rust/wall')[0] ** 2"
+      },
+      "inputs": [
+        {
+          "node": 81,
+          "out": 0
+        },
+        {
+          "node": 82,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 84,
+      "name": "black",
+      "type": "constant_image",
+      "parent": 0,
+      "pos": [
+        1771.0,
+        410.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "colorb": 0.0,
+        "colorg": 0.0,
+        "colorr": 0.0,
+        "res": "custom",
+        "resh": 1280.0,
+        "resw": 720.0
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 85,
+      "name": "in_the_dark",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        1936.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 83,
+          "out": 0
+        },
+        {
+          "node": 84,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 86,
+      "name": "thick_wires",
+      "type": "checker",
+      "parent": 0,
+      "pos": [
+        1771.0,
+        670.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "ab": 1.0,
+        "ag": 1.0,
+        "angle": -27.0,
+        "ar": 1.0,
+        "bb": 0.0,
+        "bg": 0.0,
+        "br": 0.0,
+        "count": 9.0,
+        "kind": "stripes",
+        "res": "custom",
+        "resh": 1280.0,
+        "resw": 720.0,
+        "width": 0.27
+      },
+      "exprs": {
+        "angle": "-27 + 1.5 * math.sin(absTime.seconds * 0.4)",
+        "offx": "0.005 * op('/rust/wall')[0] * math.sin(absTime.seconds * 55)"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 87,
+      "name": "near",
+      "type": "blur",
+      "parent": 0,
+      "pos": [
+        1936.0,
+        670.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 7.0
+      },
+      "inputs": [
+        {
+          "node": 86,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 88,
+      "name": "behind_bars",
+      "type": "composite",
+      "parent": 0,
+      "pos": [
+        2134.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "operation": "multiply"
+      },
+      "inputs": [
+        {
+          "node": 85,
+          "out": 0
+        },
+        {
+          "node": 87,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 89,
+      "name": "melting",
+      "type": "pixel_sort",
+      "parent": 0,
+      "pos": [
+        2299.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "high": 0.95,
+        "longest": "512",
+        "low": 0.1,
+        "toward": "down"
+      },
+      "exprs": {
+        "amount": "op('/rust/scream')[0]"
+      },
+      "inputs": [
+        {
+          "node": 88,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 90,
+      "name": "haze",
+      "type": "bloom",
+      "parent": 0,
+      "pos": [
+        2464.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "size": 40.0,
+        "strength": 0.7,
+        "threshold": 0.45
+      },
+      "inputs": [
+        {
+          "node": 89,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 91,
+      "name": "exposed",
+      "type": "level",
+      "parent": 0,
+      "pos": [
+        2629.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "bright": 1.4,
+        "clamp_": 1.0
+      },
+      "exprs": {
+        "bright": "1.4 + 0.4 * op('/rust/wall')[0]"
+      },
+      "inputs": [
+        {
+          "node": 90,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 92,
+      "name": "colours",
+      "type": "gradient",
+      "parent": 0,
+      "pos": [
+        2629.0,
+        280.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "at2": 0.3,
+        "at3": 0.65,
+        "blend": "smooth",
+        "c1b": 0.012,
+        "c1g": 0.01,
+        "c1r": 0.012,
+        "c2b": 0.045,
+        "c2g": 0.085,
+        "c2r": 0.2,
+        "c3b": 0.2,
+        "c3g": 0.36,
+        "c3r": 0.62,
+        "c4b": 0.8,
+        "c4g": 0.9,
+        "c4r": 0.95
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 93,
+      "name": "rusted",
+      "type": "lookup",
+      "parent": 0,
+      "pos": [
+        2794.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "inputs": [
+        {
+          "node": 91,
+          "out": 0
+        },
+        {
+          "node": 92,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 94,
+      "name": "picture",
+      "type": "grain",
+      "parent": 0,
+      "pos": [
+        2959.0,
+        150.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "vignette": 0.6
+      },
+      "inputs": [
+        {
+          "node": 93,
+          "out": 0
+        }
+      ],
+      "bypass": false,
+      "display": true,
+      "viewer": true
+    },
+    {
+      "id": 95,
+      "name": "dirt",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        2250.0,
+        670.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Dirt",
+        "value": 0.3
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 96,
+      "name": "despair",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        2414.0,
+        670.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Despair",
+        "value": 0.2
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 97,
+      "name": "rain",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        2580.0,
+        670.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Rain",
+        "value": 0.4
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 98,
+      "name": "rust_fall",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        2744.0,
+        670.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Falling rust",
+        "value": 0.5
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 99,
+      "name": "shaking",
+      "type": "slider",
+      "parent": 0,
+      "pos": [
+        2910.0,
+        670.0
+      ],
+      "size": [
+        130.0,
+        90.0
+      ],
+      "values": {
+        "label": "Shaking",
+        "value": 0.5
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 100,
+      "name": "frame_1",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        -22.0,
+        -245.0
+      ],
+      "size": [
+        1364.0,
+        620.0
+      ],
+      "values": {
+        "note": "A hammer in felt hits two strings that are not quite in tune. Try: other numbers in melody.",
+        "tintb": 0.35,
+        "tintg": 0.6,
+        "tintr": 0.75,
+        "title": "1. A piano from scratch"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 101,
+      "name": "frame_2",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        148.0,
+        405.0
+      ],
+      "size": [
+        1194.0,
+        360.0
+      ],
+      "values": {
+        "note": "One softer hammer, one long string.",
+        "tintb": 0.35,
+        "tintg": 0.6,
+        "tintr": 0.75,
+        "title": "2. Left hand"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 102,
+      "name": "frame_3",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        1372.0,
+        15.0
+      ],
+      "size": [
+        684.0,
+        490.0
+      ],
+      "values": {
+        "note": "hurt fades between the clean piano and the torn one.",
+        "tintb": 0.35,
+        "tintg": 0.6,
+        "tintr": 0.75,
+        "title": "3. Wood, wounds and room"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 103,
+      "name": "frame_4",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        -22.0,
+        795.0
+      ],
+      "size": [
+        514.0,
+        230.0
+      ],
+      "values": {
+        "note": "song counts 112 bars of three beats. wall_plan says how loud the guitars are.",
+        "tintb": 0.65,
+        "tintg": 0.6,
+        "tintr": 0.3,
+        "title": "4. The plan"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 104,
+      "name": "frame_5",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        -22.0,
+        1081.0
+      ],
+      "size": [
+        1024.0,
+        360.0
+      ],
+      "values": {
+        "note": "Struck almost 9 times a second, then ruined three times in a row.",
+        "tintb": 0.4,
+        "tintg": 0.4,
+        "tintr": 0.75,
+        "title": "5. Tremolo guitar"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 105,
+      "name": "frame_6",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        148.0,
+        1471.0
+      ],
+      "size": [
+        854.0,
+        360.0
+      ],
+      "values": {
+        "note": "Two strings meet inside one distortion.",
+        "tintb": 0.4,
+        "tintg": 0.4,
+        "tintr": 0.75,
+        "title": "6. Low guitar and bass"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 106,
+      "name": "frame_7",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        1066.0,
+        1211.0
+      ],
+      "size": [
+        514.0,
+        230.0
+      ],
+      "values": {
+        "note": "The guitars step back a little for every piano note.",
+        "tintb": 0.4,
+        "tintg": 0.4,
+        "tintr": 0.75,
+        "title": "7. The wall"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 107,
+      "name": "frame_8",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        -22.0,
+        1913.0
+      ],
+      "size": [
+        684.0,
+        490.0
+      ],
+      "values": {
+        "note": "A lurching slow beat, and a blast from bar 65 to 80.",
+        "tintb": 0.35,
+        "tintg": 0.6,
+        "tintr": 0.75,
+        "title": "8. Drums"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 108,
+      "name": "frame_9",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        760.0,
+        1913.0
+      ],
+      "size": [
+        1024.0,
+        360.0
+      ],
+      "values": {
+        "note": "Air and a throat, far away.",
+        "tintb": 0.4,
+        "tintg": 0.4,
+        "tintr": 0.75,
+        "title": "9. Scream"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 109,
+      "name": "frame_10",
+      "type": "annotation",
+      "parent": 1,
+      "pos": [
+        1950.0,
+        795.0
+      ],
+      "size": [
+        1194.0,
+        360.0
+      ],
+      "values": {
+        "note": "Everybody together, in the distance, on worn tape.",
+        "tintb": 0.4,
+        "tintg": 0.6,
+        "title": "10. The old recording"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 110,
+      "name": "frame_11",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        198.0,
+        -95.0
+      ],
+      "size": [
+        504.0,
+        490.0
+      ],
+      "values": {
+        "note": "Stripes, eaten by rust. moth tears them out during the song.",
+        "tintb": 0.35,
+        "tintg": 0.6,
+        "tintr": 0.75,
+        "title": "1. Old wires"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 111,
+      "name": "frame_12",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        198.0,
+        425.0
+      ],
+      "size": [
+        504.0,
+        360.0
+      ],
+      "values": {
+        "note": "One bright wire per hand. The pitch decides where.",
+        "tintb": 0.8,
+        "tintg": 0.5,
+        "title": "2. A key is struck"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 112,
+      "name": "frame_13",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        726.0,
+        35.0
+      ],
+      "size": [
+        669.0,
+        490.0
+      ],
+      "values": {
+        "note": "What is struck sheds dust. In the storm every wire does.",
+        "tintb": 0.35,
+        "tintg": 0.6,
+        "tintr": 0.75,
+        "title": "3. Rust falls"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 113,
+      "name": "frame_14",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1419.0,
+        35.0
+      ],
+      "size": [
+        669.0,
+        490.0
+      ],
+      "values": {
+        "note": "The wires lean into the distance, and the guitars shake them.",
+        "tintb": 0.4,
+        "tintg": 0.6,
+        "title": "4. Seen from below"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 114,
+      "name": "frame_15",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        1749.0,
+        555.0
+      ],
+      "size": [
+        420.0,
+        230.0
+      ],
+      "values": {
+        "note": "Bass strings right in front of you, black and out of focus.",
+        "tintb": 0.8,
+        "tintg": 0.5,
+        "title": "5. Thick wires"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 115,
+      "name": "frame_16",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2112.0,
+        35.0
+      ],
+      "size": [
+        999.0,
+        360.0
+      ],
+      "values": {
+        "note": "A scream melts the picture. colours turns grey into rust.",
+        "tintb": 0.4,
+        "tintg": 0.4,
+        "tintr": 0.75,
+        "title": "6. Rust and bone"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    },
+    {
+      "id": 116,
+      "name": "frame_17",
+      "type": "annotation",
+      "parent": 0,
+      "pos": [
+        2228.0,
+        555.0
+      ],
+      "size": [
+        834.0,
+        230.0
+      ],
+      "values": {
+        "note": "Drag the sliders while it runs.",
+        "tintb": 0.65,
+        "tintg": 0.6,
+        "tintr": 0.3,
+        "title": "7. Play with it"
+      },
+      "bypass": false,
+      "display": false,
+      "viewer": true
+    }
+  ]
+}

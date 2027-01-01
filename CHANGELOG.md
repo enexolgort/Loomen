@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.26.2] - 2027-01-01
+
+### Added
+- New interactive tutorial, Rust: a slow, sad black metal piece with a detuned piano, heavily distorted tremolo guitars, drums and screams, built from scratch in 16 chapters, with its finished project
+
 ## [0.26.1] - 2026-12-31
 
 ### Added
